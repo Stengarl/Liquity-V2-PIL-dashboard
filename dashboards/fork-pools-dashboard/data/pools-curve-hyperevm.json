@@ -1,0 +1,1464 @@
+{
+ "generatedAt": "2026-12-02T18:54:13.000Z",
+ "headBlock": 52846926,
+ "pools": [
+  {
+   "id": "curve-feusd-usde",
+   "label": "Curve feUSD/USDe",
+   "coin": "feUSD",
+   "chain": "hyperevm",
+   "dex": "Curve",
+   "address": "0xaa00bf46394774938922e282f6c4b07f5059651f",
+   "gauge": null,
+   "tokens": [
+    "feUSD",
+    "USDe"
+   ],
+   "adminFee": 0.5,
+   "baseFee": 0.0001,
+   "isDex": true,
+   "epochRows": [
+    {
+     "epoch": 3,
+     "startsAt": 1747872000,
+     "endsAt": 1748476800,
+     "inProgress": false,
+     "tvlUsd": 2024293,
+     "balances": [
+      1220230.54,
+      813807.4
+     ],
+     "feeRate": 0.000122,
+     "volumeUsd": 11727337.18,
+     "swapCount": 9095,
+     "totalSwapFeesUsd": 1433.52,
+     "protocolFeesUsd": 716.76,
+     "feesUsd": 716.76,
+     "incentives": []
+    },
+    {
+     "epoch": 4,
+     "startsAt": 1748476800,
+     "endsAt": 1749081600,
+     "inProgress": false,
+     "tvlUsd": 2128560,
+     "balances": [
+      1023757.48,
+      1102675.78
+     ],
+     "feeRate": 0.000102,
+     "volumeUsd": 9136645.68,
+     "swapCount": 15271,
+     "totalSwapFeesUsd": 929.24,
+     "protocolFeesUsd": 464.62,
+     "feesUsd": 464.62,
+     "incentives": []
+    },
+    {
+     "epoch": 5,
+     "startsAt": 1749081600,
+     "endsAt": 1749686400,
+     "inProgress": false,
+     "tvlUsd": 1669663,
+     "balances": [
+      767569.21,
+      903912.93
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 5159380.18,
+     "swapCount": 8594,
+     "totalSwapFeesUsd": 517.6,
+     "protocolFeesUsd": 258.8,
+     "feesUsd": 258.8,
+     "incentives": []
+    },
+    {
+     "epoch": 6,
+     "startsAt": 1749686400,
+     "endsAt": 1750291200,
+     "inProgress": false,
+     "tvlUsd": 1817808,
+     "balances": [
+      620368.11,
+      1195883.93
+     ],
+     "feeRate": 0.000105,
+     "volumeUsd": 5631969.81,
+     "swapCount": 11369,
+     "totalSwapFeesUsd": 589.3,
+     "protocolFeesUsd": 294.65,
+     "feesUsd": 294.65,
+     "incentives": []
+    },
+    {
+     "epoch": 7,
+     "startsAt": 1750291200,
+     "endsAt": 1750896000,
+     "inProgress": false,
+     "tvlUsd": 1596926,
+     "balances": [
+      353748.37,
+      1239108.71
+     ],
+     "feeRate": 0.000121,
+     "volumeUsd": 4044699.21,
+     "swapCount": 7906,
+     "totalSwapFeesUsd": 488.53,
+     "protocolFeesUsd": 244.26,
+     "feesUsd": 244.26,
+     "incentives": []
+    },
+    {
+     "epoch": 8,
+     "startsAt": 1750896000,
+     "endsAt": 1751500800,
+     "inProgress": false,
+     "tvlUsd": 1118166,
+     "balances": [
+      263805.42,
+      852250.43
+     ],
+     "feeRate": 0.000131,
+     "volumeUsd": 2425701.42,
+     "swapCount": 5366,
+     "totalSwapFeesUsd": 317.08,
+     "protocolFeesUsd": 158.54,
+     "feesUsd": 158.54,
+     "incentives": []
+    },
+    {
+     "epoch": 9,
+     "startsAt": 1751500800,
+     "endsAt": 1752105600,
+     "inProgress": false,
+     "tvlUsd": 1155550,
+     "balances": [
+      359891.61,
+      794218.47
+     ],
+     "feeRate": 0.000121,
+     "volumeUsd": 1306372.35,
+     "swapCount": 4056,
+     "totalSwapFeesUsd": 157.66,
+     "protocolFeesUsd": 78.83,
+     "feesUsd": 78.83,
+     "incentives": []
+    },
+    {
+     "epoch": 10,
+     "startsAt": 1752105600,
+     "endsAt": 1752710400,
+     "inProgress": false,
+     "tvlUsd": 988898,
+     "balances": [
+      693541.59,
+      299453.6
+     ],
+     "feeRate": 0.000114,
+     "volumeUsd": 4018958.27,
+     "swapCount": 9995,
+     "totalSwapFeesUsd": 456.54,
+     "protocolFeesUsd": 228.27,
+     "feesUsd": 228.27,
+     "incentives": []
+    },
+    {
+     "epoch": 11,
+     "startsAt": 1752710400,
+     "endsAt": 1753315200,
+     "inProgress": false,
+     "tvlUsd": 422656,
+     "balances": [
+      328849,
+      96236.09
+     ],
+     "feeRate": 0.000123,
+     "volumeUsd": 982039.66,
+     "swapCount": 4584,
+     "totalSwapFeesUsd": 120.75,
+     "protocolFeesUsd": 60.38,
+     "feesUsd": 60.38,
+     "incentives": []
+    },
+    {
+     "epoch": 12,
+     "startsAt": 1753315200,
+     "endsAt": 1753920000,
+     "inProgress": false,
+     "tvlUsd": 424407,
+     "balances": [
+      328928.71,
+      97446.29
+     ],
+     "feeRate": 0.000131,
+     "volumeUsd": 468510.24,
+     "swapCount": 2461,
+     "totalSwapFeesUsd": 61.46,
+     "protocolFeesUsd": 30.73,
+     "feesUsd": 30.73,
+     "incentives": []
+    },
+    {
+     "epoch": 13,
+     "startsAt": 1753920000,
+     "endsAt": 1754524800,
+     "inProgress": false,
+     "tvlUsd": 375935,
+     "balances": [
+      217924.33,
+      157853.08
+     ],
+     "feeRate": 0.000116,
+     "volumeUsd": 1337764.85,
+     "swapCount": 4257,
+     "totalSwapFeesUsd": 155.81,
+     "protocolFeesUsd": 77.91,
+     "feesUsd": 77.91,
+     "incentives": []
+    },
+    {
+     "epoch": 14,
+     "startsAt": 1754524800,
+     "endsAt": 1755129600,
+     "inProgress": false,
+     "tvlUsd": 363974,
+     "balances": [
+      283213.12,
+      82408.14
+     ],
+     "feeRate": 0.000117,
+     "volumeUsd": 717452.76,
+     "swapCount": 1851,
+     "totalSwapFeesUsd": 83.9,
+     "protocolFeesUsd": 41.95,
+     "feesUsd": 41.95,
+     "incentives": []
+    },
+    {
+     "epoch": 15,
+     "startsAt": 1755129600,
+     "endsAt": 1755734400,
+     "inProgress": false,
+     "tvlUsd": 128342,
+     "balances": [
+      101866.15,
+      27324.41
+     ],
+     "feeRate": 0.000134,
+     "volumeUsd": 667631.01,
+     "swapCount": 2183,
+     "totalSwapFeesUsd": 89.5,
+     "protocolFeesUsd": 44.75,
+     "feesUsd": 44.75,
+     "incentives": []
+    },
+    {
+     "epoch": 16,
+     "startsAt": 1755734400,
+     "endsAt": 1756339200,
+     "inProgress": false,
+     "tvlUsd": 97005,
+     "balances": [
+      78546.51,
+      19205.54
+     ],
+     "feeRate": 0.000139,
+     "volumeUsd": 264523.11,
+     "swapCount": 1593,
+     "totalSwapFeesUsd": 36.78,
+     "protocolFeesUsd": 18.39,
+     "feesUsd": 18.39,
+     "incentives": []
+    },
+    {
+     "epoch": 17,
+     "startsAt": 1756339200,
+     "endsAt": 1756944000,
+     "inProgress": false,
+     "tvlUsd": 96673,
+     "balances": [
+      55413.21,
+      41218.2
+     ],
+     "feeRate": 0.000122,
+     "volumeUsd": 628005.1,
+     "swapCount": 3298,
+     "totalSwapFeesUsd": 76.48,
+     "protocolFeesUsd": 38.24,
+     "feesUsd": 38.24,
+     "incentives": []
+    },
+    {
+     "epoch": 18,
+     "startsAt": 1756944000,
+     "endsAt": 1757548800,
+     "inProgress": false,
+     "tvlUsd": 94613,
+     "balances": [
+      75358.85,
+      19827.45
+     ],
+     "feeRate": 0.00012,
+     "volumeUsd": 403149.52,
+     "swapCount": 1847,
+     "totalSwapFeesUsd": 48.21,
+     "protocolFeesUsd": 24.11,
+     "feesUsd": 24.11,
+     "incentives": []
+    },
+    {
+     "epoch": 19,
+     "startsAt": 1757548800,
+     "endsAt": 1758153600,
+     "inProgress": false,
+     "tvlUsd": 92625,
+     "balances": [
+      68749.95,
+      24179.59
+     ],
+     "feeRate": 0.00013,
+     "volumeUsd": 122912.81,
+     "swapCount": 1263,
+     "totalSwapFeesUsd": 15.98,
+     "protocolFeesUsd": 7.99,
+     "feesUsd": 7.99,
+     "incentives": []
+    },
+    {
+     "epoch": 20,
+     "startsAt": 1758153600,
+     "endsAt": 1758758400,
+     "inProgress": false,
+     "tvlUsd": 91871,
+     "balances": [
+      74673.63,
+      17788.06
+     ],
+     "feeRate": 0.000133,
+     "volumeUsd": 194060.52,
+     "swapCount": 1630,
+     "totalSwapFeesUsd": 25.81,
+     "protocolFeesUsd": 12.9,
+     "feesUsd": 12.9,
+     "incentives": []
+    },
+    {
+     "epoch": 21,
+     "startsAt": 1758758400,
+     "endsAt": 1759363200,
+     "inProgress": false,
+     "tvlUsd": 80241,
+     "balances": [
+      63813.01,
+      16879.28
+     ],
+     "feeRate": 0.00014,
+     "volumeUsd": 232670.61,
+     "swapCount": 1687,
+     "totalSwapFeesUsd": 32.64,
+     "protocolFeesUsd": 16.32,
+     "feesUsd": 16.32,
+     "incentives": []
+    },
+    {
+     "epoch": 22,
+     "startsAt": 1759363200,
+     "endsAt": 1759968000,
+     "inProgress": false,
+     "tvlUsd": 80570,
+     "balances": [
+      60113.32,
+      20672.16
+     ],
+     "feeRate": 0.00013,
+     "volumeUsd": 185099.89,
+     "swapCount": 1706,
+     "totalSwapFeesUsd": 24.12,
+     "protocolFeesUsd": 12.06,
+     "feesUsd": 12.06,
+     "incentives": []
+    },
+    {
+     "epoch": 23,
+     "startsAt": 1759968000,
+     "endsAt": 1760572800,
+     "inProgress": false,
+     "tvlUsd": 67882,
+     "balances": [
+      41109.31,
+      26828.96
+     ],
+     "feeRate": 0.000114,
+     "volumeUsd": 1072289.22,
+     "swapCount": 2835,
+     "totalSwapFeesUsd": 121.83,
+     "protocolFeesUsd": 60.91,
+     "feesUsd": 60.91,
+     "incentives": []
+    },
+    {
+     "epoch": 24,
+     "startsAt": 1760572800,
+     "endsAt": 1761177600,
+     "inProgress": false,
+     "tvlUsd": 67948,
+     "balances": [
+      26909.12,
+      41057.74
+     ],
+     "feeRate": 0.000104,
+     "volumeUsd": 545634.77,
+     "swapCount": 2075,
+     "totalSwapFeesUsd": 56.54,
+     "protocolFeesUsd": 28.27,
+     "feesUsd": 28.27,
+     "incentives": []
+    },
+    {
+     "epoch": 25,
+     "startsAt": 1761177600,
+     "endsAt": 1761782400,
+     "inProgress": false,
+     "tvlUsd": 59295,
+     "balances": [
+      44747.4,
+      14888.32
+     ],
+     "feeRate": 0.000114,
+     "volumeUsd": 271183.3,
+     "swapCount": 1386,
+     "totalSwapFeesUsd": 31.01,
+     "protocolFeesUsd": 15.5,
+     "feesUsd": 15.5,
+     "incentives": []
+    },
+    {
+     "epoch": 26,
+     "startsAt": 1761782400,
+     "endsAt": 1762387200,
+     "inProgress": false,
+     "tvlUsd": 41410,
+     "balances": [
+      29733.81,
+      11845.14
+     ],
+     "feeRate": 0.000121,
+     "volumeUsd": 744052.48,
+     "swapCount": 3391,
+     "totalSwapFeesUsd": 90.2,
+     "protocolFeesUsd": 45.1,
+     "feesUsd": 45.1,
+     "incentives": []
+    },
+    {
+     "epoch": 27,
+     "startsAt": 1762387200,
+     "endsAt": 1762992000,
+     "inProgress": false,
+     "tvlUsd": 40711,
+     "balances": [
+      16915.41,
+      23818.32
+     ],
+     "feeRate": 0.00011,
+     "volumeUsd": 409000.4,
+     "swapCount": 2506,
+     "totalSwapFeesUsd": 44.94,
+     "protocolFeesUsd": 22.47,
+     "feesUsd": 22.47,
+     "incentives": []
+    },
+    {
+     "epoch": 28,
+     "startsAt": 1762992000,
+     "endsAt": 1763596800,
+     "inProgress": false,
+     "tvlUsd": 40647,
+     "balances": [
+      22647.36,
+      18061.77
+     ],
+     "feeRate": 0.000102,
+     "volumeUsd": 358867.29,
+     "swapCount": 1672,
+     "totalSwapFeesUsd": 36.49,
+     "protocolFeesUsd": 18.25,
+     "feesUsd": 18.25,
+     "incentives": []
+    },
+    {
+     "epoch": 29,
+     "startsAt": 1763596800,
+     "endsAt": 1764201600,
+     "inProgress": false,
+     "tvlUsd": 41372,
+     "balances": [
+      18039.91,
+      23366.74
+     ],
+     "feeRate": 0.000101,
+     "volumeUsd": 582227.56,
+     "swapCount": 3028,
+     "totalSwapFeesUsd": 58.91,
+     "protocolFeesUsd": 29.46,
+     "feesUsd": 29.46,
+     "incentives": []
+    },
+    {
+     "epoch": 30,
+     "startsAt": 1764201600,
+     "endsAt": 1764806400,
+     "inProgress": false,
+     "tvlUsd": 41610,
+     "balances": [
+      11709.62,
+      29725.51
+     ],
+     "feeRate": 0.00011,
+     "volumeUsd": 231477.3,
+     "swapCount": 1415,
+     "totalSwapFeesUsd": 25.37,
+     "protocolFeesUsd": 12.68,
+     "feesUsd": 12.68,
+     "incentives": []
+    },
+    {
+     "epoch": 31,
+     "startsAt": 1764806400,
+     "endsAt": 1765411200,
+     "inProgress": false,
+     "tvlUsd": 41136,
+     "balances": [
+      9817.64,
+      31298.73
+     ],
+     "feeRate": 0.000123,
+     "volumeUsd": 78054.1,
+     "swapCount": 544,
+     "totalSwapFeesUsd": 9.59,
+     "protocolFeesUsd": 4.8,
+     "feesUsd": 4.8,
+     "incentives": []
+    },
+    {
+     "epoch": 32,
+     "startsAt": 1765411200,
+     "endsAt": 1766016000,
+     "inProgress": false,
+     "tvlUsd": 40092,
+     "balances": [
+      6684.25,
+      33341.48
+     ],
+     "feeRate": 0.000141,
+     "volumeUsd": 71345.01,
+     "swapCount": 700,
+     "totalSwapFeesUsd": 10.09,
+     "protocolFeesUsd": 5.05,
+     "feesUsd": 5.05,
+     "incentives": []
+    },
+    {
+     "epoch": 33,
+     "startsAt": 1766016000,
+     "endsAt": 1766620800,
+     "inProgress": false,
+     "tvlUsd": 39931,
+     "balances": [
+      8131.91,
+      31769.02
+     ],
+     "feeRate": 0.000147,
+     "volumeUsd": 96708.26,
+     "swapCount": 845,
+     "totalSwapFeesUsd": 14.22,
+     "protocolFeesUsd": 7.11,
+     "feesUsd": 7.11,
+     "incentives": []
+    },
+    {
+     "epoch": 34,
+     "startsAt": 1766620800,
+     "endsAt": 1767225600,
+     "inProgress": false,
+     "tvlUsd": 40005,
+     "balances": [
+      12504.13,
+      27523.12
+     ],
+     "feeRate": 0.000126,
+     "volumeUsd": 73391.33,
+     "swapCount": 397,
+     "totalSwapFeesUsd": 9.24,
+     "protocolFeesUsd": 4.62,
+     "feesUsd": 4.62,
+     "incentives": []
+    },
+    {
+     "epoch": 35,
+     "startsAt": 1767225600,
+     "endsAt": 1767830400,
+     "inProgress": false,
+     "tvlUsd": 40045,
+     "balances": [
+      14645.48,
+      25379.7
+     ],
+     "feeRate": 0.000109,
+     "volumeUsd": 64881.92,
+     "swapCount": 318,
+     "totalSwapFeesUsd": 7.1,
+     "protocolFeesUsd": 3.55,
+     "feesUsd": 3.55,
+     "incentives": []
+    },
+    {
+     "epoch": 36,
+     "startsAt": 1767830400,
+     "endsAt": 1768435200,
+     "inProgress": false,
+     "tvlUsd": 38863,
+     "balances": [
+      15153.39,
+      23676.88
+     ],
+     "feeRate": 0.000105,
+     "volumeUsd": 85023.91,
+     "swapCount": 427,
+     "totalSwapFeesUsd": 8.93,
+     "protocolFeesUsd": 4.47,
+     "feesUsd": 4.47,
+     "incentives": []
+    },
+    {
+     "epoch": 37,
+     "startsAt": 1768435200,
+     "endsAt": 1769040000,
+     "inProgress": false,
+     "tvlUsd": 36403,
+     "balances": [
+      9658.35,
+      26712.49
+     ],
+     "feeRate": 0.000113,
+     "volumeUsd": 150024.37,
+     "swapCount": 480,
+     "totalSwapFeesUsd": 16.9,
+     "protocolFeesUsd": 8.45,
+     "feesUsd": 8.45,
+     "incentives": []
+    },
+    {
+     "epoch": 38,
+     "startsAt": 1769040000,
+     "endsAt": 1769644800,
+     "inProgress": false,
+     "tvlUsd": 36262,
+     "balances": [
+      23057.52,
+      13305.9
+     ],
+     "feeRate": 0.000114,
+     "volumeUsd": 91165.85,
+     "swapCount": 454,
+     "totalSwapFeesUsd": 10.37,
+     "protocolFeesUsd": 5.18,
+     "feesUsd": 5.18,
+     "incentives": []
+    },
+    {
+     "epoch": 39,
+     "startsAt": 1769644800,
+     "endsAt": 1770249600,
+     "inProgress": false,
+     "tvlUsd": 36482,
+     "balances": [
+      22256.48,
+      14454.05
+     ],
+     "feeRate": 0.000105,
+     "volumeUsd": 123992.34,
+     "swapCount": 540,
+     "totalSwapFeesUsd": 13.01,
+     "protocolFeesUsd": 6.51,
+     "feesUsd": 6.51,
+     "incentives": []
+    },
+    {
+     "epoch": 40,
+     "startsAt": 1770249600,
+     "endsAt": 1770854400,
+     "inProgress": false,
+     "tvlUsd": 36546,
+     "balances": [
+      24232.27,
+      12433.64
+     ],
+     "feeRate": 0.000106,
+     "volumeUsd": 82413.93,
+     "swapCount": 506,
+     "totalSwapFeesUsd": 8.77,
+     "protocolFeesUsd": 4.38,
+     "feesUsd": 4.38,
+     "incentives": []
+    },
+    {
+     "epoch": 41,
+     "startsAt": 1770854400,
+     "endsAt": 1771459200,
+     "inProgress": false,
+     "tvlUsd": 36588,
+     "balances": [
+      25007.8,
+      11681.64
+     ],
+     "feeRate": 0.00011,
+     "volumeUsd": 70145.7,
+     "swapCount": 445,
+     "totalSwapFeesUsd": 7.75,
+     "protocolFeesUsd": 3.87,
+     "feesUsd": 3.87,
+     "incentives": []
+    },
+    {
+     "epoch": 42,
+     "startsAt": 1771459200,
+     "endsAt": 1772064000,
+     "inProgress": false,
+     "tvlUsd": 36462,
+     "balances": [
+      27466.65,
+      9165.44
+     ],
+     "feeRate": 0.000118,
+     "volumeUsd": 58977.2,
+     "swapCount": 332,
+     "totalSwapFeesUsd": 6.98,
+     "protocolFeesUsd": 3.49,
+     "feesUsd": 3.49,
+     "incentives": []
+    },
+    {
+     "epoch": 43,
+     "startsAt": 1772064000,
+     "endsAt": 1772668800,
+     "inProgress": false,
+     "tvlUsd": 36369,
+     "balances": [
+      24902.9,
+      11552.2
+     ],
+     "feeRate": 0.000118,
+     "volumeUsd": 60982.78,
+     "swapCount": 446,
+     "totalSwapFeesUsd": 7.23,
+     "protocolFeesUsd": 3.61,
+     "feesUsd": 3.61,
+     "incentives": []
+    },
+    {
+     "epoch": 44,
+     "startsAt": 1772668800,
+     "endsAt": 1773273600,
+     "inProgress": false,
+     "tvlUsd": 36533,
+     "balances": [
+      25107.6,
+      11566.68
+     ],
+     "feeRate": 0.000112,
+     "volumeUsd": 80490.03,
+     "swapCount": 443,
+     "totalSwapFeesUsd": 9.03,
+     "protocolFeesUsd": 4.51,
+     "feesUsd": 4.51,
+     "incentives": []
+    },
+    {
+     "epoch": 45,
+     "startsAt": 1773273600,
+     "endsAt": 1773878400,
+     "inProgress": false,
+     "tvlUsd": 19596,
+     "balances": [
+      11917.78,
+      7702.42
+     ],
+     "feeRate": 0.000108,
+     "volumeUsd": 89188.96,
+     "swapCount": 647,
+     "totalSwapFeesUsd": 9.64,
+     "protocolFeesUsd": 4.82,
+     "feesUsd": 4.82,
+     "incentives": []
+    },
+    {
+     "epoch": 46,
+     "startsAt": 1773878400,
+     "endsAt": 1774483200,
+     "inProgress": false,
+     "tvlUsd": 19479,
+     "balances": [
+      11701,
+      7819.21
+     ],
+     "feeRate": 0.000104,
+     "volumeUsd": 59994.39,
+     "swapCount": 467,
+     "totalSwapFeesUsd": 6.21,
+     "protocolFeesUsd": 3.11,
+     "feesUsd": 3.11,
+     "incentives": []
+    },
+    {
+     "epoch": 47,
+     "startsAt": 1774483200,
+     "endsAt": 1775088000,
+     "inProgress": false,
+     "tvlUsd": 19201,
+     "balances": [
+      8978.85,
+      10244.23
+     ],
+     "feeRate": 0.000102,
+     "volumeUsd": 37022.66,
+     "swapCount": 292,
+     "totalSwapFeesUsd": 3.77,
+     "protocolFeesUsd": 1.88,
+     "feesUsd": 1.88,
+     "incentives": []
+    },
+    {
+     "epoch": 48,
+     "startsAt": 1775088000,
+     "endsAt": 1775692800,
+     "inProgress": false,
+     "tvlUsd": 19288,
+     "balances": [
+      11840.42,
+      7465.15
+     ],
+     "feeRate": 0.000102,
+     "volumeUsd": 22898.35,
+     "swapCount": 197,
+     "totalSwapFeesUsd": 2.34,
+     "protocolFeesUsd": 1.17,
+     "feesUsd": 1.17,
+     "incentives": []
+    },
+    {
+     "epoch": 49,
+     "startsAt": 1775692800,
+     "endsAt": 1776297600,
+     "inProgress": false,
+     "tvlUsd": 19276,
+     "balances": [
+      12352.91,
+      6946.04
+     ],
+     "feeRate": 0.000105,
+     "volumeUsd": 23856.08,
+     "swapCount": 198,
+     "totalSwapFeesUsd": 2.52,
+     "protocolFeesUsd": 1.26,
+     "feesUsd": 1.26,
+     "incentives": []
+    },
+    {
+     "epoch": 50,
+     "startsAt": 1776297600,
+     "endsAt": 1776902400,
+     "inProgress": false,
+     "tvlUsd": 19405,
+     "balances": [
+      13531.99,
+      5939.21
+     ],
+     "feeRate": 0.00011,
+     "volumeUsd": 35658.13,
+     "swapCount": 357,
+     "totalSwapFeesUsd": 3.93,
+     "protocolFeesUsd": 1.97,
+     "feesUsd": 1.97,
+     "incentives": []
+    },
+    {
+     "epoch": 51,
+     "startsAt": 1776902400,
+     "endsAt": 1777507200,
+     "inProgress": false,
+     "tvlUsd": 20082,
+     "balances": [
+      13510.05,
+      6639.17
+     ],
+     "feeRate": 0.000112,
+     "volumeUsd": 8598.44,
+     "swapCount": 100,
+     "totalSwapFeesUsd": 0.96,
+     "protocolFeesUsd": 0.48,
+     "feesUsd": 0.48,
+     "incentives": []
+    },
+    {
+     "epoch": 52,
+     "startsAt": 1777507200,
+     "endsAt": 1778112000,
+     "inProgress": false,
+     "tvlUsd": 20658,
+     "balances": [
+      13135.46,
+      7569.52
+     ],
+     "feeRate": 0.000108,
+     "volumeUsd": 19649.39,
+     "swapCount": 182,
+     "totalSwapFeesUsd": 2.13,
+     "protocolFeesUsd": 1.06,
+     "feesUsd": 1.06,
+     "incentives": []
+    },
+    {
+     "epoch": 53,
+     "startsAt": 1778112000,
+     "endsAt": 1778716800,
+     "inProgress": false,
+     "tvlUsd": 19751,
+     "balances": [
+      14052.65,
+      5769.88
+     ],
+     "feeRate": 0.000111,
+     "volumeUsd": 41789.04,
+     "swapCount": 407,
+     "totalSwapFeesUsd": 4.65,
+     "protocolFeesUsd": 2.32,
+     "feesUsd": 2.32,
+     "incentives": []
+    },
+    {
+     "epoch": 54,
+     "startsAt": 1778716800,
+     "endsAt": 1779321600,
+     "inProgress": false,
+     "tvlUsd": 19263,
+     "balances": [
+      12011.29,
+      7278.41
+     ],
+     "feeRate": 0.000111,
+     "volumeUsd": 60088.08,
+     "swapCount": 521,
+     "totalSwapFeesUsd": 6.65,
+     "protocolFeesUsd": 3.32,
+     "feesUsd": 3.32,
+     "incentives": []
+    },
+    {
+     "epoch": 55,
+     "startsAt": 1779321600,
+     "endsAt": 1779926400,
+     "inProgress": false,
+     "tvlUsd": 19180,
+     "balances": [
+      9872.22,
+      9330.23
+     ],
+     "feeRate": 0.000103,
+     "volumeUsd": 67570.41,
+     "swapCount": 355,
+     "totalSwapFeesUsd": 6.93,
+     "protocolFeesUsd": 3.47,
+     "feesUsd": 3.47,
+     "incentives": []
+    },
+    {
+     "epoch": 56,
+     "startsAt": 1779926400,
+     "endsAt": 1780531200,
+     "inProgress": false,
+     "tvlUsd": 19123,
+     "balances": [
+      12756.35,
+      6424.21
+     ],
+     "feeRate": 0.000105,
+     "volumeUsd": 55515.19,
+     "swapCount": 345,
+     "totalSwapFeesUsd": 5.82,
+     "protocolFeesUsd": 2.91,
+     "feesUsd": 2.91,
+     "incentives": []
+    },
+    {
+     "epoch": 57,
+     "startsAt": 1780531200,
+     "endsAt": 1781136000,
+     "inProgress": false,
+     "tvlUsd": 20125,
+     "balances": [
+      12063.96,
+      8086.52
+     ],
+     "feeRate": 0.000106,
+     "volumeUsd": 115142.14,
+     "swapCount": 554,
+     "totalSwapFeesUsd": 12.25,
+     "protocolFeesUsd": 6.12,
+     "feesUsd": 6.12,
+     "incentives": []
+    },
+    {
+     "epoch": 58,
+     "startsAt": 1781136000,
+     "endsAt": 1781740800,
+     "inProgress": false,
+     "tvlUsd": 21346,
+     "balances": [
+      14050.27,
+      7370.2
+     ],
+     "feeRate": 0.000106,
+     "volumeUsd": 81491.19,
+     "swapCount": 515,
+     "totalSwapFeesUsd": 8.62,
+     "protocolFeesUsd": 4.31,
+     "feesUsd": 4.31,
+     "incentives": []
+    },
+    {
+     "epoch": 59,
+     "startsAt": 1781740800,
+     "endsAt": 1782345600,
+     "inProgress": false,
+     "tvlUsd": 22804,
+     "balances": [
+      8874.84,
+      13962.37
+     ],
+     "feeRate": 0.000106,
+     "volumeUsd": 37698.93,
+     "swapCount": 264,
+     "totalSwapFeesUsd": 4.01,
+     "protocolFeesUsd": 2,
+     "feesUsd": 2,
+     "incentives": []
+    },
+    {
+     "epoch": 60,
+     "startsAt": 1782345600,
+     "endsAt": 1782950400,
+     "inProgress": false,
+     "tvlUsd": 22577,
+     "balances": [
+      8873.68,
+      13732.54
+     ],
+     "feeRate": 0.000104,
+     "volumeUsd": 35187.32,
+     "swapCount": 292,
+     "totalSwapFeesUsd": 3.66,
+     "protocolFeesUsd": 1.83,
+     "feesUsd": 1.83,
+     "incentives": []
+    },
+    {
+     "epoch": 61,
+     "startsAt": 1782950400,
+     "endsAt": 1783555200,
+     "inProgress": false,
+     "tvlUsd": 22493,
+     "balances": [
+      12682.75,
+      9854.65
+     ],
+     "feeRate": 0.000103,
+     "volumeUsd": 39956.09,
+     "swapCount": 225,
+     "totalSwapFeesUsd": 4.1,
+     "protocolFeesUsd": 2.05,
+     "feesUsd": 2.05,
+     "incentives": []
+    },
+    {
+     "epoch": 62,
+     "startsAt": 1783555200,
+     "endsAt": 1784160000,
+     "inProgress": false,
+     "tvlUsd": 21492,
+     "balances": [
+      10348.9,
+      11152.07
+     ],
+     "feeRate": 0.000101,
+     "volumeUsd": 34228.78,
+     "swapCount": 233,
+     "totalSwapFeesUsd": 3.45,
+     "protocolFeesUsd": 1.72,
+     "feesUsd": 1.72,
+     "incentives": []
+    },
+    {
+     "epoch": 63,
+     "startsAt": 1784160000,
+     "endsAt": 1784764800,
+     "inProgress": false,
+     "tvlUsd": 21212,
+     "balances": [
+      12205.95,
+      9025.16
+     ],
+     "feeRate": 0.000101,
+     "volumeUsd": 33840.36,
+     "swapCount": 170,
+     "totalSwapFeesUsd": 3.42,
+     "protocolFeesUsd": 1.71,
+     "feesUsd": 1.71,
+     "incentives": []
+    },
+    {
+     "epoch": 64,
+     "startsAt": 1784764800,
+     "endsAt": 1785369600,
+     "inProgress": false,
+     "tvlUsd": 20051,
+     "balances": [
+      12276.32,
+      7802.79
+     ],
+     "feeRate": 0.000103,
+     "volumeUsd": 36158.2,
+     "swapCount": 190,
+     "totalSwapFeesUsd": 3.72,
+     "protocolFeesUsd": 1.86,
+     "feesUsd": 1.86,
+     "incentives": []
+    },
+    {
+     "epoch": 65,
+     "startsAt": 1785369600,
+     "endsAt": 1785974400,
+     "inProgress": false,
+     "tvlUsd": 19800,
+     "balances": [
+      6457.43,
+      13320
+     ],
+     "feeRate": 0.000107,
+     "volumeUsd": 55264.43,
+     "swapCount": 336,
+     "totalSwapFeesUsd": 5.94,
+     "protocolFeesUsd": 2.97,
+     "feesUsd": 2.97,
+     "incentives": []
+    },
+    {
+     "epoch": 66,
+     "startsAt": 1785974400,
+     "endsAt": 1786579200,
+     "inProgress": false,
+     "tvlUsd": 18741,
+     "balances": [
+      7059.58,
+      11678.84
+     ],
+     "feeRate": 0.000108,
+     "volumeUsd": 72379.65,
+     "swapCount": 678,
+     "totalSwapFeesUsd": 7.81,
+     "protocolFeesUsd": 3.9,
+     "feesUsd": 3.9,
+     "incentives": []
+    },
+    {
+     "epoch": 67,
+     "startsAt": 1786579200,
+     "endsAt": 1787184000,
+     "inProgress": false,
+     "tvlUsd": 18204,
+     "balances": [
+      12271.71,
+      6333.54
+     ],
+     "feeRate": 0.000107,
+     "volumeUsd": 55471.59,
+     "swapCount": 340,
+     "totalSwapFeesUsd": 5.93,
+     "protocolFeesUsd": 2.97,
+     "feesUsd": 2.97,
+     "incentives": []
+    },
+    {
+     "epoch": 68,
+     "startsAt": 1787184000,
+     "endsAt": 1787788800,
+     "inProgress": false,
+     "tvlUsd": 18340,
+     "balances": [
+      11549.89,
+      6811
+     ],
+     "feeRate": 0.000107,
+     "volumeUsd": 47110.81,
+     "swapCount": 204,
+     "totalSwapFeesUsd": 5.05,
+     "protocolFeesUsd": 2.53,
+     "feesUsd": 2.53,
+     "incentives": []
+    },
+    {
+     "epoch": 69,
+     "startsAt": 1787788800,
+     "endsAt": 1788393600,
+     "inProgress": false,
+     "tvlUsd": 18354,
+     "balances": [
+      10871.57,
+      7490.97
+     ],
+     "feeRate": 0.000104,
+     "volumeUsd": 49217.86,
+     "swapCount": 270,
+     "totalSwapFeesUsd": 5.13,
+     "protocolFeesUsd": 2.56,
+     "feesUsd": 2.56,
+     "incentives": []
+    },
+    {
+     "epoch": 70,
+     "startsAt": 1788393600,
+     "endsAt": 1788998400,
+     "inProgress": false,
+     "tvlUsd": 18261,
+     "balances": [
+      10345.97,
+      7934.94
+     ],
+     "feeRate": 0.000102,
+     "volumeUsd": 135527.33,
+     "swapCount": 699,
+     "totalSwapFeesUsd": 13.84,
+     "protocolFeesUsd": 6.92,
+     "feesUsd": 6.92,
+     "incentives": []
+    },
+    {
+     "epoch": 71,
+     "startsAt": 1788998400,
+     "endsAt": 1789603200,
+     "inProgress": false,
+     "tvlUsd": 18278,
+     "balances": [
+      8174.88,
+      10108.69
+     ],
+     "feeRate": 0.000101,
+     "volumeUsd": 65483.24,
+     "swapCount": 229,
+     "totalSwapFeesUsd": 6.62,
+     "protocolFeesUsd": 3.31,
+     "feesUsd": 3.31,
+     "incentives": []
+    },
+    {
+     "epoch": 72,
+     "startsAt": 1789603200,
+     "endsAt": 1790208000,
+     "inProgress": false,
+     "tvlUsd": 18338,
+     "balances": [
+      9190.16,
+      9153.19
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 53522.98,
+     "swapCount": 281,
+     "totalSwapFeesUsd": 5.38,
+     "protocolFeesUsd": 2.69,
+     "feesUsd": 2.69,
+     "incentives": []
+    },
+    {
+     "epoch": 73,
+     "startsAt": 1790208000,
+     "endsAt": 1790812800,
+     "inProgress": false,
+     "tvlUsd": 18098,
+     "balances": [
+      9429.95,
+      8685.05
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 30857.63,
+     "swapCount": 188,
+     "totalSwapFeesUsd": 3.09,
+     "protocolFeesUsd": 1.54,
+     "feesUsd": 1.54,
+     "incentives": []
+    },
+    {
+     "epoch": 74,
+     "startsAt": 1790812800,
+     "endsAt": 1791417600,
+     "inProgress": false,
+     "tvlUsd": 18099,
+     "balances": [
+      10883.59,
+      7234.17
+     ],
+     "feeRate": 0.000102,
+     "volumeUsd": 42278.36,
+     "swapCount": 237,
+     "totalSwapFeesUsd": 4.3,
+     "protocolFeesUsd": 2.15,
+     "feesUsd": 2.15,
+     "incentives": []
+    },
+    {
+     "epoch": 75,
+     "startsAt": 1791417600,
+     "endsAt": 1792022400,
+     "inProgress": false,
+     "tvlUsd": 18094,
+     "balances": [
+      10550.49,
+      7568.02
+     ],
+     "feeRate": 0.000103,
+     "volumeUsd": 22471.83,
+     "swapCount": 144,
+     "totalSwapFeesUsd": 2.31,
+     "protocolFeesUsd": 1.15,
+     "feesUsd": 1.15,
+     "incentives": []
+    },
+    {
+     "epoch": 76,
+     "startsAt": 1792022400,
+     "endsAt": 1792627200,
+     "inProgress": false,
+     "tvlUsd": 18107,
+     "balances": [
+      8827.21,
+      9291.83
+     ],
+     "feeRate": 0.000101,
+     "volumeUsd": 25137.42,
+     "swapCount": 185,
+     "totalSwapFeesUsd": 2.54,
+     "protocolFeesUsd": 1.27,
+     "feesUsd": 1.27,
+     "incentives": []
+    },
+    {
+     "epoch": 77,
+     "startsAt": 1792627200,
+     "endsAt": 1793232000,
+     "inProgress": false,
+     "tvlUsd": 17914,
+     "balances": [
+      9661.69,
+      8267.17
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 57266.79,
+     "swapCount": 251,
+     "totalSwapFeesUsd": 5.74,
+     "protocolFeesUsd": 2.87,
+     "feesUsd": 2.87,
+     "incentives": []
+    },
+    {
+     "epoch": 78,
+     "startsAt": 1793232000,
+     "endsAt": 1793836800,
+     "inProgress": false,
+     "tvlUsd": 17997,
+     "balances": [
+      8479.24,
+      9522.03
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 66273.4,
+     "swapCount": 293,
+     "totalSwapFeesUsd": 6.65,
+     "protocolFeesUsd": 3.33,
+     "feesUsd": 3.33,
+     "incentives": []
+    },
+    {
+     "epoch": 79,
+     "startsAt": 1793836800,
+     "endsAt": 1794441600,
+     "inProgress": false,
+     "tvlUsd": 17883,
+     "balances": [
+      9718.42,
+      8179.07
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 81089.08,
+     "swapCount": 517,
+     "totalSwapFeesUsd": 8.14,
+     "protocolFeesUsd": 4.07,
+     "feesUsd": 4.07,
+     "incentives": []
+    },
+    {
+     "epoch": 80,
+     "startsAt": 1794441600,
+     "endsAt": 1795046400,
+     "inProgress": false,
+     "tvlUsd": 17869,
+     "balances": [
+      8085.07,
+      9818.32
+     ],
+     "feeRate": 0.000101,
+     "volumeUsd": 86914.67,
+     "swapCount": 407,
+     "totalSwapFeesUsd": 8.75,
+     "protocolFeesUsd": 4.38,
+     "feesUsd": 4.38,
+     "incentives": []
+    },
+    {
+     "epoch": 81,
+     "startsAt": 1795046400,
+     "endsAt": 1795651200,
+     "inProgress": false,
+     "tvlUsd": 17900,
+     "balances": [
+      9218.62,
+      8687.36
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 73799.59,
+     "swapCount": 391,
+     "totalSwapFeesUsd": 7.41,
+     "protocolFeesUsd": 3.71,
+     "feesUsd": 3.71,
+     "incentives": []
+    },
+    {
+     "epoch": 82,
+     "startsAt": 1795651200,
+     "endsAt": 1796256000,
+     "inProgress": true,
+     "tvlUsd": 17858,
+     "balances": [
+      12069.87,
+      5842.84
+     ],
+     "feeRate": 0.000105,
+     "volumeUsd": 50926.39,
+     "swapCount": 278,
+     "totalSwapFeesUsd": 5.37,
+     "protocolFeesUsd": 2.68,
+     "feesUsd": 2.68,
+     "incentives": []
+    }
+   ]
+  }
+ ]
+}

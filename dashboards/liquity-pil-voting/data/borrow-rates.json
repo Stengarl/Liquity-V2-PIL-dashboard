@@ -1,0 +1,518 @@
+{
+  "generatedAt": "2026-12-02T18:56:04.082Z",
+  "snapshotAt": "2026-12-02T18:54:30.000Z",
+  "pools": {
+    "tangent-curve-bold-usdc": {
+      "byEpoch": {
+        "55": {
+          "borrowRate": 0.030421,
+          "debtUsd": 171265
+        },
+        "56": {
+          "borrowRate": 0.032723,
+          "debtUsd": 212601
+        },
+        "57": {
+          "borrowRate": 0.039589,
+          "debtUsd": 250029
+        },
+        "58": {
+          "borrowRate": 0.040655,
+          "debtUsd": 199468
+        },
+        "59": {
+          "borrowRate": 0.039288,
+          "debtUsd": 249975
+        },
+        "60": {
+          "borrowRate": 0.043146,
+          "debtUsd": 374792
+        },
+        "61": {
+          "borrowRate": 0.043077,
+          "debtUsd": 365740
+        },
+        "62": {
+          "borrowRate": 0.039861,
+          "debtUsd": 375233
+        },
+        "63": {
+          "borrowRate": 0.040042,
+          "debtUsd": 499886
+        },
+        "64": {
+          "borrowRate": 0.039153,
+          "debtUsd": 143063
+        },
+        "65": {
+          "borrowRate": 0.037265,
+          "debtUsd": 431903
+        },
+        "66": {
+          "borrowRate": 0.040019,
+          "debtUsd": 469838
+        },
+        "67": {
+          "borrowRate": 0.041431,
+          "debtUsd": 472335
+        },
+        "68": {
+          "borrowRate": 0.043504,
+          "debtUsd": 475456
+        },
+        "69": {
+          "borrowRate": 0.044357,
+          "debtUsd": 494595
+        },
+        "70": {
+          "borrowRate": 0.041493,
+          "debtUsd": 495077
+        },
+        "71": {
+          "borrowRate": 0.041667,
+          "debtUsd": 423813
+        },
+        "72": {
+          "borrowRate": 0.089907,
+          "debtUsd": 458629
+        },
+        "73": {
+          "borrowRate": 0.09284,
+          "debtUsd": 461394
+        },
+        "74": {
+          "borrowRate": 0.04543,
+          "debtUsd": 313148
+        },
+        "75": {
+          "borrowRate": 0.041551,
+          "debtUsd": 313397
+        },
+        "76": {
+          "borrowRate": 0.042647,
+          "debtUsd": 313637
+        },
+        "77": {
+          "borrowRate": 0.047641,
+          "debtUsd": 313901
+        },
+        "78": {
+          "borrowRate": 0.047522,
+          "debtUsd": 314160
+        },
+        "79": {
+          "borrowRate": 0.04519,
+          "debtUsd": 314438
+        },
+        "80": {
+          "borrowRate": 0.050836,
+          "debtUsd": 314748
+        },
+        "81": {
+          "borrowRate": 0.054141,
+          "debtUsd": 600138
+        },
+        "82": {
+          "borrowRate": 0.047034,
+          "debtUsd": 600277
+        }
+      }
+    },
+    "flexmeow-ysybold-usdc": {
+      "byEpoch": {
+        "67": {
+          "borrowRate": 0.001935,
+          "debtUsd": 200005
+        },
+        "68": {
+          "borrowRate": 0.005278,
+          "debtUsd": 200021
+        },
+        "69": {
+          "borrowRate": 0.034414,
+          "debtUsd": 200170
+        },
+        "70": {
+          "borrowRate": 0.072542,
+          "debtUsd": 145383
+        },
+        "71": {
+          "borrowRate": 0.057286,
+          "debtUsd": 164506
+        },
+        "72": {
+          "borrowRate": 0.026541,
+          "debtUsd": 210815
+        },
+        "73": {
+          "borrowRate": 0.024945,
+          "debtUsd": 210921
+        },
+        "74": {
+          "borrowRate": 0.027193,
+          "debtUsd": 211052
+        },
+        "75": {
+          "borrowRate": 0.02775,
+          "debtUsd": 188389
+        },
+        "76": {
+          "borrowRate": 0.02822,
+          "debtUsd": 188463
+        },
+        "77": {
+          "borrowRate": 0.028899,
+          "debtUsd": 183731
+        },
+        "78": {
+          "borrowRate": 0.030005,
+          "debtUsd": 201455
+        },
+        "79": {
+          "borrowRate": 0.031872,
+          "debtUsd": 201542
+        },
+        "80": {
+          "borrowRate": 0.032696,
+          "debtUsd": 201685
+        },
+        "81": {
+          "borrowRate": 0.033329,
+          "debtUsd": 191986
+        },
+        "82": {
+          "borrowRate": 0.020368,
+          "debtUsd": 190460
+        }
+      }
+    },
+    "asymmetry-ysybold-usdaf": {
+      "byEpoch": {
+        "11": {
+          "borrowRate": 0.005,
+          "debtUsd": 2000
+        },
+        "12": {
+          "borrowRate": 0.014998,
+          "debtUsd": 2002
+        },
+        "13": {
+          "borrowRate": 0.023871,
+          "debtUsd": 645061
+        },
+        "14": {
+          "borrowRate": 0.023187,
+          "debtUsd": 2166216
+        },
+        "15": {
+          "borrowRate": 0.023867,
+          "debtUsd": 2504970
+        },
+        "16": {
+          "borrowRate": 0.025193,
+          "debtUsd": 2881046
+        },
+        "17": {
+          "borrowRate": 0.026496,
+          "debtUsd": 3009337
+        },
+        "18": {
+          "borrowRate": 0.029138,
+          "debtUsd": 2728018
+        },
+        "19": {
+          "borrowRate": 0.022086,
+          "debtUsd": 3755483
+        },
+        "20": {
+          "borrowRate": 0.014037,
+          "debtUsd": 4520644
+        },
+        "21": {
+          "borrowRate": 0.015578,
+          "debtUsd": 5023048
+        },
+        "22": {
+          "borrowRate": 0.014538,
+          "debtUsd": 5117787
+        },
+        "23": {
+          "borrowRate": 0.014135,
+          "debtUsd": 4524761
+        },
+        "24": {
+          "borrowRate": 0.017031,
+          "debtUsd": 4519303
+        },
+        "25": {
+          "borrowRate": 0.021089,
+          "debtUsd": 3919032
+        },
+        "26": {
+          "borrowRate": 0.025477,
+          "debtUsd": 3614804
+        },
+        "27": {
+          "borrowRate": 0.034322,
+          "debtUsd": 3269891
+        },
+        "28": {
+          "borrowRate": 0.04176,
+          "debtUsd": 2872827
+        },
+        "29": {
+          "borrowRate": 0.046572,
+          "debtUsd": 2649684
+        },
+        "30": {
+          "borrowRate": 0.051544,
+          "debtUsd": 2545698
+        },
+        "31": {
+          "borrowRate": 0.052737,
+          "debtUsd": 2174791
+        },
+        "32": {
+          "borrowRate": 0.029112,
+          "debtUsd": 1801613
+        },
+        "33": {
+          "borrowRate": 0.024514,
+          "debtUsd": 1459906
+        },
+        "34": {
+          "borrowRate": 0.040488,
+          "debtUsd": 1368253
+        },
+        "35": {
+          "borrowRate": 0.034796,
+          "debtUsd": 1362112
+        },
+        "36": {
+          "borrowRate": 0.031298,
+          "debtUsd": 1374759
+        },
+        "37": {
+          "borrowRate": 0.02759,
+          "debtUsd": 1658257
+        },
+        "38": {
+          "borrowRate": 0.021394,
+          "debtUsd": 2033028
+        },
+        "39": {
+          "borrowRate": 0.020908,
+          "debtUsd": 1683186
+        },
+        "40": {
+          "borrowRate": 0.014884,
+          "debtUsd": 1250565
+        },
+        "41": {
+          "borrowRate": 0.018071,
+          "debtUsd": 1129676
+        },
+        "42": {
+          "borrowRate": 0.017705,
+          "debtUsd": 1085796
+        },
+        "43": {
+          "borrowRate": 0.005344,
+          "debtUsd": 1147247
+        },
+        "44": {
+          "borrowRate": 0.005383,
+          "debtUsd": 1121969
+        },
+        "45": {
+          "borrowRate": 0.006357,
+          "debtUsd": 1077182
+        },
+        "46": {
+          "borrowRate": 0.006372,
+          "debtUsd": 1040222
+        },
+        "47": {
+          "borrowRate": 0.005424,
+          "debtUsd": 1007500
+        },
+        "48": {
+          "borrowRate": 0.005442,
+          "debtUsd": 960658
+        },
+        "49": {
+          "borrowRate": 0.005346,
+          "debtUsd": 744978
+        },
+        "50": {
+          "borrowRate": 0.005256,
+          "debtUsd": 659688
+        },
+        "51": {
+          "borrowRate": 0.005759,
+          "debtUsd": 585692
+        },
+        "52": {
+          "borrowRate": 0.006261,
+          "debtUsd": 539651
+        },
+        "53": {
+          "borrowRate": 0.006201,
+          "debtUsd": 623896
+        },
+        "54": {
+          "borrowRate": 0.006109,
+          "debtUsd": 612469
+        },
+        "55": {
+          "borrowRate": 0.006145,
+          "debtUsd": 618677
+        },
+        "56": {
+          "borrowRate": 0.006274,
+          "debtUsd": 567101
+        },
+        "57": {
+          "borrowRate": 0.00804,
+          "debtUsd": 363730
+        },
+        "58": {
+          "borrowRate": 0.012936,
+          "debtUsd": 308288
+        },
+        "59": {
+          "borrowRate": 0.017336,
+          "debtUsd": 278763
+        },
+        "60": {
+          "borrowRate": 0.012277,
+          "debtUsd": 247554
+        },
+        "61": {
+          "borrowRate": 0.008754,
+          "debtUsd": 230706
+        },
+        "62": {
+          "borrowRate": 0.012494,
+          "debtUsd": 224751
+        },
+        "63": {
+          "borrowRate": 0.009508,
+          "debtUsd": 220641
+        },
+        "64": {
+          "borrowRate": 0.00552,
+          "debtUsd": 214842
+        },
+        "65": {
+          "borrowRate": 0.005535,
+          "debtUsd": 216512
+        },
+        "66": {
+          "borrowRate": 0.005547,
+          "debtUsd": 213464
+        },
+        "67": {
+          "borrowRate": 0.005555,
+          "debtUsd": 210386
+        },
+        "68": {
+          "borrowRate": 0.005673,
+          "debtUsd": 201720
+        },
+        "69": {
+          "borrowRate": 0.006708,
+          "debtUsd": 186348
+        },
+        "70": {
+          "borrowRate": 0.008642,
+          "debtUsd": 177786
+        },
+        "71": {
+          "borrowRate": 0.010786,
+          "debtUsd": 176733
+        },
+        "72": {
+          "borrowRate": 0.009179,
+          "debtUsd": 176433
+        },
+        "73": {
+          "borrowRate": 0.006442,
+          "debtUsd": 176077
+        },
+        "74": {
+          "borrowRate": 0.006445,
+          "debtUsd": 184943
+        },
+        "75": {
+          "borrowRate": 0.006447,
+          "debtUsd": 185175
+        },
+        "76": {
+          "borrowRate": 0.006485,
+          "debtUsd": 175914
+        },
+        "77": {
+          "borrowRate": 0.006583,
+          "debtUsd": 163003
+        },
+        "78": {
+          "borrowRate": 0.006592,
+          "debtUsd": 136735
+        },
+        "79": {
+          "borrowRate": 0.006557,
+          "debtUsd": 133803
+        },
+        "80": {
+          "borrowRate": 0.006587,
+          "debtUsd": 131664
+        },
+        "81": {
+          "borrowRate": 0.006631,
+          "debtUsd": 123045
+        },
+        "82": {
+          "borrowRate": 0.006807,
+          "debtUsd": 122143
+        }
+      }
+    },
+    "inverse-firm-ysybold": {
+      "byEpoch": {
+        "75": {
+          "borrowRate": 0.04684,
+          "dbrPricePoints": 9
+        },
+        "76": {
+          "borrowRate": 0.04649,
+          "dbrPricePoints": 42
+        },
+        "77": {
+          "borrowRate": 0.046494,
+          "dbrPricePoints": 42
+        },
+        "78": {
+          "borrowRate": 0.046324,
+          "dbrPricePoints": 42
+        },
+        "79": {
+          "borrowRate": 0.045225,
+          "dbrPricePoints": 42
+        },
+        "80": {
+          "borrowRate": 0.04278,
+          "dbrPricePoints": 42
+        },
+        "81": {
+          "borrowRate": 0.037739,
+          "dbrPricePoints": 42
+        },
+        "82": {
+          "borrowRate": 0.038749,
+          "dbrPricePoints": 41
+        }
+      }
+    }
+  }
+}

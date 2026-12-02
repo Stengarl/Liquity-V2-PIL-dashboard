@@ -1,0 +1,4 @@
+function assert(condition, message) {
+  if (!condition) console.error('[assert] ' + message);
+  return condition;
+}

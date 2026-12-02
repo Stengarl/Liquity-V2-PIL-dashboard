@@ -1,0 +1,26 @@
+<section class="page-section" id="section-forks">
+    <div class="section-head">
+      <h2 class="section-title">Friendly fork venues</h2>
+      <p class="section-note">
+        <span id="forkCount">16</span> venues (liquidity pools, lending markets and Stability Pools) for the stablecoins of five friendly forks of Liquity V2:
+        <b>feUSD</b> (Felix, HyperEVM), <b>CDP</b> (Ēnosys Loans, Flare), <b>BD</b> (Base Dollar, Base), <b>USDaf</b> (Asymmetry, Ethereum) and <b>JPYdf</b> (JPY DeFi, Ethereum).
+        In three tables, as for BOLD: DEX pools, lending markets and the forks' own Stability Pools. None of these forks runs PIL, so revenue is LP fees, interest or liquidation premiums plus the incentives each venue pays. Same weekly epochs as the PIL voting page (Thursday 00:00 UTC). Click a row for its epoch-by-epoch
+        detail, tick several rows (in any of the tables) to compare them on one metric, click a column header to sort, and the arrow next to a name to open the venue in its app.
+      </p>
+    </div>
+
+    <div id="forkSummaryCard"></div>
+
+    <div id="forkListView">
+      <div class="subhead-row">
+        <div id="forkCoinFilter"></div>
+        <div id="forkPeriodPick"></div>
+      </div>
+      <div class="compare-bar" id="forkCompareBar" hidden></div>
+      <div id="forkTable"></div>
+      <p class="cc-foot" id="forkTableNote"></p>
+    </div>
+
+    <div class="detail-view" id="forkDetail" hidden></div>
+    <div class="detail-view" id="forkCompareView" hidden></div>
+  </section>

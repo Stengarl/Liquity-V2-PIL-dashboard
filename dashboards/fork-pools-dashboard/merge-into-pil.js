@@ -1,0 +1,105 @@
+// Turns the PIL dashboard (../liquity-pil-voting/dashboard.html) into two pages with header tabs:
+//   "PIL voting" (vote share, BOLD distributed, Liquidity Initiatives, BOLD venues: left as they are) and
+//   "Friendly fork venues" (this project's section, address #forks).
+// Run after build.js; running it again replaces its own regions, nothing else in the file is touched.
+// Marked regions (<!-- FORK-VENUES:<NAME>:START/END -->):
+//   CSS      - tab styles, before the first </style>;
+//   TABS     - the two tabs, at the start of the topbar (the theme button stays on the right);
+//   PAGEOPEN - opens the "PIL voting" page container, before the first PIL section;
+//   SECTION  - closes it, then the "Friendly fork venues" page (hidden unless #forks), before <footer>;
+//   FOOTER   - the fork methodology container, after the PIL footer's own <div id="footer">;
+//   SCRIPT   - the tab switcher, then FORK_DATA + this section's code, as <script>s after the PIL dashboard's.
+// The section code uses the PIL dashboard's shared components and keeps its own names in a block, so the PIL
+// code and splice-live-data.js's markers (const DATA / POOLS_DATA / LI_DATA, function assert) stay as they are.
+// A copy of the file before each run is kept as dashboard.html.before-fork-merge.bak.
+//
+// Run: node merge-into-pil.js [path/to/dashboard.html]
+
+const fs = require("fs");
+const path = require("path");
+
+const target = process.argv[2] || path.join(__dirname, "..", "liquity-pil-voting", "dashboard.html");
+let html = fs.readFileSync(target, "utf8");
+fs.writeFileSync(target + ".before-fork-merge.bak", html);
+const section = fs.readFileSync(path.join(__dirname, "dist", "fork-section.html"), "utf8").trim();
+const script = fs.readFileSync(path.join(__dirname, "dist", "fork-script.html"), "utf8").trim();
+
+function region(name, content, insert) {
+  const start = `<!-- FORK-VENUES:${name}:START -->`, end = `<!-- FORK-VENUES:${name}:END -->`;
+  const block = start + "\n" + content + "\n" + end;
+  const i = html.indexOf(start), j = html.indexOf(end);
+  if (i >= 0 && j > i) { html = html.slice(0, i) + block + html.slice(j + end.length); return "replaced"; }
+  if (i >= 0 || j >= 0) throw new Error(`${name}: only one of its two markers found`);
+  html = insert(block);
+  return "inserted";
+}
+const once = (needle) => {
+  const n = html.split(needle).length - 1;
+  if (n !== 1) throw new Error(`expected exactly one "${needle}", found ${n}`);
+  return html.indexOf(needle);
+};
+const before = (needle, block, indent = "") => { const k = once(needle); return html.slice(0, k) + indent + block + "\n" + html.slice(k); };
+const after = (needle, block, indent = "") => { const k = once(needle) + needle.length; return html.slice(0, k) + "\n" + indent + block + html.slice(k); };
+
+const CSS = `  /* page tabs (PIL voting / Friendly fork venues) */
+  /* fork venues: one table per venue type, spaced like the BOLD venues tables */
+  #forkTable > .pools-subhead:first-child { margin-top: 6px; }
+  .topbar { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .page-tabs { display: inline-flex; gap: 3px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
+  .page-tab {
+    height: 32px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; background: none; cursor: pointer;
+    color: var(--ink-muted); font-size: 13.5px; white-space: nowrap; transition: background .12s ease, color .12s ease;
+  }
+  .page-tab:hover { color: var(--ink); }
+  .page-tab[aria-selected="true"] { background: var(--surface); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  @media (max-width: 420px) { .page-tab { padding: 0 10px; font-size: 13px; } }`;
+const TABS = `    <nav class="page-tabs" role="tablist" aria-label="Pages">
+      <button class="page-tab" type="button" role="tab" id="tabPil" data-page="pil" aria-controls="pagePil" aria-selected="true">PIL voting</button>
+      <button class="page-tab" type="button" role="tab" id="tabForks" data-page="forks" aria-controls="pageForks" aria-selected="false">Friendly fork venues</button>
+    </nav>`;
+const SWITCHER = `<script>
+'use strict';
+// Page tabs: "PIL voting" (default) and "Friendly fork venues" (#forks). Each page shows its own methodology.
+try { (function pageTabs() {
+  const tabs = [...document.querySelectorAll('.page-tab')];
+  const pages = { pil: document.getElementById('pagePil'), forks: document.getElementById('pageForks') };
+  const notes = { pil: document.getElementById('footer'), forks: document.getElementById('forkFooter') };
+  const keyFromHash = () => (location.hash === '#forks' ? 'forks' : 'pil');
+  function show(key, fromClick) {
+    tabs.forEach((t) => { const on = t.dataset.page === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; if (notes[k]) notes[k].hidden = k !== key; });
+    if (fromClick) {
+      const hash = key === 'forks' ? '#forks' : '';
+      try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { if (hash) location.hash = 'forks'; }
+      window.scrollTo(0, 0);
+    }
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.dataset.page, true));
+    t.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      const next = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); show(next.dataset.page, true);
+    });
+  });
+  window.addEventListener('hashchange', () => show(keyFromHash(), false));
+  show(keyFromHash(), false);
+})(); } catch (err) { console.error('page tabs failed:', err); }
+</script>`;
+
+const results = {
+  CSS: region("CSS", CSS, (b) => { const k = html.indexOf("</style>"); if (k < 0) throw new Error("no </style>"); return html.slice(0, k) + b + "\n" + html.slice(k); }),
+  TABS: region("TABS", TABS, (b) => after('<div class="topbar">', b, "    ")),
+  PAGEOPEN: region("PAGEOPEN", '  <div class="page" id="pagePil" role="tabpanel" aria-labelledby="tabPil">',
+    (b) => before('<section class="page-section" id="section-evolution">', b + "\n  ")),
+  SECTION: region("SECTION", '  </div>\n\n  <div class="page" id="pageForks" role="tabpanel" aria-labelledby="tabForks" hidden>\n  ' + section + "\n  </div>",
+    (b) => { const k = once("\n  <footer>"); return html.slice(0, k) + "\n\n  " + b + "\n" + html.slice(k); }),
+  FOOTER: region("FOOTER", '      <div class="footer-body" id="forkFooter" hidden></div>', (b) => after('<div class="footer-body" id="footer"></div>', b, "      ")),
+  SCRIPT: region("SCRIPT", SWITCHER + "\n" + script, (b) => {
+    const k = html.lastIndexOf("</script>");
+    if (k < 0) throw new Error("no </script> found");
+    return html.slice(0, k + 9) + "\n" + b + html.slice(k + 9);
+  }),
+};
+fs.writeFileSync(target, html);
+console.log(`${path.basename(target)}: ${Object.entries(results).map(([k, v]) => k + " " + v).join(", ")}; ${(html.length / 1024).toFixed(0)} KB`);

@@ -1,0 +1,15 @@
+# Rebuilt by the pipeline / kept in the GitHub Actions cache, never committed
+.rpc-cache/
+_site/
+dashboards/fork-pools-dashboard/data/raw/
+dashboards/fork-pools-dashboard/dist/
+dashboards/fork-pools-dashboard/fork-pools.html
+dashboards/liquity-pil-voting/_preview*.html
+
+# Local run output
+**/logs/
+**/backups/
+*.bak
+node_modules/
+.claude/
+**/.claude/

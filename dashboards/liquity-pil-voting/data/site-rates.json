@@ -1,0 +1,177 @@
+{
+  "_doc": "Rates read off external sites/APIs, one entry per refresh day (a same-day re-run replaces that day's entry). Written by fetch-site-rates.js; read by apply-vault-site-rates.js (current rates) and splice-live-data.js (footer sentences). Entries before 2026-11-11 were transcribed from the dashboard footer. Rates are fractions (0.0447 = 4.47 %).",
+  "sbold": [
+    {
+      "date": "2026-10-15",
+      "apr": 0.0454
+    },
+    {
+      "date": "2026-10-22",
+      "apr": 0.0462
+    },
+    {
+      "date": "2026-10-29",
+      "apr": 0.0476
+    },
+    {
+      "date": "2026-11-05",
+      "apr": 0.0646
+    },
+    {
+      "date": "2026-11-09",
+      "apr": 0.044735764380346155
+    },
+    {
+      "date": "2026-11-11",
+      "apr": 0.04703058274501069
+    },
+    {
+      "date": "2026-11-12",
+      "apr": 0.04703058274501069
+    },
+    {
+      "date": "2026-11-16",
+      "apr": 0.04703058274501069
+    }
+  ],
+  "tangent": [
+    {
+      "date": "2026-09-24",
+      "apr": 0.0448,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-10-01",
+      "apr": 0.0329,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-10-08",
+      "apr": 0.0306,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-10-15",
+      "apr": 0.0698,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-10-22",
+      "apr": 0.0605,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-10-29",
+      "apr": 0.0411,
+      "label": "Collateral vAPR"
+    },
+    {
+      "date": "2026-11-05",
+      "apr": 0.0653,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-11-09",
+      "apr": 0.0636,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-11-11",
+      "apr": 0.054420310401455986,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-11-12",
+      "apr": 0.04806331972714456,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-11-16",
+      "apr": 0.04496736668280545,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-11-19",
+      "apr": 0.06352184476254678,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-11-23",
+      "apr": 0.16176716517104733,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-11-24",
+      "apr": 0.16171089925870896,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-11-26",
+      "apr": 0.18596127917838504,
+      "label": "Current vAPR"
+    },
+    {
+      "date": "2026-12-02",
+      "apr": 0.19730632652569255,
+      "label": "Current vAPR"
+    }
+  ],
+  "pendle": [
+    {
+      "date": "2026-10-08",
+      "spread": 0.0045,
+      "swapFeeApy": 0.00019
+    },
+    {
+      "date": "2026-10-15",
+      "spread": 0.0071,
+      "swapFeeApy": 0.0056
+    },
+    {
+      "date": "2026-10-22",
+      "spread": 0.0011,
+      "swapFeeApy": 0.00022
+    },
+    {
+      "date": "2026-10-29",
+      "agg": 0.0488,
+      "und": 0.0485,
+      "swapFeeApy": 0.000008
+    },
+    {
+      "date": "2026-11-05",
+      "agg": 0.0647,
+      "und": 0.0632,
+      "swapFeeApy": 0.003
+    },
+    {
+      "date": "2026-11-09",
+      "agg": 0.04589109752896642,
+      "und": 0.04094165284869877,
+      "swapFeeApy": 0
+    },
+    {
+      "date": "2026-11-11",
+      "agg": 0.04593893454162495,
+      "und": 0.04100832437122559,
+      "swapFeeApy": 0
+    },
+    {
+      "date": "2026-11-12",
+      "agg": 0.045500514980404624,
+      "und": 0.040393091265674474,
+      "swapFeeApy": 0
+    },
+    {
+      "date": "2026-11-16",
+      "agg": 0.04670395393980281,
+      "und": 0.042404030130299475,
+      "swapFeeApy": 0.0000944905349971048
+    }
+  ],
+  "checks": {
+    "_doc": "Manual checks quoted in the footer; refresh.js --checked=kite,merkl sets them to today.",
+    "kite": "2026-11-05",
+    "merkl": "2026-11-05"
+  }
+}

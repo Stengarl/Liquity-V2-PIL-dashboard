@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-02T18:56:03.717Z",
+  "initiative": "0x69efec83296c711db4a403b1ee281e87f99590d6",
+  "gauge": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9",
+  "voter": "0x989AEb4d175e16225E39E87d0D97A3360524AD80",
+  "method": "gaugeCrv = CRV.rate() x gauge_relative_weight x 604800; shareConvex = vote_user_slopes(ConvexVoterProxy).slope x (end - time_weight) / points_weight.bias; crv = gaugeCrv x shareConvex; read at epoch start + 2h",
+  "priceSource": "coins.llama.fi/prices/historical/<epoch start + 2h>/coingecko:curve-dao-token (price at the start of each epoch, not spot)",
+  "byEpoch": {
+    "60": {
+      "gaugeCrv": 1187.17,
+      "shareConvex": 0,
+      "convexPowerBps": 0,
+      "crv": 0,
+      "crvPriceUsd": 0.19247,
+      "usd": 0
+    },
+    "61": {
+      "gaugeCrv": 1179.88,
+      "shareConvex": 0,
+      "convexPowerBps": 0,
+      "crv": 0,
+      "crvPriceUsd": 0.20709,
+      "usd": 0
+    },
+    "62": {
+      "gaugeCrv": 1163.18,
+      "shareConvex": 0,
+      "convexPowerBps": 0,
+      "crv": 0,
+      "crvPriceUsd": 0.20085,
+      "usd": 0
+    },
+    "63": {
+      "gaugeCrv": 1156.29,
+      "shareConvex": 0,
+      "convexPowerBps": 0,
+      "crv": 0,
+      "crvPriceUsd": 0.21798,
+      "usd": 0
+    },
+    "64": {
+      "gaugeCrv": 4492.83,
+      "shareConvex": 0.747818,
+      "convexPowerBps": 28,
+      "crv": 3359.82,
+      "crvPriceUsd": 0.21167,
+      "usd": 711.18
+    },
+    "65": {
+      "gaugeCrv": 4485.81,
+      "shareConvex": 0.748931,
+      "convexPowerBps": 28,
+      "crv": 3359.56,
+      "crvPriceUsd": 0.21034,
+      "usd": 706.67
+    },
+    "66": {
+      "gaugeCrv": 3275.81,
+      "shareConvex": 0.659486,
+      "convexPowerBps": 18,
+      "crv": 2160.35,
+      "crvPriceUsd": 0.20488,
+      "usd": 442.6
+    },
+    "67": {
+      "gaugeCrv": 2746.38,
+      "shareConvex": 0.660968,
+      "convexPowerBps": 18,
+      "crv": 1815.27,
+      "crvPriceUsd": 0.26458,
+      "usd": 480.29
+    },
+    "68": {
+      "gaugeCrv": 2531.54,
+      "shareConvex": 0.635606,
+      "convexPowerBps": 16,
+      "crv": 1609.06,
+      "crvPriceUsd": 0.25861,
+      "usd": 416.12
+    },
+    "69": {
+      "gaugeCrv": 2525.28,
+      "shareConvex": 0.637119,
+      "convexPowerBps": 16,
+      "crv": 1608.91,
+      "crvPriceUsd": 0.31625,
+      "usd": 508.82
+    },
+    "70": {
+      "gaugeCrv": 3432.84,
+      "shareConvex": 0.738032,
+      "convexPowerBps": 25,
+      "crv": 2533.54,
+      "crvPriceUsd": 0.35866,
+      "usd": 908.68
+    },
+    "71": {
+      "gaugeCrv": 3427.73,
+      "shareConvex": 0.739257,
+      "convexPowerBps": 25,
+      "crv": 2533.97,
+      "crvPriceUsd": 0.34564,
+      "usd": 875.84
+    },
+    "72": {
+      "gaugeCrv": 2097.57,
+      "shareConvex": 0.582111,
+      "convexPowerBps": 12,
+      "crv": 1221.02,
+      "crvPriceUsd": 0.32098,
+      "usd": 391.92
+    },
+    "73": {
+      "gaugeCrv": 2091.66,
+      "shareConvex": 0.582111,
+      "convexPowerBps": 12,
+      "crv": 1217.58,
+      "crvPriceUsd": 0.32981,
+      "usd": 401.56
+    },
+    "74": {
+      "gaugeCrv": 2790.17,
+      "shareConvex": 0.69354,
+      "convexPowerBps": 19,
+      "crv": 1935.1,
+      "crvPriceUsd": 0.39537,
+      "usd": 765.07
+    },
+    "75": {
+      "gaugeCrv": 2784.56,
+      "shareConvex": 0.69354,
+      "convexPowerBps": 19,
+      "crv": 1931.2,
+      "crvPriceUsd": 0.38634,
+      "usd": 746.1
+    },
+    "76": {
+      "gaugeCrv": 4288.9,
+      "shareConvex": 0.803166,
+      "convexPowerBps": 34,
+      "crv": 3444.7,
+      "crvPriceUsd": 0.32649,
+      "usd": 1124.68
+    },
+    "77": {
+      "gaugeCrv": 4283.56,
+      "shareConvex": 0.805607,
+      "convexPowerBps": 34,
+      "crv": 3450.86,
+      "crvPriceUsd": 0.3961,
+      "usd": 1366.88
+    },
+    "78": {
+      "gaugeCrv": 4190.04,
+      "shareConvex": 0.80569,
+      "convexPowerBps": 33,
+      "crv": 3375.87,
+      "crvPriceUsd": 0.32847,
+      "usd": 1108.89
+    },
+    "79": {
+      "gaugeCrv": 4184.49,
+      "shareConvex": 0.806971,
+      "convexPowerBps": 33,
+      "crv": 3376.76,
+      "crvPriceUsd": 0.27831,
+      "usd": 939.77
+    },
+    "80": {
+      "gaugeCrv": 4893.02,
+      "shareConvex": 0.83604,
+      "convexPowerBps": 40,
+      "crv": 4090.76,
+      "crvPriceUsd": 0.2392,
+      "usd": 978.52
+    },
+    "81": {
+      "gaugeCrv": 4887.2,
+      "shareConvex": 0.838345,
+      "convexPowerBps": 40,
+      "crv": 4097.16,
+      "crvPriceUsd": 0.19935,
+      "usd": 816.77
+    },
+    "82": {
+      "gaugeCrv": 27049.24,
+      "shareConvex": 0.971277,
+      "convexPowerBps": 256,
+      "crv": 26272.31,
+      "crvPriceUsd": 0.17257,
+      "usd": 4533.75
+    }
+  }
+}

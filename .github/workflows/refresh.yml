@@ -1,0 +1,94 @@
+# Hourly refresh of the PIL dashboard (BOLD page + Friendly fork venues), then GitHub Pages deploy.
+#
+# Publishes only when `refresh.js --strict` exits 0: every step ok, no epoch lost since the last run, page check
+# (headless Chrome: no JS error, no undefined/NaN) ok. Otherwise nothing is committed or deployed, the site keeps
+# the last good version, and GitHub e-mails the failed run.
+#
+# State: data/*.json + dashboard.html are committed back to main (only when they changed). The RPC cache and the
+# fork raw-log cache (~300 MB, rebuildable) live in the Actions cache: the first run, cold, can take 1-2 h;
+# the hourly runs after it only read the last hour of blocks.
+# Optional secrets RPC_ETHEREUM / RPC_OPTIMISM / RPC_BASE: private endpoints tried first (see shared/chains.js).
+name: Hourly refresh
+
+on:
+  schedule:
+    - cron: "17 * * * *" # minute 17: away from the top-of-the-hour rush on GitHub's schedulers
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240 # the first, cold run rebuilds every cache (a week of catch-up took 40 min locally, warm)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # node:sqlite (RPC cache)
+
+      - name: Restore caches
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .rpc-cache
+            dashboards/fork-pools-dashboard/data/raw
+          key: pipeline-${{ github.run_id }}
+          restore-keys: pipeline-
+
+      - name: Refresh
+        id: refresh
+        run: node dashboards/liquity-pil-voting/refresh.js --strict --github
+        env:
+          RPC_ETHEREUM: ${{ secrets.RPC_ETHEREUM }}
+          RPC_OPTIMISM: ${{ secrets.RPC_OPTIMISM }}
+          RPC_BASE: ${{ secrets.RPC_BASE }}
+
+      - name: Logs of the failed steps
+        if: failure() && steps.refresh.conclusion == 'failure'
+        run: |
+          for f in $(ls -dt dashboards/liquity-pil-voting/logs/*/ | head -1)*.log dashboards/fork-pools-dashboard/logs/*/*.log; do
+            if grep -qiE "error|fail|exited with" "$f"; then echo "::group::$f"; tail -n 60 "$f"; echo "::endgroup::"; fi
+          done
+
+      # Saved even when the refresh failed: the blocks fetched so far are final and speed up the next run.
+      - name: Save caches
+        if: always() && steps.refresh.conclusion != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .rpc-cache
+            dashboards/fork-pools-dashboard/data/raw
+          key: pipeline-${{ github.run_id }}
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dashboards
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          git commit -q -m "data: hourly refresh $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,6838 @@
+{
+  "generatedAt": "2026-12-02T18:54:30.094Z",
+  "chain": "ethereum",
+  "governanceAddress": "0x807def5e7d057df05c796f4bc75c3fe82bd6eee1",
+  "dataSources": [
+    "api.liquity.org/v2/known-initiatives/ethereum.json",
+    "api.liquity.org/v2/governance/initiatives.json",
+    "api.liquity.org/v2/governance/allocation/total/{address}.json",
+    "api.liquity.org/v2/governance/latest_completed_epoch.json",
+    "eth_getLogs on Governance 0x807def5e7d057df05c796f4bc75c3fe82bd6eee1 (Register/Unregister/ClaimForInitiative)",
+    "eth_call Governance.getInitiativeState(initiative) - PIL allocated for epoch() - 1 but not yet claimed",
+    "eth_call Governance.initiativeStates(initiative) - LQTY allocation at the last block of epoch() - 1 and at generation time"
+  ],
+  "config": {
+    "epochStart": 1746662400,
+    "epochDurationSeconds": 604800,
+    "epochVotingCutoffSeconds": 518400,
+    "votingThresholdFactor": 0.02,
+    "registrationFeeBOLD": 100,
+    "registrationThresholdFactor": 0.0001,
+    "unregistrationThresholdFactor": 1,
+    "unregistrationAfterEpochs": 4,
+    "minClaim": 0,
+    "minAccrual": 0
+  },
+  "currentEpoch": {
+    "number": 82,
+    "startsAt": 1795651200,
+    "endsAt": 1796256000,
+    "secondsWithinEpoch": 586470,
+    "isVotingPhase": false
+  },
+  "latestCompletedEpoch": 81,
+  "initiatives": [
+    {
+      "address": "0xba415afa8fcd65196764b5e08cb4dbf90bee33b4",
+      "name": "BOLD/USDC",
+      "group": "Curve",
+      "url": null,
+      "isBribeInitiative": true,
+      "bribeToken": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+      "status": "active",
+      "registeredAtEpoch": 1,
+      "registeredAt": "2025-05-19T09:32:59.000Z",
+      "unregisteredAtEpoch": null,
+      "unregisteredAt": null,
+      "totalBoldClaimed": 780348.88,
+      "claims": [
+        {
+          "epoch": 2,
+          "bold": 40659.28
+        },
+        {
+          "epoch": 3,
+          "bold": 31130.72
+        },
+        {
+          "epoch": 4,
+          "bold": 27866.07
+        },
+        {
+          "epoch": 5,
+          "bold": 25108.79
+        },
+        {
+          "epoch": 6,
+          "bold": 21173.62
+        },
+        {
+          "epoch": 7,
+          "bold": 17300.45
+        },
+        {
+          "epoch": 8,
+          "bold": 14664.37
+        },
+        {
+          "epoch": 9,
+          "bold": 13673.96
+        },
+        {
+          "epoch": 10,
+          "bold": 11406.66
+        },
+        {
+          "epoch": 11,
+          "bold": 12704.73
+        },
+        {
+          "epoch": 12,
+          "bold": 10383.3
+        },
+        {
+          "epoch": 13,
+          "bold": 8978.94
+        },
+        {
+          "epoch": 14,
+          "bold": 9625.82
+        },
+        {
+          "epoch": 15,
+          "bold": 8200.09
+        },
+        {
+          "epoch": 16,
+          "bold": 8276.06
+        },
+        {
+          "epoch": 17,
+          "bold": 9370.5
+        },
+        {
+          "epoch": 18,
+          "bold": 8672.43
+        },
+        {
+          "epoch": 19,
+          "bold": 7060.5
+        },
+        {
+          "epoch": 20,
+          "bold": 7115.66
+        },
+        {
+          "epoch": 21,
+          "bold": 9637.55
+        },
+        {
+          "epoch": 22,
+          "bold": 6438.32
+        },
+        {
+          "epoch": 23,
+          "bold": 6748.73
+        },
+        {
+          "epoch": 24,
+          "bold": 7843.76
+        },
+        {
+          "epoch": 25,
+          "bold": 7954
+        },
+        {
+          "epoch": 26,
+          "bold": 8367.88
+        },
+        {
+          "epoch": 27,
+          "bold": 6338.4
+        },
+        {
+          "epoch": 28,
+          "bold": 7387.67
+        },
+        {
+          "epoch": 29,
+          "bold": 6675.54
+        },
+        {
+          "epoch": 30,
+          "bold": 6457.31
+        },
+        {
+          "epoch": 31,
+          "bold": 6788.87
+        },
+        {
+          "epoch": 32,
+          "bold": 8057.27
+        },
+        {
+          "epoch": 33,
+          "bold": 9451.36
+        },
+        {
+          "epoch": 34,
+          "bold": 7843.78
+        },
+        {
+          "epoch": 35,
+          "bold": 6424.93
+        },
+        {
+          "epoch": 36,
+          "bold": 6289.3
+        },
+        {
+          "epoch": 37,
+          "bold": 5507.11
+        },
+        {
+          "epoch": 38,
+          "bold": 5464.69
+        },
+        {
+          "epoch": 39,
+          "bold": 6945.31
+        },
+        {
+          "epoch": 40,
+          "bold": 9283.47
+        },
+        {
+          "epoch": 41,
+          "bold": 6010.52
+        },
+        {
+          "epoch": 42,
+          "bold": 5015.8
+        },
+        {
+          "epoch": 43,
+          "bold": 4601.59
+        },
+        {
+          "epoch": 44,
+          "bold": 4770.42
+        },
+        {
+          "epoch": 45,
+          "bold": 4009.88
+        },
+        {
+          "epoch": 46,
+          "bold": 3963.8
+        },
+        {
+          "epoch": 47,
+          "bold": 3916.06
+        },
+        {
+          "epoch": 48,
+          "bold": 4646.3
+        },
+        {
+          "epoch": 49,
+          "bold": 5410.77
+        },
+        {
+          "epoch": 50,
+          "bold": 11915.71
+        },
+        {
+          "epoch": 51,
+          "bold": 4688.85
+        },
+        {
+          "epoch": 52,
+          "bold": 4249.99
+        },
+        {
+          "epoch": 53,
+          "bold": 4140.17
+        },
+        {
+          "epoch": 54,
+          "bold": 3812.61
+        },
+        {
+          "epoch": 55,
+          "bold": 3609.25
+        },
+        {
+          "epoch": 56,
+          "bold": 4028.09
+        },
+        {
+          "epoch": 57,
+          "bold": 4053.66
+        },
+        {
+          "epoch": 58,
+          "bold": 6773.69
+        },
+        {
+          "epoch": 59,
+          "bold": 9916.73
+        },
+        {
+          "epoch": 60,
+          "bold": 7404.76
+        },
+        {
+          "epoch": 61,
+          "bold": 10161.17
+        },
+        {
+          "epoch": 62,
+          "bold": 8410.46
+        },
+        {
+          "epoch": 63,
+          "bold": 5644.92
+        },
+        {
+          "epoch": 64,
+          "bold": 6678.23
+        },
+        {
+          "epoch": 65,
+          "bold": 5611.9
+        },
+        {
+          "epoch": 66,
+          "bold": 5683.32
+        },
+        {
+          "epoch": 67,
+          "bold": 7130.19
+        },
+        {
+          "epoch": 68,
+          "bold": 12321.56
+        },
+        {
+          "epoch": 69,
+          "bold": 5416.51
+        },
+        {
+          "epoch": 70,
+          "bold": 4720.8
+        },
+        {
+          "epoch": 71,
+          "bold": 5120.05
+        },
+        {
+          "epoch": 72,
+          "bold": 5255.34
+        },
+        {
+          "epoch": 73,
+          "bold": 7069.86
+        },
+        {
+          "epoch": 74,
+          "bold": 5114.61
+        },
+        {
+          "epoch": 75,
+          "bold": 5203.99
+        },
+        {
+          "epoch": 76,
+          "bold": 5263.2
+        },
+        {
+          "epoch": 77,
+          "bold": 5422.21
+        },
+        {
+          "epoch": 78,
+          "bold": 6367.64
+        },
+        {
+          "epoch": 79,
+          "bold": 5141.97
+        },
+        {
+          "epoch": 80,
+          "bold": 62451.65
+        },
+        {
+          "epoch": 81,
+          "bold": 49943.4
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 2,
+          "voteLQTY": 23066815.59333598,
+          "voteShare": 0.730603,
+          "passedThreshold": true,
+          "boldClaimed": 40659.27718459329,
+          "boldPending": 0
+        },
+        {
+          "epoch": 3,
+          "voteLQTY": 22927017.449915245,
+          "voteShare": 0.68476,
+          "passedThreshold": true,
+          "boldClaimed": 31130.716019922023,
+          "boldPending": 0
+        },
+        {
+          "epoch": 4,
+          "voteLQTY": 23526402.880379956,
+          "voteShare": 0.682545,
+          "passedThreshold": true,
+          "boldClaimed": 27866.07169905942,
+          "boldPending": 0
+        },
+        {
+          "epoch": 5,
+          "voteLQTY": 23348855.873062894,
+          "voteShare": 0.663633,
+          "passedThreshold": true,
+          "boldClaimed": 25108.78641727604,
+          "boldPending": 0
+        },
+        {
+          "epoch": 6,
+          "voteLQTY": 22022998.17209749,
+          "voteShare": 0.621707,
+          "passedThreshold": true,
+          "boldClaimed": 21173.615595511044,
+          "boldPending": 0
+        },
+        {
+          "epoch": 7,
+          "voteLQTY": 20362973.84007375,
+          "voteShare": 0.588591,
+          "passedThreshold": true,
+          "boldClaimed": 17300.451975806078,
+          "boldPending": 0
+        },
+        {
+          "epoch": 8,
+          "voteLQTY": 18191834.359796472,
+          "voteShare": 0.547862,
+          "passedThreshold": true,
+          "boldClaimed": 14664.373975206496,
+          "boldPending": 0
+        },
+        {
+          "epoch": 9,
+          "voteLQTY": 17763916.722878505,
+          "voteShare": 0.530724,
+          "passedThreshold": true,
+          "boldClaimed": 13673.957499349517,
+          "boldPending": 0
+        },
+        {
+          "epoch": 10,
+          "voteLQTY": 17497514.926793955,
+          "voteShare": 0.506317,
+          "passedThreshold": true,
+          "boldClaimed": 11406.66404832532,
+          "boldPending": 0
+        },
+        {
+          "epoch": 11,
+          "voteLQTY": 17472179.773248404,
+          "voteShare": 0.480288,
+          "passedThreshold": true,
+          "boldClaimed": 12704.727695773116,
+          "boldPending": 0
+        },
+        {
+          "epoch": 12,
+          "voteLQTY": 17434938.61983996,
+          "voteShare": 0.488076,
+          "passedThreshold": true,
+          "boldClaimed": 10383.30271211613,
+          "boldPending": 0
+        },
+        {
+          "epoch": 13,
+          "voteLQTY": 17207584.537244253,
+          "voteShare": 0.488438,
+          "passedThreshold": true,
+          "boldClaimed": 8978.94296108065,
+          "boldPending": 0
+        },
+        {
+          "epoch": 14,
+          "voteLQTY": 17293563.03315627,
+          "voteShare": 0.492264,
+          "passedThreshold": true,
+          "boldClaimed": 9625.816667193794,
+          "boldPending": 0
+        },
+        {
+          "epoch": 15,
+          "voteLQTY": 17176105.034605805,
+          "voteShare": 0.494608,
+          "passedThreshold": true,
+          "boldClaimed": 8200.09198010386,
+          "boldPending": 0
+        },
+        {
+          "epoch": 16,
+          "voteLQTY": 17050181.177095145,
+          "voteShare": 0.490539,
+          "passedThreshold": true,
+          "boldClaimed": 8276.062599192226,
+          "boldPending": 0
+        },
+        {
+          "epoch": 17,
+          "voteLQTY": 17078290.57570634,
+          "voteShare": 0.485678,
+          "passedThreshold": true,
+          "boldClaimed": 9370.496917278651,
+          "boldPending": 0
+        },
+        {
+          "epoch": 18,
+          "voteLQTY": 17085826.07496501,
+          "voteShare": 0.48785,
+          "passedThreshold": true,
+          "boldClaimed": 8672.432434956661,
+          "boldPending": 0
+        },
+        {
+          "epoch": 19,
+          "voteLQTY": 16803819.52121699,
+          "voteShare": 0.481842,
+          "passedThreshold": true,
+          "boldClaimed": 7060.4977067309155,
+          "boldPending": 0
+        },
+        {
+          "epoch": 20,
+          "voteLQTY": 16803002.10752652,
+          "voteShare": 0.479764,
+          "passedThreshold": true,
+          "boldClaimed": 7115.655916573742,
+          "boldPending": 0
+        },
+        {
+          "epoch": 21,
+          "voteLQTY": 17260308.89757632,
+          "voteShare": 0.493361,
+          "passedThreshold": true,
+          "boldClaimed": 9637.553251507254,
+          "boldPending": 0
+        },
+        {
+          "epoch": 22,
+          "voteLQTY": 17069690.019272283,
+          "voteShare": 0.492728,
+          "passedThreshold": true,
+          "boldClaimed": 6438.322225468751,
+          "boldPending": 0
+        },
+        {
+          "epoch": 23,
+          "voteLQTY": 17020786.9822902,
+          "voteShare": 0.489972,
+          "passedThreshold": true,
+          "boldClaimed": 6748.728081678581,
+          "boldPending": 0
+        },
+        {
+          "epoch": 24,
+          "voteLQTY": 17047986.72090359,
+          "voteShare": 0.489092,
+          "passedThreshold": true,
+          "boldClaimed": 7843.756916752118,
+          "boldPending": 0
+        },
+        {
+          "epoch": 25,
+          "voteLQTY": 17059383.429582592,
+          "voteShare": 0.489319,
+          "passedThreshold": true,
+          "boldClaimed": 7953.999192121684,
+          "boldPending": 0
+        },
+        {
+          "epoch": 26,
+          "voteLQTY": 17476112.938540507,
+          "voteShare": 0.49105,
+          "passedThreshold": true,
+          "boldClaimed": 8367.878892343155,
+          "boldPending": 0
+        },
+        {
+          "epoch": 27,
+          "voteLQTY": 17576347.083210636,
+          "voteShare": 0.492067,
+          "passedThreshold": true,
+          "boldClaimed": 6338.39942047183,
+          "boldPending": 0
+        },
+        {
+          "epoch": 28,
+          "voteLQTY": 17816188.765287135,
+          "voteShare": 0.500668,
+          "passedThreshold": true,
+          "boldClaimed": 7387.67146315836,
+          "boldPending": 0
+        },
+        {
+          "epoch": 29,
+          "voteLQTY": 17786084.935074765,
+          "voteShare": 0.500583,
+          "passedThreshold": true,
+          "boldClaimed": 6675.540152949494,
+          "boldPending": 0
+        },
+        {
+          "epoch": 30,
+          "voteLQTY": 17752387.084928013,
+          "voteShare": 0.502838,
+          "passedThreshold": true,
+          "boldClaimed": 6457.309244762244,
+          "boldPending": 0
+        },
+        {
+          "epoch": 31,
+          "voteLQTY": 17736747.798187826,
+          "voteShare": 0.506498,
+          "passedThreshold": true,
+          "boldClaimed": 6788.872766711449,
+          "boldPending": 0
+        },
+        {
+          "epoch": 32,
+          "voteLQTY": 17535386.752483055,
+          "voteShare": 0.507725,
+          "passedThreshold": true,
+          "boldClaimed": 8057.274715034715,
+          "boldPending": 0
+        },
+        {
+          "epoch": 33,
+          "voteLQTY": 17873817.9332649,
+          "voteShare": 0.521458,
+          "passedThreshold": true,
+          "boldClaimed": 9451.36174357439,
+          "boldPending": 0
+        },
+        {
+          "epoch": 34,
+          "voteLQTY": 17516058.745989624,
+          "voteShare": 0.511428,
+          "passedThreshold": true,
+          "boldClaimed": 7843.7816970331305,
+          "boldPending": 0
+        },
+        {
+          "epoch": 35,
+          "voteLQTY": 17516955.923001148,
+          "voteShare": 0.510998,
+          "passedThreshold": true,
+          "boldClaimed": 6424.929751088412,
+          "boldPending": 0
+        },
+        {
+          "epoch": 36,
+          "voteLQTY": 17510637.19462283,
+          "voteShare": 0.510613,
+          "passedThreshold": true,
+          "boldClaimed": 6289.299635563375,
+          "boldPending": 0
+        },
+        {
+          "epoch": 37,
+          "voteLQTY": 17523474.197961114,
+          "voteShare": 0.512398,
+          "passedThreshold": true,
+          "boldClaimed": 5507.113153227559,
+          "boldPending": 0
+        },
+        {
+          "epoch": 38,
+          "voteLQTY": 17516152.199435078,
+          "voteShare": 0.512138,
+          "passedThreshold": true,
+          "boldClaimed": 5464.692264337268,
+          "boldPending": 0
+        },
+        {
+          "epoch": 39,
+          "voteLQTY": 17531241.28361083,
+          "voteShare": 0.51191,
+          "passedThreshold": true,
+          "boldClaimed": 6945.307971284437,
+          "boldPending": 0
+        },
+        {
+          "epoch": 40,
+          "voteLQTY": 17239787.074835826,
+          "voteShare": 0.501933,
+          "passedThreshold": true,
+          "boldClaimed": 9283.474518321393,
+          "boldPending": 0
+        },
+        {
+          "epoch": 41,
+          "voteLQTY": 17258610.66279242,
+          "voteShare": 0.499658,
+          "passedThreshold": true,
+          "boldClaimed": 6010.520022539495,
+          "boldPending": 0
+        },
+        {
+          "epoch": 42,
+          "voteLQTY": 17404600.15342872,
+          "voteShare": 0.497914,
+          "passedThreshold": true,
+          "boldClaimed": 5015.801329711707,
+          "boldPending": 0
+        },
+        {
+          "epoch": 43,
+          "voteLQTY": 17406435.293644976,
+          "voteShare": 0.495509,
+          "passedThreshold": true,
+          "boldClaimed": 4601.594618599441,
+          "boldPending": 0
+        },
+        {
+          "epoch": 44,
+          "voteLQTY": 17408303.864901017,
+          "voteShare": 0.497879,
+          "passedThreshold": true,
+          "boldClaimed": 4770.421072108014,
+          "boldPending": 0
+        },
+        {
+          "epoch": 45,
+          "voteLQTY": 17394466.403711554,
+          "voteShare": 0.495331,
+          "passedThreshold": true,
+          "boldClaimed": 4009.8755937996293,
+          "boldPending": 0
+        },
+        {
+          "epoch": 46,
+          "voteLQTY": 17403075.836795177,
+          "voteShare": 0.493243,
+          "passedThreshold": true,
+          "boldClaimed": 3963.802264842457,
+          "boldPending": 0
+        },
+        {
+          "epoch": 47,
+          "voteLQTY": 17530823.732594416,
+          "voteShare": 0.494129,
+          "passedThreshold": true,
+          "boldClaimed": 3916.063974032147,
+          "boldPending": 0
+        },
+        {
+          "epoch": 48,
+          "voteLQTY": 17545818.208555806,
+          "voteShare": 0.493065,
+          "passedThreshold": true,
+          "boldClaimed": 4646.300176213869,
+          "boldPending": 0
+        },
+        {
+          "epoch": 49,
+          "voteLQTY": 17455203.713971727,
+          "voteShare": 0.518226,
+          "passedThreshold": true,
+          "boldClaimed": 5410.771209456232,
+          "boldPending": 0
+        },
+        {
+          "epoch": 50,
+          "voteLQTY": 17455882.944694966,
+          "voteShare": 0.541304,
+          "passedThreshold": true,
+          "boldClaimed": 11915.712303328537,
+          "boldPending": 0
+        },
+        {
+          "epoch": 51,
+          "voteLQTY": 18150517.6562149,
+          "voteShare": 0.561183,
+          "passedThreshold": true,
+          "boldClaimed": 4688.85431510351,
+          "boldPending": 0
+        },
+        {
+          "epoch": 52,
+          "voteLQTY": 17973532.142371077,
+          "voteShare": 0.571408,
+          "passedThreshold": true,
+          "boldClaimed": 4249.98592396201,
+          "boldPending": 0
+        },
+        {
+          "epoch": 53,
+          "voteLQTY": 18068931.081375476,
+          "voteShare": 0.573136,
+          "passedThreshold": true,
+          "boldClaimed": 4140.165277499498,
+          "boldPending": 0
+        },
+        {
+          "epoch": 54,
+          "voteLQTY": 18068934.76585331,
+          "voteShare": 0.571733,
+          "passedThreshold": true,
+          "boldClaimed": 3812.610692015243,
+          "boldPending": 0
+        },
+        {
+          "epoch": 55,
+          "voteLQTY": 17535327.12799845,
+          "voteShare": 0.572406,
+          "passedThreshold": true,
+          "boldClaimed": 3609.252522082403,
+          "boldPending": 0
+        },
+        {
+          "epoch": 56,
+          "voteLQTY": 17515974.45209643,
+          "voteShare": 0.594123,
+          "passedThreshold": true,
+          "boldClaimed": 4028.0852404717803,
+          "boldPending": 0
+        },
+        {
+          "epoch": 57,
+          "voteLQTY": 17594747.145547844,
+          "voteShare": 0.593875,
+          "passedThreshold": true,
+          "boldClaimed": 4053.6631930864296,
+          "boldPending": 0
+        },
+        {
+          "epoch": 58,
+          "voteLQTY": 17231216.16820488,
+          "voteShare": 0.546318,
+          "passedThreshold": true,
+          "boldClaimed": 6773.6912329372835,
+          "boldPending": 0
+        },
+        {
+          "epoch": 59,
+          "voteLQTY": 17226850.00047853,
+          "voteShare": 0.544575,
+          "passedThreshold": true,
+          "boldClaimed": 9916.733591368165,
+          "boldPending": 0
+        },
+        {
+          "epoch": 60,
+          "voteLQTY": 17155225.567742158,
+          "voteShare": 0.540782,
+          "passedThreshold": true,
+          "boldClaimed": 7404.76419109712,
+          "boldPending": 0
+        },
+        {
+          "epoch": 61,
+          "voteLQTY": 16934370.038590994,
+          "voteShare": 0.533346,
+          "passedThreshold": true,
+          "boldClaimed": 10161.168755813445,
+          "boldPending": 0
+        },
+        {
+          "epoch": 62,
+          "voteLQTY": 16934150.786584474,
+          "voteShare": 0.531484,
+          "passedThreshold": true,
+          "boldClaimed": 8410.458651217505,
+          "boldPending": 0
+        },
+        {
+          "epoch": 63,
+          "voteLQTY": 16922200.115048252,
+          "voteShare": 0.529931,
+          "passedThreshold": true,
+          "boldClaimed": 5644.9220525064275,
+          "boldPending": 0
+        },
+        {
+          "epoch": 64,
+          "voteLQTY": 16922183.008693516,
+          "voteShare": 0.527784,
+          "passedThreshold": true,
+          "boldClaimed": 6678.227875950757,
+          "boldPending": 0
+        },
+        {
+          "epoch": 65,
+          "voteLQTY": 16919590.5957684,
+          "voteShare": 0.526447,
+          "passedThreshold": true,
+          "boldClaimed": 5611.904622518639,
+          "boldPending": 0
+        },
+        {
+          "epoch": 66,
+          "voteLQTY": 16919607.90880708,
+          "voteShare": 0.526792,
+          "passedThreshold": true,
+          "boldClaimed": 5683.324526701891,
+          "boldPending": 0
+        },
+        {
+          "epoch": 67,
+          "voteLQTY": 16889743.100839566,
+          "voteShare": 0.525899,
+          "passedThreshold": true,
+          "boldClaimed": 7130.191184460788,
+          "boldPending": 0
+        },
+        {
+          "epoch": 68,
+          "voteLQTY": 16888005.55382483,
+          "voteShare": 0.52552,
+          "passedThreshold": true,
+          "boldClaimed": 12321.559230633626,
+          "boldPending": 0
+        },
+        {
+          "epoch": 69,
+          "voteLQTY": 16888135.568959653,
+          "voteShare": 0.52461,
+          "passedThreshold": true,
+          "boldClaimed": 5416.511703629161,
+          "boldPending": 0
+        },
+        {
+          "epoch": 70,
+          "voteLQTY": 16888133.462604914,
+          "voteShare": 0.523854,
+          "passedThreshold": true,
+          "boldClaimed": 4720.800294999431,
+          "boldPending": 0
+        },
+        {
+          "epoch": 71,
+          "voteLQTY": 16941928.2182823,
+          "voteShare": 0.530028,
+          "passedThreshold": true,
+          "boldClaimed": 5120.047890375399,
+          "boldPending": 0
+        },
+        {
+          "epoch": 72,
+          "voteLQTY": 16942464.330953393,
+          "voteShare": 0.525345,
+          "passedThreshold": true,
+          "boldClaimed": 5255.342129345838,
+          "boldPending": 0
+        },
+        {
+          "epoch": 73,
+          "voteLQTY": 16942464.330953393,
+          "voteShare": 0.52484,
+          "passedThreshold": true,
+          "boldClaimed": 7069.8607839358565,
+          "boldPending": 0
+        },
+        {
+          "epoch": 74,
+          "voteLQTY": 16969596.77118614,
+          "voteShare": 0.526995,
+          "passedThreshold": true,
+          "boldClaimed": 5114.6145998163065,
+          "boldPending": 0
+        },
+        {
+          "epoch": 75,
+          "voteLQTY": 16969596.77118614,
+          "voteShare": 0.537003,
+          "passedThreshold": true,
+          "boldClaimed": 5203.993838179117,
+          "boldPending": 0
+        },
+        {
+          "epoch": 76,
+          "voteLQTY": 17239596.77118614,
+          "voteShare": 0.544777,
+          "passedThreshold": true,
+          "boldClaimed": 5263.199247657679,
+          "boldPending": 0
+        },
+        {
+          "epoch": 77,
+          "voteLQTY": 17239596.77118614,
+          "voteShare": 0.547904,
+          "passedThreshold": true,
+          "boldClaimed": 5422.208248763793,
+          "boldPending": 0
+        },
+        {
+          "epoch": 78,
+          "voteLQTY": 17214596.77118614,
+          "voteShare": 0.546902,
+          "passedThreshold": true,
+          "boldClaimed": 6367.640148088511,
+          "boldPending": 0
+        },
+        {
+          "epoch": 79,
+          "voteLQTY": 17184188.978938434,
+          "voteShare": 0.54565,
+          "passedThreshold": true,
+          "boldClaimed": 5141.966780382908,
+          "boldPending": 0
+        },
+        {
+          "epoch": 80,
+          "voteLQTY": 17193787.744956326,
+          "voteShare": 0.54495,
+          "passedThreshold": true,
+          "boldClaimed": 62451.65497693613,
+          "boldPending": 0
+        },
+        {
+          "epoch": 81,
+          "voteLQTY": 17203060.030820597,
+          "voteShare": 0.544078,
+          "passedThreshold": true,
+          "boldClaimed": 49943.40413896865,
+          "boldPending": 0
+        },
+        {
+          "epoch": 82,
+          "voteLQTY": 17200684.203002226,
+          "voteShare": 0.543276,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0xb42448852a1bfc99d66ed53c65e2b49cf954f615",
+      "name": "Uniswap v4 BOLD/USDC",
+      "group": "Merkl",
+      "url": null,
+      "isBribeInitiative": false,
+      "bribeToken": null,
+      "status": "active",
+      "registeredAtEpoch": 19,
+      "registeredAt": "2025-09-17T07:12:47.000Z",
+      "unregisteredAtEpoch": null,
+      "unregisteredAt": null,
+      "totalBoldClaimed": 197416.22,
+      "claims": [
+        {
+          "epoch": 22,
+          "bold": 275.08
+        },
+        {
+          "epoch": 23,
+          "bold": 292.69
+        },
+        {
+          "epoch": 24,
+          "bold": 343.69
+        },
+        {
+          "epoch": 25,
+          "bold": 349.09
+        },
+        {
+          "epoch": 26,
+          "bold": 366.12
+        },
+        {
+          "epoch": 27,
+          "bold": 279.01
+        },
+        {
+          "epoch": 28,
+          "bold": 323.2
+        },
+        {
+          "epoch": 29,
+          "bold": 293.6
+        },
+        {
+          "epoch": 30,
+          "bold": 284.75
+        },
+        {
+          "epoch": 31,
+          "bold": 300.8
+        },
+        {
+          "epoch": 32,
+          "bold": 359.64
+        },
+        {
+          "epoch": 33,
+          "bold": 2517.92
+        },
+        {
+          "epoch": 34,
+          "bold": 2417.58
+        },
+        {
+          "epoch": 35,
+          "bold": 1571.93
+        },
+        {
+          "epoch": 36,
+          "bold": 1549.02
+        },
+        {
+          "epoch": 37,
+          "bold": 1320.74
+        },
+        {
+          "epoch": 38,
+          "bold": 1398.94
+        },
+        {
+          "epoch": 39,
+          "bold": 1922.18
+        },
+        {
+          "epoch": 40,
+          "bold": 2762.86
+        },
+        {
+          "epoch": 41,
+          "bold": 1796.51
+        },
+        {
+          "epoch": 42,
+          "bold": 1520.66
+        },
+        {
+          "epoch": 43,
+          "bold": 1407.31
+        },
+        {
+          "epoch": 44,
+          "bold": 1464.11
+        },
+        {
+          "epoch": 45,
+          "bold": 1248.48
+        },
+        {
+          "epoch": 46,
+          "bold": 1238.22
+        },
+        {
+          "epoch": 47,
+          "bold": 2627.61
+        },
+        {
+          "epoch": 48,
+          "bold": 3146.6
+        },
+        {
+          "epoch": 49,
+          "bold": 3475.5
+        },
+        {
+          "epoch": 50,
+          "bold": 6592.04
+        },
+        {
+          "epoch": 51,
+          "bold": 2807.16
+        },
+        {
+          "epoch": 52,
+          "bold": 2268.03
+        },
+        {
+          "epoch": 53,
+          "bold": 2194.85
+        },
+        {
+          "epoch": 54,
+          "bold": 2037.15
+        },
+        {
+          "epoch": 55,
+          "bold": 1898.29
+        },
+        {
+          "epoch": 56,
+          "bold": 2154.07
+        },
+        {
+          "epoch": 57,
+          "bold": 2165.46
+        },
+        {
+          "epoch": 58,
+          "bold": 3506.97
+        },
+        {
+          "epoch": 59,
+          "bold": 5004.22
+        },
+        {
+          "epoch": 60,
+          "bold": 3781.58
+        },
+        {
+          "epoch": 61,
+          "bold": 5171.22
+        },
+        {
+          "epoch": 62,
+          "bold": 4314.62
+        },
+        {
+          "epoch": 63,
+          "bold": 2919.03
+        },
+        {
+          "epoch": 64,
+          "bold": 3478.42
+        },
+        {
+          "epoch": 65,
+          "bold": 2943.48
+        },
+        {
+          "epoch": 66,
+          "bold": 3001.31
+        },
+        {
+          "epoch": 67,
+          "bold": 3784.48
+        },
+        {
+          "epoch": 68,
+          "bold": 6568.74
+        },
+        {
+          "epoch": 69,
+          "bold": 2906.05
+        },
+        {
+          "epoch": 70,
+          "bold": 2547.76
+        },
+        {
+          "epoch": 71,
+          "bold": 2685.56
+        },
+        {
+          "epoch": 72,
+          "bold": 2771.56
+        },
+        {
+          "epoch": 73,
+          "bold": 3962.83
+        },
+        {
+          "epoch": 74,
+          "bold": 2904.46
+        },
+        {
+          "epoch": 75,
+          "bold": 2833.48
+        },
+        {
+          "epoch": 76,
+          "bold": 2834.11
+        },
+        {
+          "epoch": 77,
+          "bold": 2933.45
+        },
+        {
+          "epoch": 78,
+          "bold": 3462.25
+        },
+        {
+          "epoch": 79,
+          "bold": 2813.11
+        },
+        {
+          "epoch": 80,
+          "bold": 34304.42
+        },
+        {
+          "epoch": 81,
+          "bold": 27012.19
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 20,
+          "voteLQTY": 30773.284969285378,
+          "voteShare": 0.000887,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 21,
+          "voteLQTY": 551861.4171782816,
+          "voteShare": 0.011569,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 22,
+          "voteLQTY": 903210.787326704,
+          "voteShare": 0.021051,
+          "passedThreshold": true,
+          "boldClaimed": 275.07759969686106,
+          "boldPending": 0
+        },
+        {
+          "epoch": 23,
+          "voteLQTY": 903886.0194565371,
+          "voteShare": 0.02125,
+          "passedThreshold": true,
+          "boldClaimed": 292.6935414077821,
+          "boldPending": 0
+        },
+        {
+          "epoch": 24,
+          "voteLQTY": 903886.0194565371,
+          "voteShare": 0.02143,
+          "passedThreshold": true,
+          "boldClaimed": 343.6871294952686,
+          "boldPending": 0
+        },
+        {
+          "epoch": 25,
+          "voteLQTY": 895574.399490139,
+          "voteShare": 0.021475,
+          "passedThreshold": true,
+          "boldClaimed": 349.094926161353,
+          "boldPending": 0
+        },
+        {
+          "epoch": 26,
+          "voteLQTY": 891880.9589395481,
+          "voteShare": 0.021484,
+          "passedThreshold": true,
+          "boldClaimed": 366.117589170446,
+          "boldPending": 0
+        },
+        {
+          "epoch": 27,
+          "voteLQTY": 890676.9589395481,
+          "voteShare": 0.02166,
+          "passedThreshold": true,
+          "boldClaimed": 279.0133136586496,
+          "boldPending": 0
+        },
+        {
+          "epoch": 28,
+          "voteLQTY": 892444.9560780707,
+          "voteShare": 0.021903,
+          "passedThreshold": true,
+          "boldClaimed": 323.2039217817352,
+          "boldPending": 0
+        },
+        {
+          "epoch": 29,
+          "voteLQTY": 891394.5200439022,
+          "voteShare": 0.022016,
+          "passedThreshold": true,
+          "boldClaimed": 293.6032658742455,
+          "boldPending": 0
+        },
+        {
+          "epoch": 30,
+          "voteLQTY": 891444.8320063236,
+          "voteShare": 0.022173,
+          "passedThreshold": true,
+          "boldClaimed": 284.7521046273471,
+          "boldPending": 0
+        },
+        {
+          "epoch": 31,
+          "voteLQTY": 890463.4369290594,
+          "voteShare": 0.022441,
+          "passedThreshold": true,
+          "boldClaimed": 300.79807250600476,
+          "boldPending": 0
+        },
+        {
+          "epoch": 32,
+          "voteLQTY": 890451.9082943124,
+          "voteShare": 0.022662,
+          "passedThreshold": true,
+          "boldClaimed": 359.64037348509305,
+          "boldPending": 0
+        },
+        {
+          "epoch": 33,
+          "voteLQTY": 5368000.96420231,
+          "voteShare": 0.167814,
+          "passedThreshold": true,
+          "boldClaimed": 2517.916366178342,
+          "boldPending": 0
+        },
+        {
+          "epoch": 34,
+          "voteLQTY": 6356717.147368581,
+          "voteShare": 0.15763,
+          "passedThreshold": true,
+          "boldClaimed": 2417.5832247048897,
+          "boldPending": 0
+        },
+        {
+          "epoch": 35,
+          "voteLQTY": 5134825.810566171,
+          "voteShare": 0.125021,
+          "passedThreshold": true,
+          "boldClaimed": 1571.9339074444702,
+          "boldPending": 0
+        },
+        {
+          "epoch": 36,
+          "voteLQTY": 5338471.918545336,
+          "voteShare": 0.125761,
+          "passedThreshold": true,
+          "boldClaimed": 1549.0192164932348,
+          "boldPending": 0
+        },
+        {
+          "epoch": 37,
+          "voteLQTY": 5146274.47154537,
+          "voteShare": 0.122885,
+          "passedThreshold": true,
+          "boldClaimed": 1320.7365197397394,
+          "boldPending": 0
+        },
+        {
+          "epoch": 38,
+          "voteLQTY": 5495381.988507258,
+          "voteShare": 0.131105,
+          "passedThreshold": true,
+          "boldClaimed": 1398.9427075181218,
+          "boldPending": 0
+        },
+        {
+          "epoch": 39,
+          "voteLQTY": 5774862.722472047,
+          "voteShare": 0.141675,
+          "passedThreshold": true,
+          "boldClaimed": 1922.1793866497783,
+          "boldPending": 0
+        },
+        {
+          "epoch": 40,
+          "voteLQTY": 5978918.475680673,
+          "voteShare": 0.14938,
+          "passedThreshold": true,
+          "boldClaimed": 2762.8579981255803,
+          "boldPending": 0
+        },
+        {
+          "epoch": 41,
+          "voteLQTY": 5996919.224966651,
+          "voteShare": 0.149345,
+          "passedThreshold": true,
+          "boldClaimed": 1796.5133504019188,
+          "boldPending": 0
+        },
+        {
+          "epoch": 42,
+          "voteLQTY": 6064130.459514153,
+          "voteShare": 0.150954,
+          "passedThreshold": true,
+          "boldClaimed": 1520.6605302235116,
+          "boldPending": 0
+        },
+        {
+          "epoch": 43,
+          "voteLQTY": 6097150.849071184,
+          "voteShare": 0.151542,
+          "passedThreshold": true,
+          "boldClaimed": 1407.3092789841376,
+          "boldPending": 0
+        },
+        {
+          "epoch": 44,
+          "voteLQTY": 6104997.603394758,
+          "voteShare": 0.152749,
+          "passedThreshold": true,
+          "boldClaimed": 1464.1058540888498,
+          "boldPending": 0
+        },
+        {
+          "epoch": 45,
+          "voteLQTY": 6156155.499717672,
+          "voteShare": 0.154167,
+          "passedThreshold": true,
+          "boldClaimed": 1248.4841431940947,
+          "boldPending": 0
+        },
+        {
+          "epoch": 46,
+          "voteLQTY": 6168419.779680295,
+          "voteShare": 0.154026,
+          "passedThreshold": true,
+          "boldClaimed": 1238.2221764930762,
+          "boldPending": 0
+        },
+        {
+          "epoch": 47,
+          "voteLQTY": 17635189.978421587,
+          "voteShare": 0.331438,
+          "passedThreshold": true,
+          "boldClaimed": 2627.6105630874035,
+          "boldPending": 0
+        },
+        {
+          "epoch": 48,
+          "voteLQTY": 17651040.314308245,
+          "voteShare": 0.333917,
+          "passedThreshold": true,
+          "boldClaimed": 3146.5987426150127,
+          "boldPending": 0
+        },
+        {
+          "epoch": 49,
+          "voteLQTY": 16671051.365527427,
+          "voteShare": 0.332872,
+          "passedThreshold": true,
+          "boldClaimed": 3475.501009923098,
+          "boldPending": 0
+        },
+        {
+          "epoch": 50,
+          "voteLQTY": 14771728.58625067,
+          "voteShare": 0.299461,
+          "passedThreshold": true,
+          "boldClaimed": 6592.043960249432,
+          "boldPending": 0
+        },
+        {
+          "epoch": 51,
+          "voteLQTY": 15879358.61857228,
+          "voteShare": 0.335973,
+          "passedThreshold": true,
+          "boldClaimed": 2807.1569405686123,
+          "boldPending": 0
+        },
+        {
+          "epoch": 52,
+          "voteLQTY": 14480082.973597541,
+          "voteShare": 0.304936,
+          "passedThreshold": true,
+          "boldClaimed": 2268.034217354788,
+          "boldPending": 0
+        },
+        {
+          "epoch": 53,
+          "voteLQTY": 14372877.91292908,
+          "voteShare": 0.30384,
+          "passedThreshold": true,
+          "boldClaimed": 2194.8508173633622,
+          "boldPending": 0
+        },
+        {
+          "epoch": 54,
+          "voteLQTY": 14352568.86554193,
+          "voteShare": 0.305488,
+          "passedThreshold": true,
+          "boldClaimed": 2037.1495593250356,
+          "boldPending": 0
+        },
+        {
+          "epoch": 55,
+          "voteLQTY": 13818961.22768707,
+          "voteShare": 0.301057,
+          "passedThreshold": true,
+          "boldClaimed": 1898.287431417392,
+          "boldPending": 0
+        },
+        {
+          "epoch": 56,
+          "voteLQTY": 13902190.496395785,
+          "voteShare": 0.317714,
+          "passedThreshold": true,
+          "boldClaimed": 2154.0651697044163,
+          "boldPending": 0
+        },
+        {
+          "epoch": 57,
+          "voteLQTY": 13817197.675758565,
+          "voteShare": 0.317247,
+          "passedThreshold": true,
+          "boldClaimed": 2165.4565585691853,
+          "boldPending": 0
+        },
+        {
+          "epoch": 58,
+          "voteLQTY": 13252329.597094415,
+          "voteShare": 0.282848,
+          "passedThreshold": true,
+          "boldClaimed": 3506.9735557712033,
+          "boldPending": 0
+        },
+        {
+          "epoch": 59,
+          "voteLQTY": 12952329.037893174,
+          "voteShare": 0.274805,
+          "passedThreshold": true,
+          "boldClaimed": 5004.223060068193,
+          "boldPending": 0
+        },
+        {
+          "epoch": 60,
+          "voteLQTY": 12941003.08469881,
+          "voteShare": 0.276175,
+          "passedThreshold": true,
+          "boldClaimed": 3781.583857282546,
+          "boldPending": 0
+        },
+        {
+          "epoch": 61,
+          "voteLQTY": 12744648.859040825,
+          "voteShare": 0.271431,
+          "passedThreshold": true,
+          "boldClaimed": 5171.224062881869,
+          "boldPending": 0
+        },
+        {
+          "epoch": 62,
+          "voteLQTY": 12744648.859040825,
+          "voteShare": 0.272655,
+          "passedThreshold": true,
+          "boldClaimed": 4314.622742464927,
+          "boldPending": 0
+        },
+        {
+          "epoch": 63,
+          "voteLQTY": 12742634.522074815,
+          "voteShare": 0.274031,
+          "passedThreshold": true,
+          "boldClaimed": 2919.0313425937848,
+          "boldPending": 0
+        },
+        {
+          "epoch": 64,
+          "voteLQTY": 12741441.839859905,
+          "voteShare": 0.274901,
+          "passedThreshold": true,
+          "boldClaimed": 3478.419553589416,
+          "boldPending": 0
+        },
+        {
+          "epoch": 65,
+          "voteLQTY": 12738847.320580052,
+          "voteShare": 0.276124,
+          "passedThreshold": true,
+          "boldClaimed": 2943.4783477642486,
+          "boldPending": 0
+        },
+        {
+          "epoch": 66,
+          "voteLQTY": 12738860.281296575,
+          "voteShare": 0.278193,
+          "passedThreshold": true,
+          "boldClaimed": 3001.3061467334182,
+          "boldPending": 0
+        },
+        {
+          "epoch": 67,
+          "voteLQTY": 12708993.366974328,
+          "voteShare": 0.27913,
+          "passedThreshold": true,
+          "boldClaimed": 3784.479158682831,
+          "boldPending": 0
+        },
+        {
+          "epoch": 68,
+          "voteLQTY": 12754524.93211055,
+          "voteShare": 0.280159,
+          "passedThreshold": true,
+          "boldClaimed": 6568.740470486542,
+          "boldPending": 0
+        },
+        {
+          "epoch": 69,
+          "voteLQTY": 12849307.219368378,
+          "voteShare": 0.281462,
+          "passedThreshold": true,
+          "boldClaimed": 2906.0510452128087,
+          "boldPending": 0
+        },
+        {
+          "epoch": 70,
+          "voteLQTY": 12782555.479202157,
+          "voteShare": 0.282717,
+          "passedThreshold": true,
+          "boldClaimed": 2547.7570825208563,
+          "boldPending": 0
+        },
+        {
+          "epoch": 71,
+          "voteLQTY": 12501776.666142704,
+          "voteShare": 0.278009,
+          "passedThreshold": true,
+          "boldClaimed": 2685.5635750492297,
+          "boldPending": 0
+        },
+        {
+          "epoch": 72,
+          "voteLQTY": 12498313.11516853,
+          "voteShare": 0.277056,
+          "passedThreshold": true,
+          "boldClaimed": 2771.5617829242533,
+          "boldPending": 0
+        },
+        {
+          "epoch": 73,
+          "voteLQTY": 12971554.388302678,
+          "voteShare": 0.294186,
+          "passedThreshold": true,
+          "boldClaimed": 3962.8316433581467,
+          "boldPending": 0
+        },
+        {
+          "epoch": 74,
+          "voteLQTY": 13052302.57296392,
+          "voteShare": 0.299267,
+          "passedThreshold": true,
+          "boldClaimed": 2904.464221886012,
+          "boldPending": 0
+        },
+        {
+          "epoch": 75,
+          "voteLQTY": 12541310.989766968,
+          "voteShare": 0.292388,
+          "passedThreshold": true,
+          "boldClaimed": 2833.4796341676165,
+          "boldPending": 0
+        },
+        {
+          "epoch": 76,
+          "voteLQTY": 12541310.989766968,
+          "voteShare": 0.293349,
+          "passedThreshold": true,
+          "boldClaimed": 2834.106091106374,
+          "boldPending": 0
+        },
+        {
+          "epoch": 77,
+          "voteLQTY": 12541310.989766968,
+          "voteShare": 0.29642,
+          "passedThreshold": true,
+          "boldClaimed": 2933.4525335852454,
+          "boldPending": 0
+        },
+        {
+          "epoch": 78,
+          "voteLQTY": 12541310.989766968,
+          "voteShare": 0.297365,
+          "passedThreshold": true,
+          "boldClaimed": 3462.250849008416,
+          "boldPending": 0
+        },
+        {
+          "epoch": 79,
+          "voteLQTY": 12541310.989766968,
+          "voteShare": 0.298518,
+          "passedThreshold": true,
+          "boldClaimed": 2813.105587295727,
+          "boldPending": 0
+        },
+        {
+          "epoch": 80,
+          "voteLQTY": 12541310.989766968,
+          "voteShare": 0.299338,
+          "passedThreshold": true,
+          "boldClaimed": 34304.42401391294,
+          "boldPending": 0
+        },
+        {
+          "epoch": 81,
+          "voteLQTY": 12303193.351784775,
+          "voteShare": 0.294267,
+          "passedThreshold": true,
+          "boldClaimed": 27012.18725598449,
+          "boldPending": 0
+        },
+        {
+          "epoch": 82,
+          "voteLQTY": 12303193.351784775,
+          "voteShare": 0.295023,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0x0c76eae597afa2aa163a8c845f7e7e870256ac7e",
+      "name": "BOLD/LUSD",
+      "group": "Curve",
+      "url": null,
+      "isBribeInitiative": true,
+      "bribeToken": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+      "status": "active",
+      "registeredAtEpoch": 1,
+      "registeredAt": "2025-05-19T09:32:59.000Z",
+      "unregisteredAtEpoch": null,
+      "unregisteredAt": null,
+      "totalBoldClaimed": 116461.08,
+      "claims": [
+        {
+          "epoch": 2,
+          "bold": 6147.99
+        },
+        {
+          "epoch": 3,
+          "bold": 5187.06
+        },
+        {
+          "epoch": 4,
+          "bold": 4639.04
+        },
+        {
+          "epoch": 5,
+          "bold": 3799.07
+        },
+        {
+          "epoch": 6,
+          "bold": 3397.81
+        },
+        {
+          "epoch": 7,
+          "bold": 2914.63
+        },
+        {
+          "epoch": 8,
+          "bold": 2647.38
+        },
+        {
+          "epoch": 9,
+          "bold": 2493.65
+        },
+        {
+          "epoch": 10,
+          "bold": 2001.3
+        },
+        {
+          "epoch": 11,
+          "bold": 2246.89
+        },
+        {
+          "epoch": 12,
+          "bold": 1836.78
+        },
+        {
+          "epoch": 13,
+          "bold": 1529.1
+        },
+        {
+          "epoch": 14,
+          "bold": 1626.56
+        },
+        {
+          "epoch": 15,
+          "bold": 1372.32
+        },
+        {
+          "epoch": 16,
+          "bold": 1399.03
+        },
+        {
+          "epoch": 17,
+          "bold": 1584.91
+        },
+        {
+          "epoch": 18,
+          "bold": 1442.93
+        },
+        {
+          "epoch": 19,
+          "bold": 1120.06
+        },
+        {
+          "epoch": 20,
+          "bold": 1118.81
+        },
+        {
+          "epoch": 21,
+          "bold": 1423.67
+        },
+        {
+          "epoch": 22,
+          "bold": 929.05
+        },
+        {
+          "epoch": 23,
+          "bold": 978.09
+        },
+        {
+          "epoch": 24,
+          "bold": 1137.91
+        },
+        {
+          "epoch": 25,
+          "bold": 1154.76
+        },
+        {
+          "epoch": 26,
+          "bold": 1208.15
+        },
+        {
+          "epoch": 27,
+          "bold": 915.12
+        },
+        {
+          "epoch": 28,
+          "bold": 1052.83
+        },
+        {
+          "epoch": 29,
+          "bold": 951.64
+        },
+        {
+          "epoch": 30,
+          "bold": 894.27
+        },
+        {
+          "epoch": 31,
+          "bold": 934.96
+        },
+        {
+          "epoch": 32,
+          "bold": 1112.81
+        },
+        {
+          "epoch": 33,
+          "bold": 1332.31
+        },
+        {
+          "epoch": 34,
+          "bold": 1086.85
+        },
+        {
+          "epoch": 35,
+          "bold": 890.31
+        },
+        {
+          "epoch": 36,
+          "bold": 869.81
+        },
+        {
+          "epoch": 37,
+          "bold": 761.46
+        },
+        {
+          "epoch": 38,
+          "bold": 756.29
+        },
+        {
+          "epoch": 39,
+          "bold": 940.83
+        },
+        {
+          "epoch": 40,
+          "bold": 1268.14
+        },
+        {
+          "epoch": 41,
+          "bold": 820.49
+        },
+        {
+          "epoch": 42,
+          "bold": 683.54
+        },
+        {
+          "epoch": 43,
+          "bold": 629.78
+        },
+        {
+          "epoch": 44,
+          "bold": 652.92
+        },
+        {
+          "epoch": 45,
+          "bold": 550.79
+        },
+        {
+          "epoch": 46,
+          "bold": 544.46
+        },
+        {
+          "epoch": 47,
+          "bold": 579.95
+        },
+        {
+          "epoch": 48,
+          "bold": 691.1
+        },
+        {
+          "epoch": 49,
+          "bold": 809.53
+        },
+        {
+          "epoch": 50,
+          "bold": 1783.53
+        },
+        {
+          "epoch": 51,
+          "bold": 677.51
+        },
+        {
+          "epoch": 52,
+          "bold": 616.91
+        },
+        {
+          "epoch": 53,
+          "bold": 595.06
+        },
+        {
+          "epoch": 54,
+          "bold": 548.18
+        },
+        {
+          "epoch": 55,
+          "bold": 534.15
+        },
+        {
+          "epoch": 56,
+          "bold": 596.91
+        },
+        {
+          "epoch": 57,
+          "bold": 605.83
+        },
+        {
+          "epoch": 58,
+          "bold": 934.42
+        },
+        {
+          "epoch": 59,
+          "bold": 1364.24
+        },
+        {
+          "epoch": 60,
+          "bold": 1023.02
+        },
+        {
+          "epoch": 61,
+          "bold": 1419.62
+        },
+        {
+          "epoch": 62,
+          "bold": 1174.78
+        },
+        {
+          "epoch": 63,
+          "bold": 780.96
+        },
+        {
+          "epoch": 64,
+          "bold": 923.94
+        },
+        {
+          "epoch": 65,
+          "bold": 776.53
+        },
+        {
+          "epoch": 66,
+          "bold": 786.45
+        },
+        {
+          "epoch": 67,
+          "bold": 988.37
+        },
+        {
+          "epoch": 68,
+          "bold": 1708.2
+        },
+        {
+          "epoch": 69,
+          "bold": 750.49
+        },
+        {
+          "epoch": 70,
+          "bold": 654.11
+        },
+        {
+          "epoch": 71,
+          "bold": 707.21
+        },
+        {
+          "epoch": 72,
+          "bold": 725.91
+        },
+        {
+          "epoch": 73,
+          "bold": 976.57
+        },
+        {
+          "epoch": 74,
+          "bold": 706.13
+        },
+        {
+          "epoch": 75,
+          "bold": 718.48
+        },
+        {
+          "epoch": 76,
+          "bold": 713.81
+        },
+        {
+          "epoch": 77,
+          "bold": 735.39
+        },
+        {
+          "epoch": 78,
+          "bold": 864.03
+        },
+        {
+          "epoch": 79,
+          "bold": 696.64
+        },
+        {
+          "epoch": 80,
+          "bold": 8459.03
+        },
+        {
+          "epoch": 81,
+          "bold": 6847.5
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 2,
+          "voteLQTY": 3508781.9415435228,
+          "voteShare": 0.110472,
+          "passedThreshold": true,
+          "boldClaimed": 6147.992680481448,
+          "boldPending": 0
+        },
+        {
+          "epoch": 3,
+          "voteLQTY": 3897268.7004088126,
+          "voteShare": 0.114096,
+          "passedThreshold": true,
+          "boldClaimed": 5187.061292516134,
+          "boldPending": 0
+        },
+        {
+          "epoch": 4,
+          "voteLQTY": 4032666.2057148917,
+          "voteShare": 0.113627,
+          "passedThreshold": true,
+          "boldClaimed": 4639.043109966297,
+          "boldPending": 0
+        },
+        {
+          "epoch": 5,
+          "voteLQTY": 3591946.0645988714,
+          "voteShare": 0.10041,
+          "passedThreshold": true,
+          "boldClaimed": 3799.074010290523,
+          "boldPending": 0
+        },
+        {
+          "epoch": 6,
+          "voteLQTY": 3597615.7561538005,
+          "voteShare": 0.099767,
+          "passedThreshold": true,
+          "boldClaimed": 3397.8117571852968,
+          "boldPending": 0
+        },
+        {
+          "epoch": 7,
+          "voteLQTY": 3680818.1849054433,
+          "voteShare": 0.09916,
+          "passedThreshold": true,
+          "boldClaimed": 2914.6312437193174,
+          "boldPending": 0
+        },
+        {
+          "epoch": 8,
+          "voteLQTY": 3563094.5915948837,
+          "voteShare": 0.098906,
+          "passedThreshold": true,
+          "boldClaimed": 2647.3759394194412,
+          "boldPending": 0
+        },
+        {
+          "epoch": 9,
+          "voteLQTY": 3496173.501164194,
+          "voteShare": 0.096785,
+          "passedThreshold": true,
+          "boldClaimed": 2493.6531961543005,
+          "boldPending": 0
+        },
+        {
+          "epoch": 10,
+          "voteLQTY": 3453002.759510362,
+          "voteShare": 0.088833,
+          "passedThreshold": true,
+          "boldClaimed": 2001.3023389676187,
+          "boldPending": 0
+        },
+        {
+          "epoch": 11,
+          "voteLQTY": 3472134.9058241937,
+          "voteShare": 0.084941,
+          "passedThreshold": true,
+          "boldClaimed": 2246.8928501083715,
+          "boldPending": 0
+        },
+        {
+          "epoch": 12,
+          "voteLQTY": 3370043.936651055,
+          "voteShare": 0.086339,
+          "passedThreshold": true,
+          "boldClaimed": 1836.7823208178343,
+          "boldPending": 0
+        },
+        {
+          "epoch": 13,
+          "voteLQTY": 3194758.4133257396,
+          "voteShare": 0.08318,
+          "passedThreshold": true,
+          "boldClaimed": 1529.0972505715074,
+          "boldPending": 0
+        },
+        {
+          "epoch": 14,
+          "voteLQTY": 3146625.7841284974,
+          "voteShare": 0.083182,
+          "passedThreshold": true,
+          "boldClaimed": 1626.5554786684613,
+          "boldPending": 0
+        },
+        {
+          "epoch": 15,
+          "voteLQTY": 3062982.247669727,
+          "voteShare": 0.082774,
+          "passedThreshold": true,
+          "boldClaimed": 1372.3225905804704,
+          "boldPending": 0
+        },
+        {
+          "epoch": 16,
+          "voteLQTY": 3052852.644907172,
+          "voteShare": 0.082923,
+          "passedThreshold": true,
+          "boldClaimed": 1399.0254329052,
+          "boldPending": 0
+        },
+        {
+          "epoch": 17,
+          "voteLQTY": 3072034.4834165503,
+          "voteShare": 0.082146,
+          "passedThreshold": true,
+          "boldClaimed": 1584.9083892038723,
+          "boldPending": 0
+        },
+        {
+          "epoch": 18,
+          "voteLQTY": 2952915.692128723,
+          "voteShare": 0.081168,
+          "passedThreshold": true,
+          "boldClaimed": 1442.9267742766049,
+          "boldPending": 0
+        },
+        {
+          "epoch": 19,
+          "voteLQTY": 2774469.9463648186,
+          "voteShare": 0.076438,
+          "passedThreshold": true,
+          "boldClaimed": 1120.059977058454,
+          "boldPending": 0
+        },
+        {
+          "epoch": 20,
+          "voteLQTY": 2745243.231334104,
+          "voteShare": 0.075434,
+          "passedThreshold": true,
+          "boldClaimed": 1118.8075745048213,
+          "boldPending": 0
+        },
+        {
+          "epoch": 21,
+          "voteLQTY": 2645913.734654421,
+          "voteShare": 0.072879,
+          "passedThreshold": true,
+          "boldClaimed": 1423.666337186792,
+          "boldPending": 0
+        },
+        {
+          "epoch": 22,
+          "voteLQTY": 2522560.2106095906,
+          "voteShare": 0.0711,
+          "passedThreshold": true,
+          "boldClaimed": 929.0526029713716,
+          "boldPending": 0
+        },
+        {
+          "epoch": 23,
+          "voteLQTY": 2533463.741760378,
+          "voteShare": 0.071011,
+          "passedThreshold": true,
+          "boldClaimed": 978.090495315138,
+          "boldPending": 0
+        },
+        {
+          "epoch": 24,
+          "voteLQTY": 2532406.607003596,
+          "voteShare": 0.070953,
+          "passedThreshold": true,
+          "boldClaimed": 1137.9127984279244,
+          "boldPending": 0
+        },
+        {
+          "epoch": 25,
+          "voteLQTY": 2532406.607003596,
+          "voteShare": 0.071039,
+          "passedThreshold": true,
+          "boldClaimed": 1154.7565570337165,
+          "boldPending": 0
+        },
+        {
+          "epoch": 26,
+          "voteLQTY": 2534543.0303538446,
+          "voteShare": 0.070897,
+          "passedThreshold": true,
+          "boldClaimed": 1208.1537210032773,
+          "boldPending": 0
+        },
+        {
+          "epoch": 27,
+          "voteLQTY": 2534543.0303538446,
+          "voteShare": 0.071043,
+          "passedThreshold": true,
+          "boldClaimed": 915.1169032913557,
+          "boldPending": 0
+        },
+        {
+          "epoch": 28,
+          "voteLQTY": 2534543.0303538446,
+          "voteShare": 0.071351,
+          "passedThreshold": true,
+          "boldClaimed": 1052.8336436467484,
+          "boldPending": 0
+        },
+        {
+          "epoch": 29,
+          "voteLQTY": 2534795.988548964,
+          "voteShare": 0.071361,
+          "passedThreshold": true,
+          "boldClaimed": 951.6388228716283,
+          "boldPending": 0
+        },
+        {
+          "epoch": 30,
+          "voteLQTY": 2461413.974943851,
+          "voteShare": 0.069638,
+          "passedThreshold": true,
+          "boldClaimed": 894.2745546116067,
+          "boldPending": 0
+        },
+        {
+          "epoch": 31,
+          "voteLQTY": 2445665.9178878847,
+          "voteShare": 0.069754,
+          "passedThreshold": true,
+          "boldClaimed": 934.9604962653909,
+          "boldPending": 0
+        },
+        {
+          "epoch": 32,
+          "voteLQTY": 2445144.649751715,
+          "voteShare": 0.070123,
+          "passedThreshold": true,
+          "boldClaimed": 1112.8147712925145,
+          "boldPending": 0
+        },
+        {
+          "epoch": 33,
+          "voteLQTY": 2686970.669387734,
+          "voteShare": 0.073507,
+          "passedThreshold": true,
+          "boldClaimed": 1332.3053872283829,
+          "boldPending": 0
+        },
+        {
+          "epoch": 34,
+          "voteLQTY": 2444212.835016904,
+          "voteShare": 0.070864,
+          "passedThreshold": true,
+          "boldClaimed": 1086.8474086083118,
+          "boldPending": 0
+        },
+        {
+          "epoch": 35,
+          "voteLQTY": 2443877.69724588,
+          "voteShare": 0.070809,
+          "passedThreshold": true,
+          "boldClaimed": 890.3110520795324,
+          "boldPending": 0
+        },
+        {
+          "epoch": 36,
+          "voteLQTY": 2437852.789177603,
+          "voteShare": 0.070617,
+          "passedThreshold": true,
+          "boldClaimed": 869.8072560775911,
+          "boldPending": 0
+        },
+        {
+          "epoch": 37,
+          "voteLQTY": 2437599.830982484,
+          "voteShare": 0.070848,
+          "passedThreshold": true,
+          "boldClaimed": 761.4599507879263,
+          "boldPending": 0
+        },
+        {
+          "epoch": 38,
+          "voteLQTY": 2437851.997982484,
+          "voteShare": 0.070877,
+          "passedThreshold": true,
+          "boldClaimed": 756.2906777931482,
+          "boldPending": 0
+        },
+        {
+          "epoch": 39,
+          "voteLQTY": 2384032.882020619,
+          "voteShare": 0.069344,
+          "passedThreshold": true,
+          "boldClaimed": 940.8329791363163,
+          "boldPending": 0
+        },
+        {
+          "epoch": 40,
+          "voteLQTY": 2363592.7220206195,
+          "voteShare": 0.068565,
+          "passedThreshold": true,
+          "boldClaimed": 1268.140322299354,
+          "boldPending": 0
+        },
+        {
+          "epoch": 41,
+          "voteLQTY": 2363592.7220206195,
+          "voteShare": 0.068208,
+          "passedThreshold": true,
+          "boldClaimed": 820.4937892674131,
+          "boldPending": 0
+        },
+        {
+          "epoch": 42,
+          "voteLQTY": 2363340.5550206196,
+          "voteShare": 0.067854,
+          "passedThreshold": true,
+          "boldClaimed": 683.5411102764356,
+          "boldPending": 0
+        },
+        {
+          "epoch": 43,
+          "voteLQTY": 2377212.7408538223,
+          "voteShare": 0.067815,
+          "passedThreshold": true,
+          "boldClaimed": 629.7754743247033,
+          "boldPending": 0
+        },
+        {
+          "epoch": 44,
+          "voteLQTY": 2383498.5317040794,
+          "voteShare": 0.068118,
+          "passedThreshold": true,
+          "boldClaimed": 652.9205807674862,
+          "boldPending": 0
+        },
+        {
+          "epoch": 45,
+          "voteLQTY": 2388862.9133316553,
+          "voteShare": 0.068013,
+          "passedThreshold": true,
+          "boldClaimed": 550.7885904534608,
+          "boldPending": 0
+        },
+        {
+          "epoch": 46,
+          "voteLQTY": 2388866.3471833654,
+          "voteShare": 0.067726,
+          "passedThreshold": true,
+          "boldClaimed": 544.455155693853,
+          "boldPending": 0
+        },
+        {
+          "epoch": 47,
+          "voteLQTY": 2644362.1387818414,
+          "voteShare": 0.073153,
+          "passedThreshold": true,
+          "boldClaimed": 579.9537458214942,
+          "boldPending": 0
+        },
+        {
+          "epoch": 48,
+          "voteLQTY": 2663017.928087015,
+          "voteShare": 0.073339,
+          "passedThreshold": true,
+          "boldClaimed": 691.0991301021957,
+          "boldPending": 0
+        },
+        {
+          "epoch": 49,
+          "voteLQTY": 2664599.4752058843,
+          "voteShare": 0.077534,
+          "passedThreshold": true,
+          "boldClaimed": 809.5313196593639,
+          "boldPending": 0
+        },
+        {
+          "epoch": 50,
+          "voteLQTY": 2664939.0905675055,
+          "voteShare": 0.081021,
+          "passedThreshold": true,
+          "boldClaimed": 1783.5306368174543,
+          "boldPending": 0
+        },
+        {
+          "epoch": 51,
+          "voteLQTY": 2664939.0905675055,
+          "voteShare": 0.081087,
+          "passedThreshold": true,
+          "boldClaimed": 677.5111230837596,
+          "boldPending": 0
+        },
+        {
+          "epoch": 52,
+          "voteLQTY": 2655894.533497313,
+          "voteShare": 0.082943,
+          "passedThreshold": true,
+          "boldClaimed": 616.9100049142913,
+          "boldPending": 0
+        },
+        {
+          "epoch": 53,
+          "voteLQTY": 2646477.1742429617,
+          "voteShare": 0.082375,
+          "passedThreshold": true,
+          "boldClaimed": 595.0588360371066,
+          "boldPending": 0
+        },
+        {
+          "epoch": 54,
+          "voteLQTY": 2646480.8587207943,
+          "voteShare": 0.082204,
+          "passedThreshold": true,
+          "boldClaimed": 548.1832266685225,
+          "boldPending": 0
+        },
+        {
+          "epoch": 55,
+          "voteLQTY": 2646480.8587207943,
+          "voteShare": 0.084713,
+          "passedThreshold": true,
+          "boldClaimed": 534.1527233101493,
+          "boldPending": 0
+        },
+        {
+          "epoch": 56,
+          "voteLQTY": 2645965.889103173,
+          "voteShare": 0.088041,
+          "passedThreshold": true,
+          "boldClaimed": 596.9081917180035,
+          "boldPending": 0
+        },
+        {
+          "epoch": 57,
+          "voteLQTY": 2671163.348983199,
+          "voteShare": 0.088756,
+          "passedThreshold": true,
+          "boldClaimed": 605.8336164234812,
+          "boldPending": 0
+        },
+        {
+          "epoch": 58,
+          "voteLQTY": 2388017.9188058553,
+          "voteShare": 0.075364,
+          "passedThreshold": true,
+          "boldClaimed": 934.4233386335602,
+          "boldPending": 0
+        },
+        {
+          "epoch": 59,
+          "voteLQTY": 2378178.4268298503,
+          "voteShare": 0.074916,
+          "passedThreshold": true,
+          "boldClaimed": 1364.2357347332243,
+          "boldPending": 0
+        },
+        {
+          "epoch": 60,
+          "voteLQTY": 2378138.4938751976,
+          "voteShare": 0.074712,
+          "passedThreshold": true,
+          "boldClaimed": 1023.0180088039723,
+          "boldPending": 0
+        },
+        {
+          "epoch": 61,
+          "voteLQTY": 2378138.4938751976,
+          "voteShare": 0.074514,
+          "passedThreshold": true,
+          "boldClaimed": 1419.6229264411709,
+          "boldPending": 0
+        },
+        {
+          "epoch": 62,
+          "voteLQTY": 2377345.7400385817,
+          "voteShare": 0.074238,
+          "passedThreshold": true,
+          "boldClaimed": 1174.7811082177816,
+          "boldPending": 0
+        },
+        {
+          "epoch": 63,
+          "voteLQTY": 2346967.3372656386,
+          "voteShare": 0.073314,
+          "passedThreshold": true,
+          "boldClaimed": 780.9555445471954,
+          "boldPending": 0
+        },
+        {
+          "epoch": 64,
+          "voteLQTY": 2346957.337265638,
+          "voteShare": 0.073019,
+          "passedThreshold": true,
+          "boldClaimed": 923.9447217248963,
+          "boldPending": 0
+        },
+        {
+          "epoch": 65,
+          "voteLQTY": 2346957.337265638,
+          "voteShare": 0.072845,
+          "passedThreshold": true,
+          "boldClaimed": 776.534207932069,
+          "boldPending": 0
+        },
+        {
+          "epoch": 66,
+          "voteLQTY": 2346954.4157010177,
+          "voteShare": 0.072896,
+          "passedThreshold": true,
+          "boldClaimed": 786.4462358848061,
+          "boldPending": 0
+        },
+        {
+          "epoch": 67,
+          "voteLQTY": 2346954.4157010177,
+          "voteShare": 0.072899,
+          "passedThreshold": true,
+          "boldClaimed": 988.3708911267113,
+          "boldPending": 0
+        },
+        {
+          "epoch": 68,
+          "voteLQTY": 2346954.4157010177,
+          "voteShare": 0.072855,
+          "passedThreshold": true,
+          "boldClaimed": 1708.201175389655,
+          "boldPending": 0
+        },
+        {
+          "epoch": 69,
+          "voteLQTY": 2345456.2915647603,
+          "voteShare": 0.072687,
+          "passedThreshold": true,
+          "boldClaimed": 750.4862355407327,
+          "boldPending": 0
+        },
+        {
+          "epoch": 70,
+          "voteLQTY": 2345456.2915647603,
+          "voteShare": 0.072585,
+          "passedThreshold": true,
+          "boldClaimed": 654.1145987083561,
+          "boldPending": 0
+        },
+        {
+          "epoch": 71,
+          "voteLQTY": 2345456.2915647603,
+          "voteShare": 0.07321,
+          "passedThreshold": true,
+          "boldClaimed": 707.2149951577424,
+          "boldPending": 0
+        },
+        {
+          "epoch": 72,
+          "voteLQTY": 2345456.2915647603,
+          "voteShare": 0.072564,
+          "passedThreshold": true,
+          "boldClaimed": 725.9053483361317,
+          "boldPending": 0
+        },
+        {
+          "epoch": 73,
+          "voteLQTY": 2345456.2915647603,
+          "voteShare": 0.072497,
+          "passedThreshold": true,
+          "boldClaimed": 976.5705354406882,
+          "boldPending": 0
+        },
+        {
+          "epoch": 74,
+          "voteLQTY": 2345456.2915647603,
+          "voteShare": 0.072757,
+          "passedThreshold": true,
+          "boldClaimed": 706.1312978431354,
+          "boldPending": 0
+        },
+        {
+          "epoch": 75,
+          "voteLQTY": 2345456.2915647603,
+          "voteShare": 0.07414,
+          "passedThreshold": true,
+          "boldClaimed": 718.4821378783432,
+          "boldPending": 0
+        },
+        {
+          "epoch": 76,
+          "voteLQTY": 2340487.2934666374,
+          "voteShare": 0.073884,
+          "passedThreshold": true,
+          "boldClaimed": 713.8148106209356,
+          "boldPending": 0
+        },
+        {
+          "epoch": 77,
+          "voteLQTY": 2340487.2934666374,
+          "voteShare": 0.074309,
+          "passedThreshold": true,
+          "boldClaimed": 735.3902682622113,
+          "boldPending": 0
+        },
+        {
+          "epoch": 78,
+          "voteLQTY": 2340487.2934666374,
+          "voteShare": 0.074209,
+          "passedThreshold": true,
+          "boldClaimed": 864.0313667672303,
+          "boldPending": 0
+        },
+        {
+          "epoch": 79,
+          "voteLQTY": 2332232.541850396,
+          "voteShare": 0.073925,
+          "passedThreshold": true,
+          "boldClaimed": 696.6395911807723,
+          "boldPending": 0
+        },
+        {
+          "epoch": 80,
+          "voteLQTY": 2332232.541850396,
+          "voteShare": 0.073813,
+          "passedThreshold": true,
+          "boldClaimed": 8459.02538834756,
+          "boldPending": 0
+        },
+        {
+          "epoch": 81,
+          "voteLQTY": 2421497.037167717,
+          "voteShare": 0.074595,
+          "passedThreshold": true,
+          "boldClaimed": 6847.496588126831,
+          "boldPending": 0
+        },
+        {
+          "epoch": 82,
+          "voteLQTY": 2425550.177685485,
+          "voteShare": 0.074521,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0x69efec83296c711db4a403b1ee281e87f99590d6",
+      "name": "Bribes BOLD/USDC",
+      "group": "Convex",
+      "url": null,
+      "isBribeInitiative": true,
+      "bribeToken": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+      "status": "active",
+      "registeredAtEpoch": 59,
+      "registeredAt": "2026-06-19T09:50:47.000Z",
+      "unregisteredAtEpoch": null,
+      "unregisteredAt": null,
+      "totalBoldClaimed": 22408.59,
+      "claims": [
+        {
+          "epoch": 61,
+          "bold": 512.06
+        },
+        {
+          "epoch": 62,
+          "bold": 428.28
+        },
+        {
+          "epoch": 63,
+          "bold": 290.48
+        },
+        {
+          "epoch": 64,
+          "bold": 346.95
+        },
+        {
+          "epoch": 65,
+          "bold": 294.27
+        },
+        {
+          "epoch": 66,
+          "bold": 292.99
+        },
+        {
+          "epoch": 67,
+          "bold": 371.74
+        },
+        {
+          "epoch": 68,
+          "bold": 634.78
+        },
+        {
+          "epoch": 69,
+          "bold": 281.32
+        },
+        {
+          "epoch": 70,
+          "bold": 247.11
+        },
+        {
+          "epoch": 71,
+          "bold": 262.63
+        },
+        {
+          "epoch": 72,
+          "bold": 635.23
+        },
+        {
+          "epoch": 73,
+          "bold": 868.07
+        },
+        {
+          "epoch": 74,
+          "bold": 629.61
+        },
+        {
+          "epoch": 75,
+          "bold": 581.91
+        },
+        {
+          "epoch": 76,
+          "bold": 584.41
+        },
+        {
+          "epoch": 77,
+          "bold": 603.96
+        },
+        {
+          "epoch": 78,
+          "bold": 711.75
+        },
+        {
+          "epoch": 79,
+          "bold": 579.03
+        },
+        {
+          "epoch": 80,
+          "bold": 7051.03
+        },
+        {
+          "epoch": 81,
+          "bold": 6200.96
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 60,
+          "voteLQTY": 72107.18859186319,
+          "voteShare": 0.002236,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 61,
+          "voteLQTY": 1387148.347765787,
+          "voteShare": 0.026877,
+          "passedThreshold": true,
+          "boldClaimed": 512.061772450727,
+          "boldPending": 0
+        },
+        {
+          "epoch": 62,
+          "voteLQTY": 1387148.347765787,
+          "voteShare": 0.027064,
+          "passedThreshold": true,
+          "boldClaimed": 428.28082335585003,
+          "boldPending": 0
+        },
+        {
+          "epoch": 63,
+          "voteLQTY": 1387148.347765787,
+          "voteShare": 0.027269,
+          "passedThreshold": true,
+          "boldClaimed": 290.47974147313346,
+          "boldPending": 0
+        },
+        {
+          "epoch": 64,
+          "voteLQTY": 1387148.347765787,
+          "voteShare": 0.027419,
+          "passedThreshold": true,
+          "boldClaimed": 346.9536229216634,
+          "boldPending": 0
+        },
+        {
+          "epoch": 65,
+          "voteLQTY": 1387148.347765787,
+          "voteShare": 0.027605,
+          "passedThreshold": true,
+          "boldClaimed": 294.2734834951969,
+          "boldPending": 0
+        },
+        {
+          "epoch": 66,
+          "voteLQTY": 1362158.681648814,
+          "voteShare": 0.027157,
+          "passedThreshold": true,
+          "boldClaimed": 292.9869683436571,
+          "boldPending": 0
+        },
+        {
+          "epoch": 67,
+          "voteLQTY": 1362962.6708142315,
+          "voteShare": 0.027418,
+          "passedThreshold": true,
+          "boldClaimed": 371.73674794144245,
+          "boldPending": 0
+        },
+        {
+          "epoch": 68,
+          "voteLQTY": 1343462.6708142315,
+          "voteShare": 0.027073,
+          "passedThreshold": true,
+          "boldClaimed": 634.7763475802591,
+          "boldPending": 0
+        },
+        {
+          "epoch": 69,
+          "voteLQTY": 1343526.6252042735,
+          "voteShare": 0.027247,
+          "passedThreshold": true,
+          "boldClaimed": 281.3214286704534,
+          "boldPending": 0
+        },
+        {
+          "epoch": 70,
+          "voteLQTY": 1343526.6252042735,
+          "voteShare": 0.027421,
+          "passedThreshold": true,
+          "boldClaimed": 247.11246781746283,
+          "boldPending": 0
+        },
+        {
+          "epoch": 71,
+          "voteLQTY": 1320128.627816237,
+          "voteShare": 0.027187,
+          "passedThreshold": true,
+          "boldClaimed": 262.6333630566124,
+          "boldPending": 0
+        },
+        {
+          "epoch": 72,
+          "voteLQTY": 2509167.9431008003,
+          "voteShare": 0.0635,
+          "passedThreshold": true,
+          "boldClaimed": 635.2337226966747,
+          "boldPending": 0
+        },
+        {
+          "epoch": 73,
+          "voteLQTY": 2544167.945599177,
+          "voteShare": 0.064442,
+          "passedThreshold": true,
+          "boldClaimed": 868.0730027117107,
+          "boldPending": 0
+        },
+        {
+          "epoch": 74,
+          "voteLQTY": 2544075.8451870633,
+          "voteShare": 0.064873,
+          "passedThreshold": true,
+          "boldClaimed": 629.6089319629027,
+          "boldPending": 0
+        },
+        {
+          "epoch": 75,
+          "voteLQTY": 2347721.0261262525,
+          "voteShare": 0.060048,
+          "passedThreshold": true,
+          "boldClaimed": 581.9138153747523,
+          "boldPending": 0
+        },
+        {
+          "epoch": 76,
+          "voteLQTY": 2362075.131867236,
+          "voteShare": 0.06049,
+          "passedThreshold": true,
+          "boldClaimed": 584.4146493025451,
+          "boldPending": 0
+        },
+        {
+          "epoch": 77,
+          "voteLQTY": 2362075.131867236,
+          "voteShare": 0.061028,
+          "passedThreshold": true,
+          "boldClaimed": 603.956972149625,
+          "boldPending": 0
+        },
+        {
+          "epoch": 78,
+          "voteLQTY": 2362075.131867236,
+          "voteShare": 0.061131,
+          "passedThreshold": true,
+          "boldClaimed": 711.754779573572,
+          "boldPending": 0
+        },
+        {
+          "epoch": 79,
+          "voteLQTY": 2367581.6076694247,
+          "voteShare": 0.061445,
+          "passedThreshold": true,
+          "boldClaimed": 579.0330703767468,
+          "boldPending": 0
+        },
+        {
+          "epoch": 80,
+          "voteLQTY": 2367581.6076694247,
+          "voteShare": 0.061526,
+          "passedThreshold": true,
+          "boldClaimed": 7051.026720983497,
+          "boldPending": 0
+        },
+        {
+          "epoch": 81,
+          "voteLQTY": 2615517.857454722,
+          "voteShare": 0.067552,
+          "passedThreshold": true,
+          "boldClaimed": 6200.961022807356,
+          "boldPending": 0
+        },
+        {
+          "epoch": 82,
+          "voteLQTY": 2615517.857454722,
+          "voteShare": 0.067645,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0x865c61e03b35975d25442f60ce4621db1e349a2f",
+      "name": "IPOR Carry Vault",
+      "group": "IPOR",
+      "url": null,
+      "isBribeInitiative": true,
+      "bribeToken": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "status": "active",
+      "registeredAtEpoch": 57,
+      "registeredAt": "2026-06-05T15:19:23.000Z",
+      "unregisteredAtEpoch": null,
+      "unregisteredAt": null,
+      "totalBoldClaimed": 23458.13,
+      "claims": [
+        {
+          "epoch": 58,
+          "bold": 1182.31
+        },
+        {
+          "epoch": 59,
+          "bold": 1922.81
+        },
+        {
+          "epoch": 60,
+          "bold": 1451.16
+        },
+        {
+          "epoch": 61,
+          "bold": 1785.5
+        },
+        {
+          "epoch": 62,
+          "bold": 1494.55
+        },
+        {
+          "epoch": 63,
+          "bold": 1015.6
+        },
+        {
+          "epoch": 64,
+          "bold": 1224.37
+        },
+        {
+          "epoch": 65,
+          "bold": 1032.58
+        },
+        {
+          "epoch": 66,
+          "bold": 1023.29
+        },
+        {
+          "epoch": 67,
+          "bold": 1281.8
+        },
+        {
+          "epoch": 68,
+          "bold": 2210.52
+        },
+        {
+          "epoch": 69,
+          "bold": 969.31
+        },
+        {
+          "epoch": 70,
+          "bold": 840.88
+        },
+        {
+          "epoch": 71,
+          "bold": 883.42
+        },
+        {
+          "epoch": 72,
+          "bold": 614.45
+        },
+        {
+          "epoch": 73,
+          "bold": 591.66
+        },
+        {
+          "epoch": 74,
+          "bold": 349.33
+        },
+        {
+          "epoch": 75,
+          "bold": 352.93
+        },
+        {
+          "epoch": 76,
+          "bold": 265.66
+        },
+        {
+          "epoch": 77,
+          "bold": 201.26
+        },
+        {
+          "epoch": 78,
+          "bold": 237.42
+        },
+        {
+          "epoch": 79,
+          "bold": 192.81
+        },
+        {
+          "epoch": 80,
+          "bold": 2334.52
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 58,
+          "voteLQTY": 3895550.8128529373,
+          "voteShare": 0.095356,
+          "passedThreshold": true,
+          "boldClaimed": 1182.3087420993627,
+          "boldPending": 0
+        },
+        {
+          "epoch": 59,
+          "voteLQTY": 4217627.672100205,
+          "voteShare": 0.10559,
+          "passedThreshold": true,
+          "boldClaimed": 1922.806815080735,
+          "boldPending": 0
+        },
+        {
+          "epoch": 60,
+          "voteLQTY": 4233239.301993658,
+          "voteShare": 0.10598,
+          "passedThreshold": true,
+          "boldClaimed": 1451.1561684898163,
+          "boldPending": 0
+        },
+        {
+          "epoch": 61,
+          "voteLQTY": 3339257.2705524773,
+          "voteShare": 0.093718,
+          "passedThreshold": true,
+          "boldClaimed": 1785.4994648873267,
+          "boldPending": 0
+        },
+        {
+          "epoch": 62,
+          "voteLQTY": 3391201.5800350998,
+          "voteShare": 0.094445,
+          "passedThreshold": true,
+          "boldClaimed": 1494.5473695486612,
+          "boldPending": 0
+        },
+        {
+          "epoch": 63,
+          "voteLQTY": 3440941.3813600536,
+          "voteShare": 0.095342,
+          "passedThreshold": true,
+          "boldClaimed": 1015.6024481073542,
+          "boldPending": 0
+        },
+        {
+          "epoch": 64,
+          "voteLQTY": 3499929.6448103534,
+          "voteShare": 0.096763,
+          "passedThreshold": true,
+          "boldClaimed": 1224.3736747578785,
+          "boldPending": 0
+        },
+        {
+          "epoch": 65,
+          "voteLQTY": 3532350.8620974333,
+          "voteShare": 0.096865,
+          "passedThreshold": true,
+          "boldClaimed": 1032.5780733754639,
+          "boldPending": 0
+        },
+        {
+          "epoch": 66,
+          "voteLQTY": 3460039.296123133,
+          "voteShare": 0.094849,
+          "passedThreshold": true,
+          "boldClaimed": 1023.2881572868283,
+          "boldPending": 0
+        },
+        {
+          "epoch": 67,
+          "voteLQTY": 3406210.307479569,
+          "voteShare": 0.094541,
+          "passedThreshold": true,
+          "boldClaimed": 1281.8001380283763,
+          "boldPending": 0
+        },
+        {
+          "epoch": 68,
+          "voteLQTY": 3393717.8657843056,
+          "voteShare": 0.094279,
+          "passedThreshold": true,
+          "boldClaimed": 2210.523293385932,
+          "boldPending": 0
+        },
+        {
+          "epoch": 69,
+          "voteLQTY": 3388128.0349971955,
+          "voteShare": 0.093881,
+          "passedThreshold": true,
+          "boldClaimed": 969.3083916547785,
+          "boldPending": 0
+        },
+        {
+          "epoch": 70,
+          "voteLQTY": 3368034.2638347573,
+          "voteShare": 0.09331,
+          "passedThreshold": true,
+          "boldClaimed": 840.8821851601539,
+          "boldPending": 0
+        },
+        {
+          "epoch": 71,
+          "voteLQTY": 3266388.64140917,
+          "voteShare": 0.091451,
+          "passedThreshold": true,
+          "boldClaimed": 883.4176930287465,
+          "boldPending": 0
+        },
+        {
+          "epoch": 72,
+          "voteLQTY": 2297618.5101933726,
+          "voteShare": 0.061422,
+          "passedThreshold": true,
+          "boldClaimed": 614.4456652652536,
+          "boldPending": 0
+        },
+        {
+          "epoch": 73,
+          "voteLQTY": 1647903.6310640436,
+          "voteShare": 0.043922,
+          "passedThreshold": true,
+          "boldClaimed": 591.6552625294728,
+          "boldPending": 0
+        },
+        {
+          "epoch": 74,
+          "voteLQTY": 1367226.5439841799,
+          "voteShare": 0.035993,
+          "passedThreshold": true,
+          "boldClaimed": 349.32920117492006,
+          "boldPending": 0
+        },
+        {
+          "epoch": 75,
+          "voteLQTY": 1355687.87114768,
+          "voteShare": 0.036419,
+          "passedThreshold": true,
+          "boldClaimed": 352.93271021910607,
+          "boldPending": 0
+        },
+        {
+          "epoch": 76,
+          "voteLQTY": 1073190.202387044,
+          "voteShare": 0.027497,
+          "passedThreshold": true,
+          "boldClaimed": 265.6603441594953,
+          "boldPending": 0
+        },
+        {
+          "epoch": 77,
+          "voteLQTY": 834945.286104052,
+          "voteShare": 0.020336,
+          "passedThreshold": true,
+          "boldClaimed": 201.2574587822006,
+          "boldPending": 0
+        },
+        {
+          "epoch": 78,
+          "voteLQTY": 836958.805746555,
+          "voteShare": 0.020391,
+          "passedThreshold": true,
+          "boldClaimed": 237.4181899344932,
+          "boldPending": 0
+        },
+        {
+          "epoch": 79,
+          "voteLQTY": 836958.805746555,
+          "voteShare": 0.02046,
+          "passedThreshold": true,
+          "boldClaimed": 192.8142806041291,
+          "boldPending": 0
+        },
+        {
+          "epoch": 80,
+          "voteLQTY": 832640.4512055833,
+          "voteShare": 0.02037,
+          "passedThreshold": true,
+          "boldClaimed": 2334.5229912491336,
+          "boldPending": 0
+        },
+        {
+          "epoch": 81,
+          "voteLQTY": 754451.7488552539,
+          "voteShare": 0.019505,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 82,
+          "voteLQTY": 755969.3944790532,
+          "voteShare": 0.019532,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0xdc6f869d2d34e4aee3e89a51f2af6d54f0f7f690",
+      "name": "DeFi Collective",
+      "group": "Other",
+      "url": null,
+      "isBribeInitiative": false,
+      "bribeToken": null,
+      "status": "unregistered",
+      "registeredAtEpoch": 1,
+      "registeredAt": "2025-05-19T09:32:59.000Z",
+      "unregisteredAtEpoch": 51,
+      "unregisteredAt": "2026-04-23T09:01:35.000Z",
+      "totalBoldClaimed": 126948.77,
+      "claims": [
+        {
+          "epoch": 2,
+          "bold": 8844.34
+        },
+        {
+          "epoch": 3,
+          "bold": 9144.4
+        },
+        {
+          "epoch": 4,
+          "bold": 8321.56
+        },
+        {
+          "epoch": 5,
+          "bold": 7154.18
+        },
+        {
+          "epoch": 6,
+          "bold": 6511.27
+        },
+        {
+          "epoch": 7,
+          "bold": 5295.43
+        },
+        {
+          "epoch": 8,
+          "bold": 4792.78
+        },
+        {
+          "epoch": 9,
+          "bold": 4467.77
+        },
+        {
+          "epoch": 10,
+          "bold": 3780.25
+        },
+        {
+          "epoch": 11,
+          "bold": 4226.96
+        },
+        {
+          "epoch": 12,
+          "bold": 3432.44
+        },
+        {
+          "epoch": 13,
+          "bold": 3008.3
+        },
+        {
+          "epoch": 14,
+          "bold": 3155.6
+        },
+        {
+          "epoch": 15,
+          "bold": 2658.21
+        },
+        {
+          "epoch": 16,
+          "bold": 2126.81
+        },
+        {
+          "epoch": 17,
+          "bold": 2406.4
+        },
+        {
+          "epoch": 18,
+          "bold": 2225.53
+        },
+        {
+          "epoch": 19,
+          "bold": 1710.66
+        },
+        {
+          "epoch": 20,
+          "bold": 1692.34
+        },
+        {
+          "epoch": 21,
+          "bold": 2231.1
+        },
+        {
+          "epoch": 22,
+          "bold": 1502.26
+        },
+        {
+          "epoch": 23,
+          "bold": 1555.53
+        },
+        {
+          "epoch": 24,
+          "bold": 1806.92
+        },
+        {
+          "epoch": 25,
+          "bold": 1831.82
+        },
+        {
+          "epoch": 26,
+          "bold": 1912.91
+        },
+        {
+          "epoch": 27,
+          "bold": 1447.32
+        },
+        {
+          "epoch": 28,
+          "bold": 1663.33
+        },
+        {
+          "epoch": 29,
+          "bold": 1501
+        },
+        {
+          "epoch": 30,
+          "bold": 1447.11
+        },
+        {
+          "epoch": 31,
+          "bold": 1521.79
+        },
+        {
+          "epoch": 32,
+          "bold": 1809.43
+        },
+        {
+          "epoch": 33,
+          "bold": 2083.33
+        },
+        {
+          "epoch": 34,
+          "bold": 1763.93
+        },
+        {
+          "epoch": 35,
+          "bold": 1444.07
+        },
+        {
+          "epoch": 36,
+          "bold": 1413.59
+        },
+        {
+          "epoch": 37,
+          "bold": 1236.85
+        },
+        {
+          "epoch": 38,
+          "bold": 1227.85
+        },
+        {
+          "epoch": 39,
+          "bold": 1563.49
+        },
+        {
+          "epoch": 40,
+          "bold": 2129.48
+        },
+        {
+          "epoch": 41,
+          "bold": 1778.41
+        },
+        {
+          "epoch": 42,
+          "bold": 1487.97
+        },
+        {
+          "epoch": 43,
+          "bold": 1370.64
+        },
+        {
+          "epoch": 44,
+          "bold": 1337.85
+        },
+        {
+          "epoch": 45,
+          "bold": 1128.33
+        },
+        {
+          "epoch": 46,
+          "bold": 1119.29
+        },
+        {
+          "epoch": 47,
+          "bold": 310.31
+        },
+        {
+          "epoch": 48,
+          "bold": 367.65
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 2,
+          "voteLQTY": 5193428.550075131,
+          "voteShare": 0.158923,
+          "passedThreshold": true,
+          "boldClaimed": 8844.341506604003,
+          "boldPending": 0
+        },
+        {
+          "epoch": 3,
+          "voteLQTY": 6818689.551853523,
+          "voteShare": 0.201142,
+          "passedThreshold": true,
+          "boldClaimed": 9144.3961190386,
+          "boldPending": 0
+        },
+        {
+          "epoch": 4,
+          "voteLQTY": 7066051.872102753,
+          "voteShare": 0.203826,
+          "passedThreshold": true,
+          "boldClaimed": 8321.555937732663,
+          "boldPending": 0
+        },
+        {
+          "epoch": 5,
+          "voteLQTY": 6679945.6293657,
+          "voteShare": 0.189087,
+          "passedThreshold": true,
+          "boldClaimed": 7154.184529519609,
+          "boldPending": 0
+        },
+        {
+          "epoch": 6,
+          "voteLQTY": 6811523.013634378,
+          "voteShare": 0.191186,
+          "passedThreshold": true,
+          "boldClaimed": 6511.266182029057,
+          "boldPending": 0
+        },
+        {
+          "epoch": 7,
+          "voteLQTY": 6375315.657013556,
+          "voteShare": 0.18016,
+          "passedThreshold": true,
+          "boldClaimed": 5295.4335821751165,
+          "boldPending": 0
+        },
+        {
+          "epoch": 8,
+          "voteLQTY": 6009773.58752523,
+          "voteShare": 0.179058,
+          "passedThreshold": true,
+          "boldClaimed": 4792.782692609673,
+          "boldPending": 0
+        },
+        {
+          "epoch": 9,
+          "voteLQTY": 5797071.405201645,
+          "voteShare": 0.173406,
+          "passedThreshold": true,
+          "boldClaimed": 4467.769575115358,
+          "boldPending": 0
+        },
+        {
+          "epoch": 10,
+          "voteLQTY": 5815799.2539780745,
+          "voteShare": 0.167797,
+          "passedThreshold": true,
+          "boldClaimed": 3780.249020126811,
+          "boldPending": 0
+        },
+        {
+          "epoch": 11,
+          "voteLQTY": 5821736.047552657,
+          "voteShare": 0.159795,
+          "passedThreshold": true,
+          "boldClaimed": 4226.956521336834,
+          "boldPending": 0
+        },
+        {
+          "epoch": 12,
+          "voteLQTY": 5762388.650712113,
+          "voteShare": 0.161344,
+          "passedThreshold": true,
+          "boldClaimed": 3432.436153087513,
+          "boldPending": 0
+        },
+        {
+          "epoch": 13,
+          "voteLQTY": 5760832.027445563,
+          "voteShare": 0.163646,
+          "passedThreshold": true,
+          "boldClaimed": 3008.303819983152,
+          "boldPending": 0
+        },
+        {
+          "epoch": 14,
+          "voteLQTY": 5656655.618032023,
+          "voteShare": 0.161377,
+          "passedThreshold": true,
+          "boldClaimed": 3155.6035868201006,
+          "boldPending": 0
+        },
+        {
+          "epoch": 15,
+          "voteLQTY": 5536978.750608262,
+          "voteShare": 0.160336,
+          "passedThreshold": true,
+          "boldClaimed": 2658.2149689863263,
+          "boldPending": 0
+        },
+        {
+          "epoch": 16,
+          "voteLQTY": 4368753.168142172,
+          "voteShare": 0.12606,
+          "passedThreshold": true,
+          "boldClaimed": 2126.8050220218947,
+          "boldPending": 0
+        },
+        {
+          "epoch": 17,
+          "voteLQTY": 4364357.097766678,
+          "voteShare": 0.124725,
+          "passedThreshold": true,
+          "boldClaimed": 2406.4006752790165,
+          "boldPending": 0
+        },
+        {
+          "epoch": 18,
+          "voteLQTY": 4363734.152793344,
+          "voteShare": 0.125192,
+          "passedThreshold": true,
+          "boldClaimed": 2225.5283279384153,
+          "boldPending": 0
+        },
+        {
+          "epoch": 19,
+          "voteLQTY": 4057851.931917815,
+          "voteShare": 0.116743,
+          "passedThreshold": true,
+          "boldClaimed": 1710.6569408172668,
+          "boldPending": 0
+        },
+        {
+          "epoch": 20,
+          "voteLQTY": 3974872.9290039167,
+          "voteShare": 0.114103,
+          "passedThreshold": true,
+          "boldClaimed": 1692.3374376254885,
+          "boldPending": 0
+        },
+        {
+          "epoch": 21,
+          "voteLQTY": 3973636.737339009,
+          "voteShare": 0.114213,
+          "passedThreshold": true,
+          "boldClaimed": 2231.1028995943693,
+          "boldPending": 0
+        },
+        {
+          "epoch": 22,
+          "voteLQTY": 3970981.4696159377,
+          "voteShare": 0.114968,
+          "passedThreshold": true,
+          "boldClaimed": 1502.2613920725562,
+          "boldPending": 0
+        },
+        {
+          "epoch": 23,
+          "voteLQTY": 3909194.484068799,
+          "voteShare": 0.112934,
+          "passedThreshold": true,
+          "boldClaimed": 1555.5250112002605,
+          "boldPending": 0
+        },
+        {
+          "epoch": 24,
+          "voteLQTY": 3916023.5465155207,
+          "voteShare": 0.112669,
+          "passedThreshold": true,
+          "boldClaimed": 1806.9160433651425,
+          "boldPending": 0
+        },
+        {
+          "epoch": 25,
+          "voteLQTY": 3938927.037457135,
+          "voteShare": 0.112691,
+          "passedThreshold": true,
+          "boldClaimed": 1831.820527598242,
+          "boldPending": 0
+        },
+        {
+          "epoch": 26,
+          "voteLQTY": 3898017.970157561,
+          "voteShare": 0.112254,
+          "passedThreshold": true,
+          "boldClaimed": 1912.9100654103047,
+          "boldPending": 0
+        },
+        {
+          "epoch": 27,
+          "voteLQTY": 3898185.4751693043,
+          "voteShare": 0.112359,
+          "passedThreshold": true,
+          "boldClaimed": 1447.3176266199312,
+          "boldPending": 0
+        },
+        {
+          "epoch": 28,
+          "voteLQTY": 3898185.4751693043,
+          "voteShare": 0.112725,
+          "passedThreshold": true,
+          "boldClaimed": 1663.3318287203556,
+          "boldPending": 0
+        },
+        {
+          "epoch": 29,
+          "voteLQTY": 3895862.1358247795,
+          "voteShare": 0.112556,
+          "passedThreshold": true,
+          "boldClaimed": 1501.0022232225563,
+          "boldPending": 0
+        },
+        {
+          "epoch": 30,
+          "voteLQTY": 3896462.1358247795,
+          "voteShare": 0.112687,
+          "passedThreshold": true,
+          "boldClaimed": 1447.1073191377104,
+          "boldPending": 0
+        },
+        {
+          "epoch": 31,
+          "voteLQTY": 3897810.3515866296,
+          "voteShare": 0.113536,
+          "passedThreshold": true,
+          "boldClaimed": 1521.7855242283126,
+          "boldPending": 0
+        },
+        {
+          "epoch": 32,
+          "voteLQTY": 3896208.5211386834,
+          "voteShare": 0.11402,
+          "passedThreshold": true,
+          "boldClaimed": 1809.4300171998182,
+          "boldPending": 0
+        },
+        {
+          "epoch": 33,
+          "voteLQTY": 3891838.396175587,
+          "voteShare": 0.114942,
+          "passedThreshold": true,
+          "boldClaimed": 2083.3267958260767,
+          "boldPending": 0
+        },
+        {
+          "epoch": 34,
+          "voteLQTY": 3891720.331616795,
+          "voteShare": 0.115011,
+          "passedThreshold": true,
+          "boldClaimed": 1763.9292453432677,
+          "boldPending": 0
+        },
+        {
+          "epoch": 35,
+          "voteLQTY": 3891091.4933666643,
+          "voteShare": 0.114852,
+          "passedThreshold": true,
+          "boldClaimed": 1444.0719325914824,
+          "boldPending": 0
+        },
+        {
+          "epoch": 36,
+          "voteLQTY": 3891073.8574631573,
+          "voteShare": 0.114766,
+          "passedThreshold": true,
+          "boldClaimed": 1413.5920620221195,
+          "boldPending": 0
+        },
+        {
+          "epoch": 37,
+          "voteLQTY": 3890473.8574631573,
+          "voteShare": 0.115079,
+          "passedThreshold": true,
+          "boldClaimed": 1236.8460444782856,
+          "boldPending": 0
+        },
+        {
+          "epoch": 38,
+          "voteLQTY": 3890726.0244631576,
+          "voteShare": 0.115071,
+          "passedThreshold": true,
+          "boldClaimed": 1227.8488367179564,
+          "boldPending": 0
+        },
+        {
+          "epoch": 39,
+          "voteLQTY": 4406824.761415075,
+          "voteShare": 0.115238,
+          "passedThreshold": true,
+          "boldClaimed": 1563.4900299042117,
+          "boldPending": 0
+        },
+        {
+          "epoch": 40,
+          "voteLQTY": 4647805.151581474,
+          "voteShare": 0.115135,
+          "passedThreshold": true,
+          "boldClaimed": 2129.4759518278624,
+          "boldPending": 0
+        },
+        {
+          "epoch": 41,
+          "voteLQTY": 6007035.010782686,
+          "voteShare": 0.14784,
+          "passedThreshold": true,
+          "boldClaimed": 1778.4126573344488,
+          "boldPending": 0
+        },
+        {
+          "epoch": 42,
+          "voteLQTY": 6006587.962281762,
+          "voteShare": 0.147709,
+          "passedThreshold": true,
+          "boldClaimed": 1487.9735376151748,
+          "boldPending": 0
+        },
+        {
+          "epoch": 43,
+          "voteLQTY": 6006989.956864471,
+          "voteShare": 0.147593,
+          "passedThreshold": true,
+          "boldClaimed": 1370.6421064674448,
+          "boldPending": 0
+        },
+        {
+          "epoch": 44,
+          "voteLQTY": 5690289.690361433,
+          "voteShare": 0.139577,
+          "passedThreshold": true,
+          "boldClaimed": 1337.8505835237547,
+          "boldPending": 0
+        },
+        {
+          "epoch": 45,
+          "voteLQTY": 5680287.56623278,
+          "voteShare": 0.139329,
+          "passedThreshold": true,
+          "boldClaimed": 1128.3296274642423,
+          "boldPending": 0
+        },
+        {
+          "epoch": 46,
+          "voteLQTY": 5679483.577067362,
+          "voteShare": 0.139231,
+          "passedThreshold": true,
+          "boldClaimed": 1119.2900602445627,
+          "boldPending": 0
+        },
+        {
+          "epoch": 47,
+          "voteLQTY": 1409347.4774925907,
+          "voteShare": 0.039141,
+          "passedThreshold": true,
+          "boldClaimed": 310.31374619603866,
+          "boldPending": 0
+        },
+        {
+          "epoch": 48,
+          "voteLQTY": 1409347.4774925907,
+          "voteShare": 0.039014,
+          "passedThreshold": true,
+          "boldClaimed": 367.6478460187266,
+          "boldPending": 0
+        },
+        {
+          "epoch": 49,
+          "voteLQTY": 247417.32459738967,
+          "voteShare": 0.007293,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 50,
+          "voteLQTY": 1409347.4774925907,
+          "voteShare": 0.043072,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0xa58fbe38aab33b9fadef1b5aaff4d7bc27c43ad4",
+      "name": "SMARDEX BOLD/WUSDN Balancer",
+      "group": "Paladin Quest",
+      "url": null,
+      "isBribeInitiative": true,
+      "bribeToken": "0x5DE8ab7E27f6E7A1fFf3E5B337584Aa43961BEeF",
+      "status": "unregistered",
+      "registeredAtEpoch": 4,
+      "registeredAt": "2025-06-04T13:05:47.000Z",
+      "unregisteredAtEpoch": 50,
+      "unregisteredAt": "2026-04-17T12:12:47.000Z",
+      "totalBoldClaimed": 37733.34,
+      "claims": [
+        {
+          "epoch": 5,
+          "bold": 1773.26
+        },
+        {
+          "epoch": 6,
+          "bold": 1471.01
+        },
+        {
+          "epoch": 7,
+          "bold": 1274.42
+        },
+        {
+          "epoch": 9,
+          "bold": 1737.69
+        },
+        {
+          "epoch": 11,
+          "bold": 2221.47
+        },
+        {
+          "epoch": 12,
+          "bold": 1758.75
+        },
+        {
+          "epoch": 13,
+          "bold": 1716.13
+        },
+        {
+          "epoch": 14,
+          "bold": 1893.66
+        },
+        {
+          "epoch": 15,
+          "bold": 1481.31
+        },
+        {
+          "epoch": 16,
+          "bold": 1569.12
+        },
+        {
+          "epoch": 17,
+          "bold": 2565.61
+        },
+        {
+          "epoch": 18,
+          "bold": 2356.41
+        },
+        {
+          "epoch": 19,
+          "bold": 2062.72
+        },
+        {
+          "epoch": 22,
+          "bold": 1682.49
+        },
+        {
+          "epoch": 24,
+          "bold": 2135.44
+        },
+        {
+          "epoch": 26,
+          "bold": 1667.24
+        },
+        {
+          "epoch": 28,
+          "bold": 1891.83
+        },
+        {
+          "epoch": 30,
+          "bold": 1523.66
+        },
+        {
+          "epoch": 36,
+          "bold": 1295.48
+        },
+        {
+          "epoch": 37,
+          "bold": 1137.42
+        },
+        {
+          "epoch": 38,
+          "bold": 1131.77
+        },
+        {
+          "epoch": 39,
+          "bold": 1386.46
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 5,
+          "voteLQTY": 1691936.3241778666,
+          "voteShare": 0.046867,
+          "passedThreshold": true,
+          "boldClaimed": 1773.2595698926327,
+          "boldPending": 0
+        },
+        {
+          "epoch": 6,
+          "voteLQTY": 1566585.4129500522,
+          "voteShare": 0.043192,
+          "passedThreshold": true,
+          "boldClaimed": 1471.0083910840344,
+          "boldPending": 0
+        },
+        {
+          "epoch": 7,
+          "voteLQTY": 1558422.9418533128,
+          "voteShare": 0.043357,
+          "passedThreshold": true,
+          "boldClaimed": 1274.4155754644005,
+          "boldPending": 0
+        },
+        {
+          "epoch": 8,
+          "voteLQTY": 2286605.7225289876,
+          "voteShare": 0.064304,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 9,
+          "voteLQTY": 2438726.443042042,
+          "voteShare": 0.067444,
+          "passedThreshold": true,
+          "boldClaimed": 1737.6926397610541,
+          "boldPending": 0
+        },
+        {
+          "epoch": 10,
+          "voteLQTY": 3772408.172734867,
+          "voteShare": 0.08558,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 11,
+          "voteLQTY": 3907469.888201906,
+          "voteShare": 0.08398,
+          "passedThreshold": true,
+          "boldClaimed": 2221.473263275714,
+          "boldPending": 0
+        },
+        {
+          "epoch": 12,
+          "voteLQTY": 3572520.5445842627,
+          "voteShare": 0.082671,
+          "passedThreshold": true,
+          "boldClaimed": 1758.7486314452242,
+          "boldPending": 0
+        },
+        {
+          "epoch": 13,
+          "voteLQTY": 4179534.0771529297,
+          "voteShare": 0.093354,
+          "passedThreshold": true,
+          "boldClaimed": 1716.1296880826785,
+          "boldPending": 0
+        },
+        {
+          "epoch": 14,
+          "voteLQTY": 4384063.733604753,
+          "voteShare": 0.096841,
+          "passedThreshold": true,
+          "boldClaimed": 1893.657568254686,
+          "boldPending": 0
+        },
+        {
+          "epoch": 15,
+          "voteLQTY": 4006430.0890152324,
+          "voteShare": 0.089348,
+          "passedThreshold": true,
+          "boldClaimed": 1481.3073027479668,
+          "boldPending": 0
+        },
+        {
+          "epoch": 16,
+          "voteLQTY": 4053013.1082611554,
+          "voteShare": 0.093005,
+          "passedThreshold": true,
+          "boldClaimed": 1569.1228235380038,
+          "boldPending": 0
+        },
+        {
+          "epoch": 17,
+          "voteLQTY": 5457156.62972717,
+          "voteShare": 0.132976,
+          "passedThreshold": true,
+          "boldClaimed": 2565.605053869848,
+          "boldPending": 0
+        },
+        {
+          "epoch": 18,
+          "voteLQTY": 5393953.457642015,
+          "voteShare": 0.132555,
+          "passedThreshold": true,
+          "boldClaimed": 2356.4107837342776,
+          "boldPending": 0
+        },
+        {
+          "epoch": 19,
+          "voteLQTY": 5618194.825526936,
+          "voteShare": 0.140769,
+          "passedThreshold": true,
+          "boldClaimed": 2062.7176621830577,
+          "boldPending": 0
+        },
+        {
+          "epoch": 20,
+          "voteLQTY": 5702078.28138215,
+          "voteShare": 0.139386,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 21,
+          "voteLQTY": 4910895.180327367,
+          "voteShare": 0.123871,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 22,
+          "voteLQTY": 5207410.839101079,
+          "voteShare": 0.128761,
+          "passedThreshold": true,
+          "boldClaimed": 1682.4886183447481,
+          "boldPending": 0
+        },
+        {
+          "epoch": 23,
+          "voteLQTY": 5314684.188934937,
+          "voteShare": 0.132942,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 24,
+          "voteLQTY": 5333154.464057133,
+          "voteShare": 0.133154,
+          "passedThreshold": true,
+          "boldClaimed": 2135.4432511117325,
+          "boldPending": 0
+        },
+        {
+          "epoch": 25,
+          "voteLQTY": 5253470.528572938,
+          "voteShare": 0.133083,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 26,
+          "voteLQTY": 3947330.8807410114,
+          "voteShare": 0.097838,
+          "passedThreshold": true,
+          "boldClaimed": 1667.24111729915,
+          "boldPending": 0
+        },
+        {
+          "epoch": 27,
+          "voteLQTY": 5006687.074125588,
+          "voteShare": 0.12961,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 28,
+          "voteLQTY": 4912846.167160661,
+          "voteShare": 0.128211,
+          "passedThreshold": true,
+          "boldClaimed": 1891.8349293345252,
+          "boldPending": 0
+        },
+        {
+          "epoch": 29,
+          "voteLQTY": 4667025.73720683,
+          "voteShare": 0.122331,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 30,
+          "voteLQTY": 4517274.062661308,
+          "voteShare": 0.118649,
+          "passedThreshold": true,
+          "boldClaimed": 1523.6602327472806,
+          "boldPending": 0
+        },
+        {
+          "epoch": 31,
+          "voteLQTY": 4333809.7237159,
+          "voteShare": 0.115616,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 32,
+          "voteLQTY": 4617662.753776165,
+          "voteShare": 0.119991,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 33,
+          "voteLQTY": 2526666.958416827,
+          "voteShare": 0.099063,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 34,
+          "voteLQTY": 2289034.6910905004,
+          "voteShare": 0.063823,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 35,
+          "voteLQTY": 3862055.8520481917,
+          "voteShare": 0.104805,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 36,
+          "voteLQTY": 3918184.5728288246,
+          "voteShare": 0.105177,
+          "passedThreshold": true,
+          "boldClaimed": 1295.4815542400052,
+          "boldPending": 0
+        },
+        {
+          "epoch": 37,
+          "voteLQTY": 3923789.1422195444,
+          "voteShare": 0.105828,
+          "passedThreshold": true,
+          "boldClaimed": 1137.4162903231072,
+          "boldPending": 0
+        },
+        {
+          "epoch": 38,
+          "voteLQTY": 3878270.346603686,
+          "voteShare": 0.106066,
+          "passedThreshold": true,
+          "boldClaimed": 1131.7693960576507,
+          "boldPending": 0
+        },
+        {
+          "epoch": 39,
+          "voteLQTY": 5099422.984779459,
+          "voteShare": 0.102189,
+          "passedThreshold": true,
+          "boldClaimed": 1386.4559159692383,
+          "boldPending": 0
+        },
+        {
+          "epoch": 40,
+          "voteLQTY": 5783510.039583606,
+          "voteShare": 0.10392,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 41,
+          "voteLQTY": 5098823.004244132,
+          "voteShare": 0.07171,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 42,
+          "voteLQTY": 5041248.966398226,
+          "voteShare": 0.071675,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 43,
+          "voteLQTY": 4969254.76028297,
+          "voteShare": 0.071368,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 44,
+          "voteLQTY": 4965599.907129503,
+          "voteShare": 0.07334,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 45,
+          "voteLQTY": 4905485.311170421,
+          "voteShare": 0.073003,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 46,
+          "voteLQTY": 4905299.596243636,
+          "voteShare": 0.074221,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 47,
+          "voteLQTY": 1135026.3099798625,
+          "voteShare": 0.030329,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 48,
+          "voteLQTY": 1089342.5182000254,
+          "voteShare": 0.02884,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 49,
+          "voteLQTY": 1089344.3211650546,
+          "voteShare": 0.030502,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0x00000c771f6176268d5a9846e0956c3ef58597a1",
+      "name": "OLD Initiative",
+      "group": "Ekubo",
+      "url": null,
+      "isBribeInitiative": false,
+      "bribeToken": null,
+      "status": "unregistered",
+      "registeredAtEpoch": 5,
+      "registeredAt": "2025-06-10T17:13:47.000Z",
+      "unregisteredAtEpoch": 12,
+      "unregisteredAt": "2025-07-30T06:23:23.000Z",
+      "totalBoldClaimed": 1503.48,
+      "claims": [
+        {
+          "epoch": 6,
+          "bold": 1503.48
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 6,
+          "voteLQTY": 1783553.1401190832,
+          "voteShare": 0.044145,
+          "passedThreshold": true,
+          "boldClaimed": 1503.4848480206751,
+          "boldPending": 0
+        },
+        {
+          "epoch": 7,
+          "voteLQTY": 452486.2617434557,
+          "voteShare": 0.004925,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 8,
+          "voteLQTY": 437865.7654164955,
+          "voteShare": 0.006113,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 9,
+          "voteLQTY": 174030.1680411649,
+          "voteShare": 0.002993,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 10,
+          "voteLQTY": 149621.78970033413,
+          "voteShare": 0.002532,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 11,
+          "voteLQTY": 148284.80987613162,
+          "voteShare": 0.002576,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0xaeaa52a51e90cfe5d862568fdc99bc7510f53e04",
+      "name": "Ekubo Liquidity Inititative",
+      "group": "Ekubo",
+      "url": null,
+      "isBribeInitiative": true,
+      "bribeToken": "0x04C46E830Bb56ce22735d5d8Fc9CB90309317d0f",
+      "status": "unregistered",
+      "registeredAtEpoch": 6,
+      "registeredAt": "2025-06-18T19:51:59.000Z",
+      "unregisteredAtEpoch": 52,
+      "unregisteredAt": "2026-04-30T14:54:47.000Z",
+      "totalBoldClaimed": 63500.51,
+      "claims": [
+        {
+          "epoch": 7,
+          "bold": 2463.23
+        },
+        {
+          "epoch": 8,
+          "bold": 2777.14
+        },
+        {
+          "epoch": 9,
+          "bold": 1920.34
+        },
+        {
+          "epoch": 11,
+          "bold": 2699.42
+        },
+        {
+          "epoch": 12,
+          "bold": 2213.54
+        },
+        {
+          "epoch": 13,
+          "bold": 1906.06
+        },
+        {
+          "epoch": 14,
+          "bold": 1913.81
+        },
+        {
+          "epoch": 15,
+          "bold": 1808.55
+        },
+        {
+          "epoch": 16,
+          "bold": 2426.24
+        },
+        {
+          "epoch": 17,
+          "bold": 2148.83
+        },
+        {
+          "epoch": 18,
+          "bold": 1951.77
+        },
+        {
+          "epoch": 19,
+          "bold": 1766.29
+        },
+        {
+          "epoch": 20,
+          "bold": 1882.53
+        },
+        {
+          "epoch": 21,
+          "bold": 2357.85
+        },
+        {
+          "epoch": 22,
+          "bold": 1549.14
+        },
+        {
+          "epoch": 23,
+          "bold": 1636.91
+        },
+        {
+          "epoch": 24,
+          "bold": 1914.26
+        },
+        {
+          "epoch": 25,
+          "bold": 1934.63
+        },
+        {
+          "epoch": 26,
+          "bold": 2640.96
+        },
+        {
+          "epoch": 27,
+          "bold": 1564.5
+        },
+        {
+          "epoch": 28,
+          "bold": 1759.13
+        },
+        {
+          "epoch": 29,
+          "bold": 1667.71
+        },
+        {
+          "epoch": 30,
+          "bold": 1639.59
+        },
+        {
+          "epoch": 31,
+          "bold": 1679.56
+        },
+        {
+          "epoch": 32,
+          "bold": 1876.51
+        },
+        {
+          "epoch": 33,
+          "bold": 1465.27
+        },
+        {
+          "epoch": 34,
+          "bold": 1240.44
+        },
+        {
+          "epoch": 35,
+          "bold": 919.84
+        },
+        {
+          "epoch": 36,
+          "bold": 895.58
+        },
+        {
+          "epoch": 37,
+          "bold": 781.35
+        },
+        {
+          "epoch": 38,
+          "bold": 688.6
+        },
+        {
+          "epoch": 39,
+          "bold": 806.36
+        },
+        {
+          "epoch": 40,
+          "bold": 1125.98
+        },
+        {
+          "epoch": 41,
+          "bold": 758.46
+        },
+        {
+          "epoch": 42,
+          "bold": 641.75
+        },
+        {
+          "epoch": 43,
+          "bold": 612.79
+        },
+        {
+          "epoch": 44,
+          "bold": 653.21
+        },
+        {
+          "epoch": 45,
+          "bold": 568.13
+        },
+        {
+          "epoch": 46,
+          "bold": 575.19
+        },
+        {
+          "epoch": 47,
+          "bold": 252.16
+        },
+        {
+          "epoch": 48,
+          "bold": 298.4
+        },
+        {
+          "epoch": 49,
+          "bold": 348.78
+        },
+        {
+          "epoch": 50,
+          "bold": 769.71
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 7,
+          "voteLQTY": 3423959.2166716997,
+          "voteShare": 0.083803,
+          "passedThreshold": true,
+          "boldClaimed": 2463.230768412066,
+          "boldPending": 0
+        },
+        {
+          "epoch": 8,
+          "voteLQTY": 3855107.4547895826,
+          "voteShare": 0.103754,
+          "passedThreshold": true,
+          "boldClaimed": 2777.138845245494,
+          "boldPending": 0
+        },
+        {
+          "epoch": 9,
+          "voteLQTY": 2842727.9147040695,
+          "voteShare": 0.074533,
+          "passedThreshold": true,
+          "boldClaimed": 1920.3429549268712,
+          "boldPending": 0
+        },
+        {
+          "epoch": 10,
+          "voteLQTY": 3490791.0289410334,
+          "voteShare": 0.084488,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 11,
+          "voteLQTY": 4416039.195376005,
+          "voteShare": 0.102048,
+          "passedThreshold": true,
+          "boldClaimed": 2699.420248795371,
+          "boldPending": 0
+        },
+        {
+          "epoch": 12,
+          "voteLQTY": 4391802.028341709,
+          "voteShare": 0.104049,
+          "passedThreshold": true,
+          "boldClaimed": 2213.5416786648425,
+          "boldPending": 0
+        },
+        {
+          "epoch": 13,
+          "voteLQTY": 4269829.994695282,
+          "voteShare": 0.103686,
+          "passedThreshold": true,
+          "boldClaimed": 1906.0643947406827,
+          "boldPending": 0
+        },
+        {
+          "epoch": 14,
+          "voteLQTY": 4002569.7178854495,
+          "voteShare": 0.097872,
+          "passedThreshold": true,
+          "boldClaimed": 1913.809249270367,
+          "boldPending": 0
+        },
+        {
+          "epoch": 15,
+          "voteLQTY": 4318308.842288529,
+          "voteShare": 0.109086,
+          "passedThreshold": true,
+          "boldClaimed": 1808.5472797007199,
+          "boldPending": 0
+        },
+        {
+          "epoch": 16,
+          "voteLQTY": 5491961.171375764,
+          "voteShare": 0.143808,
+          "passedThreshold": true,
+          "boldClaimed": 2426.2391305091337,
+          "boldPending": 0
+        },
+        {
+          "epoch": 17,
+          "voteLQTY": 4293649.896831947,
+          "voteShare": 0.111375,
+          "passedThreshold": true,
+          "boldClaimed": 2148.828865806407,
+          "boldPending": 0
+        },
+        {
+          "epoch": 18,
+          "voteLQTY": 4122615.2332374067,
+          "voteShare": 0.109793,
+          "passedThreshold": true,
+          "boldClaimed": 1951.774048601021,
+          "boldPending": 0
+        },
+        {
+          "epoch": 19,
+          "voteLQTY": 4495925.892042771,
+          "voteShare": 0.12054,
+          "passedThreshold": true,
+          "boldClaimed": 1766.291899878808,
+          "boldPending": 0
+        },
+        {
+          "epoch": 20,
+          "voteLQTY": 4882098.379716277,
+          "voteShare": 0.126927,
+          "passedThreshold": true,
+          "boldClaimed": 1882.534392244337,
+          "boldPending": 0
+        },
+        {
+          "epoch": 21,
+          "voteLQTY": 4589203.021937627,
+          "voteShare": 0.120701,
+          "passedThreshold": true,
+          "boldClaimed": 2357.8465649880277,
+          "boldPending": 0
+        },
+        {
+          "epoch": 22,
+          "voteLQTY": 4615391.2404847685,
+          "voteShare": 0.118557,
+          "passedThreshold": true,
+          "boldClaimed": 1549.1449913400497,
+          "boldPending": 0
+        },
+        {
+          "epoch": 23,
+          "voteLQTY": 4664841.224040153,
+          "voteShare": 0.118843,
+          "passedThreshold": true,
+          "boldClaimed": 1636.9104313857517,
+          "boldPending": 0
+        },
+        {
+          "epoch": 24,
+          "voteLQTY": 4720769.5498518795,
+          "voteShare": 0.119362,
+          "passedThreshold": true,
+          "boldClaimed": 1914.2589746865033,
+          "boldPending": 0
+        },
+        {
+          "epoch": 25,
+          "voteLQTY": 4761057.950928758,
+          "voteShare": 0.119016,
+          "passedThreshold": true,
+          "boldClaimed": 1934.6345178597994,
+          "boldPending": 0
+        },
+        {
+          "epoch": 26,
+          "voteLQTY": 6068568.703243746,
+          "voteShare": 0.154979,
+          "passedThreshold": true,
+          "boldClaimed": 2640.9625105348687,
+          "boldPending": 0
+        },
+        {
+          "epoch": 27,
+          "voteLQTY": 4843443.815651713,
+          "voteShare": 0.121456,
+          "passedThreshold": true,
+          "boldClaimed": 1564.4986833373712,
+          "boldPending": 0
+        },
+        {
+          "epoch": 28,
+          "voteLQTY": 4713538.422226779,
+          "voteShare": 0.119217,
+          "passedThreshold": true,
+          "boldClaimed": 1759.1345729988518,
+          "boldPending": 0
+        },
+        {
+          "epoch": 29,
+          "voteLQTY": 4878302.581260944,
+          "voteShare": 0.125058,
+          "passedThreshold": true,
+          "boldClaimed": 1667.7139948963627,
+          "boldPending": 0
+        },
+        {
+          "epoch": 30,
+          "voteLQTY": 5070210.494192342,
+          "voteShare": 0.127676,
+          "passedThreshold": true,
+          "boldClaimed": 1639.5919781180708,
+          "boldPending": 0
+        },
+        {
+          "epoch": 31,
+          "voteLQTY": 4916432.763823428,
+          "voteShare": 0.125307,
+          "passedThreshold": true,
+          "boldClaimed": 1679.5598770024312,
+          "boldPending": 0
+        },
+        {
+          "epoch": 32,
+          "voteLQTY": 4463031.993728609,
+          "voteShare": 0.118247,
+          "passedThreshold": true,
+          "boldClaimed": 1876.5122164212341,
+          "boldPending": 0
+        },
+        {
+          "epoch": 33,
+          "voteLQTY": 3087631.7787713804,
+          "voteShare": 0.022805,
+          "passedThreshold": true,
+          "boldClaimed": 1465.2680002052693,
+          "boldPending": 0
+        },
+        {
+          "epoch": 34,
+          "voteLQTY": 3083332.141607113,
+          "voteShare": 0.080878,
+          "passedThreshold": true,
+          "boldClaimed": 1240.437299236789,
+          "boldPending": 0
+        },
+        {
+          "epoch": 35,
+          "voteLQTY": 2697956.8875733335,
+          "voteShare": 0.073158,
+          "passedThreshold": true,
+          "boldClaimed": 919.842258641962,
+          "boldPending": 0
+        },
+        {
+          "epoch": 36,
+          "voteLQTY": 2676713.119780885,
+          "voteShare": 0.072709,
+          "passedThreshold": true,
+          "boldClaimed": 895.5762340002908,
+          "boldPending": 0
+        },
+        {
+          "epoch": 37,
+          "voteLQTY": 2656628.320443194,
+          "voteShare": 0.072699,
+          "passedThreshold": true,
+          "boldClaimed": 781.3518784355505,
+          "boldPending": 0
+        },
+        {
+          "epoch": 38,
+          "voteLQTY": 2345521.1880163373,
+          "voteShare": 0.064533,
+          "passedThreshold": true,
+          "boldClaimed": 688.5961749733052,
+          "boldPending": 0
+        },
+        {
+          "epoch": 39,
+          "voteLQTY": 3689647.126971458,
+          "voteShare": 0.059433,
+          "passedThreshold": true,
+          "boldClaimed": 806.3622488052388,
+          "boldPending": 0
+        },
+        {
+          "epoch": 40,
+          "voteLQTY": 4440704.9223131295,
+          "voteShare": 0.060878,
+          "passedThreshold": true,
+          "boldClaimed": 1125.9780275119313,
+          "boldPending": 0
+        },
+        {
+          "epoch": 41,
+          "voteLQTY": 5046822.542270378,
+          "voteShare": 0.06305,
+          "passedThreshold": true,
+          "boldClaimed": 758.4563721547798,
+          "boldPending": 0
+        },
+        {
+          "epoch": 42,
+          "voteLQTY": 5007910.108962569,
+          "voteShare": 0.063705,
+          "passedThreshold": true,
+          "boldClaimed": 641.7455223506855,
+          "boldPending": 0
+        },
+        {
+          "epoch": 43,
+          "voteLQTY": 5032922.28089831,
+          "voteShare": 0.065986,
+          "passedThreshold": true,
+          "boldClaimed": 612.7872842705273,
+          "boldPending": 0
+        },
+        {
+          "epoch": 44,
+          "voteLQTY": 5040130.195566397,
+          "voteShare": 0.068149,
+          "passedThreshold": true,
+          "boldClaimed": 653.2102799749101,
+          "boldPending": 0
+        },
+        {
+          "epoch": 45,
+          "voteLQTY": 5057962.300944765,
+          "voteShare": 0.070154,
+          "passedThreshold": true,
+          "boldClaimed": 568.1277239877847,
+          "boldPending": 0
+        },
+        {
+          "epoch": 46,
+          "voteLQTY": 5057966.879413712,
+          "voteShare": 0.071549,
+          "passedThreshold": true,
+          "boldClaimed": 575.1879449639515,
+          "boldPending": 0
+        },
+        {
+          "epoch": 47,
+          "voteLQTY": 1247558.5806893962,
+          "voteShare": 0.031806,
+          "passedThreshold": true,
+          "boldClaimed": 252.16062699023874,
+          "boldPending": 0
+        },
+        {
+          "epoch": 48,
+          "voteLQTY": 1243708.9210277637,
+          "voteShare": 0.031666,
+          "passedThreshold": true,
+          "boldClaimed": 298.39931534522304,
+          "boldPending": 0
+        },
+        {
+          "epoch": 49,
+          "voteLQTY": 1238481.2524614774,
+          "voteShare": 0.033404,
+          "passedThreshold": true,
+          "boldClaimed": 348.77588202355764,
+          "boldPending": 0
+        },
+        {
+          "epoch": 50,
+          "voteLQTY": 1238481.2524614774,
+          "voteShare": 0.034966,
+          "passedThreshold": true,
+          "boldClaimed": 769.7118074907802,
+          "boldPending": 0
+        },
+        {
+          "epoch": 51,
+          "voteLQTY": 795625.0604583689,
+          "voteShare": 0.021581,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0xa7e5d44349e3342cd6f323de3e6c33b249c9df38",
+      "name": "Dynamic E-CLP: BOLD/USDC",
+      "group": "Gyroscope",
+      "url": null,
+      "isBribeInitiative": false,
+      "bribeToken": null,
+      "status": "unregistered",
+      "registeredAtEpoch": 8,
+      "registeredAt": "2025-06-27T13:05:35.000Z",
+      "unregisteredAtEpoch": 75,
+      "unregisteredAt": "2026-10-11T08:13:59.000Z",
+      "totalBoldClaimed": 24907.3,
+      "claims": [
+        {
+          "epoch": 9,
+          "bold": 1394.15
+        },
+        {
+          "epoch": 10,
+          "bold": 1451.96
+        },
+        {
+          "epoch": 11,
+          "bold": 2284.66
+        },
+        {
+          "epoch": 12,
+          "bold": 1649.12
+        },
+        {
+          "epoch": 13,
+          "bold": 1244.43
+        },
+        {
+          "epoch": 14,
+          "bold": 1338.72
+        },
+        {
+          "epoch": 15,
+          "bold": 1058.47
+        },
+        {
+          "epoch": 16,
+          "bold": 1074.1
+        },
+        {
+          "epoch": 17,
+          "bold": 1217.37
+        },
+        {
+          "epoch": 18,
+          "bold": 1127.75
+        },
+        {
+          "epoch": 19,
+          "bold": 932.89
+        },
+        {
+          "epoch": 20,
+          "bold": 941.74
+        },
+        {
+          "epoch": 21,
+          "bold": 1238.54
+        },
+        {
+          "epoch": 22,
+          "bold": 690.32
+        },
+        {
+          "epoch": 23,
+          "bold": 730.64
+        },
+        {
+          "epoch": 24,
+          "bold": 855.39
+        },
+        {
+          "epoch": 25,
+          "bold": 867.6
+        },
+        {
+          "epoch": 26,
+          "bold": 877.49
+        },
+        {
+          "epoch": 27,
+          "bold": 667.27
+        },
+        {
+          "epoch": 28,
+          "bold": 677.6
+        },
+        {
+          "epoch": 29,
+          "bold": 614.67
+        },
+        {
+          "epoch": 30,
+          "bold": 595.03
+        },
+        {
+          "epoch": 31,
+          "bold": 627.9
+        },
+        {
+          "epoch": 32,
+          "bold": 749.5
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 9,
+          "voteLQTY": 2664590.1229137266,
+          "voteShare": 0.05411,
+          "passedThreshold": true,
+          "boldClaimed": 1394.1516072858717,
+          "boldPending": 0
+        },
+        {
+          "epoch": 10,
+          "voteLQTY": 2952496.1391270244,
+          "voteShare": 0.064449,
+          "passedThreshold": true,
+          "boldClaimed": 1451.9555776345208,
+          "boldPending": 0
+        },
+        {
+          "epoch": 11,
+          "voteLQTY": 3868888.5442023883,
+          "voteShare": 0.086368,
+          "passedThreshold": true,
+          "boldClaimed": 2284.656159644315,
+          "boldPending": 0
+        },
+        {
+          "epoch": 12,
+          "voteLQTY": 3323934.0541373803,
+          "voteShare": 0.077518,
+          "passedThreshold": true,
+          "boldClaimed": 1649.124623411413,
+          "boldPending": 0
+        },
+        {
+          "epoch": 13,
+          "voteLQTY": 2585531.6128478507,
+          "voteShare": 0.067694,
+          "passedThreshold": true,
+          "boldClaimed": 1244.4272345237152,
+          "boldPending": 0
+        },
+        {
+          "epoch": 14,
+          "voteLQTY": 2584250.475294353,
+          "voteShare": 0.068462,
+          "passedThreshold": true,
+          "boldClaimed": 1338.7233379875086,
+          "boldPending": 0
+        },
+        {
+          "epoch": 15,
+          "voteLQTY": 2290759.19186129,
+          "voteShare": 0.063844,
+          "passedThreshold": true,
+          "boldClaimed": 1058.4671939270656,
+          "boldPending": 0
+        },
+        {
+          "epoch": 16,
+          "voteLQTY": 2274320.549434553,
+          "voteShare": 0.063663,
+          "passedThreshold": true,
+          "boldClaimed": 1074.0957785146404,
+          "boldPending": 0
+        },
+        {
+          "epoch": 17,
+          "voteLQTY": 2267551.2635665247,
+          "voteShare": 0.063096,
+          "passedThreshold": true,
+          "boldClaimed": 1217.3679320931192,
+          "boldPending": 0
+        },
+        {
+          "epoch": 18,
+          "voteLQTY": 2268152.748010604,
+          "voteShare": 0.063439,
+          "passedThreshold": true,
+          "boldClaimed": 1127.7511882553292,
+          "boldPending": 0
+        },
+        {
+          "epoch": 19,
+          "voteLQTY": 2283829.724177026,
+          "voteShare": 0.063665,
+          "passedThreshold": true,
+          "boldClaimed": 932.8916880196682,
+          "boldPending": 0
+        },
+        {
+          "epoch": 20,
+          "voteLQTY": 2283032.7660870603,
+          "voteShare": 0.063495,
+          "passedThreshold": true,
+          "boldClaimed": 941.7355082703014,
+          "boldPending": 0
+        },
+        {
+          "epoch": 21,
+          "voteLQTY": 2273369.0756601454,
+          "voteShare": 0.063402,
+          "passedThreshold": true,
+          "boldClaimed": 1238.5387248471038,
+          "boldPending": 0
+        },
+        {
+          "epoch": 22,
+          "voteLQTY": 1887742.712323322,
+          "voteShare": 0.05283,
+          "passedThreshold": true,
+          "boldClaimed": 690.3191816742454,
+          "boldPending": 0
+        },
+        {
+          "epoch": 23,
+          "voteLQTY": 2133813.821300758,
+          "voteShare": 0.053046,
+          "passedThreshold": true,
+          "boldClaimed": 730.6410588955956,
+          "boldPending": 0
+        },
+        {
+          "epoch": 24,
+          "voteLQTY": 2133813.821300758,
+          "voteShare": 0.053337,
+          "passedThreshold": true,
+          "boldClaimed": 855.3860832990819,
+          "boldPending": 0
+        },
+        {
+          "epoch": 25,
+          "voteLQTY": 2120997.311840118,
+          "voteShare": 0.053373,
+          "passedThreshold": true,
+          "boldClaimed": 867.6009288957358,
+          "boldPending": 0
+        },
+        {
+          "epoch": 26,
+          "voteLQTY": 2018735.6435580398,
+          "voteShare": 0.051493,
+          "passedThreshold": true,
+          "boldClaimed": 877.4935959331226,
+          "boldPending": 0
+        },
+        {
+          "epoch": 27,
+          "voteLQTY": 2018735.6435580398,
+          "voteShare": 0.051802,
+          "passedThreshold": true,
+          "boldClaimed": 667.2735736684936,
+          "boldPending": 0
+        },
+        {
+          "epoch": 28,
+          "voteLQTY": 1778694.5803177212,
+          "voteShare": 0.045921,
+          "passedThreshold": true,
+          "boldClaimed": 677.6030354706442,
+          "boldPending": 0
+        },
+        {
+          "epoch": 29,
+          "voteLQTY": 1781391.0118414212,
+          "voteShare": 0.046092,
+          "passedThreshold": true,
+          "boldClaimed": 614.673870089104,
+          "boldPending": 0
+        },
+        {
+          "epoch": 30,
+          "voteLQTY": 1781441.3238038425,
+          "voteShare": 0.046335,
+          "passedThreshold": true,
+          "boldClaimed": 595.0282136195005,
+          "boldPending": 0
+        },
+        {
+          "epoch": 31,
+          "voteLQTY": 1778744.8922801428,
+          "voteShare": 0.046845,
+          "passedThreshold": true,
+          "boldClaimed": 627.8965353826354,
+          "boldPending": 0
+        },
+        {
+          "epoch": 32,
+          "voteLQTY": 1778744.8922801428,
+          "voteShare": 0.047229,
+          "passedThreshold": true,
+          "boldClaimed": 749.49744843912,
+          "boldPending": 0
+        },
+        {
+          "epoch": 33,
+          "voteLQTY": 16487.852474441104,
+          "voteShare": 0.000407,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 34,
+          "voteLQTY": 14648.679931149514,
+          "voteShare": 0.000362,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 35,
+          "voteLQTY": 14245.467435464283,
+          "voteShare": 0.000353,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 36,
+          "voteLQTY": 14245.467435464283,
+          "voteShare": 0.000355,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 37,
+          "voteLQTY": 9617.625675464285,
+          "voteShare": 0.000259,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 38,
+          "voteLQTY": 7801.6256754642845,
+          "voteShare": 0.000206,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 39,
+          "voteLQTY": 7801.6256754642845,
+          "voteShare": 0.000206,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 40,
+          "voteLQTY": 7022.099671765265,
+          "voteShare": 0.000186,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 41,
+          "voteLQTY": 7022.099671765265,
+          "voteShare": 0.000185,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 42,
+          "voteLQTY": 7022.099671765265,
+          "voteShare": 0.000185,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 43,
+          "voteLQTY": 7022.099671765265,
+          "voteShare": 0.000184,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 44,
+          "voteLQTY": 7022.099671765265,
+          "voteShare": 0.000185,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 45,
+          "voteLQTY": -10264.678004766123,
+          "voteShare": 0,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 46,
+          "voteLQTY": -10264.678004766123,
+          "voteShare": 0,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 47,
+          "voteLQTY": -10264.678004766123,
+          "voteShare": 0,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 48,
+          "voteLQTY": 5906.923815319134,
+          "voteShare": 0.000156,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 49,
+          "voteLQTY": 5906.923815319134,
+          "voteShare": 0.000165,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 50,
+          "voteLQTY": 5906.923815319134,
+          "voteShare": 0.000173,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 51,
+          "voteLQTY": 5906.923815319134,
+          "voteShare": 0.000173,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 52,
+          "voteLQTY": 3903.776027431052,
+          "voteShare": 0.000117,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 53,
+          "voteLQTY": 3903.776027431052,
+          "voteShare": 0.000117,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 54,
+          "voteLQTY": 3903.776027431052,
+          "voteShare": 0.000117,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 55,
+          "voteLQTY": 3903.776027431052,
+          "voteShare": 0.00012,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 56,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00012,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 57,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00012,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 58,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.000112,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 59,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.000112,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 60,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.000111,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 61,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.000111,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 62,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.000111,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 63,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.000111,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 64,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 65,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 66,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 67,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 68,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 69,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 70,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 71,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.000111,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 72,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 73,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.00011,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 74,
+          "voteLQTY": 3728.421771431052,
+          "voteShare": 0.000111,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    },
+    {
+      "address": "0x16897a8a7713d0f709a914d9d05edf6b598d24b6",
+      "name": "Test initiative (do not vote)",
+      "group": "Merkl",
+      "url": null,
+      "isBribeInitiative": false,
+      "bribeToken": null,
+      "status": "unregistered",
+      "registeredAtEpoch": 32,
+      "registeredAt": "2025-12-17T08:10:23.000Z",
+      "unregisteredAtEpoch": 75,
+      "unregisteredAt": "2026-10-11T08:15:35.000Z",
+      "totalBoldClaimed": 0,
+      "claims": [],
+      "epochHistory": []
+    },
+    {
+      "address": "0x6a1d08b715a79bbb0a2d2e1927e96c18a345586a",
+      "name": "BOLD/kpkUSDC (yield-bearing LP)",
+      "group": "Balancer Boosted",
+      "url": null,
+      "isBribeInitiative": true,
+      "bribeToken": "0xc334299aEf610Fc79da129A920317B2BDBe2557E",
+      "status": "unregistered",
+      "registeredAtEpoch": 51,
+      "registeredAt": "2026-04-24T13:27:47.000Z",
+      "unregisteredAtEpoch": 56,
+      "unregisteredAt": "2026-05-29T07:20:23.000Z",
+      "totalBoldClaimed": 864.49,
+      "claims": [
+        {
+          "epoch": 52,
+          "bold": 301.93
+        },
+        {
+          "epoch": 53,
+          "bold": 292.77
+        },
+        {
+          "epoch": 54,
+          "bold": 269.78
+        }
+      ],
+      "epochHistory": [
+        {
+          "epoch": 52,
+          "voteLQTY": 1319768.0145986555,
+          "voteShare": 0.040594,
+          "passedThreshold": true,
+          "boldClaimed": 301.93137206870637,
+          "boldPending": 0
+        },
+        {
+          "epoch": 53,
+          "voteLQTY": 1319735.3843959214,
+          "voteShare": 0.040529,
+          "passedThreshold": true,
+          "boldClaimed": 292.7743967592847,
+          "boldPending": 0
+        },
+        {
+          "epoch": 54,
+          "voteLQTY": 1319735.3843959214,
+          "voteShare": 0.040456,
+          "passedThreshold": true,
+          "boldClaimed": 269.78359065282274,
+          "boldPending": 0
+        },
+        {
+          "epoch": 55,
+          "voteLQTY": 1319735.3843959214,
+          "voteShare": 0.041701,
+          "passedThreshold": true,
+          "boldClaimed": 0,
+          "boldPending": 0
+        }
+      ]
+    }
+  ],
+  "epochSummaries": [
+    {
+      "epoch": 1,
+      "startsAt": 1746662400,
+      "endsAt": 1747267200,
+      "inProgress": false,
+      "activeInitiatives": 0,
+      "qualifyingInitiatives": 0,
+      "top1Share": 0,
+      "top3Share": 0,
+      "hhi": 0,
+      "totalBoldClaimed": 0,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 2,
+      "startsAt": 1747267200,
+      "endsAt": 1747872000,
+      "inProgress": false,
+      "activeInitiatives": 3,
+      "qualifyingInitiatives": 3,
+      "top1Share": 0.730603,
+      "top3Share": 0.999998,
+      "hhi": 5712,
+      "totalBoldClaimed": 55651.61,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 3,
+      "startsAt": 1747872000,
+      "endsAt": 1748476800,
+      "inProgress": false,
+      "activeInitiatives": 3,
+      "qualifyingInitiatives": 3,
+      "top1Share": 0.68476,
+      "top3Share": 0.9999979999999999,
+      "hhi": 5224,
+      "totalBoldClaimed": 45462.17,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 4,
+      "startsAt": 1748476800,
+      "endsAt": 1749081600,
+      "inProgress": false,
+      "activeInitiatives": 3,
+      "qualifyingInitiatives": 3,
+      "top1Share": 0.682545,
+      "top3Share": 0.999998,
+      "hhi": 5203,
+      "totalBoldClaimed": 40826.67,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 5,
+      "startsAt": 1749081600,
+      "endsAt": 1749686400,
+      "inProgress": false,
+      "activeInitiatives": 4,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.663633,
+      "top3Share": 0.95313,
+      "hhi": 4884,
+      "totalBoldClaimed": 37835.3,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 6,
+      "startsAt": 1749686400,
+      "endsAt": 1750291200,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.621707,
+      "top3Share": 0.91266,
+      "hhi": 4368,
+      "totalBoldClaimed": 34057.19,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 7,
+      "startsAt": 1750291200,
+      "endsAt": 1750896000,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.588591,
+      "top3Share": 0.867911,
+      "hhi": 3977,
+      "totalBoldClaimed": 29248.16,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 8,
+      "startsAt": 1750896000,
+      "endsAt": 1751500800,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.547862,
+      "top3Share": 0.830674,
+      "hhi": 3569,
+      "totalBoldClaimed": 24881.67,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 9,
+      "startsAt": 1751500800,
+      "endsAt": 1752105600,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.530724,
+      "top3Share": 0.8009149999999999,
+      "hhi": 3341,
+      "totalBoldClaimed": 25687.57,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 10,
+      "startsAt": 1752105600,
+      "endsAt": 1752710400,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.506317,
+      "top3Share": 0.762947,
+      "hhi": 3110,
+      "totalBoldClaimed": 18640.17,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 11,
+      "startsAt": 1752710400,
+      "endsAt": 1753315200,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.480288,
+      "top3Share": 0.742131,
+      "hhi": 2884,
+      "totalBoldClaimed": 26384.13,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 12,
+      "startsAt": 1753315200,
+      "endsAt": 1753920000,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.488076,
+      "top3Share": 0.7534689999999999,
+      "hhi": 2954,
+      "totalBoldClaimed": 21273.94,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 13,
+      "startsAt": 1753920000,
+      "endsAt": 1754524800,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.488438,
+      "top3Share": 0.75577,
+      "hhi": 2963,
+      "totalBoldClaimed": 18382.97,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 14,
+      "startsAt": 1754524800,
+      "endsAt": 1755129600,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.492264,
+      "top3Share": 0.7515129999999999,
+      "hhi": 2989,
+      "totalBoldClaimed": 19554.17,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 15,
+      "startsAt": 1755129600,
+      "endsAt": 1755734400,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.494608,
+      "top3Share": 0.76403,
+      "hhi": 3012,
+      "totalBoldClaimed": 16578.95,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 16,
+      "startsAt": 1755734400,
+      "endsAt": 1756339200,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.490539,
+      "top3Share": 0.760407,
+      "hhi": 2968,
+      "totalBoldClaimed": 16871.35,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 17,
+      "startsAt": 1756339200,
+      "endsAt": 1756944000,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.485678,
+      "top3Share": 0.743379,
+      "hhi": 2923,
+      "totalBoldClaimed": 19293.61,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 18,
+      "startsAt": 1756944000,
+      "endsAt": 1757548800,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.48785,
+      "top3Share": 0.745597,
+      "hhi": 2939,
+      "totalBoldClaimed": 17776.82,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 19,
+      "startsAt": 1757548800,
+      "endsAt": 1758153600,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.481842,
+      "top3Share": 0.743151,
+      "hhi": 2900,
+      "totalBoldClaimed": 14653.12,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 20,
+      "startsAt": 1758153600,
+      "endsAt": 1758758400,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.479764,
+      "top3Share": 0.7460770000000001,
+      "hhi": 2885,
+      "totalBoldClaimed": 12751.07,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 21,
+      "startsAt": 1758758400,
+      "endsAt": 1759363200,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.493361,
+      "top3Share": 0.737933,
+      "hhi": 2958,
+      "totalBoldClaimed": 16888.71,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 22,
+      "startsAt": 1759363200,
+      "endsAt": 1759968000,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.492728,
+      "top3Share": 0.740046,
+      "hhi": 2949,
+      "totalBoldClaimed": 13066.67,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 23,
+      "startsAt": 1759968000,
+      "endsAt": 1760572800,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.489972,
+      "top3Share": 0.741757,
+      "hhi": 2929,
+      "totalBoldClaimed": 11942.59,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 24,
+      "startsAt": 1760572800,
+      "endsAt": 1761177600,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.489092,
+      "top3Share": 0.741608,
+      "hhi": 2922,
+      "totalBoldClaimed": 16037.36,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 25,
+      "startsAt": 1761177600,
+      "endsAt": 1761782400,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.489319,
+      "top3Share": 0.741418,
+      "hhi": 2924,
+      "totalBoldClaimed": 14091.91,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 26,
+      "startsAt": 1761782400,
+      "endsAt": 1762387200,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.49105,
+      "top3Share": 0.7582829999999999,
+      "hhi": 2955,
+      "totalBoldClaimed": 17040.76,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 27,
+      "startsAt": 1762387200,
+      "endsAt": 1762992000,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.492067,
+      "top3Share": 0.743133,
+      "hhi": 2945,
+      "totalBoldClaimed": 11211.62,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 28,
+      "startsAt": 1762992000,
+      "endsAt": 1763596800,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.500668,
+      "top3Share": 0.748096,
+      "hhi": 3017,
+      "totalBoldClaimed": 14755.61,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 29,
+      "startsAt": 1763596800,
+      "endsAt": 1764201600,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.500583,
+      "top3Share": 0.747972,
+      "hhi": 3016,
+      "totalBoldClaimed": 11704.17,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 30,
+      "startsAt": 1764201600,
+      "endsAt": 1764806400,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.502838,
+      "top3Share": 0.749163,
+      "hhi": 3034,
+      "totalBoldClaimed": 12841.72,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 31,
+      "startsAt": 1764806400,
+      "endsAt": 1765411200,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.506498,
+      "top3Share": 0.7474209999999999,
+      "hhi": 3061,
+      "totalBoldClaimed": 11853.87,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 32,
+      "startsAt": 1765411200,
+      "endsAt": 1766016000,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 7,
+      "top1Share": 0.507725,
+      "top3Share": 0.7459629999999999,
+      "hhi": 3068,
+      "totalBoldClaimed": 13965.17,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 33,
+      "startsAt": 1766016000,
+      "endsAt": 1766620800,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.521458,
+      "top3Share": 0.804214,
+      "hhi": 3290,
+      "totalBoldClaimed": 16850.18,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 34,
+      "startsAt": 1766620800,
+      "endsAt": 1767225600,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.511428,
+      "top3Share": 0.7840689999999999,
+      "hhi": 3153,
+      "totalBoldClaimed": 14352.58,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 35,
+      "startsAt": 1767225600,
+      "endsAt": 1767830400,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.510998,
+      "top3Share": 0.7508709999999998,
+      "hhi": 3113,
+      "totalBoldClaimed": 11251.09,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 36,
+      "startsAt": 1767830400,
+      "endsAt": 1768435200,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.510613,
+      "top3Share": 0.75114,
+      "hhi": 3110,
+      "totalBoldClaimed": 12312.78,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 37,
+      "startsAt": 1768435200,
+      "endsAt": 1769040000,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.512398,
+      "top3Share": 0.7503620000000001,
+      "hhi": 3124,
+      "totalBoldClaimed": 10744.92,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 38,
+      "startsAt": 1769040000,
+      "endsAt": 1769644800,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.512138,
+      "top3Share": 0.758314,
+      "hhi": 3132,
+      "totalBoldClaimed": 10668.14,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 39,
+      "startsAt": 1769644800,
+      "endsAt": 1770249600,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.51191,
+      "top3Share": 0.7688229999999999,
+      "hhi": 3142,
+      "totalBoldClaimed": 13564.63,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 40,
+      "startsAt": 1770249600,
+      "endsAt": 1770854400,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.501933,
+      "top3Share": 0.766448,
+      "hhi": 3067,
+      "totalBoldClaimed": 16569.93,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 41,
+      "startsAt": 1770854400,
+      "endsAt": 1771459200,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.499658,
+      "top3Share": 0.796843,
+      "hhi": 3076,
+      "totalBoldClaimed": 11164.4,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 42,
+      "startsAt": 1771459200,
+      "endsAt": 1772064000,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.497914,
+      "top3Share": 0.796577,
+      "hhi": 3063,
+      "totalBoldClaimed": 9349.72,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 43,
+      "startsAt": 1772064000,
+      "endsAt": 1772668800,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.495509,
+      "top3Share": 0.794644,
+      "hhi": 3043,
+      "totalBoldClaimed": 8622.11,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 44,
+      "startsAt": 1772668800,
+      "endsAt": 1773273600,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.497879,
+      "top3Share": 0.790205,
+      "hhi": 3054,
+      "totalBoldClaimed": 8878.51,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 45,
+      "startsAt": 1773273600,
+      "endsAt": 1773878400,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.495331,
+      "top3Share": 0.7888270000000001,
+      "hhi": 3034,
+      "totalBoldClaimed": 7505.61,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 46,
+      "startsAt": 1773878400,
+      "endsAt": 1774483200,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.493243,
+      "top3Share": 0.7865,
+      "hhi": 3016,
+      "totalBoldClaimed": 7440.96,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 47,
+      "startsAt": 1774483200,
+      "endsAt": 1775088000,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.494129,
+      "top3Share": 0.89872,
+      "hhi": 3628,
+      "totalBoldClaimed": 7686.1,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 48,
+      "startsAt": 1775088000,
+      "endsAt": 1775692800,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 6,
+      "top1Share": 0.493065,
+      "top3Share": 0.900321,
+      "hhi": 3633,
+      "totalBoldClaimed": 9150.05,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 49,
+      "startsAt": 1775692800,
+      "endsAt": 1776297600,
+      "inProgress": false,
+      "activeInitiatives": 7,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.518226,
+      "top3Share": 0.9286319999999999,
+      "hhi": 3875,
+      "totalBoldClaimed": 10044.58,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 50,
+      "startsAt": 1776297600,
+      "endsAt": 1776902400,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.541304,
+      "top3Share": 0.921786,
+      "hhi": 3923,
+      "totalBoldClaimed": 21061,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 51,
+      "startsAt": 1776902400,
+      "endsAt": 1777507200,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.561183,
+      "top3Share": 0.9782430000000001,
+      "hhi": 4348,
+      "totalBoldClaimed": 8173.52,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 52,
+      "startsAt": 1777507200,
+      "endsAt": 1778112000,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.571408,
+      "top3Share": 0.959287,
+      "hhi": 4280,
+      "totalBoldClaimed": 7436.86,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 53,
+      "startsAt": 1778112000,
+      "endsAt": 1778716800,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.573136,
+      "top3Share": 0.959351,
+      "hhi": 4292,
+      "totalBoldClaimed": 7222.85,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 54,
+      "startsAt": 1778716800,
+      "endsAt": 1779321600,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.571733,
+      "top3Share": 0.959425,
+      "hhi": 4286,
+      "totalBoldClaimed": 6667.73,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 55,
+      "startsAt": 1779321600,
+      "endsAt": 1779926400,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.572406,
+      "top3Share": 0.958176,
+      "hhi": 4272,
+      "totalBoldClaimed": 6041.69,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 56,
+      "startsAt": 1779926400,
+      "endsAt": 1780531200,
+      "inProgress": false,
+      "activeInitiatives": 4,
+      "qualifyingInitiatives": 3,
+      "top1Share": 0.594123,
+      "top3Share": 0.999878,
+      "hhi": 4617,
+      "totalBoldClaimed": 6779.06,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 57,
+      "startsAt": 1780531200,
+      "endsAt": 1781136000,
+      "inProgress": false,
+      "activeInitiatives": 4,
+      "qualifyingInitiatives": 3,
+      "top1Share": 0.593875,
+      "top3Share": 0.999878,
+      "hhi": 4612,
+      "totalBoldClaimed": 6824.95,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 58,
+      "startsAt": 1781136000,
+      "endsAt": 1781740800,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.546318,
+      "top3Share": 0.924522,
+      "hhi": 3932,
+      "totalBoldClaimed": 12397.4,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 59,
+      "startsAt": 1781740800,
+      "endsAt": 1782345600,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.544575,
+      "top3Share": 0.92497,
+      "hhi": 3888,
+      "totalBoldClaimed": 18208,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 60,
+      "startsAt": 1782345600,
+      "endsAt": 1782950400,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.540782,
+      "top3Share": 0.9229369999999999,
+      "hhi": 3855,
+      "totalBoldClaimed": 13660.52,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 61,
+      "startsAt": 1782950400,
+      "endsAt": 1783555200,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.533346,
+      "top3Share": 0.8984949999999999,
+      "hhi": 3732,
+      "totalBoldClaimed": 19049.58,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 62,
+      "startsAt": 1783555200,
+      "endsAt": 1784160000,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.531484,
+      "top3Share": 0.8985839999999999,
+      "hhi": 3720,
+      "totalBoldClaimed": 15822.69,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 63,
+      "startsAt": 1784160000,
+      "endsAt": 1784764800,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.529931,
+      "top3Share": 0.8993040000000001,
+      "hhi": 3711,
+      "totalBoldClaimed": 10650.99,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 64,
+      "startsAt": 1784764800,
+      "endsAt": 1785369600,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.527784,
+      "top3Share": 0.8994480000000001,
+      "hhi": 3696,
+      "totalBoldClaimed": 12651.92,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 65,
+      "startsAt": 1785369600,
+      "endsAt": 1785974400,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.526447,
+      "top3Share": 0.8994359999999999,
+      "hhi": 3688,
+      "totalBoldClaimed": 10658.77,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 66,
+      "startsAt": 1785974400,
+      "endsAt": 1786579200,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.526792,
+      "top3Share": 0.899834,
+      "hhi": 3699,
+      "totalBoldClaimed": 10787.35,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 67,
+      "startsAt": 1786579200,
+      "endsAt": 1787184000,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.525899,
+      "top3Share": 0.89957,
+      "hhi": 3695,
+      "totalBoldClaimed": 13556.58,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 68,
+      "startsAt": 1787184000,
+      "endsAt": 1787788800,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.52552,
+      "top3Share": 0.899958,
+      "hhi": 3696,
+      "totalBoldClaimed": 23443.8,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 69,
+      "startsAt": 1787788800,
+      "endsAt": 1788393600,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.52461,
+      "top3Share": 0.899953,
+      "hhi": 3693,
+      "totalBoldClaimed": 10323.68,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 70,
+      "startsAt": 1788393600,
+      "endsAt": 1788998400,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.523854,
+      "top3Share": 0.899881,
+      "hhi": 3691,
+      "totalBoldClaimed": 9010.67,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 71,
+      "startsAt": 1788998400,
+      "endsAt": 1789603200,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.530028,
+      "top3Share": 0.8994880000000001,
+      "hhi": 3727,
+      "totalBoldClaimed": 9658.88,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 72,
+      "startsAt": 1789603200,
+      "endsAt": 1790208000,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.525345,
+      "top3Share": 0.8749649999999999,
+      "hhi": 3658,
+      "totalBoldClaimed": 10002.49,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 73,
+      "startsAt": 1790208000,
+      "endsAt": 1790812800,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.52484,
+      "top3Share": 0.8915230000000001,
+      "hhi": 3733,
+      "totalBoldClaimed": 13468.99,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 74,
+      "startsAt": 1790812800,
+      "endsAt": 1791417600,
+      "inProgress": false,
+      "activeInitiatives": 6,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.526995,
+      "top3Share": 0.899019,
+      "hhi": 3781,
+      "totalBoldClaimed": 9704.15,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 75,
+      "startsAt": 1791417600,
+      "endsAt": 1792022400,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.537003,
+      "top3Share": 0.903531,
+      "hhi": 3843,
+      "totalBoldClaimed": 9690.8,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 76,
+      "startsAt": 1792022400,
+      "endsAt": 1792627200,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.544777,
+      "top3Share": 0.91201,
+      "hhi": 3927,
+      "totalBoldClaimed": 9661.2,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 77,
+      "startsAt": 1792627200,
+      "endsAt": 1793232000,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.547904,
+      "top3Share": 0.9186329999999999,
+      "hhi": 3977,
+      "totalBoldClaimed": 9896.27,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 78,
+      "startsAt": 1793232000,
+      "endsAt": 1793836800,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.546902,
+      "top3Share": 0.918476,
+      "hhi": 3972,
+      "totalBoldClaimed": 11643.1,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 79,
+      "startsAt": 1793836800,
+      "endsAt": 1794441600,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.54565,
+      "top3Share": 0.918093,
+      "hhi": 3965,
+      "totalBoldClaimed": 9423.56,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 80,
+      "startsAt": 1794441600,
+      "endsAt": 1795046400,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 5,
+      "top1Share": 0.54495,
+      "top3Share": 0.9181010000000001,
+      "hhi": 3962,
+      "totalBoldClaimed": 114600.65,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 81,
+      "startsAt": 1795046400,
+      "endsAt": 1795651200,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.544078,
+      "top3Share": 0.9129399999999999,
+      "hhi": 3931,
+      "totalBoldClaimed": 90004.05,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 82,
+      "startsAt": 1795651200,
+      "endsAt": 1796256000,
+      "inProgress": true,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.543276,
+      "top3Share": 0.91282,
+      "hhi": 3927,
+      "totalBoldClaimed": 0,
+      "totalBoldPending": 0
+    }
+  ]
+}

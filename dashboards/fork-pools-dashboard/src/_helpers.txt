@@ -1,0 +1,463 @@
+const nf0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function fmtInt(x) { return nf0.format(Math.round(x)); }
+// Renders "—" for fields deliberately left unverified (null) rather than a guessed number -
+// e.g. Pendle's fees/revenue/APR, or Tangent's fees (see their fetch scripts).
+function money(v) { return v == null ? '—' : '$' + fmtInt(v); }
+function fmtPctD(x, d) { return new Intl.NumberFormat('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}).format(x*100) + '%'; }
+function fmtDate(unixSeconds) {
+  return new Date(unixSeconds * 1000).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function fmtDateShort(unixSeconds) {
+  return new Date(unixSeconds * 1000).toLocaleDateString('en-US', { day: '2-digit', month: 'short' });
+}
+function short(addr) { return addr.slice(0, 6) + '…' + addr.slice(-4); }
+function esc(s) { return (s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+
+// Compact figures for axes and key figures: 1.2K, 3.4M. `unit` is prepended ("$").
+function compactNum(v, unit) {
+  const a = Math.abs(v), sign = v < 0 ? '-' : '', u = unit || '';
+  const trim = (x) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)).replace(/\.?0+$/, '');
+  if (a >= 1e9) return sign + u + trim(a / 1e9) + 'B';
+  if (a >= 1e6) return sign + u + trim(a / 1e6) + 'M';
+  if (a >= 1e3) return sign + u + trim(a / 1e3) + 'K';
+  return sign + u + (a >= 10 ? a.toFixed(0) : trim(a) || '0');
+}
+function axisFormatFor(fmt) { return fmt === money ? (v) => compactNum(v, '$') : fmt; }
+const r1 = (v) => Math.round(v * 10) / 10;
+
+// "Nice" axis: round step (1/2/5 x 10^n) covering [min, max].
+function niceTicks(min, max, target) {
+  if (!(max > min)) max = min + 1;
+  const raw = (max - min) / target;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+  const ticks = [];
+  for (let v = lo; v <= hi + step * 1e-6; v += step) ticks.push(+v.toFixed(10));
+  return { ticks, lo: ticks[0], hi: ticks[ticks.length - 1] };
+}
+
+// ---------- icons + tiny DOM builder ----------
+const ICON = {
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg>',
+  table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>',
+  stack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="13" width="6" height="7.5" rx="1"/><rect x="3.5" y="6.5" width="6" height="4.5" rx="1"/><rect x="14.5" y="9" width="6" height="11.5" rx="1"/><rect x="14.5" y="3.5" width="6" height="3.5" rx="1"/></svg>',
+  percent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.3"/><circle cx="17" cy="17" r="2.3"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l10 17.5H2z"/><path d="M12 10v5"/><circle cx="12" cy="17.8" r=".7" fill="currentColor"/></svg>',
+  // Sort glyph: up and down chevrons; the active one is lit by CSS (aria-sort on the header button).
+  sort: '<svg viewBox="0 0 11 14" aria-hidden="true"><path class="up" d="M5.5 1 9.6 5.6H1.4z"/><path class="dn" d="M5.5 13 1.4 8.4h8.2z"/></svg>',
+};
+
+function el(tag, attrs) {
+  const n = document.createElement(tag);
+  if (attrs) {
+    Object.keys(attrs).forEach((k) => {
+      const v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k === 'html') n.innerHTML = v; // static, trusted markup only (ICON.*)
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+  }
+  for (let i = 2; i < arguments.length; i++) {
+    [].concat(arguments[i]).forEach((c) => {
+      if (c == null || c === false) return;
+      n.append(c.nodeType ? c : document.createTextNode(String(c)));
+    });
+  }
+  return n;
+}
+const $ = (id) => document.getElementById(id);
+
+// ---------- theme toggle (system by default; an explicit choice is remembered when storage allows) ----------
+try { (function themeToggle() {
+  const root = document.documentElement, btn = $('themeToggle'), KEY = 'pil-dashboard-theme';
+  try { const saved = localStorage.getItem(KEY); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) { /* storage blocked */ }
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const isDark = () => { const t = root.getAttribute('data-theme'); return t === 'dark' || (t !== 'light' && !!(mq && mq.matches)); };
+  const label = () => { const text = isDark() ? 'Switch to light mode' : 'Switch to dark mode'; btn.setAttribute('aria-label', text); btn.title = text; };
+  btn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) { /* storage blocked */ }
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', label);
+  label();
+})(); } catch (err) { console.error('theme toggle failed:', err); }
+
+// ---------- shared chart plumbing ----------
+function makeTooltip(container) {
+  const tt = el('div', { class: 'tooltip' });
+  container.appendChild(tt);
+  return tt;
+}
+function placeTooltip(tt, container, x, y) {
+  const cw = container.scrollWidth || container.clientWidth, ch = container.clientHeight;
+  const tw = tt.offsetWidth || 200, th = tt.offsetHeight || 100;
+  let left = x + 16;
+  if (left + tw > cw) left = x - tw - 16;
+  if (left < 0) left = 0;
+  const top = Math.max(0, Math.min(y - th / 2, ch - th));
+  tt.style.left = left + 'px';
+  tt.style.top = top + 'px';
+}
+function ttRow(name, value, color) {
+  return el('div', { class: 'tt-row' },
+    color ? el('span', { class: 'tt-key', style: '--c:' + color }) : null,
+    el('span', { class: 'tt-name', text: name }),
+    value != null ? el('span', { class: 'tt-val', text: value }) : null);
+}
+function fillTooltip(tt, title, rows) {
+  tt.replaceChildren(el('div', { class: 'tt-title', text: title }), ...rows);
+  tt.classList.add('show');
+}
+
+// Re-draws a chart at the width its host actually has, so tick text stays a constant 11px and every
+// chart on the page is exactly as wide as its card and exactly --chart-h tall.
+function responsive(host) {
+  let draw = null, lastW = -1;
+  function run() {
+    if (!draw) return;
+    const w = Math.floor(host.clientWidth);
+    if (!w) return; // hidden (table view / other view): redrawn when it gets a size again
+    lastW = w;
+    try { draw(w); } catch (err) {
+      console.error('chart draw failed:', err);
+      host.replaceChildren(el('p', { class: 'et-empty', text: 'This chart could not be drawn.' }));
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { if (Math.floor(host.clientWidth) !== lastW) run(); }).observe(host);
+  else window.addEventListener('resize', run);
+  return { set(fn) { draw = fn; run(); }, redraw: run };
+}
+
+// Pointer + keyboard cursor over an evenly spaced x axis (one slot per epoch).
+function wireCursor(c) {
+  let active = -1;
+  const hit = (ev) => {
+    const r = c.svg.getBoundingClientRect(), px = ev.clientX - r.left;
+    return { i: Math.max(0, Math.min(c.n - 1, Math.floor((px - c.mL) / c.slot))), px, py: ev.clientY - r.top };
+  };
+  const move = (ev) => { const a = hit(ev); active = a.i; c.show(a.i, a.px, a.py); };
+  c.hit.addEventListener('pointermove', move);
+  c.hit.addEventListener('pointerdown', move);
+  c.hit.addEventListener('pointerleave', () => { active = -1; c.hide(); });
+  c.svg.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+      ev.preventDefault();
+      active = active < 0 ? c.n - 1 : Math.max(0, Math.min(c.n - 1, active + (ev.key === 'ArrowLeft' ? -1 : 1)));
+      c.show(active, c.mL + (active + 0.5) * c.slot, 48);
+    } else if (ev.key === 'Escape') { active = -1; c.hide(); }
+  });
+  c.svg.addEventListener('blur', () => { active = -1; c.hide(); });
+}
+
+function xLabelsSvg(epochs, mL, slot, plotW, baseY, atCenter) {
+  const n = epochs.length;
+  const k = Math.ceil(n / Math.max(2, Math.floor(plotW / 84)));
+  let out = '';
+  for (let i = n - 1; i >= 0; i -= k) {
+    const e = epochs[i], cx = r1(mL + i * slot + (atCenter ? slot / 2 : 0));
+    out += '<text class="tick" x="' + cx + '" y="' + (baseY + 16) + '" text-anchor="middle">' + esc(fmtDateShort(e.startsAt)) + '</text>' +
+      '<text class="tick tick-sub" x="' + cx + '" y="' + (baseY + 30) + '" text-anchor="middle">' + new Date(e.startsAt * 1000).getFullYear() + '</text>';
+  }
+  return out;
+}
+
+function buildDataTable(model) {
+  return el('table', { class: 'data' },
+    el('thead', null, el('tr', null, model.head.map((h) => el('th', { scope: 'col', text: h })))),
+    el('tbody', null, model.rows.map((r) => el('tr', null, r.map((c) => el('td', { text: c == null ? '—' : String(c) }))))));
+}
+
+// ---------- the one chart card (every chart on the page lives in this frame) ----------
+// cfg: { level:'h2'|'h3', title, subtitle, info }. Returns handles for the parts a chart fills in.
+function chartCard(cfg) {
+  const titleText = el('span', { text: cfg.title || '' });
+  const dot = el('span', { class: 'accent-dot', hidden: true });
+  const heading = el(cfg.level || 'h2', { class: 'cc-title' }, dot, titleText);
+  const subEl = el('p', { class: 'cc-sub' });
+  const toolbar = el('div', { class: 'cc-toolbar' });
+  const plot = el('div', { class: 'cc-plot' });
+  const tableWrap = el('div', { class: 'cc-table', hidden: true });
+  const side = el('aside', { class: 'cc-side' });
+  const note = el('p', { class: 'cc-note' });
+  const actions = el('div', { class: 'cc-actions' });
+  const api = { toolbar, plot, side, tableProvider: null, tableOn: false };
+
+  // The info bubble sits beside the heading, not inside it, so the heading's accessible name stays just the title.
+  const infoEl = cfg.info ? el('span', { class: 'info' },
+    el('button', { class: 'info-btn', type: 'button', 'aria-label': 'About this chart', html: ICON.info }),
+    el('span', { class: 'info-pop', role: 'tooltip', text: cfg.info })) : null;
+  const tableBtn = el('button', { class: 'icon-btn', type: 'button', 'aria-pressed': 'false', 'aria-label': 'Show the data as a table', title: 'Show the data as a table', html: ICON.table });
+  tableBtn.addEventListener('click', () => {
+    api.tableOn = !api.tableOn;
+    plot.hidden = api.tableOn;
+    tableWrap.hidden = !api.tableOn;
+    tableBtn.setAttribute('aria-pressed', String(api.tableOn));
+    const text = api.tableOn ? 'Show the chart' : 'Show the data as a table';
+    tableBtn.title = text; tableBtn.setAttribute('aria-label', text);
+    tableBtn.innerHTML = api.tableOn ? ICON.chart : ICON.table;
+    api.refreshTable();
+  });
+  actions.append(tableBtn);
+
+  api.root = el('article', { class: 'card chart-card' },
+    el('header', { class: 'cc-head' }, el('div', { class: 'cc-titles' }, el('div', { class: 'cc-title-row' }, heading, infoEl), subEl), actions),
+    toolbar,
+    el('div', { class: 'cc-body' }, el('div', { class: 'cc-main' }, plot, tableWrap), side),
+    note);
+  api.setTitle = (text, color) => { titleText.textContent = text; dot.hidden = !color; if (color) dot.style.background = color; };
+  api.setSubtitle = (x) => {
+    subEl.replaceChildren(...[].concat(x == null ? [] : x).filter((c) => c != null && c !== false && c !== '')
+      .map((c) => (c.nodeType ? c : document.createTextNode(String(c)))));
+  };
+  api.setNote = (text) => { note.textContent = text || ''; };
+  api.refreshTable = () => { if (api.tableOn && api.tableProvider) tableWrap.replaceChildren(buildDataTable(api.tableProvider())); };
+  api.setSubtitle(cfg.subtitle);
+  return api;
+}
+
+function rangePill(onChange) {
+  const sel = el('select', { 'aria-label': 'Time range' },
+    el('option', { value: '0', text: 'All epochs' }), el('option', { value: '26', text: 'Last 26 epochs' }), el('option', { value: '12', text: 'Last 12 epochs' }));
+  sel.addEventListener('change', () => onChange(+sel.value));
+  return el('span', { class: 'pill' }, sel, el('span', { html: ICON.chevron, 'aria-hidden': 'true', style: 'display:contents' }));
+}
+function segmented(options, current, onPick, label) {
+  const seg = el('div', { class: 'seg', role: 'group', 'aria-label': label });
+  const btns = options.map((o) => {
+    const b = el('button', { type: 'button', 'aria-pressed': String(o.key === current), title: o.title || o.label, 'aria-label': o.icon ? (o.title || o.label) : null, html: o.icon || null, text: o.icon ? null : o.label });
+    b.addEventListener('click', () => { btns.forEach((x, i) => x.setAttribute('aria-pressed', String(options[i].key === o.key))); onPick(o.key); });
+    return b;
+  });
+  seg.append(...btns);
+  return seg;
+}
+
+// ---------- stacked bar chart (vote share, BOLD distributed) ----------
+// cfg: { epochs:[{epoch,startsAt,dim,...}], series:[{key,name,color,value(epoch)}], mode:'share'|'absolute',
+//        axisFmt(v), valFmt(v), ariaLabel, tipExtra(epochRow) -> nodes[] }
+function barChart(card, cfg) {
+  const state = { mode: cfg.mode, range: 0, hidden: new Set() };
+  const resp = responsive(card.plot);
+  const epochsNow = () => (state.range ? cfg.epochs.slice(-state.range) : cfg.epochs);
+  const totalAt = (epoch) => cfg.series.reduce((s, x) => s + (x.value(epoch) || 0), 0);
+
+  function draw(W) {
+    const host = card.plot, H = host.clientHeight || 360;
+    const epochs = epochsNow(), n = epochs.length;
+    const vis = cfg.series.filter((s) => !state.hidden.has(s.key));
+    const totals = {};
+    epochs.forEach((e) => { totals[e.epoch] = totalAt(e.epoch); });
+    const val = (s, e) => { const v = s.value(e.epoch) || 0; return state.mode === 'share' ? (totals[e.epoch] > 0 ? v / totals[e.epoch] : 0) : v; };
+
+    let ticks, hi;
+    if (state.mode === 'share') { ticks = [0, 0.2, 0.4, 0.6, 0.8, 1]; hi = 1; }
+    else {
+      const maxStack = Math.max(0, ...epochs.map((e) => vis.reduce((a, s) => a + val(s, e), 0)));
+      const nt = niceTicks(0, maxStack || 1, 4); ticks = nt.ticks; hi = nt.hi;
+    }
+    const fmtTick = state.mode === 'share' ? (v) => Math.round(v * 100) + '%' : cfg.axisFmt;
+    const mL = Math.max(36, Math.max(...ticks.map((t) => fmtTick(t).length)) * 6.8 + 14), mR = 18, mT = 8, mB = 40;
+    const plotW = W - mL - mR, plotH = H - mT - mB;
+    const y = (v) => mT + plotH * (1 - v / hi);
+    const slot = plotW / n, bw = Math.max(2, Math.min(24, slot - 2));
+
+    let g = '';
+    ticks.forEach((t) => {
+      g += '<line class="' + (t === 0 ? 'axis-line' : 'grid-line') + '" x1="' + mL + '" x2="' + (W - mR) + '" y1="' + r1(y(t)) + '" y2="' + r1(y(t)) + '"/>' +
+        '<text class="tick" x="' + (mL - 8) + '" y="' + r1(y(t) + 4) + '" text-anchor="end">' + esc(fmtTick(t)) + '</text>';
+    });
+    let bars = '';
+    epochs.forEach((e, i) => {
+      const x = r1(mL + i * slot + (slot - bw) / 2);
+      const segs = []; let acc = 0;
+      vis.forEach((s) => { const v = val(s, e); if (v > 0) { const y0 = y(acc); acc += v; segs.push({ s, y0, y1: y(acc) }); } });
+      let inner = '';
+      segs.forEach((sg, k) => {
+        const hs = sg.y0 - sg.y1;
+        if (hs < 0.2) return;
+        const isTop = k === segs.length - 1, isBottom = k === 0;
+        let gt = isTop ? 0 : 1, gb = isBottom ? 0 : 1; // 2px of surface between stacked segments
+        if (hs - gt - gb < 1) { gt = 0; gb = 0; }
+        const yy = r1(sg.y1 + gt), hh = r1(hs - gt - gb), rad = isTop ? Math.min(3, bw / 2, hh) : 0;
+        inner += rad > 0
+          ? '<path d="M' + x + ',' + r1(yy + hh) + 'V' + r1(yy + rad) + 'Q' + x + ',' + yy + ' ' + r1(x + rad) + ',' + yy + 'H' + r1(x + bw - rad) + 'Q' + r1(x + bw) + ',' + yy + ' ' + r1(x + bw) + ',' + r1(yy + rad) + 'V' + r1(yy + hh) + 'Z" fill="' + sg.s.color + '"/>'
+          : '<rect x="' + x + '" y="' + yy + '" width="' + bw + '" height="' + hh + '" fill="' + sg.s.color + '"/>';
+      });
+      bars += '<g opacity="' + (e.dim ? 0.42 : 1) + '">' + inner + '</g>';
+    });
+
+    host.innerHTML = '<svg class="chart-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" tabindex="0" aria-label="' + esc(cfg.ariaLabel) + '. Use the arrow keys to read each epoch.">' +
+      g + '<rect class="hover-band" x="' + mL + '" y="' + mT + '" width="' + r1(slot) + '" height="' + plotH + '"/>' + bars +
+      xLabelsSvg(epochs, mL, slot, plotW, H - mB, true) +
+      '<rect class="hit" x="' + mL + '" y="' + mT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent"/></svg>';
+
+    const svg = host.querySelector('svg'), band = svg.querySelector('.hover-band'), hit = svg.querySelector('.hit');
+    const tt = makeTooltip(host);
+    wireCursor({
+      svg, hit, mL, slot, n,
+      show(i, px, py) {
+        const e = epochs[i];
+        band.setAttribute('x', r1(mL + i * slot)); band.style.opacity = 1;
+        const rows = vis.map((s) => ({ s, v: val(s, e) })).filter((o) => o.v > 0).sort((a, b) => b.v - a.v)
+          .map((o) => ttRow(o.s.name, state.mode === 'share' ? fmtPctD(o.v, 1) : cfg.valFmt(o.v), o.s.color));
+        if (state.mode === 'absolute') rows.push(el('div', { class: 'tt-sep' }), ttRow('Total', cfg.valFmt(totals[e.epoch])));
+        const extra = cfg.tipExtra ? cfg.tipExtra(e, totals[e.epoch]) : [];
+        fillTooltip(tt, 'Epoch ' + e.epoch + ' · ' + fmtDate(e.startsAt), rows.concat(extra));
+        placeTooltip(tt, host, px, py);
+      },
+      hide() { band.style.opacity = 0; tt.classList.remove('show'); },
+    });
+  }
+
+  card.tableProvider = () => {
+    const rows = epochsNow().slice().reverse().map((e) => {
+      const tot = totalAt(e.epoch);
+      const cells = cfg.series.map((s) => { const v = s.value(e.epoch) || 0; return state.mode === 'share' ? fmtPctD(tot > 0 ? v / tot : 0, 1) : cfg.valFmt(v); });
+      return [e.epoch, fmtDate(e.startsAt)].concat(cells, state.mode === 'absolute' ? [cfg.valFmt(tot)] : []);
+    });
+    return { head: ['Epoch', 'Starts'].concat(cfg.series.map((s) => s.name), state.mode === 'absolute' ? ['Total'] : []), rows };
+  };
+
+  const api = {
+    redraw() { resp.redraw(); card.refreshTable(); },
+    setMode(m) { state.mode = m; api.redraw(); },
+    setRange(n) { state.range = n; api.redraw(); },
+    isHidden: (key) => state.hidden.has(key),
+    toggle(key) {
+      if (state.hidden.has(key)) state.hidden.delete(key);
+      else if (state.hidden.size < cfg.series.length - 1) state.hidden.add(key);
+      api.redraw();
+    },
+    showAll() { state.hidden.clear(); api.redraw(); },
+    hiddenCount: () => state.hidden.size,
+  };
+  resp.set(draw);
+  card.refreshTable();
+  return api;
+}
+
+// Legend column for a bar chart: click an entry to hide/show that series, "All" brings everything back.
+function mountSeriesLegend(card, chart, series, footNote) {
+  const buttons = {};
+  const sync = () => {
+    Object.keys(buttons).forEach((k) => buttons[k].setAttribute('aria-pressed', String(k === '__all' ? chart.hiddenCount() === 0 : !chart.isHidden(k))));
+  };
+  const mk = (key, name, color, onClick) => {
+    const b = el('button', { class: 'lg-item', type: 'button', 'aria-pressed': 'true', style: '--c:' + color }, el('span', { class: 'sw' }), el('span', { class: 'lg-name', text: name }));
+    b.addEventListener('click', () => { onClick(); sync(); });
+    buttons[key] = b;
+    return b;
+  };
+  card.side.replaceChildren(
+    mk('__all', 'All', 'var(--ink)', () => chart.showAll()),
+    ...series.map((s) => mk(s.key, s.name, s.color, () => chart.toggle(s.key))),
+    footNote ? el('p', { class: 'cc-foot', text: footNote }) : null);
+}
+
+// ---------- line chart (detail + compare views), same frame as the bars ----------
+// series: [{name,color,byEpoch,rawByEpoch?,rawFmt?}]; opts: {yFormat, axisFmt?, domain?, ticks?}
+function drawLines(host, W, series, opts) {
+  const epochSet = new Set();
+  series.forEach((s) => Object.keys(s.byEpoch).forEach((e) => { if (s.byEpoch[e] != null) epochSet.add(+e); }));
+  const epochs = [...epochSet].sort((a, b) => a - b).map((e) => ({ epoch: e, startsAt: EPOCH_STARTS[e] }));
+  if (!epochs.length) { host.replaceChildren(el('p', { class: 'et-empty', text: 'No data for this metric.' })); return; }
+  const H = host.clientHeight || 360, n = epochs.length;
+  let ticks, lo, hi;
+  if (opts.domain) { lo = opts.domain[0]; hi = opts.domain[1]; ticks = opts.ticks; }
+  else {
+    const all = [];
+    series.forEach((s) => epochs.forEach((e) => { const v = s.byEpoch[e.epoch]; if (v != null && isFinite(v)) all.push(v); }));
+    const nt = niceTicks(Math.min(0, ...all), Math.max(...all, 0), 4); ticks = nt.ticks; lo = nt.lo; hi = nt.hi;
+  }
+  const axisFmt = opts.axisFmt || opts.yFormat;
+  const mL = Math.max(40, Math.max(...ticks.map((t) => axisFmt(t).length)) * 6.8 + 14), mR = 18, mT = 8, mB = 40;
+  const plotW = W - mL - mR, plotH = H - mT - mB, slot = plotW / n;
+  const x = (i) => r1(mL + (i + 0.5) * slot), y = (v) => r1(mT + plotH * (1 - (v - lo) / (hi - lo)));
+
+  let g = '';
+  ticks.forEach((t) => {
+    g += '<line class="' + (t === 0 ? 'axis-line' : 'grid-line') + '" x1="' + mL + '" x2="' + (W - mR) + '" y1="' + y(t) + '" y2="' + y(t) + '"/>' +
+      '<text class="tick" x="' + (mL - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + esc(axisFmt(t)) + '</text>';
+  });
+  let marks = '';
+  series.forEach((s) => {
+    const pts = [];
+    epochs.forEach((e, i) => { const v = s.byEpoch[e.epoch]; if (v != null && isFinite(v)) pts.push([x(i), y(v)]); });
+    if (!pts.length) return;
+    if (pts.length >= 2) {
+      if (series.length === 1) marks += '<path d="M' + pts[0][0] + ',' + y(Math.max(lo, 0)) + 'L' + pts.map((p) => p.join(',')).join('L') + 'L' + pts[pts.length - 1][0] + ',' + y(Math.max(lo, 0)) + 'Z" fill="' + s.color + '" opacity="0.10"/>';
+      marks += '<polyline points="' + pts.map((p) => p.join(',')).join(' ') + '" fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    const last = pts[pts.length - 1];
+    marks += '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="4" fill="' + s.color + '" stroke="var(--surface)" stroke-width="2"/>';
+  });
+
+  host.innerHTML = '<svg class="chart-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" tabindex="0" aria-label="' + esc(opts.ariaLabel || 'Metric by epoch') + '. Use the arrow keys to read each epoch.">' +
+    g + marks + xLabelsSvg(epochs, mL, slot, plotW, H - mB, true) +
+    '<line class="crosshair" x1="0" x2="0" y1="' + mT + '" y2="' + (mT + plotH) + '"/>' +
+    '<rect class="hit" x="' + mL + '" y="' + mT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent"/></svg>';
+  const svg = host.querySelector('svg'), hit = svg.querySelector('.hit'), cross = svg.querySelector('.crosshair');
+  const tt = makeTooltip(host);
+  wireCursor({
+    svg, hit, mL, slot, n,
+    show(i, px, py) {
+      const e = epochs[i];
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.style.opacity = 1;
+      const rows = series.filter((s) => s.byEpoch[e.epoch] != null).map((s) =>
+        ttRow(s.name, (s.rawByEpoch && s.rawFmt) ? s.rawFmt(s.rawByEpoch[e.epoch]) : opts.yFormat(s.byEpoch[e.epoch]), s.color));
+      fillTooltip(tt, 'Epoch ' + e.epoch + ' · ' + fmtDate(e.startsAt), rows.length ? rows : [ttRow('No data')]);
+      placeTooltip(tt, host, px, py);
+    },
+    hide() { cross.style.opacity = 0; tt.classList.remove('show'); },
+  });
+}
+
+function lineTableModel(series, opts) {
+  const set = new Set();
+  series.forEach((s) => Object.keys(s.byEpoch).forEach((e) => { if (s.byEpoch[e] != null) set.add(+e); }));
+  const epochs = [...set].sort((a, b) => b - a);
+  return {
+    head: ['Epoch', 'Starts'].concat(series.map((s) => s.name)),
+    rows: epochs.map((e) => [e, fmtDate(EPOCH_STARTS[e])].concat(series.map((s) => {
+      if (s.byEpoch[e] == null) return null;
+      return (s.rawByEpoch && s.rawFmt) ? s.rawFmt(s.rawByEpoch[e]) : opts.yFormat(s.byEpoch[e]);
+    }))),
+  };
+}
+
+// One metric checked: real units. Several: each normalised to 0-100% of its own range (trend comparison),
+// the tooltip and the table still read out the real value through each metric's own formatter.
+function metricLineModel(series) {
+  if (series.length === 1) {
+    const s = series[0];
+    return { lines: [{ name: s.name, color: s.color, byEpoch: s.rawByEpoch }], opts: { yFormat: s.fmt, axisFmt: axisFormatFor(s.fmt), ariaLabel: s.name + ' by epoch' } };
+  }
+  const lines = series.map((s) => {
+    const vals = Object.values(s.rawByEpoch).filter((v) => v != null && isFinite(v));
+    const min = vals.length ? Math.min(...vals) : 0, max = vals.length ? Math.max(...vals) : 1, range = (max - min) || 1;
+    const byEpoch = {};
+    Object.keys(s.rawByEpoch).forEach((e) => { const v = s.rawByEpoch[e]; byEpoch[e] = (v == null || !isFinite(v)) ? null : (v - min) / range; });
+    return { name: s.name, color: s.color, byEpoch, rawByEpoch: s.rawByEpoch, rawFmt: s.fmt };
+  });
+  return { lines, opts: { yFormat: (v) => Math.round(v * 100) + ' %', domain: [0, 1], ticks: [0, 0.25, 0.5, 0.75, 1], ariaLabel: 'Metrics by epoch, each scaled to its own range' } };
+}
+
+function showLines(card, resp, model) {
+  card.tableProvider = () => lineTableModel(model.lines, model.opts);
+  resp.set((W) => drawLines(card.plot, W, model.lines, model.opts));
+  card.refreshTable();
+}

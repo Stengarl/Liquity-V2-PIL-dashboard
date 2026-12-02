@@ -1,0 +1,12 @@
+function rankMap(items) {
+  const scored = items.filter((it) => it.value != null && it.value > 0).sort((a, b) => b.value - a.value);
+  const ranks = {};
+  scored.forEach((it, idx) => { ranks[it.id] = idx; });
+  return ranks;
+}
+function rankClass(ranks, id) {
+  const r = ranks[id];
+  if (r === 0) return ' rank-gold';
+  if (r >= 1 && r <= 4) return ' rank-green';
+  return '';
+}

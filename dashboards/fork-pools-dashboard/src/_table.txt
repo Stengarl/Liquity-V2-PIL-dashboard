@@ -1,0 +1,134 @@
+function createEntityTable(cfg) {
+  const state = { key: null, dir: 'desc' };
+  const ranks = {};
+  cfg.columns.filter((c) => c.rank).forEach((c) => {
+    ranks[c.key] = rankMap(cfg.allItems().map((it) => ({ id: cfg.idOf(it), value: c.sortValue(it) })));
+  });
+  const colMin = cfg.colMin || 78;
+  const cols = '32px minmax(190px,1.7fr) repeat(' + cfg.columns.length + ',minmax(' + colMin + 'px,1fr))';
+  const head = el('div', { class: 'et-head', role: 'row', style: '--et-cols:' + cols }, el('span'));
+  const rowsHost = el('div', { class: 'et-rows', role: 'rowgroup' });
+  const inner = el('div', { class: 'et-inner', style: '--et-min:' + (32 + 190 + cfg.columns.length * colMin + 120) + 'px;--et-cols:' + cols }, head, rowsHost);
+  const root = el('div', { class: 'et' }, el('div', { class: 'et-scroll' }, inner));
+  const headBtns = {};
+  const addHead = (key, label, title) => {
+    const b = el('button', { class: 'et-th', type: 'button', 'data-key': key, title: (title || label) + ' — click to sort', 'aria-sort': 'none', 'data-active': 'false' }, el('span', { text: label }), el('span', { class: 'sort-ico', html: ICON.sort }));
+    b.addEventListener('click', () => cycle(key));
+    headBtns[key] = b;
+    head.append(el('div', { role: 'columnheader' }, b));
+  };
+  addHead('name', cfg.nameHeader, cfg.nameHeader);
+  cfg.columns.forEach((c) => addHead(c.key, c.label, c.title));
+
+  // ascending/descending/off: numbers start descending (biggest first), the name starts A-Z
+  function cycle(key) {
+    const first = key === 'name' ? 'asc' : 'desc', second = first === 'asc' ? 'desc' : 'asc';
+    if (state.key !== key) { state.key = key; state.dir = first; }
+    else if (state.dir === first) state.dir = second;
+    else state.key = null;
+    render();
+    headBtns[key].focus();
+  }
+  function ordered() {
+    const base = cfg.defaultOrder(cfg.visibleItems().slice());
+    if (!state.key) return base;
+    const dir = state.dir === 'desc' ? -1 : 1;
+    if (state.key === 'name') return base.sort((a, b) => cfg.nameOf(a).localeCompare(cfg.nameOf(b)) * dir);
+    const col = cfg.columns.find((c) => c.key === state.key);
+    return base.sort((a, b) => {
+      const va = col.sortValue(a), vb = col.sortValue(b);
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1; // n/a always sinks to the bottom, whichever way it sorts
+      if (vb == null) return -1;
+      return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * dir;
+    });
+  }
+  function extLinkHtml(it) {
+    const l = cfg.linkOf ? cfg.linkOf(it) : null;
+    return l ? '<a class="et-ext" href="' + esc(l.url) + '" target="_blank" rel="noopener" title="Open on ' + esc(l.app) + '" aria-label="Open ' + esc(cfg.nameOf(it)) + ' on ' + esc(l.app) + '">' + ICON.ext + '</a>' : '';
+  }
+  function rowHtml(it) {
+    const id = cfg.idOf(it);
+    const cells = cfg.columns.map((c) => '<div class="et-cell' + (c.rank ? rankClass(ranks[c.key], id) : '') + '" role="cell">' + c.cell(it) + '</div>').join('');
+    return '<div class="et-row" role="row" data-id="' + esc(id) + '" style="--et-cols:' + cols + '">' +
+      '<label class="et-check"><input type="checkbox" data-id="' + esc(id) + '"' + (cfg.selected.has(id) ? ' checked' : '') + ' aria-label="Select ' + esc(cfg.nameOf(it)) + ' to compare"></label>' +
+      '<div class="et-name" role="cell"><span class="dot" style="--c:' + cfg.colorOf(it) + '"></span><button class="et-open" type="button"><div class="et-title">' + esc(cfg.nameOf(it)) + '</div><div class="et-sub">' + esc(cfg.subOf(it)) + '</div></button>' + extLinkHtml(it) + '</div>' +
+      cells + '</div>';
+  }
+  function render() {
+    Object.keys(headBtns).forEach((k) => {
+      const on = state.key === k;
+      headBtns[k].setAttribute('aria-sort', on ? (state.dir === 'asc' ? 'ascending' : 'descending') : 'none');
+      headBtns[k].setAttribute('data-active', String(on));
+    });
+    const list = ordered();
+    rowsHost.innerHTML = list.length ? list.map(rowHtml).join('') : '<div class="et-empty">' + esc(cfg.emptyText || 'Nothing to display.') + '</div>';
+  }
+  rowsHost.addEventListener('click', (e) => {
+    if (e.target.closest('.et-check') || e.target.closest('.et-ext')) return;
+    const row = e.target.closest('.et-row');
+    if (row) cfg.onOpen(row.dataset.id);
+  });
+  rowsHost.addEventListener('change', (e) => {
+    const box = e.target.closest('input[type="checkbox"]');
+    if (!box) return;
+    if (box.checked) cfg.selected.add(box.dataset.id); else cfg.selected.delete(box.dataset.id);
+    cfg.onSelect();
+  });
+  render();
+  cfg.host.replaceChildren(root);
+  return { render };
+}
+
+function createCompareBar(host, noun, metrics, onShow, onClear) {
+  const count = el('span');
+  const sel = el('select', { 'aria-label': 'Metric to compare' }, metrics.map((m) => el('option', { value: m.key, text: m.label })));
+  host.replaceChildren(count, el('span', { class: 'pill' }, sel, el('span', { html: ICON.chevron, 'aria-hidden': 'true', style: 'display:contents' })),
+    el('button', { class: 'btn', type: 'button', text: 'Compare', onclick: () => onShow(sel.value) }),
+    el('button', { class: 'btn btn-ghost', type: 'button', text: 'Clear', onclick: onClear }));
+  return { update(n) { host.hidden = n < 2; count.textContent = n + ' ' + noun + ' selected'; } };
+}
+
+function createDetailPanel(host, backText, onBack) {
+  const card = chartCard({ level: 'h3', title: '', subtitle: '' });
+  host.replaceChildren(el('button', { class: 'btn btn-ghost', type: 'button', onclick: onBack }, el('span', { html: ICON.back, style: 'display:contents' }), backText), card.root);
+  return { card, resp: responsive(card.plot) };
+}
+
+// Metric list in the side column: same look as a legend, each entry toggles its metric.
+function renderMetricList(card, metrics, checked, colorFor, onChange, focusKey) {
+  card.side.replaceChildren(...metrics.map((m) => {
+    const on = checked.has(m.key);
+    const b = el('button', { class: 'lg-item', type: 'button', 'data-key': m.key, 'aria-pressed': String(on), style: on ? '--c:' + colorFor(m.key) : null }, el('span', { class: 'sw' }), el('span', { class: 'lg-name', text: m.label }));
+    b.addEventListener('click', () => { if (on) checked.delete(m.key); else checked.add(m.key); onChange(m.key); });
+    return b;
+  }));
+  if (focusKey) { const b = card.side.querySelector('[data-key="' + focusKey + '"]'); if (b) b.focus(); }
+}
+function renderCompareLegend(card, series) {
+  card.side.replaceChildren(...series.map((s) => el('div', { class: 'lg-item lg-static', style: '--c:' + s.color }, el('span', { class: 'sw' }), el('span', { class: 'lg-name', text: s.name }))));
+}
+const MULTI_NOTE = 'Several metrics checked: each axis is scaled to 0-100% of that metric\'s own range so trends can be compared across units ($ / % / ×). Hover a point to see the real value.';
+
+function renderDetailChart(panel, metrics, checked, slotColor, byEpochFor, onChange, focusKey) {
+  const card = panel.card, on = metrics.filter((m) => checked.has(m.key));
+  const colorFor = (key) => { const i = on.findIndex((m) => m.key === key); return on.length === 1 ? slotColor : colorVar((i % 7) + 1); };
+  renderMetricList(card, metrics, checked, colorFor, onChange, focusKey);
+  if (!on.length) {
+    card.tableProvider = null; card.setNote('');
+    panel.resp.set(() => card.plot.replaceChildren(el('p', { class: 'et-empty', text: 'Select at least one metric on the right.' })));
+    return;
+  }
+  const series = on.map((m) => ({ name: m.label, color: colorFor(m.key), rawByEpoch: byEpochFor(m.key), fmt: m.fmt }));
+  card.setNote(on.length > 1 ? MULTI_NOTE : '');
+  showLines(card, panel.resp, metricLineModel(series));
+}
+
+function showView(show, hideList) {
+  [].concat(hideList).forEach((h) => { h.hidden = true; });
+  show.hidden = false;
+  if (show.scrollIntoView) show.scrollIntoView({ block: 'nearest' });
+}
+function explorerLink(base, addr) {
+  return el('a', { class: 'addr-link', href: base + '/address/' + addr, target: '_blank', rel: 'noopener', text: short(addr) });
+}
