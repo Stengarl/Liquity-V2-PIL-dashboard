@@ -44,6 +44,20 @@ jobs:
           key: pipeline-${{ github.run_id }}
           restore-keys: pipeline-
 
+      # Fork fetchers keep their own raw-log caches (data/raw, ~190 MB) and resume from their last block. Rebuilt from
+      # scratch they rescan every pool since deployment, which the public Base RPC rate-limits (fetch-aero failed so on
+      # the first run, 12-03). Branch cache-seed holds a copy of the local raw caches of 12-02: unpacked once, without
+      # overwriting newer files, then the marker rides along in the Actions cache.
+      - name: Seed fork raw caches (once)
+        run: |
+          RAW=dashboards/fork-pools-dashboard/data/raw
+          if [ -f "$RAW/.seeded" ]; then echo "already seeded"; exit 0; fi
+          if ! git fetch -q --depth 1 origin cache-seed; then echo "::warning::no cache-seed branch, fork caches start empty"; exit 0; fi
+          mkdir -p "$RAW"
+          git show FETCH_HEAD:raw.tgz | tar -xz --skip-old-files -C dashboards/fork-pools-dashboard/data
+          touch "$RAW/.seeded"
+          du -sh "$RAW"
+
       - name: Refresh
         id: refresh
         run: node dashboards/liquity-pil-voting/refresh.js --strict --github
