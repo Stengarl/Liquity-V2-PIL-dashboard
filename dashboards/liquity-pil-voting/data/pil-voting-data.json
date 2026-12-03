@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:28:35.519Z",
+  "generatedAt": "2026-12-03T12:03:31.804Z",
   "chain": "ethereum",
   "governanceAddress": "0x807def5e7d057df05c796f4bc75c3fe82bd6eee1",
   "dataSources": [
@@ -27,7 +27,7 @@
     "number": 83,
     "startsAt": 1796256000,
     "endsAt": 1796860800,
-    "secondsWithinEpoch": 41315,
+    "secondsWithinEpoch": 43411,
     "isVotingPhase": true
   },
   "latestCompletedEpoch": 82,
@@ -1023,7 +1023,7 @@
         {
           "epoch": 83,
           "voteLQTY": 17200684.203002226,
-          "voteShare": 0.543199,
+          "voteShare": 0.543196,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -1797,7 +1797,7 @@
         {
           "epoch": 83,
           "voteLQTY": 12303193.351784775,
-          "voteShare": 0.295097,
+          "voteShare": 0.2951,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -3093,7 +3093,7 @@
         {
           "epoch": 83,
           "voteLQTY": 2615517.857454722,
-          "voteShare": 0.067654,
+          "voteShare": 0.067655,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -6897,7 +6897,7 @@
       "inProgress": true,
       "activeInitiatives": 5,
       "qualifyingInitiatives": 4,
-      "top1Share": 0.543199,
+      "top1Share": 0.543196,
       "top3Share": 0.912809,
       "hhi": 3927,
       "totalBoldClaimed": 0,

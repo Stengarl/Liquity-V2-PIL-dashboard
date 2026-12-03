@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:28:35.000Z",
+  "generatedAt": "2026-12-03T12:03:31.000Z",
   "pools": [
     {
       "id": "aero-bold-usdc",
@@ -12,14 +12,14 @@
       "pilInitiative": null,
       "isDex": true,
       "incentivesProjection": {
-        "measuredAt": "2026-12-03T11:29:11.000Z",
+        "measuredAt": "2026-12-03T12:04:11.000Z",
         "windowSeconds": 86400,
-        "block": 26549318,
-        "xaeroPerWeek": 1612.3,
-        "xaeroPriceUsd": 0.35365946,
-        "usdPerWeek": 570,
-        "tvlUsd": 693474,
-        "aprOnTvl": 0.0428
+        "block": 26549493,
+        "xaeroPerWeek": 1660.2,
+        "xaeroPriceUsd": 0.35082617624999995,
+        "usdPerWeek": 582,
+        "tvlUsd": 693319,
+        "aprOnTvl": 0.0437
       },
       "firstDepositAt": "2026-10-21T14:44:23.000Z",
       "epochRows": [
@@ -220,30 +220,30 @@
           "startsAt": 1796256000,
           "endsAt": 1796860800,
           "inProgress": true,
-          "tvlUsd": 693333,
-          "avgTvlUsd": 47363,
+          "tvlUsd": 693319,
+          "avgTvlUsd": 49765,
           "balances": {
             "BOLD": 513576.58,
             "USDC": 179726.26
           },
-          "volumeUsd": 566832.03,
+          "volumeUsd": 567262.88,
           "swapCount": 24,
-          "volumeToTvlMonthly": 3.5038,
+          "volumeToTvlMonthly": 3.5065,
           "feesUsd": 0,
-          "totalSwapFeesUsd": 198.06,
-          "votersFeesUsd": 198.06,
+          "totalSwapFeesUsd": 198,
+          "votersFeesUsd": 198,
           "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 53.79,
+          "otherIncentivesUsd": 56.54,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 152.109,
-              "priceUsd": 0.35363446
+              "amount": 161.1293,
+              "priceUsd": 0.35087608749999993
             }
           ],
-          "totalRevenueUsd": 53.79,
+          "totalRevenueUsd": 56.54,
           "revenuePerDollarPil": null,
           "estApr": 0.0591
         }

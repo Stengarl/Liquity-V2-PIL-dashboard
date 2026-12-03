@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:28:53.927Z",
+  "generatedAt": "2026-12-03T12:03:57.208Z",
   "pools": [
     {
       "id": "uniswap-v3-bold-usdc",
@@ -1390,17 +1390,17 @@
           "startsAt": 1796256000,
           "endsAt": 1796860800,
           "tvlUsd": 1418889,
-          "volumeUsd": 72027.15,
-          "swapCount": 27,
-          "volumeToTvlMonthly": 0.2176,
-          "feesUsd": 27.01,
-          "totalSwapFeesUsd": 36.01,
-          "protocolFeesUsd": 9,
+          "volumeUsd": 89442.59,
+          "swapCount": 30,
+          "volumeToTvlMonthly": 0.2702,
+          "feesUsd": 33.54,
+          "totalSwapFeesUsd": 44.72,
+          "protocolFeesUsd": 11.18,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 27.01,
+          "totalRevenueUsd": 33.54,
           "revenuePerDollarPil": null,
-          "estApr": 0.001
+          "estApr": 0.0012
         }
       ]
     }

@@ -45,6 +45,9 @@ const POOLS = [
     ],
     defillamaPool: "80011215-3cbe-4d82-b6c6-5b7a69f729ce",
     pilInitiative: "0x0c76eae597afa2aa163a8c845f7e7e870256ac7e",
+    // No CRV gauge weight: its only incentive is the PIL. DefiLlama's reward APY lags/re-counts the PIL
+    // and left a fake residual (ep 81-83: $1.7k / $6.1k / $0.8k) -> other incentives forced to 0.
+    pilOnlyIncentives: true,
   },
   {
     id: "curve-bold-avusd",
@@ -310,7 +313,7 @@ async function main() {
       const pilUsd = pilMap[row.epoch] || 0;
       // approximate weekly reward $ implied by DefiLlama's reward APY, residual after known PIL
       const impliedWeeklyRewardUsd = (tvlUsd && apyReward) ? (tvlUsd * (apyReward / 100) / 52) : 0;
-      const otherIncentivesUsd = Math.max(0, Math.round((impliedWeeklyRewardUsd - pilUsd) * 100) / 100);
+      const otherIncentivesUsd = pool.pilOnlyIncentives ? 0 : Math.max(0, Math.round((impliedWeeklyRewardUsd - pilUsd) * 100) / 100);
       const totalRevenueUsd = Math.round((row.feesUsd + pilUsd + otherIncentivesUsd) * 100) / 100;
       return {
         epoch: row.epoch,

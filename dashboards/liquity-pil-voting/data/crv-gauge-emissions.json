@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T11:29:14.532Z",
-  "crvPriceUsd": 0.157192875,
+  "generatedAt": "2026-12-03T12:04:17.828Z",
+  "crvPriceUsd": 0.15771955,
   "priceSource": "coins.llama.fi/prices/current/coingecko:curve-dao-token (spot at generation time, applied flat)",
   "method": "CRV.rate() x GaugeController.gauge_relative_weight(gauge) x 604800s, at each epoch's own block",
   "pools": {
