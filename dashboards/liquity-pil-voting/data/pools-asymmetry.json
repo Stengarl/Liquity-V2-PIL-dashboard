@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T18:55:09.197Z",
-  "snapshotAt": "2026-12-02T18:54:30.094Z",
+  "generatedAt": "2026-12-03T11:28:57.819Z",
+  "snapshotAt": "2026-12-03T11:28:35.519Z",
   "pools": [
     {
       "id": "asymmetry-ysybold-usdaf",
@@ -62,10 +62,10 @@
           "debtUsd": 2166226,
           "collateralYsyBold": 2583502.47,
           "ysyBoldPriceBold": 1.010586,
-          "feesUsd": 664.11,
+          "feesUsd": 664.1,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 664.11,
+          "totalRevenueUsd": 664.1,
           "revenuePerDollarPil": null,
           "estApr": 0.0446
         },
@@ -77,10 +77,10 @@
           "debtUsd": 2504987,
           "collateralYsyBold": 2973455.83,
           "ysyBoldPriceBold": 1.011487,
-          "feesUsd": 2327.32,
+          "feesUsd": 2327.34,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 2327.32,
+          "totalRevenueUsd": 2327.34,
           "revenuePerDollarPil": null,
           "estApr": 0.0464
         },
@@ -1078,16 +1078,31 @@
           "epoch": 82,
           "startsAt": 1795651200,
           "endsAt": 1796256000,
-          "tvlUsd": 156218,
-          "debtUsd": 122143,
-          "collateralYsyBold": 138527.09,
-          "ysyBoldPriceBold": 1.127705,
-          "feesUsd": 2183.16,
+          "tvlUsd": 155933,
+          "debtUsd": 121850,
+          "collateralYsyBold": 138269.51,
+          "ysyBoldPriceBold": 1.127748,
+          "feesUsd": 2189.37,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 2183.16,
+          "totalRevenueUsd": 2189.37,
           "revenuePerDollarPil": null,
-          "estApr": 0.7097
+          "estApr": 0.7118
+        },
+        {
+          "epoch": 83,
+          "startsAt": 1796256000,
+          "endsAt": 1796860800,
+          "tvlUsd": 155947,
+          "debtUsd": 121986,
+          "collateralYsyBold": 138269.51,
+          "ysyBoldPriceBold": 1.127845,
+          "feesUsd": 13.45,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 13.45,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0045
         }
       ],
       "isDex": false

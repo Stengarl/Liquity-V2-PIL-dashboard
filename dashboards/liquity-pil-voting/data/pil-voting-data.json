@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T18:54:30.094Z",
+  "generatedAt": "2026-12-03T11:28:35.519Z",
   "chain": "ethereum",
   "governanceAddress": "0x807def5e7d057df05c796f4bc75c3fe82bd6eee1",
   "dataSources": [
@@ -24,13 +24,13 @@
     "minAccrual": 0
   },
   "currentEpoch": {
-    "number": 82,
-    "startsAt": 1795651200,
-    "endsAt": 1796256000,
-    "secondsWithinEpoch": 586470,
-    "isVotingPhase": false
+    "number": 83,
+    "startsAt": 1796256000,
+    "endsAt": 1796860800,
+    "secondsWithinEpoch": 41315,
+    "isVotingPhase": true
   },
-  "latestCompletedEpoch": 81,
+  "latestCompletedEpoch": 82,
   "initiatives": [
     {
       "address": "0xba415afa8fcd65196764b5e08cb4dbf90bee33b4",
@@ -44,7 +44,7 @@
       "registeredAt": "2025-05-19T09:32:59.000Z",
       "unregisteredAtEpoch": null,
       "unregisteredAt": null,
-      "totalBoldClaimed": 780348.88,
+      "totalBoldClaimed": 786366.65,
       "claims": [
         {
           "epoch": 2,
@@ -365,6 +365,10 @@
         {
           "epoch": 81,
           "bold": 49943.4
+        },
+        {
+          "epoch": 82,
+          "bold": 6017.77
         }
       ],
       "epochHistory": [
@@ -1011,7 +1015,15 @@
         {
           "epoch": 82,
           "voteLQTY": 17200684.203002226,
-          "voteShare": 0.543276,
+          "voteShare": 0.543252,
+          "passedThreshold": true,
+          "boldClaimed": 6017.7729422740595,
+          "boldPending": 0
+        },
+        {
+          "epoch": 83,
+          "voteLQTY": 17200684.203002226,
+          "voteShare": 0.543199,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -1030,7 +1042,7 @@
       "registeredAt": "2025-09-17T07:12:47.000Z",
       "unregisteredAtEpoch": null,
       "unregisteredAt": null,
-      "totalBoldClaimed": 197416.22,
+      "totalBoldClaimed": 200684.54,
       "claims": [
         {
           "epoch": 22,
@@ -1271,6 +1283,10 @@
         {
           "epoch": 81,
           "bold": 27012.19
+        },
+        {
+          "epoch": 82,
+          "bold": 3268.32
         }
       ],
       "epochHistory": [
@@ -1773,7 +1789,15 @@
         {
           "epoch": 82,
           "voteLQTY": 12303193.351784775,
-          "voteShare": 0.295023,
+          "voteShare": 0.295046,
+          "passedThreshold": true,
+          "boldClaimed": 3268.3181693386205,
+          "boldPending": 0
+        },
+        {
+          "epoch": 83,
+          "voteLQTY": 12303193.351784775,
+          "voteShare": 0.295097,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -1792,7 +1816,7 @@
       "registeredAt": "2025-05-19T09:32:59.000Z",
       "unregisteredAtEpoch": null,
       "unregisteredAt": null,
-      "totalBoldClaimed": 116461.08,
+      "totalBoldClaimed": 117286.54,
       "claims": [
         {
           "epoch": 2,
@@ -2113,6 +2137,10 @@
         {
           "epoch": 81,
           "bold": 6847.5
+        },
+        {
+          "epoch": 82,
+          "bold": 825.46
         }
       ],
       "epochHistory": [
@@ -2759,7 +2787,15 @@
         {
           "epoch": 82,
           "voteLQTY": 2425550.177685485,
-          "voteShare": 0.074521,
+          "voteShare": 0.074518,
+          "passedThreshold": true,
+          "boldClaimed": 825.4647553751137,
+          "boldPending": 0
+        },
+        {
+          "epoch": 83,
+          "voteLQTY": 2437783.8013909897,
+          "voteShare": 0.074513,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -2778,7 +2814,7 @@
       "registeredAt": "2026-06-19T09:50:47.000Z",
       "unregisteredAtEpoch": null,
       "unregisteredAt": null,
-      "totalBoldClaimed": 22408.59,
+      "totalBoldClaimed": 23157.96,
       "claims": [
         {
           "epoch": 61,
@@ -2863,6 +2899,10 @@
         {
           "epoch": 81,
           "bold": 6200.96
+        },
+        {
+          "epoch": 82,
+          "bold": 749.36
         }
       ],
       "epochHistory": [
@@ -3045,7 +3085,15 @@
         {
           "epoch": 82,
           "voteLQTY": 2615517.857454722,
-          "voteShare": 0.067645,
+          "voteShare": 0.067648,
+          "passedThreshold": true,
+          "boldClaimed": 749.3638264423936,
+          "boldPending": 0
+        },
+        {
+          "epoch": 83,
+          "voteLQTY": 2615517.857454722,
+          "voteShare": 0.067654,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -3355,7 +3403,15 @@
         {
           "epoch": 82,
           "voteLQTY": 755969.3944790532,
-          "voteShare": 0.019532,
+          "voteShare": 0.019533,
+          "passedThreshold": false,
+          "boldClaimed": 0,
+          "boldPending": 0
+        },
+        {
+          "epoch": 83,
+          "voteLQTY": 755969.3944790532,
+          "voteShare": 0.019535,
           "passedThreshold": false,
           "boldClaimed": 0,
           "boldPending": 0
@@ -6825,11 +6881,24 @@
       "epoch": 82,
       "startsAt": 1795651200,
       "endsAt": 1796256000,
+      "inProgress": false,
+      "activeInitiatives": 5,
+      "qualifyingInitiatives": 4,
+      "top1Share": 0.543252,
+      "top3Share": 0.912816,
+      "hhi": 3927,
+      "totalBoldClaimed": 10860.92,
+      "totalBoldPending": 0
+    },
+    {
+      "epoch": 83,
+      "startsAt": 1796256000,
+      "endsAt": 1796860800,
       "inProgress": true,
       "activeInitiatives": 5,
       "qualifyingInitiatives": 4,
-      "top1Share": 0.543276,
-      "top3Share": 0.91282,
+      "top1Share": 0.543199,
+      "top3Share": 0.912809,
       "hhi": 3927,
       "totalBoldClaimed": 0,
       "totalBoldPending": 0

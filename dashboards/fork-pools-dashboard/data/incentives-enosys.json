@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T18:53:19.000Z",
+ "generatedAt": "2026-12-03T11:28:03.000Z",
  "aps": {
   "0x975f0369d31f1dd79abf057ad369ae7d5b9f6fb4": {
    "32": {
@@ -203,8 +203,8 @@
     "apsUsd": 1625.33
    },
    "82": {
-    "aps": 3.25,
-    "apsUsd": 1234.86
+    "aps": 3.5,
+    "apsUsd": 1325.6
    }
   },
   "0xf42a78ae4d16fde28ef6be2899561954bf6d958c": {
@@ -349,8 +349,8 @@
     "apsUsd": 325.07
    },
    "82": {
-    "aps": 0.65,
-    "apsUsd": 246.97
+    "aps": 0.7,
+    "apsUsd": 265.12
    }
   },
   "0x3596702a8bac8a8cff36f5c10a86db0e99f02984": {
@@ -495,8 +495,8 @@
     "apsUsd": 325.07
    },
    "82": {
-    "aps": 0.65,
-    "apsUsd": 246.97
+    "aps": 0.7,
+    "apsUsd": 265.12
    }
   }
  },
@@ -506,27 +506,27 @@
    "paused": false,
    "bandSplitBps": 6000,
    "firstEpoch": 1211,
-   "lastSettledEpoch": 1612,
-   "apsAccrued": 100.5,
-   "apsClaimed": 93.6236
+   "lastSettledEpoch": 1613,
+   "apsAccrued": 100.75,
+   "apsClaimed": 94.0403
   },
   "0xf42a78ae4d16fde28ef6be2899561954bf6d958c": {
    "registered": true,
    "paused": false,
    "bandSplitBps": 6000,
    "firstEpoch": 1214,
-   "lastSettledEpoch": 1612,
-   "apsAccrued": 19.5,
-   "apsClaimed": 18.077
+   "lastSettledEpoch": 1613,
+   "apsAccrued": 19.55,
+   "apsClaimed": 18.1461
   },
   "0x3596702a8bac8a8cff36f5c10a86db0e99f02984": {
    "registered": true,
    "paused": false,
    "bandSplitBps": 6000,
    "firstEpoch": 1214,
-   "lastSettledEpoch": 1611,
-   "apsAccrued": 19.15,
-   "apsClaimed": 18.7186
+   "lastSettledEpoch": 1613,
+   "apsAccrued": 19.2,
+   "apsClaimed": 18.8316
   }
  },
  "managers": [

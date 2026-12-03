@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-02T18:53:59.000Z",
- "headBlock": 26544356,
+ "generatedAt": "2026-12-03T11:27:59.000Z",
+ "headBlock": 26549312,
  "pools": [
   {
    "id": "univ4-jpydf-usdc",
@@ -120,7 +120,7 @@
      "epoch": 82,
      "startsAt": 1795651200,
      "endsAt": 1796256000,
-     "inProgress": true,
+     "inProgress": false,
      "tvlUsd": 357720,
      "tvlPositionsUsd": 497397,
      "volumeUsd": 83678.66,
@@ -128,6 +128,21 @@
      "totalSwapFeesUsd": 52.3,
      "protocolFeesUsd": 10.46,
      "feesUsd": 41.84,
+     "incentives": [],
+     "jpydfPrice": 0.006241
+    },
+    {
+     "epoch": 83,
+     "startsAt": 1796256000,
+     "endsAt": 1796860800,
+     "inProgress": true,
+     "tvlUsd": 357720,
+     "tvlPositionsUsd": 497397,
+     "volumeUsd": 0,
+     "swapCount": 0,
+     "totalSwapFeesUsd": 0,
+     "protocolFeesUsd": 0,
+     "feesUsd": 0,
      "incentives": [],
      "jpydfPrice": 0.006241
     }
@@ -236,7 +251,7 @@
      "epoch": 82,
      "startsAt": 1795651200,
      "endsAt": 1796256000,
-     "inProgress": true,
+     "inProgress": false,
      "tvlUsd": 46667,
      "tvlPositionsUsd": 46667,
      "volumeUsd": 60252.47,
@@ -244,6 +259,21 @@
      "totalSwapFeesUsd": 37.66,
      "protocolFeesUsd": 7.53,
      "feesUsd": 30.13,
+     "incentives": [],
+     "jpydfPrice": 0.006241
+    },
+    {
+     "epoch": 83,
+     "startsAt": 1796256000,
+     "endsAt": 1796860800,
+     "inProgress": true,
+     "tvlUsd": 46667,
+     "tvlPositionsUsd": 46667,
+     "volumeUsd": 0,
+     "swapCount": 0,
+     "totalSwapFeesUsd": 0,
+     "protocolFeesUsd": 0,
+     "feesUsd": 0,
      "incentives": [],
      "jpydfPrice": 0.006241
     }
@@ -1243,14 +1273,28 @@
      "epoch": 82,
      "startsAt": 1795651200,
      "endsAt": 1796256000,
+     "inProgress": false,
+     "tvlUsd": 88204,
+     "tvlPositionsUsd": 88217,
+     "volumeUsd": 4796.49,
+     "swapCount": 28,
+     "totalSwapFeesUsd": 3,
+     "protocolFeesUsd": 0.6,
+     "feesUsd": 2.4,
+     "incentives": []
+    },
+    {
+     "epoch": 83,
+     "startsAt": 1796256000,
+     "endsAt": 1796860800,
      "inProgress": true,
      "tvlUsd": 88204,
-     "tvlPositionsUsd": 88204,
-     "volumeUsd": 4419.43,
-     "swapCount": 27,
-     "totalSwapFeesUsd": 2.76,
-     "protocolFeesUsd": 0.55,
-     "feesUsd": 2.21,
+     "tvlPositionsUsd": 88220,
+     "volumeUsd": 182.51,
+     "swapCount": 3,
+     "totalSwapFeesUsd": 0.11,
+     "protocolFeesUsd": 0.02,
+     "feesUsd": 0.09,
      "incentives": []
     }
    ]

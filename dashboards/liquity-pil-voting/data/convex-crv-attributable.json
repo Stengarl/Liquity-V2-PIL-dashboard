@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T18:56:03.717Z",
+  "generatedAt": "2026-12-03T11:29:15.672Z",
   "initiative": "0x69efec83296c711db4a403b1ee281e87f99590d6",
   "gauge": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9",
   "voter": "0x989AEb4d175e16225E39E87d0D97A3360524AD80",
@@ -189,6 +189,14 @@
       "crv": 26272.31,
       "crvPriceUsd": 0.17257,
       "usd": 4533.75
+    },
+    "83": {
+      "gaugeCrv": 27042.19,
+      "shareConvex": 0.971525,
+      "convexPowerBps": 256,
+      "crv": 26272.15,
+      "crvPriceUsd": 0.17317,
+      "usd": 4549.55
     }
   }
 }
