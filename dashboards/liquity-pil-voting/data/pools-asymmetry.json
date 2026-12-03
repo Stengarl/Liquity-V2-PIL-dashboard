@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T12:04:05.376Z",
-  "snapshotAt": "2026-12-03T12:03:31.804Z",
+  "generatedAt": "2026-12-03T12:18:41.335Z",
+  "snapshotAt": "2026-12-03T12:18:15.713Z",
   "pools": [
     {
       "id": "asymmetry-ysybold-usdaf",
@@ -1093,16 +1093,16 @@
           "epoch": 83,
           "startsAt": 1796256000,
           "endsAt": 1796860800,
-          "tvlUsd": 155947,
+          "tvlUsd": 155948,
           "debtUsd": 121987,
           "collateralYsyBold": 138269.51,
-          "ysyBoldPriceBold": 1.12785,
-          "feesUsd": 14.13,
+          "ysyBoldPriceBold": 1.127852,
+          "feesUsd": 14.41,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 14.13,
+          "totalRevenueUsd": 14.41,
           "revenuePerDollarPil": null,
-          "estApr": 0.0047
+          "estApr": 0.0048
         }
       ],
       "isDex": false

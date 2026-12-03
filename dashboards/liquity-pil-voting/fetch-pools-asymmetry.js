@@ -66,7 +66,8 @@ async function main() {
   // so an initiative registered later for this branch would be picked up on refresh.
   const knownIni = govData.initiatives.find((i) => [ACTIVE_POOL, YSYBOLD].map((a) => a.toLowerCase()).includes(i.address.toLowerCase()));
   const pilMap = {};
-  if (knownIni) for (const h of knownIni.epochHistory) pilMap[h.epoch] = h.boldClaimed;
+  // PIL voted in epoch N is paid out in epoch N+1 -> joined to the N+1 row (see lib-pil.js).
+  if (knownIni) Object.assign(pilMap, require("./lib-pil").pilReceivedByEpoch(govData)[knownIni.address]);
 
   const rows = [];
   let prev = null; // { price, tvlUsd }

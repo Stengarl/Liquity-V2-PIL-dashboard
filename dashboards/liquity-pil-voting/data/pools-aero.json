@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:03:31.000Z",
+  "generatedAt": "2026-12-03T12:18:15.000Z",
   "pools": [
     {
       "id": "aero-bold-usdc",
@@ -12,14 +12,14 @@
       "pilInitiative": null,
       "isDex": true,
       "incentivesProjection": {
-        "measuredAt": "2026-12-03T12:04:11.000Z",
+        "measuredAt": "2026-12-03T12:18:47.000Z",
         "windowSeconds": 86400,
-        "block": 26549493,
+        "block": 26549566,
         "xaeroPerWeek": 1660.2,
-        "xaeroPriceUsd": 0.35082617624999995,
-        "usdPerWeek": 582,
-        "tvlUsd": 693319,
-        "aprOnTvl": 0.0437
+        "xaeroPriceUsd": 0.34812,
+        "usdPerWeek": 578,
+        "tvlUsd": 693326,
+        "aprOnTvl": 0.0433
       },
       "firstDepositAt": "2026-10-21T14:44:23.000Z",
       "epochRows": [
@@ -220,32 +220,32 @@
           "startsAt": 1796256000,
           "endsAt": 1796860800,
           "inProgress": true,
-          "tvlUsd": 693319,
-          "avgTvlUsd": 49765,
+          "tvlUsd": 693313,
+          "avgTvlUsd": 50778,
           "balances": {
             "BOLD": 513576.58,
             "USDC": 179726.26
           },
-          "volumeUsd": 567262.88,
+          "volumeUsd": 567243.01,
           "swapCount": 24,
-          "volumeToTvlMonthly": 3.5065,
+          "volumeToTvlMonthly": 3.5064,
           "feesUsd": 0,
           "totalSwapFeesUsd": 198,
           "votersFeesUsd": 198,
           "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 56.54,
+          "otherIncentivesUsd": 57.42,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 161.1293,
-              "priceUsd": 0.35087608749999993
+              "amount": 164.8918,
+              "priceUsd": 0.34823
             }
           ],
-          "totalRevenueUsd": 56.54,
+          "totalRevenueUsd": 57.42,
           "revenuePerDollarPil": null,
-          "estApr": 0.0591
+          "estApr": 0.0588
         }
       ]
     }

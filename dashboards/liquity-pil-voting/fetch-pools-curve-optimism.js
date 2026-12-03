@@ -197,7 +197,8 @@ async function main() {
 
   const pilIni = govData.initiatives.find((i) => i.address.toLowerCase() === POOL.address);
   const pilMap = {};
-  if (pilIni) for (const h of pilIni.epochHistory) pilMap[h.epoch] = h.boldClaimed;
+  // PIL voted in epoch N is paid out in epoch N+1 -> joined to the N+1 row (see lib-pil.js).
+  if (pilIni) Object.assign(pilMap, require("./lib-pil").pilReceivedByEpoch(govData)[pilIni.address]);
 
   // ---- per-epoch rows ----
   const rows = [];

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T12:04:12.060Z",
-  "snapshotAt": "2026-12-03T12:03:31.804Z",
+  "generatedAt": "2026-12-03T12:18:47.409Z",
+  "snapshotAt": "2026-12-03T12:18:15.713Z",
   "pools": [
     {
       "id": "inverse-firm-ysybold",
@@ -183,18 +183,18 @@
           "epoch": 83,
           "startsAt": 1796256000,
           "endsAt": 1796860800,
-          "tvlUsd": 1787723,
+          "tvlUsd": 1787726,
           "debtUsd": 1405766,
           "collateralYsyBold": 1585071.19,
-          "ysyBoldPriceBold": 1.12785,
-          "avgTvlUsd": 128312,
-          "avgDebtUsd": 100902,
-          "feesUsd": 161.97,
+          "ysyBoldPriceBold": 1.127852,
+          "avgTvlUsd": 130925,
+          "avgDebtUsd": 102957,
+          "feesUsd": 165.24,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
           "pilBorrowersUsd": 0,
-          "incentivesBorrowersUsd": 42.2,
-          "totalRevenueUsd": 204.17,
+          "incentivesBorrowersUsd": 43.06,
+          "totalRevenueUsd": 208.3,
           "revenuePerDollarPil": null,
           "estApr": 0.0656
         }

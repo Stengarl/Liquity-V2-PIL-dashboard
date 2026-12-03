@@ -170,7 +170,8 @@ async function main() {
   // Not a registered initiative today - checked against the governance dataset rather than assumed.
   const knownIni = govData.initiatives.find((i) => i.address.toLowerCase() === MARKET.toLowerCase());
   const pilMap = {};
-  if (knownIni) for (const h of knownIni.epochHistory) pilMap[h.epoch] = h.boldClaimed;
+  // PIL voted in epoch N is paid out in epoch N+1 -> joined to the N+1 row (see lib-pil.js).
+  if (knownIni) Object.assign(pilMap, require("./lib-pil").pilReceivedByEpoch(govData)[knownIni.address]);
 
   // Metadata only (not rows): when the first collateral arrived, even if after the snapshot, so the page
   // can say why the row is still empty.

@@ -81,12 +81,8 @@ async function main() {
   // reports via rewardsManager() - same live-cross-check standard as Uniswap v4's UNIV4_POOL_ID().
   const govData = JSON.parse(fs.readFileSync("data/pil-voting-data.json", "utf8"));
   const IPOR_INITIATIVE = "0x865c61e03b35975d25442f60ce4621db1e349a2f";
-  const pilByInitiative = {};
-  for (const ini of govData.initiatives) {
-    const map = {};
-    for (const h of ini.epochHistory) map[h.epoch] = h.boldClaimed;
-    pilByInitiative[ini.address] = map;
-  }
+  // PIL voted in epoch N is claimed and paid out in epoch N+1 -> joined to the N+1 row (see lib-pil.js).
+  const pilByInitiative = require("./lib-pil").pilReceivedByEpoch(govData);
   const iporPilMap = pilByInitiative[IPOR_INITIATIVE] || {};
 
   console.log("Finding one block per epoch boundary (shared across all 5 vaults)...");

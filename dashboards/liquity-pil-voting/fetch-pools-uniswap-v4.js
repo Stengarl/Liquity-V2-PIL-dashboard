@@ -201,12 +201,8 @@ async function processPool(pool, headBlock) {
 async function main() {
   const fs = require("fs");
   const govData = JSON.parse(fs.readFileSync("data/pil-voting-data.json", "utf8"));
-  const pilByInitiative = {};
-  for (const ini of govData.initiatives) {
-    const map = {};
-    for (const h of ini.epochHistory) map[h.epoch] = h.boldClaimed;
-    pilByInitiative[ini.address] = map;
-  }
+  // PIL voted in epoch N is claimed and paid out in epoch N+1 -> joined to the N+1 row (see lib-pil.js).
+  const pilByInitiative = require("./lib-pil").pilReceivedByEpoch(govData);
 
   const latestHex = await rpcCall("eth_blockNumber", []);
   const latestBlock = parseInt(latestHex, 16);

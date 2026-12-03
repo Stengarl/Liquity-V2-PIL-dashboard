@@ -240,3 +240,8 @@ parallèle (fichiers de sortie distincts).
 - IPOR Liquity ETH Carry showed **$0** of lender revenues for epoch 80: the vault's share price fell (0.978035 → 0.977604 WETH/share), and `fetch-pools-vaults.js` floored the residual (share-price growth − PIL) at 0. The floor is gone: epoch 80 = **−$7,734** lender rev., $2,335 PIL, **−$5,399** total, −2.3× per $ of PIL, −2.3 % APR; epoch 81 so far −$2,482.
 - This also un-floors 15 earlier epochs (44–64, 68: largest −$8,630 in epoch 62), so cumulative IPOR figures and the IPOR Carry Vault's revenue per $ of PIL drop accordingly.
 - Page: `money()` writes negatives as `−$7,734` (was `$-7,734`); hover on a negative lender revenue splits share-price loss and PIL; IPOR methodology text says so. Backups: `fetch-pools-vaults.js.before-negative.bak`, `dashboard.html.before-negative.bak`. Artifact not republished.
+
+## v68 — 2026-12-03 · PIL counted in the epoch it is paid out
+- The PIL gathered during epoch N is voted during N, claimed by the initiative (`claimForInitiative`, forEpoch = N) and paid out to LPs / lenders during N+1. BOLD venues rows used to carry N's `boldClaimed` on epoch N; `lib-pil.js` (`pilReceivedByEpoch`) now shifts it to N+1 in the 7 fetchers that join PIL (Curve, Uniswap v3/v4, vaults incl. IPOR, Asymmetry, Curve HAI/BOLD, Inverse).
+- The epoch in progress counts the elapsed share of N−1's PIL (like CRV and site rates), annualized by the page. Curve BOLD/USDC: ep 82 = 49,943 BOLD (voted in 81; was 6,018), ep 83 so far = 441 BOLD (7.3 % of 6,018). IPOR lender rev. = share-price growth − previous epoch's PIL.
+- Methodology text gets a "Timing" sentence; the "so far" note no longer says PIL reads $0.
