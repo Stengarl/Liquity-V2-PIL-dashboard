@@ -5,10 +5,10 @@
 //   --checked=kite,merkl  you re-checked HAI's KITE rate (tally.xyz/gov/hai) / Merkl campaigns: stamps today in the footer
 //   --tangent=6.36        only if api.tangent.finance stops answering (value of "Current vAPR" in the app, in %)
 //   --skip-forks          leave the Friendly fork venues page as it is (saves ~13 min)
-//   --github              also writes the GitHub Pages page, <repo root>/_site/index.html (not committed: the hourly
-//                         GitHub Actions run deploys it, see .github/workflows/refresh.yml)
+//   --github              also writes the GitHub Pages page, <repo root>/_site/index.html (copy it over
+//                         index.html, then commit and push: Pages serves index.html from main)
 //   --forks-optional      a failed fork refresh does not count as a failure (the fork page keeps its previous data)
-//   --strict              exit 1 also when an epoch known before is missing now (the hourly run publishes only on exit 0)
+//   --strict              exit 1 also when an epoch known before is missing now (useful to gate a publish)
 //
 // Order (same as the hand-run refreshes up to v48):
 //   backup -> [forks refresh-all, in parallel from the start] -> fetch-data -> pool batches (4 at a time, Tenderly

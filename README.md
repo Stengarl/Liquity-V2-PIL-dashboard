@@ -1,6 +1,6 @@
 # Liquity PIL Voting
 
-Live dashboard: https://stengarl.github.io/Liquity-V2-PIL-dashboard/ — **refreshed every hour** by GitHub Actions.
+Live dashboard: https://stengarl.github.io/Liquity-V2-PIL-dashboard/ — refreshed by hand, at least once per epoch.
 
 A self-contained, single-file dashboard tracking Liquity V2's Protocol Incentivized
 Liquidity (PIL) governance: BOLD distributed per epoch to each initiative, where that PIL flows,
@@ -19,19 +19,16 @@ methodology, sources, and known limitations are in the page's own footer.
 
 ## How it updates
 
-`.github/workflows/refresh.yml` runs at minute 17 of every hour (and on demand: Actions → Hourly refresh →
-Run workflow):
+By hand, from a local clone:
 
-1. restores the RPC cache and the fork raw-log cache (Actions cache);
-2. `node dashboards/liquity-pil-voting/refresh.js --strict --github` — governance, BOLD venues, fork venues,
-   site rates, splice into `dashboard.html`, headless-Chrome page check, then `_site/index.html`;
-3. **publishes only if everything passed**: every step ok, no epoch lost since the last run, page check ok
-   (no JS error, no `undefined`/`NaN`). Otherwise the site keeps its last good version and the run is marked failed
-   (GitHub e-mails it);
-4. commits the updated `data/` and `dashboard.html` to `main` (when they changed) and deploys `_site` to Pages.
+1. `node dashboards/liquity-pil-voting/refresh.js --github` — governance, BOLD venues, fork venues, site rates,
+   splice into `dashboard.html`, headless-Chrome/Edge page check, then `_site/index.html`. Rerun it if a public
+   RPC rate-limits a step: what already succeeded is cached, so the rerun picks up where it stopped;
+2. copy `_site/index.html` over `index.html`, commit `dashboards/` and `index.html` to `main` and push;
+   Pages serves `index.html` from the branch.
 
-Optional repository secrets `RPC_ETHEREUM`, `RPC_OPTIMISM`, `RPC_BASE`: private RPC URLs tried before the
-public gateways (see `shared/chains.js`), for when the public ones rate-limit the runner.
+Optional environment variables `RPC_ETHEREUM`, `RPC_OPTIMISM`, `RPC_BASE`: private RPC URLs tried before the
+public gateways (see `shared/chains.js`).
 
 ## Layout
 
@@ -40,16 +37,8 @@ public gateways (see `shared/chains.js`), for when the public ones rate-limit th
 | `dashboards/liquity-pil-voting/` | PIL page: fetchers, `data/`, `dashboard.html` (page + spliced data), `refresh.js` |
 | `dashboards/fork-pools-dashboard/` | Friendly fork venues: fetchers, `data/`, `build.js`, `merge-into-pil.js` |
 | `shared/` | step runner, transparent JSON-RPC cache, RPC list, page check, KyberSwap, keccak |
-| `index.html` | last hand-published copy (no longer used once Pages builds from Actions) |
+| `index.html` | the published page (served by GitHub Pages from `main`) |
 
 No npm dependency: Node 22 and a Chrome/Edge for the page check.
 
-## Running locally
-
-```bash
-node dashboards/liquity-pil-voting/refresh.js --github   # ~2-10 min; writes _site/index.html
-npx serve _site
-```
-
-The bot commits the data every hour: `git pull` before working here, and do not commit locally refreshed data
-(`git restore dashboards` drops it).
+The hourly GitHub Actions refresh was removed on 2026-12-03: public RPCs kept rate-limiting it.
