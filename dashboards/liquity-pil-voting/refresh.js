@@ -7,6 +7,7 @@
 //   --skip-forks          leave the Friendly fork venues page as it is (saves ~13 min)
 //   --github              also writes the GitHub Pages page, <repo root>/_site/index.html (not committed: the hourly
 //                         GitHub Actions run deploys it, see .github/workflows/refresh.yml)
+//   --forks-optional      a failed fork refresh does not count as a failure (the fork page keeps its previous data)
 //   --strict              exit 1 also when an epoch known before is missing now (the hourly run publishes only on exit 0)
 //
 // Order (same as the hand-run refreshes up to v48):
@@ -141,7 +142,11 @@ function snapshot(dataDir) {
     } catch {}
     const check = steps.results.find((r) => r.name === "edge check");
     if (check) L.push(`page check: ${steps.tail(check.log, 2).replace(/\n\s*/g, " | ")}`);
-    const blocked = fatal || steps.failed().length || (flag("strict") && lost.length);
+    // --forks-optional: a failed fork refresh leaves the fork page as it was and does not hold back the BOLD page
+    const FORK_STEPS = ["forks refresh-all", "forks build", "forks merge"];
+    const failures = steps.failed().filter((r) => !(flag("forks-optional") && FORK_STEPS.includes(r.name)));
+    if (failures.length < steps.failed().length) L.push("  fork page NOT updated (fork refresh failed, --forks-optional): it keeps its previous data");
+    const blocked = fatal || failures.length || (flag("strict") && lost.length);
     L.push(`dashboard.html ${Math.round(fs.statSync("dashboard.html").size / 1024)} KB` +
       (blocked ? " - fix the failures before publishing" : " - ready to publish (artifact 4MM2zFrYq9jHNpuLc8bY7X)") +
       (flag("github") ? "; _site/index.html written" : ""));

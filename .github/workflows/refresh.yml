@@ -1,4 +1,4 @@
-# Hourly refresh of the PIL dashboard (BOLD page + Friendly fork venues), then GitHub Pages deploy.
+# Hourly refresh of the PIL dashboard's BOLD page (Friendly fork venues once a day), then GitHub Pages deploy.
 #
 # Publishes only when `refresh.js --strict` exits 0: every step ok, no epoch lost since the last run, page check
 # (headless Chrome: no JS error, no undefined/NaN) ok. Otherwise nothing is committed or deployed, the site keeps
@@ -14,6 +14,11 @@ on:
   schedule:
     - cron: "17 * * * *" # minute 17: away from the top-of-the-hour rush on GitHub's schedulers
   workflow_dispatch:
+    inputs:
+      forks:
+        description: "Also refresh the Friendly fork venues (slow: other chains)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -60,7 +65,16 @@ jobs:
 
       - name: Refresh
         id: refresh
-        run: node dashboards/liquity-pil-voting/refresh.js --strict --github
+        # Hourly: the BOLD page only (Ethereum, plus the Curve pool on Optimism and Aero on Base, both light).
+        # The Friendly fork venues (HyperEVM, Flare, Base, Ethereum) rescan far more blocks on public RPCs that
+        # rate-limit the runner (12-03: two runs failed there after 13 and 42 min): once a day, at 03:17 UTC, or on a
+        # manual run with "forks" ticked, and a fork failure there does not hold back the BOLD page.
+        run: |
+          if [ "$(date -u +%H)" = "03" ] || [ "${{ inputs.forks }}" = "true" ]; then
+            node dashboards/liquity-pil-voting/refresh.js --strict --github --forks-optional
+          else
+            node dashboards/liquity-pil-voting/refresh.js --strict --github --skip-forks
+          fi
         env:
           RPC_ETHEREUM: ${{ secrets.RPC_ETHEREUM }}
           RPC_OPTIMISM: ${{ secrets.RPC_OPTIMISM }}
