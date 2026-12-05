@@ -476,7 +476,6 @@
     <div id="poolsListView">
       <div class="subhead-row">
         <div id="poolsPeriodPick"></div>
-        <p class="section-note" id="poolsTableNote" style="margin:0"></p>
       </div>
       <div class="compare-bar" id="poolsCompareBar" hidden></div>
       <div id="poolsTable"></div>
@@ -9395,8 +9394,8 @@ try { (function renderPools() {
     if (!pools.length) return;
     const host = el('div');
     $('poolsTable').append(
-      el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title }), el('span', { class: 'section-note', text: pools.length + (pools.length > 1 ? ' venues' : ' venue') })),
-      el('p', { class: 'section-note pools-note', html: cat.note }), host);
+      el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })),
+      host);
     const columns = metricsFor(cat.key, true).map((m) => ({
       key: m.key, label: m.shortLabel, title: m.label, rank: !m.heat,
       sortValue: (p) => poolMetricValue(p, m, lastCompleted),
@@ -9511,12 +9510,11 @@ try { (function renderLive() {
   const votes = el('div'), venues = el('div');
   const note = el('p', { class: 'cc-note' });
   host.replaceChildren(el('div', { class: 'card chart-card live-card' },
-    el('div', { class: 'cc-head' }, el('div', { class: 'cc-titles' }, el('div', { class: 'cc-title-row' }, title, status), sub)),
+    el('div', { class: 'cc-head' }, el('div', { class: 'cc-titles' }, el('div', { class: 'cc-title-row' }, title, status))),
     kpis,
     el('div', { class: 'live-cols' },
       el('div', null, el('h3', { class: 'subhead live-h', text: 'Votes, if nobody changes them before the epoch ends' }), votes),
-      el('div', null, el('h3', { class: 'subhead live-h', text: 'BOLD venues: TVL now' }), venues)),
-    note));
+      el('div', null, el('h3', { class: 'subhead live-h', text: 'BOLD venues: TVL now' }), venues))));
 
   function kfig(k, v, s) { return el('div', { class: 'kfig' }, el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), el('div', { class: 's', text: s || '' })); }
 
@@ -9559,8 +9557,8 @@ try { (function renderLive() {
     kpis.replaceChildren(
       kfig('PIL accrued so far', fmtInt(s.pil.accrued) + ' BOLD', 'Pace ≈ ' + fmtInt(pace) + ' BOLD for the epoch'),
       cd,
-      kfig('Qualifying initiatives', q.length + ' of ' + shown.length, 'Threshold ' + pctThr(s.threshold) + ' of the votes'),
-      kfig('LQTY allocated', compactNum(s.totalVotingLqty), 'Counted votes, all initiatives'));
+      kfig('Qualifying initiatives', q.length + ' of ' + shown.length, ''),
+      kfig('LQTY allocated', compactNum(s.totalVotingLqty), ''));
 
     const max = Math.max(s.threshold * 1.5, ...shown.map((i) => i.share));
     const thr = (s.threshold / max * 100).toFixed(2) + '%';
