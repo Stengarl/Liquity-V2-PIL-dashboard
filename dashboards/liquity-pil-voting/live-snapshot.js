@@ -1,0 +1,34 @@
+// Writes live.json: the "Live" card's data for the claude.ai artifact. That page cannot reach an RPC (the
+// artifact's content security policy blocks every outside request), so it reads this file, published beside
+// index.html, instead; the GitHub Pages copy reads the chain itself every 30 s and never needs it.
+// Same reader as the page (live-core.js), one Multicall3 call at the latest block, ~1 s.
+// Usage: node live-snapshot.js [--out=<path>]     (default: live.json next to this script)
+const fs = require('fs');
+const path = require('path');
+const { readLive } = require('./live-core.js');
+
+const outArg = process.argv.find((a) => a.startsWith('--out='));
+const out = outArg ? path.resolve(outArg.slice(6)) : path.join(__dirname, 'live.json');
+const gov = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'pil-voting-data.json'), 'utf8'));
+const roster = gov.initiatives.map((i) => i.address);
+
+(async () => {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const s = await readLive(roster, { startAt: attempt, timeoutMs: 20000 });
+      s.source = 'snapshot';
+      fs.writeFileSync(out, JSON.stringify(s));
+      const q = s.initiatives.filter((i) => i.qualifies).length;
+      console.log(`live.json: epoch ${s.epoch}, block ${s.block} (${new Date(s.blockTs * 1000).toISOString()}), ` +
+        `PIL so far ${s.pil.accrued.toFixed(0)} BOLD, ${q}/${s.initiatives.length} qualifying, ` +
+        `${Object.keys(s.tvl).length} venue TVLs, via ${s.rpc} -> ${out}`);
+      return;
+    } catch (err) {
+      lastErr = err;
+      await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+    }
+  }
+  console.error('live-snapshot FAILED: ' + (lastErr && lastErr.message));
+  process.exit(1);
+})();

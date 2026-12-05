@@ -10,13 +10,19 @@ Trois volets : **gouvernance PIL** (qui vote pour quoi), **venues BOLD** (DEX, l
 TVL, volume, revenus, APR, côté emprunteur) et **Liquidity Initiatives** (vote, rewards, bribes par epoch), plus la page
 « Friendly fork venues » produite par `../fork-pools-dashboard`.
 
-## Mise à jour continue (depuis le 02/12/2026)
+## Suivi en temps réel (depuis le 05/12/2026)
 
-Ce dossier vit dans le dépôt `Stengarl/Liquity-V2-PIL-dashboard` (`Desktop/Liquity/dashboards/pil-voting-dashboard`,
-ici via une jonction, comme `../fork-pools-dashboard` et `../../shared`). **GitHub Actions le rafraîchit toutes les
-heures** (`.github/workflows/refresh.yml` : `refresh.js --strict --github`), commite `data/` + `dashboard.html` et
-déploie GitHub Pages, seulement si tout est vert. En local : `git pull` dans le dépôt avant de lire ou modifier ces
-données ; ne pas commiter un refresh local (`git restore dashboards`). L'artifact Claude reste publié à la main.
+La carte « Epoch N in progress » en tête de page lit la chaîne elle-même (`live-core.js`, un seul appel Multicall3) :
+votes de l'epoch en cours, PIL accumulé, TVL des venues BOLD.
+- **Copie GitHub Pages** : lecture directe d'un RPC public toutes les 30 s, sans backend.
+- **Artifact claude.ai** : sa CSP bloque toute requête sortante, la carte lit donc `live.json`, publié à côté
+  d'`index.html` par la tâche planifiée Claude `pil-live-snapshot` (toutes les heures, app desktop ouverte :
+  `node live-snapshot.js` puis `publish_files` de `live.json` seul).
+- Après une modification de `live-core.js` : `node inline-live-core.js` (région `LIVE-CORE` de `dashboard.html`).
+
+Le refresh complet ci-dessous reste manuel (le refresh horaire GitHub Actions a été retiré le 03/12). Ce dossier vit
+dans le dépôt `Stengarl/Liquity-V2-PIL-dashboard` (jonction depuis l'ancien chemin) : `git pull` avant de toucher
+aux données.
 
 ## Rafraîchir à la main : une seule commande
 
@@ -58,6 +64,7 @@ taux des sites, projection Aero, contrôle Edge. Il reste à publier `dashboard.
 | `splice-live-data.js` + `lib-site-rates.js` | réinjecte DATA / POOLS_DATA / LI_DATA / SITE_RATES dans `dashboard.html`, calcule l'epoch réglée |
 | `lib-onchain.js` | RPC, recherche de bloc par timestamp, prix ysyBOLD, `pace()` |
 | `check-page.js` | contrôle Edge des deux pages |
+| `live-core.js`, `live-snapshot.js`, `inline-live-core.js` | carte Live : lecteur on-chain commun (page + Node), `live.json` pour l'artifact, injection dans `dashboard.html` |
 | `make-preview.js` | `_preview.html` = page enveloppée comme l'Artifact (c'est l'`index.html` du dépôt GitHub) |
 | `dashboard.html` | la page publiée ; ses régions `FORK-VENUES` viennent de `../fork-pools-dashboard/merge-into-pil.js` |
 | `backups/`, `logs/` | dernière sauvegarde et deux derniers journaux de `refresh.js` (le reste dans `../../_archive/`) |

@@ -13,3 +13,6 @@ dashboards/liquity-pil-voting/_preview*.html
 node_modules/
 .claude/
 **/.claude/
+
+# Live card snapshot for the claude.ai artifact, rewritten every hour by the pil-live-snapshot task
+dashboards/liquity-pil-voting/live.json
