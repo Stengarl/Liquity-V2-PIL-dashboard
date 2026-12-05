@@ -390,6 +390,7 @@
   .lv-up { color: var(--good-text); }
   .lv-down { color: var(--heat-pos); }
   .live-empty { padding: 14px 0; color: var(--ink-muted); font-size: 13px; }
+  .lv-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
   @media (max-width: 820px) {
     .live-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .live-kpis .kfig:nth-child(2) { border-right: 0; }
@@ -9509,12 +9510,22 @@ try { (function renderLive() {
   const kpis = el('div', { class: 'live-kpis' });
   const votes = el('div'), venues = el('div');
   const note = el('p', { class: 'cc-note' });
+
+  // Top movers: the 5 venues whose TVL moved most since the refresh, up or down (live reading vs refresh).
+  // TVL only: volume, revenues, PIL and APR swing too much from one epoch to the next to rank.
+  const MIN_BASE = 1000; // $: a move from less than this is noise
+  const MIN_MOVE = 0.0005; // under 0.05 % shows as no move
+  const mover = { dir: 'up' };
+  const venuesTitle = el('h3', { class: 'subhead live-h', text: 'BOLD venues: TVL, top 5 rises' });
+  const venuesCtl = el('div', { class: 'lv-ctl' },
+    segmented([{ key: 'up', label: '▲ Rising', title: 'The 5 biggest increases' }, { key: 'down', label: '▼ Falling', title: 'The 5 biggest decreases' }],
+      mover.dir, (k) => { mover.dir = k; if (snap) drawVenues(snap); }, 'Direction'));
   host.replaceChildren(el('div', { class: 'card chart-card live-card' },
     el('div', { class: 'cc-head' }, el('div', { class: 'cc-titles' }, el('div', { class: 'cc-title-row' }, title, status))),
     kpis,
     el('div', { class: 'live-cols' },
       el('div', null, el('h3', { class: 'subhead live-h', text: 'Votes, if nobody changes them before the epoch ends' }), votes),
-      el('div', null, el('h3', { class: 'subhead live-h', text: 'BOLD venues: TVL now' }), venues))));
+      el('div', null, venuesTitle, venuesCtl, venues))));
 
   function kfig(k, v, s) { return el('div', { class: 'kfig' }, el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), el('div', { class: 's', text: s || '' })); }
 
@@ -9578,30 +9589,31 @@ try { (function renderLive() {
           el('span', { class: 'lv-num' + (why ? ' lv-muted' : ''), text: why || fmtInt(s.pil.accrued * i.share) + ' BOLD' }));
       }) : [el('div', { class: 'live-empty', text: 'No LQTY allocated yet this epoch.' })]));
 
-    const rows = POOLS_DATA.pools.map((p) => {
-      const live = LIVE_SET.has(p.id) && s.tvl[p.id] != null;
-      return { p, live, tvl: live ? s.tvl[p.id] : refreshTvl[p.id], ref: refreshTvl[p.id] };
-    }).filter((r) => r.tvl != null).sort((a, b) => b.tvl - a.tvl);
-    venues.replaceChildren(
-      el('div', { class: 'lv-row lv-vrow lv-head' }, el('span', { text: 'Venue' }), el('span', { class: 'lv-num', text: 'TVL' }), el('span', { class: 'lv-num', text: 'vs ' + fmtDateShort(refreshTs) })),
-      ...rows.map((r) => {
-        const d = r.live && r.ref ? r.tvl / r.ref - 1 : null;
-        const dTxt = d == null ? '—' : (Math.abs(d) < 0.0005 ? '0 %' : (d > 0 ? '▲ ' : '▼ ') + nf1.format(Math.abs(d) * 100) + ' %');
-        return el('div', { class: 'lv-row lv-vrow', style: '--c:' + colorVar(POOL_SLOT[r.p.id] || 0),
-          title: r.live ? r.p.label + ': read onchain at block ' + nf0.format(s.block) + (r.ref ? ' (refresh of ' + fmtDateShort(refreshTs) + ': ' + money(r.ref) + ')' : '')
-            : r.p.label + ': TVL of the refresh of ' + fmtDateShort(refreshTs) + ', not readable in one call' },
-          el('span', { class: 'lv-name' }, el('span', { class: 'dot' }), el('span', { text: r.p.label })),
-          el('span', { class: 'lv-num' + (r.live ? '' : ' lv-muted'), text: compactNum(r.tvl, '$') + (r.live ? '' : ' *') }),
-          el('span', { class: 'lv-num ' + (d == null ? 'lv-muted' : d > 0.0005 ? 'lv-up' : d < -0.0005 ? 'lv-down' : 'lv-muted'), text: dTxt }));
-      }));
+    drawVenues(s);
 
     note.textContent = (mode === 'snapshot'
       ? 'This copy cannot reach the chain (claude.ai blocks outside requests): it shows the reading published here every hour; the live version (link above) reads Ethereum every 30 s. '
       : 'Read from Ethereum every 30 s (' + s.rpc + '), in one call at the latest block. ') +
       'Votes: each initiative’s LQTY allocation counted at the end of the epoch (LQTY × epoch end − offset, the snapshot the Governance contract will take), over the counted total; an initiative needs ' + pctThr(s.threshold) +
       ' to receive PIL, below that its share rolls over. PIL so far: BOLD held by the Governance contract minus last epoch’s PIL not yet claimed; pace = so far × 7 days ÷ days elapsed. ' +
-      'TVL: balances at the same block, stablecoins at $1, ETH at Chainlink (' + (s.ethUsd ? '$' + nf0.format(s.ethUsd) : '—') + '), ysyBOLD at its vault price; * = TVL of the last refresh (Uniswap v4, Inverse FiRM, Curve HAI/BOLD on Optimism).';
+      'TVL: balances at the same block, stablecoins at $1, ETH at Chainlink (' + (s.ethUsd ? '$' + nf0.format(s.ethUsd) : '—') + '), ysyBOLD at its vault price; Uniswap v4, Inverse FiRM and Curve HAI/BOLD (Optimism) cannot be read in one call and are left out, as are venues under $1k at the refresh.';
     tick();
+  }
+
+  function drawVenues(s) {
+    const up = mover.dir === 'up';
+    const rows = POOLS_DATA.pools.filter((p) => LIVE_SET.has(p.id) && s.tvl[p.id] != null && refreshTvl[p.id] >= MIN_BASE)
+      .map((p) => ({ p, now: s.tvl[p.id], prev: refreshTvl[p.id], d: s.tvl[p.id] / refreshTvl[p.id] - 1 }))
+      .filter((r) => (up ? r.d >= MIN_MOVE : r.d <= -MIN_MOVE)).sort((a, b) => (up ? b.d - a.d : a.d - b.d)).slice(0, 5);
+    venuesTitle.textContent = 'BOLD venues: TVL, top 5 ' + (up ? 'rises' : 'falls');
+    venues.replaceChildren(
+      el('div', { class: 'lv-row lv-vrow lv-head' }, el('span', { text: 'Venue' }), el('span', { class: 'lv-num', text: 'TVL now' }), el('span', { class: 'lv-num', text: 'vs ' + fmtDateShort(refreshTs) })),
+      ...(rows.length ? rows.map((r) => el('div', { class: 'lv-row lv-vrow', style: '--c:' + colorVar(POOL_SLOT[r.p.id] || 0),
+        title: r.p.label + ': ' + money(r.now) + ' read onchain at block ' + nf0.format(s.block) + ', ' + money(r.prev) + ' at the refresh of ' + fmtDateShort(refreshTs) },
+        el('span', { class: 'lv-name' }, el('span', { class: 'dot' }), el('span', { text: r.p.label })),
+        el('span', { class: 'lv-num', text: compactNum(r.now, '$') }),
+        el('span', { class: 'lv-num ' + (r.d > 0 ? 'lv-up' : 'lv-down'), text: (r.d > 0 ? '▲ ' : '▼ ') + nf1.format(Math.abs(r.d) * 100) + ' %' })))
+        : [el('div', { class: 'live-empty', text: 'No venue ' + (up ? 'rose' : 'fell') + ' since the refresh.' })]));
   }
 
   function schedule(ms, fn) { clearTimeout(timer); timer = setTimeout(fn, ms); }
