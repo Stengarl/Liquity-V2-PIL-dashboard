@@ -391,6 +391,9 @@
   .lv-down { color: var(--heat-pos); }
   .live-empty { padding: 14px 0; color: var(--ink-muted); font-size: 13px; }
   .lv-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .live-trades { margin-top: 24px; }
+  .lt-sub { margin: -2px 0 8px; font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .lv-row.lt-row { grid-template-columns: minmax(0, 1.6fr) 110px 110px 110px 80px; }
   @media (max-width: 820px) {
     .live-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .live-kpis .kfig:nth-child(2) { border-right: 0; }
@@ -401,7 +404,154 @@
     .lv-row { grid-template-columns: minmax(0, 1fr) 56px 88px; }
     .lv-row .lv-bar, .lv-row .lv-barh { display: none; }
     .lv-row.lv-vrow { grid-template-columns: minmax(0, 1fr) 92px 62px; }
+    .lv-row.lt-row { grid-template-columns: minmax(0, 1fr) 70px 70px; }
+    .lv-row.lt-row .lt-apr, .lv-row.lt-row .lt-fee { display: none; }
   }
+<!-- METHOD:CSS:START -->
+  .m-css-guard {} /* absorbs the region marker above: inside <style>, "<!-- ... -->" text makes the next rule invalid */
+  /* ---------- Methodology page (#methodology): numbered sections, one figure each, technical notes folded at the end.
+     Figures are HTML rows and boxes (they wrap on a phone); colours: PIL = accent blue, LP fees = green,
+     other incentives = amber, everything that is not the venue's = neutral. ---------- */
+  .m-page { --m-pil: var(--accent); --m-fee: var(--s3); --m-inc: var(--s4); --m-off: var(--s0); }
+  .m-hero { padding: 6px 0 4px; }
+  .m-title { font-size: clamp(26px, 4vw, 34px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; margin: 6px 0 10px; text-wrap: balance; }
+  .m-lead { font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 68ch; margin: 0; }
+  .m-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 22px 0 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .m-stat { padding: 14px 16px; border-right: 1px solid var(--border); }
+  .m-stat:last-child { border-right: 0; }
+  .m-stat b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .m-stat span { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+  .m-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; }
+  .m-toc button { min-height: 32px; padding: 5px 12px; text-align: left; max-width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); font-size: 13px; cursor: pointer; }
+  .m-toc button:hover { border-color: var(--accent); color: var(--accent); }
+  .m-toc button span { color: var(--ink-muted); margin-right: 4px; font-variant-numeric: tabular-nums; }
+  .m-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 26px 0 0; padding: 0; }
+  .m-terms div { padding: 12px 16px 12px 0; border-top: 1px solid var(--border); }
+  .m-terms dt { font-weight: 600; font-size: 13.5px; }
+  .m-terms dd { margin: 2px 0 0; font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+  .m-sec { margin-top: 52px; scroll-margin-top: 16px; }
+  .m-kicker { font-size: 13px; color: var(--accent); font-weight: 600; margin: 0 0 4px; }
+  .m-sec h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; text-wrap: balance; }
+  .m-sec p { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); max-width: 72ch; margin: 0 0 10px; }
+  .m-sec p b { color: var(--ink); font-weight: 600; }
+  .m-sec code, .m-fx code { font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .m-fig { margin: 18px 0 6px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .m-cap { font-size: 12.5px; color: var(--ink-muted); margin: 12px 0 0; line-height: 1.5; }
+  .m-fx { display: inline-block; margin: 6px 0 8px; padding: 8px 14px; border-radius: 10px; background: var(--accent-wash); color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; max-width: 100%; }
+  .m-fx b { font-weight: 600; }
+
+  /* figure 1: 75/25 split + flow of the PIL pot */
+  .m-split { display: flex; height: 40px; border-radius: 9px; overflow: hidden; font-size: 13px; font-weight: 600; }
+  .m-split div { display: flex; align-items: center; padding: 0 12px; white-space: nowrap; overflow: hidden; }
+  .m-split .off { background: color-mix(in srgb, var(--m-off) 28%, var(--surface)); color: var(--ink-2); flex: 75; }
+  .m-split .pil { background: var(--m-pil); color: #fff; flex: 25; }
+  .m-split-lab { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-muted); margin: 6px 0 16px; }
+  .m-chain { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 26px; position: relative; }
+  .m-node { position: relative; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 11px; background: var(--page); min-height: 100%; }
+  .m-node.hl { border-color: var(--m-pil); background: var(--accent-wash); }
+  .m-node.dash { border-style: dashed; }
+  .m-node b { display: block; font-size: 13.5px; font-weight: 600; }
+  .m-node span { display: block; font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; margin-top: 3px; }
+  .m-node + .m-node::before { content: ""; position: absolute; left: -22px; top: 50%; width: 18px; border-top: 2px solid var(--ink-muted); }
+  .m-node + .m-node::after { content: ""; position: absolute; left: -9px; top: calc(50% - 4px); border: 5px solid transparent; border-left: 6px solid var(--ink-muted); border-right: 0; }
+
+  /* figure 2: votes vs 2 % threshold (real epoch) */
+  .m-votes { display: grid; gap: 7px; }
+  .m-vrow { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 64px 96px; gap: 12px; align-items: center; font-size: 13px; }
+  .m-vrow.head { font-size: 12px; color: var(--ink-muted); }
+  .m-vrow .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m-vrow .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .m-vtrack { position: relative; height: 18px; background: var(--surface-2); border-radius: 5px; }
+  .m-vbar { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--m-pil); min-width: 2px; }
+  .m-vrow.out .m-vbar { background: var(--m-off); }
+  .m-vrow.out .num:last-child { color: var(--ink-muted); }
+  .m-thr { position: absolute; top: -4px; bottom: -4px; border-left: 2px dashed var(--heat-pos); }
+  .m-thr-lab { font-size: 12px; color: var(--heat-pos); font-weight: 600; }
+
+  /* figure 3: epoch timeline */
+  .m-tl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .m-ep { padding: 0 14px 0 0; }
+  .m-ep + .m-ep { padding: 0 0 0 14px; border-left: 2px solid var(--ink); }
+  .m-ep h4 { margin: 0 0 8px; font-size: 13.5px; font-weight: 600; }
+  .m-ep h4 small { font-weight: 400; color: var(--ink-muted); font-size: 12.5px; }
+  .m-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 10px; }
+  .m-days i { height: 26px; border-radius: 4px; background: var(--accent-wash); border: 1px solid color-mix(in srgb, var(--m-pil) 35%, transparent); }
+  .m-days i.veto { background: repeating-linear-gradient(135deg, var(--surface-2) 0 5px, transparent 5px 10px); border-color: var(--border-strong); }
+  .m-days i.pay { background: var(--m-pil); border-color: var(--m-pil); }
+  .m-days i.rest { background: var(--surface-2); border-color: var(--border); }
+  .m-ev { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin: 0 0 4px; }
+  .m-ev b { color: var(--ink); }
+  .m-tl-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); margin-top: 10px; border-top: 1px solid var(--border); padding-top: 6px; }
+
+  /* figure 4: worked revenue example + fee splits */
+  .m-two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; }
+  .m-fig h4 { margin: 0 0 10px; font-size: 13.5px; font-weight: 600; }
+  .m-stack { display: flex; height: 34px; border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+  .m-stack div { min-width: 3px; }
+  .m-leg { display: grid; gap: 5px; margin-top: 12px; font-size: 13px; }
+  .m-leg div { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .m-leg i { width: 12px; height: 12px; border-radius: 3px; }
+  .m-leg .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .m-leg .tot { border-top: 1px solid var(--border); padding-top: 5px; font-weight: 600; }
+  .m-split2 { display: grid; gap: 9px; }
+  .m-s2 { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr); gap: 10px; align-items: center; font-size: 12.5px; }
+  .m-s2 .bar { display: flex; height: 20px; border-radius: 5px; overflow: hidden; font-size: 11.5px; font-weight: 600; }
+  .m-s2 .bar span { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+  .m-s2 .lp { background: var(--m-fee); color: #fff; }
+  .m-s2 .pr { background: color-mix(in srgb, var(--m-off) 35%, var(--surface)); color: var(--ink-2); }
+  .m-s2 .var { background: repeating-linear-gradient(90deg, var(--m-fee) 0 50%, color-mix(in srgb, var(--m-off) 35%, var(--surface)) 50% 100%); color: var(--ink); }
+
+  /* figure 5: share-price growth */
+  .m-sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .m-sp svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .m-sp svg text { font-family: var(--sans); font-size: 13px; fill: var(--ink-muted); }
+
+  /* figure 7: pipeline steps */
+  .m-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .m-step { padding: 14px; border-radius: 12px; background: var(--page); border: 1px solid var(--border); }
+  .m-step em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); }
+  .m-step b { display: block; font-size: 14px; margin: 2px 0 4px; }
+  .m-step span { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+  .m-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+  .m-chips span { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12.5px; }
+  .m-chips span b { font-weight: 600; }
+  .m-callout { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; color: var(--ink-2); line-height: 1.55; max-width: 90ch; }
+  .m-callout b { color: var(--ink); }
+
+  /* technical notes (former footer), folded */
+  footer.m-notes { margin-top: 56px; }
+
+  @media (max-width: 900px) {
+    .m-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .m-stat:nth-child(3) { border-right: 0; }
+    .m-stat:nth-child(-n+3) { border-bottom: 1px solid var(--border); }
+    .m-two, .m-sp { grid-template-columns: minmax(0, 1fr); }
+    .m-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .m-chain { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .m-node + .m-node::before { left: 50%; top: -18px; width: 0; height: 14px; border-top: 0; border-left: 2px solid var(--ink-muted); }
+    .m-node + .m-node::after { left: calc(50% - 4px); top: -8px; border: 5px solid transparent; border-top: 6px solid var(--ink-muted); border-bottom: 0; }
+    .m-terms { grid-template-columns: minmax(0, 1fr); }
+    .m-vrow { grid-template-columns: minmax(0, 1fr) 54px 74px; }
+    .m-vrow .m-vtrack { grid-column: 1 / -1; grid-row: 2; }
+    .m-vrow.head > :nth-child(2) { display: none; }
+    .m-tl { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .m-ep + .m-ep { padding: 14px 0 0; border-left: 0; border-top: 2px solid var(--ink); }
+  }
+  @media (max-width: 520px) {
+    .m-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .m-stat { border-bottom: 1px solid var(--border); }
+    .m-stat:nth-child(3) { border-right: 1px solid var(--border); }
+    .m-stat:nth-child(2n) { border-right: 0; }
+    .m-stat:last-child { grid-column: 1 / -1; border-bottom: 0; }
+    .m-steps { grid-template-columns: minmax(0, 1fr); }
+    .m-fig { padding: 14px; }
+    .m-s2 { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+  /* three header tabs: scroll sideways rather than overflow on a phone */
+  @media (max-width: 560px) { .page-tabs { max-width: calc(100% - 46px); overflow-x: auto; scrollbar-width: none; } .page-tab { flex: none; } }
+<!-- METHOD:CSS:END -->
 <!-- FORK-VENUES:CSS:START -->
   /* page tabs (PIL voting / Friendly fork venues) */
   /* fork venues: one table per venue type, spaced like the BOLD venues tables */
@@ -423,6 +573,7 @@
     <nav class="page-tabs" role="tablist" aria-label="Pages">
       <button class="page-tab" type="button" role="tab" id="tabPil" data-page="pil" aria-controls="pagePil" aria-selected="true">PIL voting</button>
       <button class="page-tab" type="button" role="tab" id="tabForks" data-page="forks" aria-controls="pageForks" aria-selected="false">Friendly fork venues</button>
+      <button class="page-tab" type="button" role="tab" id="tabMethod" data-page="method" aria-controls="pageMethod" aria-selected="false">Methodology</button>
     </nav>
 <!-- FORK-VENUES:TABS:END -->
     <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">
@@ -520,15 +671,188 @@
   </div>
 <!-- FORK-VENUES:SECTION:END -->
 
-  <footer>
-    <details>
-      <summary>Methodology</summary>
-      <div class="footer-body" id="footer"></div>
+<!-- METHOD:PAGE:START -->
+  <div class="page" id="pageMethod" role="tabpanel" aria-labelledby="tabMethod" hidden>
+  <section class="page-section m-page" id="section-methodology">
+    <div class="m-hero">
+      <h2 class="m-title">How every figure on this dashboard is measured</h2>
+      <p class="m-lead">Votes and PIL come from Liquity's Governance contract, venue revenue from each pool's or vault's own onchain events and state, prices from DefiLlama. App front-ends are only used as a cross-check, never as a source.</p>
+      <div class="m-stats" id="mStats"></div>
+      <nav class="m-toc" id="mToc" aria-label="Methodology sections"></nav>
+    </div>
+
+    <dl class="m-terms">
+      <div><dt>Epoch</dt><dd>One week of Liquity V2 governance, from Thursday 00:00 UTC. Epoch 1 began on 8 May 2025.</dd></div>
+      <div><dt>PIL</dt><dd>Protocol Incentivized Liquidity: the share of borrower interest that LQTY stakers vote to send to initiatives.</dd></div>
+      <div><dt>Initiative</dt><dd>A contract registered in Governance that receives PIL and passes it on, usually to one venue.</dd></div>
+      <div><dt>Venue</dt><dd>A place to put BOLD to work: DEX pool, lending market, vault or Stability Pool.</dd></div>
+      <div><dt>Settled epoch</dt><dd>A finished epoch whose PIL is known for every qualifying initiative, claimed or still claimable.</dd></div>
+      <div><dt>Bribe</dt><dd>Tokens deposited on an initiative to reward the LQTY stakers who vote for it.</dd></div>
+    </dl>
+
+    <div class="m-sec" id="m-source">
+      <p class="m-kicker">1 · Where PIL comes from</p>
+      <h3>A quarter of all borrower interest is voted out every week</h3>
+      <p>Borrowers pay interest on their BOLD debt. <b>75&nbsp;%</b> goes to the Stability Pool of their collateral branch. The other <b>25&nbsp;%</b> accrues in the Governance contract. Each epoch, LQTY stakers vote on how to split it between initiatives, which pass it on to a venue's liquidity providers or lenders.</p>
+      <div class="m-fig">
+        <div class="m-split" role="img" aria-label="Borrower interest: 75 percent to Stability Pools, 25 percent to PIL"><div class="off">75&nbsp;% Stability Pools</div><div class="pil">25&nbsp;% PIL</div></div>
+        <div class="m-split-lab"><span>100&nbsp;% of the interest borrowers pay</span><span>→ the PIL pot, one per epoch</span></div>
+        <div class="m-chain" style="--n:4">
+          <div class="m-node hl"><b>Governance pot</b><span>BOLD accrues all week</span></div>
+          <div class="m-node"><b>LQTY stakers vote</b><span>Votes weighted by LQTY × time staked</span></div>
+          <div class="m-node"><b>Initiatives</b><span>Each gets its share of the pot</span></div>
+          <div class="m-node"><b>Venues</b><span>LPs and lenders earn it as an incentive</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-sec" id="m-votes">
+      <p class="m-kicker">2 · Votes</p>
+      <h3>Initiatives need 2&nbsp;% of the votes, then get a pro-rata share</h3>
+      <p>Voting power grows the longer LQTY stays staked. The dashboard uses the contract's own formula, <code>votes = LQTY allocated × time − offset</code>, read at the end of each epoch. Each initiative gets the pot in proportion to its votes. One under <b>2&nbsp;%</b> of the counted votes receives nothing: its share stays in Governance and rolls into the next epoch's pot. Allocations for the epoch that just closed are read straight from the contract, not from Liquity's API, which lags for up to ~1.5 h after the boundary.</p>
+      <div class="m-fx"><b>PIL</b><sub>i</sub> = pot × votes<sub>i</sub> ÷ all counted votes, if votes<sub>i</sub> ≥ 2&nbsp;% (else 0)</div>
+      <div class="m-fig" id="mVotesFig"></div>
+    </div>
+
+    <div class="m-sec" id="m-timing">
+      <p class="m-kicker">3 · Timing</p>
+      <h3>PIL is voted in one epoch and paid in the next</h3>
+      <p>The amount an initiative earns is fixed onchain the moment epoch N ends. It is paid out during epoch N+1, when someone calls <code>claimForInitiative</code>, hours to days later. Until then it is read from <code>getInitiativeState</code> and shown as <b>claimable</b>. Voting charts book PIL in epoch N, the week it was voted. Venue tables book it in N+1, the week LPs actually receive it.</p>
+      <div class="m-fig">
+        <div class="m-tl">
+          <div class="m-ep">
+            <h4>Epoch N <small>· voting</small></h4>
+            <div class="m-days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="veto"></i></div>
+            <p class="m-ev"><b>Days 1–6:</b> stakers vote and the pot fills.</p>
+            <p class="m-ev"><b>Day 7:</b> vetoes only, no new votes.</p>
+            <p class="m-ev"><b>Thursday 00:00 UTC:</b> each initiative's amount is fixed.</p>
+          </div>
+          <div class="m-ep">
+            <h4>Epoch N+1 <small>· payout</small></h4>
+            <div class="m-days" aria-hidden="true"><i class="pay"></i><i class="pay"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i></div>
+            <p class="m-ev"><b>Claim:</b> <code>claimForInitiative</code> moves the BOLD to the initiative.</p>
+            <p class="m-ev"><b>Payout:</b> the initiative funds its venue (gauge, Merkl campaign, vault…).</p>
+            <p class="m-ev"><b>Dashboard:</b> venue tables count it here.</p>
+          </div>
+        </div>
+        <div class="m-tl-axis"><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span></div>
+      </div>
+    </div>
+
+    <div class="m-sec" id="m-revenue">
+      <p class="m-kicker">4 · Venue revenue and APR</p>
+      <h3>Revenue is what LPs keep, plus PIL, plus other incentives</h3>
+      <p>For each venue and epoch, the dashboard adds three things. <b>LP fees</b> are the trading fees that liquidity providers keep, not the total fees traders pay. <b>PIL</b> is joined to the venue only when an initiative's contract points at it; the address is read onchain, never matched by name. <b>Other incentives</b> are CRV, xAERO, Merkl campaigns and similar rewards, at DefiLlama prices. Volume comes from each pool's swap events.</p>
+      <div class="m-fx"><b>APR</b> = revenue of the epoch × 52 ÷ TVL at the end of the epoch &nbsp;·&nbsp; <b>Revenue / $1 PIL</b> = revenue ÷ PIL</div>
+      <div class="m-fig">
+        <div class="m-two">
+          <div id="mRevFig"></div>
+          <div>
+            <h4>Who keeps the trading fee</h4>
+            <div class="m-split2">
+              <div class="m-s2"><span>Curve (all pools)</span><div class="bar"><span class="lp" style="flex:50">LPs 50&nbsp;%</span><span class="pr" style="flex:50">veCRV 50&nbsp;%</span></div></div>
+              <div class="m-s2"><span>Uniswap v3</span><div class="bar"><span class="lp" style="flex:75">LPs 75&nbsp;%</span><span class="pr" style="flex:25">25&nbsp;%</span></div></div>
+              <div class="m-s2"><span>Uniswap v4</span><div class="bar"><span class="lp" style="flex:80">LPs 80&nbsp;%</span><span class="pr" style="flex:20">20&nbsp;%</span></div></div>
+              <div class="m-s2"><span>Aero</span><div class="bar"><span class="var" style="flex:1">unstaked → LPs · staked → voters</span></div></div>
+            </div>
+            <p class="m-cap">Read live, not assumed: Curve's <code>admin_fee</code> and dynamic fee, Uniswap's protocol fee switch, the fee carried by each Uniswap v4 swap, and Aero's staked liquidity at the epoch's last block.</p>
+          </div>
+        </div>
+      </div>
+      <div class="m-callout"><b>An APR here is last week's yield, annualized.</b> It is not a forecast. In concentrated-liquidity pools, in-range positions earn more than the average and out-of-range positions earn nothing.</div>
+    </div>
+
+    <div class="m-sec" id="m-state">
+      <p class="m-kicker">5 · Lending markets, vaults, Stability Pools</p>
+      <h3>No swaps to read: revenue is measured from state at the epoch's last block</h3>
+      <p><b>Vaults and yield-bearing collateral</b> (IPOR, and the ysyBOLD held by Flexmeow, Asymmetry and Inverse FiRM) earn what their share price grows over the epoch. Any PIL a vault receives is shown separately, so the rest can be negative. <b>Borrow APR</b> is the rate borrowers pay minus the incentives paid to them. <b>Stability Pools</b> earn interest (BOLD minted to the pool, plus the change in yield accrued but not yet minted) and liquidation gains (collateral received × oracle price − BOLD burned, 5&nbsp;% of the debt on every liquidation).</p>
+      <div class="m-fig">
+        <div class="m-sp">
+          <svg viewBox="0 0 360 170" role="img" aria-label="Share price rising from p0 at the start of the epoch to p1 at the end">
+            <line x1="40" y1="140" x2="340" y2="140" stroke="var(--baseline)"/>
+            <line x1="40" y1="20" x2="40" y2="140" stroke="var(--baseline)"/>
+            <rect x="300" y="44" width="40" height="64" fill="var(--accent-wash)"/>
+            <path d="M40 108 C 90 104, 120 100, 160 92 S 240 70, 300 58 L 340 44" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="40" cy="108" r="5" fill="var(--accent)"/><circle cx="340" cy="44" r="5" fill="var(--accent)"/>
+            <line x1="40" y1="108" x2="340" y2="108" stroke="var(--ink-muted)" stroke-dasharray="4 4"/>
+            <line x1="320" y1="104" x2="320" y2="48" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="48" y="128">p₀</text><text x="318" y="36" text-anchor="end">p₁</text>
+            <text x="270" y="80" text-anchor="end" style="fill:var(--ink);font-weight:600">Δ price</text>
+            <text x="40" y="160">epoch start</text><text x="340" y="160" text-anchor="end">epoch end</text>
+          </svg>
+          <div>
+            <div class="m-fx"><b>Revenue</b> = (p₁ ÷ p₀ − 1) × TVL at the start</div>
+            <p class="m-cap">p is the vault's share price (<code>totalAssets ÷ totalSupply</code>, or <code>convertToAssets</code> for ysyBOLD). Each state is read at an exact block per epoch. Inverse FiRM is read daily and at every collateral change, because the market opened mid-epoch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-sec" id="m-initiatives">
+      <p class="m-kicker">6 · Initiatives and bribes</p>
+      <h3>Bribes reward voters; one initiative pays bribes elsewhere</h3>
+      <p>Anyone can deposit a <b>bribe</b> on an initiative built on Liquity's <code>BribeInitiative</code>. LQTY stakers who voted for it claim the bribe in proportion to their votes. Deposits are read from <code>DepositBribe</code> events. <b>Bribes BOLD/USDC</b> works the other way round: it forwards its PIL to Votium as bribes for Convex votes on the Curve BOLD/USDC gauge. Its return is the CRV attributable to Convex's votes, drawn dashed in the incentive flows.</p>
+      <div class="m-fig">
+        <div class="m-chain" style="--n:3">
+          <div class="m-node"><b>Briber</b><span>Deposits BOLD or a token on an initiative</span></div>
+          <div class="m-node"><b>Initiative</b><span>Holds the bribe for that epoch</span></div>
+          <div class="m-node hl"><b>LQTY voters</b><span>Claim it pro-rata to their votes</span></div>
+        </div>
+        <div class="m-chain" style="--n:4;margin-top:18px">
+          <div class="m-node hl"><b>PIL</b><span>Voted to Bribes BOLD/USDC</span></div>
+          <div class="m-node"><b>Votium</b><span>Paid out as bribes to vlCVX voters</span></div>
+          <div class="m-node"><b>Convex votes</b><span>Raise the gauge's weight on Curve</span></div>
+          <div class="m-node dash"><b>CRV to Curve BOLD/USDC</b><span>Share of emissions from Convex's votes</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-sec" id="m-live">
+      <p class="m-kicker">7 · The live card</p>
+      <h3>The epoch in progress, read in one call at one block</h3>
+      <p>The "Epoch in progress" card reads, with a single Multicall3 call at one block, each initiative's votes, the PIL accrued so far and venue TVL. The PIL accrued so far is the BOLD held by Governance minus what the last epoch still owes. Trading volume and fees so far add up the swap logs since the epoch's first block.</p>
+      <div class="m-fig">
+        <div class="m-chain" style="--n:3">
+          <div class="m-node"><b>Ethereum, Optimism</b><span>Governance, venues, swap logs</span></div>
+          <div class="m-node hl"><b>One Multicall3 read</b><span>Votes, PIL accrued and TVL at the same block</span></div>
+          <div class="m-node"><b>This page</b><span>GitHub Pages: refreshed every 30 s from a public RPC. claude.ai: a snapshot published hourly, since the page cannot reach an RPC.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-sec" id="m-forks">
+      <p class="m-kicker">8 · Friendly fork venues</p>
+      <h3>Same rules, applied to the stablecoins of Liquity V2 forks</h3>
+      <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. Venues under about $5k of TVL are left out.</p>
+      <div class="m-chips" id="mForkChips"></div>
+    </div>
+
+    <div class="m-sec" id="m-pipeline">
+      <p class="m-kicker">9 · From chain to dashboard</p>
+      <h3>Four steps, then the page is published by hand</h3>
+      <div class="m-fig">
+        <div class="m-steps">
+          <div class="m-step"><em>01</em><b>Scan</b><span>Event logs and archive state from public RPCs on every chain covered. No paid source.</span></div>
+          <div class="m-step"><em>02</em><b>Join</b><span>Each initiative is matched to its venue by the address its contract pays, read onchain.</span></div>
+          <div class="m-step"><em>03</em><b>Price</b><span>DefiLlama prices at each epoch, BOLD at $1 unless a pool says otherwise.</span></div>
+          <div class="m-step"><em>04</em><b>Check</b><span>Cross-checks before publishing, then a refresh rebuilds every table.</span></div>
+        </div>
+      </div>
+      <div class="m-callout"><b>Checks that hold today:</b> vote totals equal the contract's own epoch snapshot to the wei; every past PIL claim is reproduced to 4 decimals; DEX volume is within 3&nbsp;% of DefiLlama (BOLD) and 0.2&nbsp;% of GeckoTerminal (forks).</div>
+    </div>
+
+    <footer class="m-notes">
+      <details>
+        <summary>Technical notes, venue by venue</summary>
+        <div class="footer-body" id="footer"></div>
       <!-- FORK-VENUES:FOOTER:START -->
-      <div class="footer-body" id="forkFooter" hidden></div>
+      <div class="footer-body" id="forkFooter"></div>
 <!-- FORK-VENUES:FOOTER:END -->
-    </details>
-  </footer>
+      </details>
+    </footer>
+  </section>
+  </div>
+<!-- METHOD:PAGE:END -->
 </div>
 <!-- LIVE-CORE:START -->
 <script>
@@ -732,7 +1056,199 @@
     };
   }
 
-  const api = { readLive, RPCS, LIVE_VENUES };
+  // ---------- Trading in the epoch in progress: volume and fees from the venues' swap logs ----------
+  // Same method as the refresh (fetch-pools-curve / -curve-optimism / -uniswap-v3 / -uniswap-v4 / -aero.js), on the
+  // epoch in progress only: every swap event from the epoch's first block to the latest block, USD = the stable leg
+  // (USDC, or BOLD where the pool has no USDC) else the average of both legs, fees at the pool's current fee settings.
+  // scanTrades() is incremental: give it back the state it returned and it only reads the blocks since then (the page
+  // keeps that state in localStorage, so a reload does not rescan the week). The last few blocks are left out
+  // (LAG) so a lagging RPC or a reorg cannot skew the totals.
+  // Optimism (2 s blocks, ~300k a week): Tenderly serves 40k-block windows (same logs as 10k windows elsewhere),
+  // mainnet.optimism.io stops at 10k (a failed window is retried at a quarter: 40k -> 10k), publicnode only serves
+  // recent blocks, drpc 100 blocks (not listed).
+  const OP_RPCS = ['https://gateway.tenderly.co/public/optimism', 'https://mainnet.optimism.io', 'https://optimism-rpc.publicnode.com'];
+  // eth_getLogs over 10,000-block windows of the past week (tested 2026-12-07, same logs on each): MEV Blocker and
+  // Tenderly serve them; publicnode only serves recent blocks ("archive requests require a personal token"), fine for
+  // the incremental reads; drpc's free plan stops at 100 blocks, Cloudflare at 800, 1rpc at 50. Tenderly returns an
+  // empty list instead of an error on ranges far larger than these (see fetch-pools-curve.js), not on 10k windows.
+  const LOG_RPCS = ['https://rpc.mevblocker.io', 'https://gateway.tenderly.co/public/mainnet', 'https://ethereum-rpc.publicnode.com'];
+  const CHAINS = {
+    eth: { rpcs: LOG_RPCS, chunk: 10000, lag: 3 },
+    op: { rpcs: OP_RPCS, chunk: 40000, lag: 15 },
+  };
+  const T = {
+    curve: '0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140', // TokenExchange
+    v3: '0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67', // Swap (Uniswap v3, Aero CL)
+    v4: '0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f', // Swap (Uniswap v4 PoolManager)
+  };
+  const POOL_MANAGER = '0x000000000004444c5dc75cb358380d2e3de08a90';
+  const c = (d, ref) => ({ d, ref: !!ref });
+  // v4 slot: keccak256(poolId . 6), the pool's Slot0 in the PoolManager (protocolFee = bits 184-207), read by extsload.
+  const DEX = [
+    { id: 'curve-bold-usdc', chain: 'eth', kind: 'curve', address: '0xefc6516323fbd28e80b85a497b65a86243a54b3e', coins: [c(18), c(6, 1)] },
+    { id: 'curve-bold-lusd', chain: 'eth', kind: 'curve', address: '0x7ed17e037b7d88a8270c89b3afa9c38e5218f12b', coins: [c(18), c(18)] },
+    { id: 'curve-bold-avusd', chain: 'eth', kind: 'curve', address: '0xc3b723b0dae2df9668f876236a1922f72bcb438d', coins: [c(18), c(18)] },
+    { id: 'curve-fxusd-usdc-usdaf-bold', chain: 'eth', kind: 'curve', address: '0x8b878afe454e31cf0a79c6d7cf2f077dd286c12f', coins: [c(18), c(6, 1), c(18), c(18)] },
+    { id: 'uniswap-v3-bold-usdc', chain: 'eth', kind: 'v3', address: '0x1e4dbb639ebbf725fd243a6190df5440ee38740e', coins: [c(18), c(6, 1)] },
+    { id: 'aero-bold-usdc', chain: 'eth', kind: 'aero', address: '0x82ccbb91c69e75037bb972f28cc01e704e325362', coins: [c(18), c(6, 1)] },
+    { id: 'uniswap-v4-bold-usdc', chain: 'eth', kind: 'v4', poolId: '0x5d0ed52610c76d7bf729130ce7ddc0488b2f4bd0a0db1f12adbe6a32deaff893',
+      slot: '9d89cb8f602c6132683531ed9b21099b0f2dff14843916c750bc0f1daa3ac69d', coins: [c(18), c(6, 1)] },
+    { id: 'uniswap-v4-bold-eth', chain: 'eth', kind: 'v4', poolId: '0x695a5fbc047543cd09e00cbfe239becc9bfbffd41f6ac4b6f1a36caf4829d75e',
+      slot: '1b926a4d9a62ecdccb8fe49489780748f42b59e8a1377b3c6f09624e732bd377', coins: [c(18), c(18, 1)] }, // ETH / BOLD at $1
+    { id: 'curve-hai-bold', chain: 'op', kind: 'curve', dynamicFee: true, address: '0xc4ea2ed83bc9207398fa5db31ee4e7477dc34fd5', coins: [c(18), c(18, 1)] }, // HAI floats: BOLD leg
+  ];
+  const TRADE_VENUES = DEX.map((p) => p.id);
+  const FSEL = { fee: '0xddca3f43', adminFee: '0xfee3f7f9', slot0: '0x3850c7bd', liquidity: '0x1a686502', stakedLiquidity: '0x3ab04b20',
+    extsload: '0x1e2eaeaf', dynamicFee01: '0x76a9cd3e' + uint(0) + uint(1) };
+  const signed = (w) => (w >= 1n << 255n ? w - (1n << 256n) : w);
+  const abs = (x) => (x < 0n ? -x : x);
+
+  async function rpcAny(urls, method, params, start, timeoutMs) {
+    let lastErr = null;
+    for (let k = 0; k < urls.length; k++) {
+      const i = ((start || 0) + k) % urls.length;
+      try { return { result: await rpc(urls[i], method, params, timeoutMs), idx: i }; } catch (err) { lastErr = err; }
+    }
+    throw new Error(method + ': every RPC failed (' + (lastErr && lastErr.message) + ')');
+  }
+  const hexN = (n) => '0x' + n.toString(16);
+
+  // First block with timestamp >= ts: secant steps from the head, at the chain's measured block time.
+  async function blockAtOrAfter(ch, ts, head, headTs, at) {
+    const tsOf = async (b) => Number(BigInt((await rpcAny(ch.rpcs, 'eth_getBlockByNumber', [hexN(b), false], at)).result.timestamp));
+    const back = Math.min(head - 1, 20000);
+    const bt = (headTs - (await tsOf(head - back))) / back;
+    let b = Math.max(1, head - Math.ceil((headTs - ts) / bt));
+    for (let k = 0; k < 40; k++) {
+      const t = await tsOf(b);
+      if (t >= ts) {
+        if ((await tsOf(b - 1)) < ts) return b;
+        b -= Math.max(1, Math.floor((t - ts) / bt));
+      } else b += Math.max(1, Math.floor((ts - t) / bt));
+    }
+    throw new Error('epoch start block not found');
+  }
+
+  // Current fee settings, read only when a chain has new swaps.
+  async function feeParams(chain, at) {
+    const pools = DEX.filter((p) => p.chain === chain), out = {};
+    const calls = [], slot = {};
+    const add = (key, to, data) => { slot[key] = calls.length; calls.push([to, data]); };
+    pools.forEach((p) => {
+      if (p.kind === 'curve') { add(p.id + ':fee', p.address, p.dynamicFee ? FSEL.dynamicFee01 : FSEL.fee); add(p.id + ':admin', p.address, FSEL.adminFee); }
+      if (p.kind === 'v3') { add(p.id + ':fee', p.address, FSEL.fee); add(p.id + ':slot0', p.address, FSEL.slot0); }
+      if (p.kind === 'aero') { add(p.id + ':fee', p.address, FSEL.fee); add(p.id + ':liq', p.address, FSEL.liquidity); add(p.id + ':staked', p.address, FSEL.stakedLiquidity); }
+      if (p.kind === 'v4') add(p.id + ':slot0', POOL_MANAGER, FSEL.extsload + p.slot);
+    });
+    const raw = (await rpcAny(CHAINS[chain].rpcs, 'eth_call', [{ to: MULTICALL3, data: encodeAggregate3(calls) }, 'latest'], at)).result;
+    const res = decodeAggregate3(raw);
+    const w = (key, i) => { const r = res[slot[key]]; return r ? word(r, i || 0) : null; };
+    pools.forEach((p) => {
+      if (p.kind === 'curve') out[p.id] = { rate: Number(w(p.id + ':fee')) / 1e10, lpShare: 1 - Number(w(p.id + ':admin') || 5000000000n) / 1e10 };
+      if (p.kind === 'v3') { const fp = Number(w(p.id + ':slot0', 5) || 0n); out[p.id] = { rate: Number(w(p.id + ':fee')) / 1e6, fp: [fp % 16, fp >> 4] }; }
+      if (p.kind === 'aero') {
+        const liq = w(p.id + ':liq'), st = w(p.id + ':staked');
+        out[p.id] = { rate: Number(w(p.id + ':fee')) / 1e6, lpShare: liq && liq > 0n && st != null ? 1 - Number(st * 1000000n / liq) / 1e6 : 0 };
+      }
+      if (p.kind === 'v4') { const pf = Number((w(p.id + ':slot0') >> 184n) & 0xffffffn); out[p.id] = { pf: [pf & 0xfff, pf >> 12] }; }
+    });
+    return out;
+  }
+
+  // One swap log -> { usd, fee (all LPs + protocol), lp (what liquidity providers keep) }. The rules of the refresh scripts.
+  function decodeTrade(p, log, fp) {
+    const d = log.data;
+    const human = (x, coin) => Number(abs(x)) / 10 ** coin.d;
+    let a, b, inIdx, outIdx, aIn, aOut;
+    if (p.kind === 'curve') {
+      inIdx = Number(signed(word(d, 0))); aIn = word(d, 1); outIdx = Number(signed(word(d, 2))); aOut = word(d, 3);
+    } else {
+      a = signed(word(d, 0)); b = signed(word(d, 1));
+      // positive = flowed into the pool: what the trader paid (the refresh's convention, v3, v4 and Aero alike)
+      if (a > 0n) { inIdx = 0; aIn = a; outIdx = 1; aOut = b; } else { inIdx = 1; aIn = b; outIdx = 0; aOut = a; }
+    }
+    const ci = p.coins[inIdx], co = p.coins[outIdx];
+    if (!ci || !co) return null;
+    const hIn = human(aIn, ci), hOut = human(aOut, co);
+    const usd = ci.ref ? hIn : co.ref ? hOut : (hIn + hOut) / 2;
+    const base = ci.ref ? hIn : usd; // fees are charged on the input
+    if (p.kind === 'curve') { const fee = usd * fp.rate; return { usd, fee, lp: fee * fp.lpShare }; }
+    if (p.kind === 'v3') { const fee = base * fp.rate, cut = fp.fp[inIdx]; return { usd, fee, lp: fee - (cut > 0 ? fee / cut : 0) }; }
+    if (p.kind === 'aero') { const fee = base * fp.rate; return { usd, fee, lp: fee * fp.lpShare }; }
+    const pips = Number(word(d, 5)); // v4: the swap fee actually charged, in the event
+    const fee = base * pips / 1e6;
+    return { usd, fee, lp: fee - base * fp.pf[inIdx] / 1e6 };
+  }
+
+  async function getLogsChunked(ch, filter, from, to, at) {
+    const out = [];
+    let size = ch.chunk;
+    for (let s = from; s <= to;) {
+      const e = Math.min(to, s + size - 1);
+      try {
+        const r = await rpcAny(ch.rpcs, 'eth_getLogs', [Object.assign({ fromBlock: hexN(s), toBlock: hexN(e) }, filter)], at, 20000);
+        out.push(...r.result); s = e + 1;
+      } catch (err) {
+        if (size <= 500) throw err;
+        size = Math.floor(size / 4); // range or result-size limit: smaller windows
+      }
+    }
+    return out;
+  }
+
+  // state: what the last call returned (or null). opts: { epoch, epochStart } from readLive, { chains } to limit.
+  async function scanTrades(state, opts) {
+    const epoch = opts.epoch, epochStart = opts.epochStart;
+    if (!state || state.v !== 1 || state.epoch !== epoch) {
+      state = { v: 1, epoch, epochStart, chains: {}, acc: {} };
+      DEX.forEach((p) => { state.acc[p.id] = { volume: 0, swaps: 0, fees: 0, lpFees: 0 }; });
+    }
+    const errors = [];
+    await Promise.all((opts.chains || Object.keys(CHAINS)).map(async (chain) => {
+      const ch = CHAINS[chain], pools = DEX.filter((p) => p.chain === chain);
+      try {
+        const hb = await rpcAny(ch.rpcs, 'eth_getBlockByNumber', ['latest', false], opts.startAt || 0);
+        const at = hb.idx, head = Number(BigInt(hb.result.number)), headTs = Number(BigInt(hb.result.timestamp));
+        let cs = state.chains[chain];
+        if (!cs) cs = { from: await blockAtOrAfter(ch, epochStart, head, headTs, at), to: null, toTs: null };
+        const from = cs.to == null ? cs.from : cs.to + 1;
+        // opts.until (a timestamp, for checks against a closed epoch of the refresh): stop before that block
+        const to = opts.until ? Math.min(head - ch.lag, (await blockAtOrAfter(ch, opts.until, head, headTs, at)) - 1) : head - ch.lag;
+        if (to >= from) {
+          const plain = pools.filter((p) => p.kind !== 'v4'), v4 = pools.filter((p) => p.kind === 'v4');
+          const parts = await Promise.all([
+            plain.length ? getLogsChunked(ch, { address: plain.map((p) => p.address), topics: [[T.curve, T.v3]] }, from, to, at) : [],
+            v4.length ? getLogsChunked(ch, { address: POOL_MANAGER, topics: [T.v4, v4.map((p) => p.poolId)] }, from, to, at + 1) : [],
+          ]);
+          const logs = parts[0].concat(parts[1]);
+          if (logs.length) {
+            const fp = await feeParams(chain, at);
+            logs.forEach((l) => {
+              const addr = l.address.toLowerCase();
+              const p = addr === POOL_MANAGER ? v4.find((x) => x.poolId === l.topics[1].toLowerCase()) : plain.find((x) => x.address === addr);
+              const t = p && decodeTrade(p, l, fp[p.id]);
+              if (!t || !isFinite(t.usd)) return;
+              const a = state.acc[p.id];
+              a.volume += t.usd; a.swaps++; a.fees += t.fee; a.lpFees += t.lp;
+            });
+          }
+          cs.to = to;
+          cs.toTs = headTs - Math.round((head - to) * (chain === 'op' ? 2 : 12));
+        }
+        state.chains[chain] = cs;
+      } catch (err) { errors.push(chain + ': ' + err.message); }
+    }));
+    const venues = {};
+    DEX.forEach((p) => {
+      const cs = state.chains[p.chain], a = state.acc[p.id];
+      if (!cs || cs.to == null) return;
+      venues[p.id] = { volume: Math.round(a.volume * 100) / 100, swaps: a.swaps, fees: Math.round(a.fees * 100) / 100,
+        lpFees: Math.round(a.lpFees * 100) / 100, toBlock: cs.to, toTs: cs.toTs, chain: p.chain };
+    });
+    return { state, trades: { epoch, epochStart, venues, errors } };
+  }
+
+  const api = { readLive, scanTrades, RPCS, LIVE_VENUES, TRADE_VENUES };
   root.LiveCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -9520,12 +10036,27 @@ try { (function renderLive() {
   const venuesCtl = el('div', { class: 'lv-ctl' },
     segmented([{ key: 'up', label: '▲ Rising', title: 'The 5 biggest increases' }, { key: 'down', label: '▼ Falling', title: 'The 5 biggest decreases' }],
       mover.dir, (k) => { mover.dir = k; if (snap) drawVenues(snap); }, 'Direction'));
+  // Trading so far this epoch: LiveCore.scanTrades reads the venues' swap logs since the epoch's first block (same
+  // decoding as the refresh), then only the new blocks every 30 s; its state stays in localStorage across reloads.
+  const TKEY = 'pil-live-trades-v1';
+  let tstate = null, trades = null, tradesBusy = false, tradesFailed = false;
+  try { tstate = JSON.parse(localStorage.getItem(TKEY) || 'null'); } catch (err) { tstate = null; }
+  const TRADE_SET = new Set(LiveCore.TRADE_VENUES);
+  // Last epoch the refresh holds in full: the yardstick for the pace.
+  const lastFull = Math.max(...POOLS_DATA.pools.filter((p) => TRADE_SET.has(p.id))
+    .flatMap((p) => p.epochRows.filter((r) => r.endsAt <= refreshTs).map((r) => r.epoch)));
+  const refVol = {};
+  POOLS_DATA.pools.forEach((p) => { const r = p.epochRows.find((x) => x.epoch === lastFull); if (r) refVol[p.id] = r.volumeUsd; });
+  const tradesTitle = el('h3', { class: 'subhead live-h', text: 'BOLD venues: trading so far this epoch' });
+  const tradesSub = el('p', { class: 'lt-sub' });
+  const tradesBody = el('div');
   host.replaceChildren(el('div', { class: 'card chart-card live-card' },
     el('div', { class: 'cc-head' }, el('div', { class: 'cc-titles' }, el('div', { class: 'cc-title-row' }, title, status))),
     kpis,
     el('div', { class: 'live-cols' },
       el('div', null, el('h3', { class: 'subhead live-h', text: 'Votes, if nobody changes them before the epoch ends' }), votes),
-      el('div', null, venuesTitle, venuesCtl, venues))));
+      el('div', null, venuesTitle, venuesCtl, venues)),
+    el('div', { class: 'live-trades' }, tradesTitle, tradesSub, tradesBody)));
 
   function kfig(k, v, s) { return el('div', { class: 'kfig' }, el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), el('div', { class: 's', text: s || '' })); }
 
@@ -9590,6 +10121,7 @@ try { (function renderLive() {
       }) : [el('div', { class: 'live-empty', text: 'No LQTY allocated yet this epoch.' })]));
 
     drawVenues(s);
+    drawTrades(s);
 
     note.textContent = (mode === 'snapshot'
       ? 'This copy cannot reach the chain (claude.ai blocks outside requests): it shows the reading published here every hour; the live version (link above) reads Ethereum every 30 s. '
@@ -9616,12 +10148,62 @@ try { (function renderLive() {
         : [el('div', { class: 'live-empty', text: 'No venue ' + (up ? 'rose' : 'fell') + ' since the refresh.' })]));
   }
 
+  function drawTrades(s) {
+    const t = mode === 'snapshot' ? s.trades : trades;
+    const head = el('div', { class: 'lv-row lt-row lv-head' }, el('span', { text: 'Venue' }), el('span', { class: 'lv-num', text: 'Volume so far' }),
+      el('span', { class: 'lv-num', text: 'Pace vs ep ' + lastFull, title: 'Volume so far × 7 days ÷ days elapsed, against the whole of epoch ' + lastFull + ' (refresh of ' + fmtDateShort(refreshTs) + ')' }),
+      el('span', { class: 'lv-num lt-fee', text: 'LP fees so far', title: 'The share of swap fees liquidity providers keep (Curve: half, Uniswap: minus the protocol fee, Aero: unstaked liquidity only), at the pools’ current fee settings' }),
+      el('span', { class: 'lv-num lt-apr', text: 'Fee APR', title: 'LP fees so far, annualized, over the TVL now (live where read, else the refresh)' }));
+    if (!t || !t.venues || t.epoch !== s.epoch || !Object.keys(t.venues).length) {
+      tradesSub.textContent = '';
+      tradesBody.replaceChildren(head, el('div', { class: 'live-empty', text: tradesFailed ? 'Swap logs unavailable for now, retrying.' : mode === 'snapshot' ? 'Not in this snapshot.' : 'Reading this epoch’s swaps…' }));
+      return;
+    }
+    let total = 0, totalPace = 0, totalRef = 0, maxEl = 0;
+    const rows = POOLS_DATA.pools.filter((p) => t.venues[p.id]).map((p) => {
+      const v = t.venues[p.id], elapsed = Math.max(0, Math.min(s.epochEnd, v.toTs) - s.epochStart);
+      const pace = elapsed >= 43200 ? v.volume * 604800 / elapsed : null;
+      const ref = refVol[p.id], tvl = s.tvl[p.id] != null ? s.tvl[p.id] : refreshTvl[p.id];
+      const apr = elapsed >= 43200 && tvl > 0 ? v.lpFees * 31536000 / elapsed / tvl : null;
+      total += v.volume; maxEl = Math.max(maxEl, elapsed);
+      if (pace != null && ref != null) { totalPace += pace; totalRef += ref; }
+      return { p, v, pace, ref, apr, tvl, d: pace != null && ref > 0 ? pace / ref - 1 : null };
+    }).sort((a, b) => b.v.volume - a.v.volume);
+    tradesSub.textContent = compactNum(total, '$') + ' traded on ' + rows.length + ' venues in ' + nf1.format(maxEl / 86400) + ' days' +
+      (totalRef > 0 ? ' · pace ≈ ' + compactNum(totalPace, '$') + ' for the epoch, vs ' + compactNum(totalRef, '$') + ' in epoch ' + lastFull : '');
+    tradesBody.replaceChildren(head, ...rows.map((r) => el('div', { class: 'lv-row lt-row', style: '--c:' + colorVar(POOL_SLOT[r.p.id] || 0),
+      title: r.p.label + ': ' + nf0.format(r.v.swaps) + ' swaps, ' + money(r.v.volume) + ' traded, ' + money(r.v.fees) + ' swap fees of which ' + money(r.v.lpFees) +
+        ' to LPs, up to ' + (r.v.chain === 'op' ? 'Optimism ' : '') + 'block ' + nf0.format(r.v.toBlock) + (r.ref != null ? '. Epoch ' + lastFull + ': ' + money(r.ref) + '.' : '') +
+        (r.tvl ? ' TVL ' + money(r.tvl) + (s.tvl[r.p.id] != null ? ' (live)' : ' (refresh)') + '.' : '') },
+      el('span', { class: 'lv-name' }, el('span', { class: 'dot' }), el('span', { text: r.p.label })),
+      el('span', { class: 'lv-num', text: r.v.volume ? compactNum(r.v.volume, '$') : '—' }),
+      el('span', { class: 'lv-num ' + (r.d == null ? 'lv-muted' : r.d >= 0 ? 'lv-up' : 'lv-down'), text: r.d == null ? '—' : (r.d >= 0 ? '▲ ' : '▼ ') + nf0.format(Math.abs(r.d) * 100) + ' %' }),
+      el('span', { class: 'lv-num lt-fee', text: r.v.lpFees >= 0.5 ? money(r.v.lpFees) : '—' }),
+      el('span', { class: 'lv-num lt-apr', text: r.apr == null || r.apr < 0.00005 ? '—' : pct(r.apr) }))));
+  }
+
+  async function readTrades(s) {
+    if (tradesBusy) return;
+    tradesBusy = true;
+    try {
+      const r = await LiveCore.scanTrades(tstate, { epoch: s.epoch, epochStart: s.epochStart, startAt: rpcIdx });
+      tstate = r.state;
+      try { localStorage.setItem(TKEY, JSON.stringify(tstate)); } catch (err) { /* private mode: rescans on reload */ }
+      if (r.trades.errors.length) console.warn('live trades:', r.trades.errors.join(' | '));
+      tradesFailed = !Object.keys(r.trades.venues).length;
+      if (!tradesFailed) trades = r.trades;
+    } catch (err) { tradesFailed = true; console.warn('live trades failed:', err); }
+    tradesBusy = false;
+    if (snap && mode !== 'snapshot') drawTrades(snap);
+  }
+
   function schedule(ms, fn) { clearTimeout(timer); timer = setTimeout(fn, ms); }
   async function readRpc() {
     if (document.hidden && snap) return schedule(POLL_RPC, readRpc);
     try {
       const s = await LiveCore.readLive(roster, { startAt: rpcIdx });
       mode = 'live'; render(s);
+      readTrades(s);
       schedule(POLL_RPC, readRpc);
     } catch (err) {
       rpcIdx++;
@@ -9815,21 +10397,107 @@ try { (function renderFooter() {
 })(); } catch (err) { console.error('renderFooter failed:', err); }
 
 </script>
+<!-- METHOD:SCRIPT:START -->
+<script>
+'use strict';
+// Methodology page (#methodology): fills the figures that come from the data (key figures, the votes of the
+// last settled epoch, a worked revenue example, the fork coins). Runs once every data script has run.
+(function methodologyPage() {
+  function render() {
+    const $m = (id) => document.getElementById(id);
+    const thr = DATA.config && DATA.config.votingThresholdFactor != null ? DATA.config.votingThresholdFactor : 0.02;
+    const E = SETTLED_EPOCH;
+    const nFork = typeof FORK_DATA !== 'undefined' ? FORK_DATA.pools.length : 0;
+
+    // key figures
+    const stats = [
+      ['7 days', 'Epoch, from Thursday 00:00 UTC'],
+      [fmtPctD(thr, 0), 'Votes needed to receive PIL'],
+      ['25%', 'Of borrower interest goes to PIL'],
+      ['Epoch ' + E, 'Last settled epoch'],
+      [String(POOLS_DATA.pools.length + nFork), 'Venues tracked (' + POOLS_DATA.pools.length + ' BOLD, ' + nFork + ' forks)'],
+    ];
+    $m('mStats').innerHTML = stats.map(([v, l]) => '<div class="m-stat"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('');
+
+    // section buttons (no #anchors: the hash selects the page)
+    const secs = [...document.querySelectorAll('#section-methodology .m-sec')];
+    $m('mToc').innerHTML = secs.map((s, i) => '<button type="button" data-go="' + s.id + '"><span>' + (i + 1) + '</span>' +
+      esc(s.querySelector('.m-kicker').textContent.replace(/^\d+ · /, '')) + '</button>').join('');
+    $m('mToc').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button[data-go]');
+      if (b) document.getElementById(b.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // figure 2: votes of the last settled epoch against the threshold
+    const name = (i) => (i.group && !i.name.toLowerCase().includes(i.group.toLowerCase()) ? i.group + ' ' : '') + i.name;
+    const rows = DATA.initiatives
+      .map((i) => ({ i, h: (i.epochHistory || []).find((x) => x.epoch === E) }))
+      .filter((r) => r.h && r.h.voteShare > 0.0001)
+      .sort((a, b) => b.h.voteShare - a.h.voteShare);
+    const maxShare = Math.max(thr * 3, ...rows.map((r) => r.h.voteShare));
+    const pct = (x) => (x / maxShare * 100).toFixed(2) + '%';
+    const pot = rows.reduce((s, r) => s + (r.h.boldClaimed || 0) + (r.h.boldPending || 0), 0);
+    const nOut = rows.filter((r) => !r.h.passedThreshold).length;
+    $m('mVotesFig').innerHTML =
+      '<h4 style="margin:0 0 12px;font-size:13.5px;font-weight:600">Epoch ' + E + ': ' + fmtInt(pot) + ' BOLD paid to ' +(rows.length - nOut) + ' initiatives</h4>' +
+      '<div class="m-votes">' +
+      '<div class="m-vrow head"><span>Initiative</span><span><span class="m-thr-lab">┆ ' + fmtPctD(thr, 0) + ' threshold</span></span><span class="num">Votes</span><span class="num">PIL, BOLD</span></div>' +
+      rows.map((r) => {
+        const out = !r.h.passedThreshold, bold = (r.h.boldClaimed || 0) + (r.h.boldPending || 0);
+        return '<div class="m-vrow' + (out ? ' out' : '') + '"><span class="nm" title="' + esc(name(r.i)) + '">' + esc(name(r.i)) + '</span>' +
+          '<div class="m-vtrack"><div class="m-vbar" style="width:' + pct(r.h.voteShare) + '"></div><div class="m-thr" style="left:' + pct(thr) + '"></div></div>' +
+          '<span class="num">' + fmtPctD(r.h.voteShare, 2) + '</span><span class="num">' + (out ? '0 · below' : fmtInt(bold)) + '</span></div>';
+      }).join('') + '</div>' +
+      '<p class="m-cap">Read from the Governance contract at the end of epoch ' + E + '. ' +
+      (nOut ? nOut + (nOut > 1 ? ' initiatives' : ' initiative') + ' under ' + fmtPctD(thr, 0) + ' got nothing; ' + (nOut > 1 ? 'their shares' : 'its share') + ' rolled into the next pot.' : 'Every initiative with votes cleared the threshold.') + '</p>';
+
+    // figure 4: worked example, the DEX venue with the most revenue in the last settled epoch
+    const cands = POOLS_DATA.pools.filter((p) => poolCategory(p) === 'dex')
+      .map((p) => ({ p, r: p.epochRows.find((x) => x.epoch === E) }))
+      .filter((c) => c.r && c.r.totalRevenueUsd > 0 && c.r.tvlUsd > 0)
+      .sort((a, b) => b.r.totalRevenueUsd - a.r.totalRevenueUsd);
+    if (cands.length) {
+      const { p, r } = cands[0];
+      const parts = [['LP fees', r.feesUsd || 0, 'var(--m-fee)'], ['PIL', r.pilUsd || 0, 'var(--m-pil)'], ['Other incentives', r.otherIncentivesUsd || 0, 'var(--m-inc)']];
+      const tot = parts.reduce((s, x) => s + Math.max(0, x[1]), 0) || 1;
+      const apr = r.totalRevenueUsd * 52 / r.tvlUsd;
+      $m('mRevFig').innerHTML = '<h4>Worked example: ' + esc(p.label) + ', epoch ' + E + '</h4>' +
+        '<div class="m-stack" role="img" aria-label="Revenue split">' + parts.map((x) => '<div style="flex:' + Math.max(0, x[1]) / tot + ';background:' + x[2] + '" title="' + x[0] + '"></div>').join('') + '</div>' +
+        '<div class="m-leg">' + parts.map((x) => '<div><i style="background:' + x[2] + '"></i><span>' + x[0] + '</span><span class="num">$' + fmtInt(x[1]) + '</span></div>').join('') +
+        '<div class="tot"><i></i><span>Revenue</span><span class="num">$' + fmtInt(r.totalRevenueUsd) + '</span></div></div>' +
+        '<p class="m-cap" style="font-size:13px;color:var(--ink-2)">$' + fmtInt(r.totalRevenueUsd) + ' × 52 ÷ $' + fmtInt(r.tvlUsd) + ' TVL = <b style="color:var(--ink)">' + fmtPctD(apr, 1) + ' APR</b>' +
+        (r.pilUsd > 0 ? ' · $' + (r.totalRevenueUsd / r.pilUsd).toFixed(2) + ' of revenue per $1 of PIL' : '') + '</p>';
+    }
+
+    // section 8: fork coins and venue counts
+    if (typeof FORK_DATA !== 'undefined') {
+      const chainName = { ethereum: 'Ethereum', base: 'Base', hyperevm: 'HyperEVM', flare: 'Flare' };
+      const byCoin = {};
+      FORK_DATA.pools.forEach((p) => { byCoin[p.coin] = (byCoin[p.coin] || 0) + 1; });
+      $m('mForkChips').innerHTML = Object.entries(FORK_DATA.coins)
+        .map(([c, o]) => '<span><b>' + esc(c) + '</b> · ' + esc(o.fork) + ', ' + esc(chainName[o.chain] || o.chain) + ' · ' + (byCoin[c] || 0) + ' venues</span>').join('');
+    }
+  }
+  const run = () => { try { render(); } catch (err) { console.error('methodology page failed:', err); } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
+<!-- METHOD:SCRIPT:END -->
 <!-- FORK-VENUES:SCRIPT:START -->
 <script>
 'use strict';
-// Page tabs: "PIL voting" (default) and "Friendly fork venues" (#forks). Each page shows its own methodology.
+// Page tabs: "PIL voting" (default), "Friendly fork venues" (#forks) and "Methodology" (#methodology).
 try { (function pageTabs() {
   const tabs = [...document.querySelectorAll('.page-tab')];
-  const pages = { pil: document.getElementById('pagePil'), forks: document.getElementById('pageForks') };
-  const notes = { pil: document.getElementById('footer'), forks: document.getElementById('forkFooter') };
-  const keyFromHash = () => (location.hash === '#forks' ? 'forks' : 'pil');
+  const pages = { pil: document.getElementById('pagePil'), forks: document.getElementById('pageForks'), method: document.getElementById('pageMethod') };
+  const hashOf = { pil: '', forks: '#forks', method: '#methodology' };
+  const keyFromHash = () => Object.keys(hashOf).find((k) => hashOf[k] && hashOf[k] === location.hash) || 'pil';
   function show(key, fromClick) {
     tabs.forEach((t) => { const on = t.dataset.page === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
-    Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; if (notes[k]) notes[k].hidden = k !== key; });
+    Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; });
     if (fromClick) {
-      const hash = key === 'forks' ? '#forks' : '';
-      try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { if (hash) location.hash = 'forks'; }
+      const hash = hashOf[key];
+      try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { if (hash) location.hash = hash.slice(1); }
       window.scrollTo(0, 0);
     }
   }

@@ -13,7 +13,8 @@ TVL, volume, revenus, APR, côté emprunteur) et **Liquidity Initiatives** (vote
 ## Suivi en temps réel (depuis le 05/12/2026)
 
 La carte « Epoch N in progress » en tête de page lit la chaîne elle-même (`live-core.js`, un seul appel Multicall3) :
-votes de l'epoch en cours, PIL accumulé, TVL des venues BOLD.
+votes de l'epoch en cours, PIL accumulé, TVL des venues BOLD ; et depuis le 07/12 (v73) volume, frais LP et APR
+frais de l'epoch en cours pour les 9 venues à swaps (`scanTrades` : logs Swap depuis le 1er bloc de l'epoch, incrémental).
 - **Copie GitHub Pages** : lecture directe d'un RPC public toutes les 30 s, sans backend.
 - **Artifact claude.ai** : sa CSP bloque toute requête sortante, la carte lit donc `live.json`, publié à côté
   d'`index.html` par la tâche planifiée Claude `pil-live-snapshot` (toutes les heures, app desktop ouverte :
@@ -63,7 +64,8 @@ taux des sites, projection Aero, contrôle Edge. Il reste à publier `dashboard.
 | `apply-vault-site-rates.js` | applique taux de sites + CRV aux epochs ≥ 70 (Curve, coffres, Pendle) |
 | `splice-live-data.js` + `lib-site-rates.js` | réinjecte DATA / POOLS_DATA / LI_DATA / SITE_RATES dans `dashboard.html`, calcule l'epoch réglée |
 | `lib-onchain.js` | RPC, recherche de bloc par timestamp, prix ysyBOLD, `pace()` |
-| `check-page.js` | contrôle Edge des deux pages |
+| `check-page.js` | contrôle Edge des trois pages (PIL, #forks, #methodology) |
+| `splice-methodology.js` + `methodology/` | page Méthodologie (onglet `#methodology`) : régions `METHOD` de `dashboard.html`, à relancer après une modif de `methodology/` |
 | `live-core.js`, `live-snapshot.js`, `inline-live-core.js` | carte Live : lecteur on-chain commun (page + Node), `live.json` pour l'artifact, injection dans `dashboard.html` |
 | `make-preview.js` | `_preview.html` = page enveloppée comme l'Artifact (c'est l'`index.html` du dépôt GitHub) |
 | `dashboard.html` | la page publiée ; ses régions `FORK-VENUES` viennent de `../fork-pools-dashboard/merge-into-pil.js` |

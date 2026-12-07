@@ -198,7 +198,199 @@
     };
   }
 
-  const api = { readLive, RPCS, LIVE_VENUES };
+  // ---------- Trading in the epoch in progress: volume and fees from the venues' swap logs ----------
+  // Same method as the refresh (fetch-pools-curve / -curve-optimism / -uniswap-v3 / -uniswap-v4 / -aero.js), on the
+  // epoch in progress only: every swap event from the epoch's first block to the latest block, USD = the stable leg
+  // (USDC, or BOLD where the pool has no USDC) else the average of both legs, fees at the pool's current fee settings.
+  // scanTrades() is incremental: give it back the state it returned and it only reads the blocks since then (the page
+  // keeps that state in localStorage, so a reload does not rescan the week). The last few blocks are left out
+  // (LAG) so a lagging RPC or a reorg cannot skew the totals.
+  // Optimism (2 s blocks, ~300k a week): Tenderly serves 40k-block windows (same logs as 10k windows elsewhere),
+  // mainnet.optimism.io stops at 10k (a failed window is retried at a quarter: 40k -> 10k), publicnode only serves
+  // recent blocks, drpc 100 blocks (not listed).
+  const OP_RPCS = ['https://gateway.tenderly.co/public/optimism', 'https://mainnet.optimism.io', 'https://optimism-rpc.publicnode.com'];
+  // eth_getLogs over 10,000-block windows of the past week (tested 2026-12-07, same logs on each): MEV Blocker and
+  // Tenderly serve them; publicnode only serves recent blocks ("archive requests require a personal token"), fine for
+  // the incremental reads; drpc's free plan stops at 100 blocks, Cloudflare at 800, 1rpc at 50. Tenderly returns an
+  // empty list instead of an error on ranges far larger than these (see fetch-pools-curve.js), not on 10k windows.
+  const LOG_RPCS = ['https://rpc.mevblocker.io', 'https://gateway.tenderly.co/public/mainnet', 'https://ethereum-rpc.publicnode.com'];
+  const CHAINS = {
+    eth: { rpcs: LOG_RPCS, chunk: 10000, lag: 3 },
+    op: { rpcs: OP_RPCS, chunk: 40000, lag: 15 },
+  };
+  const T = {
+    curve: '0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140', // TokenExchange
+    v3: '0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67', // Swap (Uniswap v3, Aero CL)
+    v4: '0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f', // Swap (Uniswap v4 PoolManager)
+  };
+  const POOL_MANAGER = '0x000000000004444c5dc75cb358380d2e3de08a90';
+  const c = (d, ref) => ({ d, ref: !!ref });
+  // v4 slot: keccak256(poolId . 6), the pool's Slot0 in the PoolManager (protocolFee = bits 184-207), read by extsload.
+  const DEX = [
+    { id: 'curve-bold-usdc', chain: 'eth', kind: 'curve', address: '0xefc6516323fbd28e80b85a497b65a86243a54b3e', coins: [c(18), c(6, 1)] },
+    { id: 'curve-bold-lusd', chain: 'eth', kind: 'curve', address: '0x7ed17e037b7d88a8270c89b3afa9c38e5218f12b', coins: [c(18), c(18)] },
+    { id: 'curve-bold-avusd', chain: 'eth', kind: 'curve', address: '0xc3b723b0dae2df9668f876236a1922f72bcb438d', coins: [c(18), c(18)] },
+    { id: 'curve-fxusd-usdc-usdaf-bold', chain: 'eth', kind: 'curve', address: '0x8b878afe454e31cf0a79c6d7cf2f077dd286c12f', coins: [c(18), c(6, 1), c(18), c(18)] },
+    { id: 'uniswap-v3-bold-usdc', chain: 'eth', kind: 'v3', address: '0x1e4dbb639ebbf725fd243a6190df5440ee38740e', coins: [c(18), c(6, 1)] },
+    { id: 'aero-bold-usdc', chain: 'eth', kind: 'aero', address: '0x82ccbb91c69e75037bb972f28cc01e704e325362', coins: [c(18), c(6, 1)] },
+    { id: 'uniswap-v4-bold-usdc', chain: 'eth', kind: 'v4', poolId: '0x5d0ed52610c76d7bf729130ce7ddc0488b2f4bd0a0db1f12adbe6a32deaff893',
+      slot: '9d89cb8f602c6132683531ed9b21099b0f2dff14843916c750bc0f1daa3ac69d', coins: [c(18), c(6, 1)] },
+    { id: 'uniswap-v4-bold-eth', chain: 'eth', kind: 'v4', poolId: '0x695a5fbc047543cd09e00cbfe239becc9bfbffd41f6ac4b6f1a36caf4829d75e',
+      slot: '1b926a4d9a62ecdccb8fe49489780748f42b59e8a1377b3c6f09624e732bd377', coins: [c(18), c(18, 1)] }, // ETH / BOLD at $1
+    { id: 'curve-hai-bold', chain: 'op', kind: 'curve', dynamicFee: true, address: '0xc4ea2ed83bc9207398fa5db31ee4e7477dc34fd5', coins: [c(18), c(18, 1)] }, // HAI floats: BOLD leg
+  ];
+  const TRADE_VENUES = DEX.map((p) => p.id);
+  const FSEL = { fee: '0xddca3f43', adminFee: '0xfee3f7f9', slot0: '0x3850c7bd', liquidity: '0x1a686502', stakedLiquidity: '0x3ab04b20',
+    extsload: '0x1e2eaeaf', dynamicFee01: '0x76a9cd3e' + uint(0) + uint(1) };
+  const signed = (w) => (w >= 1n << 255n ? w - (1n << 256n) : w);
+  const abs = (x) => (x < 0n ? -x : x);
+
+  async function rpcAny(urls, method, params, start, timeoutMs) {
+    let lastErr = null;
+    for (let k = 0; k < urls.length; k++) {
+      const i = ((start || 0) + k) % urls.length;
+      try { return { result: await rpc(urls[i], method, params, timeoutMs), idx: i }; } catch (err) { lastErr = err; }
+    }
+    throw new Error(method + ': every RPC failed (' + (lastErr && lastErr.message) + ')');
+  }
+  const hexN = (n) => '0x' + n.toString(16);
+
+  // First block with timestamp >= ts: secant steps from the head, at the chain's measured block time.
+  async function blockAtOrAfter(ch, ts, head, headTs, at) {
+    const tsOf = async (b) => Number(BigInt((await rpcAny(ch.rpcs, 'eth_getBlockByNumber', [hexN(b), false], at)).result.timestamp));
+    const back = Math.min(head - 1, 20000);
+    const bt = (headTs - (await tsOf(head - back))) / back;
+    let b = Math.max(1, head - Math.ceil((headTs - ts) / bt));
+    for (let k = 0; k < 40; k++) {
+      const t = await tsOf(b);
+      if (t >= ts) {
+        if ((await tsOf(b - 1)) < ts) return b;
+        b -= Math.max(1, Math.floor((t - ts) / bt));
+      } else b += Math.max(1, Math.floor((ts - t) / bt));
+    }
+    throw new Error('epoch start block not found');
+  }
+
+  // Current fee settings, read only when a chain has new swaps.
+  async function feeParams(chain, at) {
+    const pools = DEX.filter((p) => p.chain === chain), out = {};
+    const calls = [], slot = {};
+    const add = (key, to, data) => { slot[key] = calls.length; calls.push([to, data]); };
+    pools.forEach((p) => {
+      if (p.kind === 'curve') { add(p.id + ':fee', p.address, p.dynamicFee ? FSEL.dynamicFee01 : FSEL.fee); add(p.id + ':admin', p.address, FSEL.adminFee); }
+      if (p.kind === 'v3') { add(p.id + ':fee', p.address, FSEL.fee); add(p.id + ':slot0', p.address, FSEL.slot0); }
+      if (p.kind === 'aero') { add(p.id + ':fee', p.address, FSEL.fee); add(p.id + ':liq', p.address, FSEL.liquidity); add(p.id + ':staked', p.address, FSEL.stakedLiquidity); }
+      if (p.kind === 'v4') add(p.id + ':slot0', POOL_MANAGER, FSEL.extsload + p.slot);
+    });
+    const raw = (await rpcAny(CHAINS[chain].rpcs, 'eth_call', [{ to: MULTICALL3, data: encodeAggregate3(calls) }, 'latest'], at)).result;
+    const res = decodeAggregate3(raw);
+    const w = (key, i) => { const r = res[slot[key]]; return r ? word(r, i || 0) : null; };
+    pools.forEach((p) => {
+      if (p.kind === 'curve') out[p.id] = { rate: Number(w(p.id + ':fee')) / 1e10, lpShare: 1 - Number(w(p.id + ':admin') || 5000000000n) / 1e10 };
+      if (p.kind === 'v3') { const fp = Number(w(p.id + ':slot0', 5) || 0n); out[p.id] = { rate: Number(w(p.id + ':fee')) / 1e6, fp: [fp % 16, fp >> 4] }; }
+      if (p.kind === 'aero') {
+        const liq = w(p.id + ':liq'), st = w(p.id + ':staked');
+        out[p.id] = { rate: Number(w(p.id + ':fee')) / 1e6, lpShare: liq && liq > 0n && st != null ? 1 - Number(st * 1000000n / liq) / 1e6 : 0 };
+      }
+      if (p.kind === 'v4') { const pf = Number((w(p.id + ':slot0') >> 184n) & 0xffffffn); out[p.id] = { pf: [pf & 0xfff, pf >> 12] }; }
+    });
+    return out;
+  }
+
+  // One swap log -> { usd, fee (all LPs + protocol), lp (what liquidity providers keep) }. The rules of the refresh scripts.
+  function decodeTrade(p, log, fp) {
+    const d = log.data;
+    const human = (x, coin) => Number(abs(x)) / 10 ** coin.d;
+    let a, b, inIdx, outIdx, aIn, aOut;
+    if (p.kind === 'curve') {
+      inIdx = Number(signed(word(d, 0))); aIn = word(d, 1); outIdx = Number(signed(word(d, 2))); aOut = word(d, 3);
+    } else {
+      a = signed(word(d, 0)); b = signed(word(d, 1));
+      // positive = flowed into the pool: what the trader paid (the refresh's convention, v3, v4 and Aero alike)
+      if (a > 0n) { inIdx = 0; aIn = a; outIdx = 1; aOut = b; } else { inIdx = 1; aIn = b; outIdx = 0; aOut = a; }
+    }
+    const ci = p.coins[inIdx], co = p.coins[outIdx];
+    if (!ci || !co) return null;
+    const hIn = human(aIn, ci), hOut = human(aOut, co);
+    const usd = ci.ref ? hIn : co.ref ? hOut : (hIn + hOut) / 2;
+    const base = ci.ref ? hIn : usd; // fees are charged on the input
+    if (p.kind === 'curve') { const fee = usd * fp.rate; return { usd, fee, lp: fee * fp.lpShare }; }
+    if (p.kind === 'v3') { const fee = base * fp.rate, cut = fp.fp[inIdx]; return { usd, fee, lp: fee - (cut > 0 ? fee / cut : 0) }; }
+    if (p.kind === 'aero') { const fee = base * fp.rate; return { usd, fee, lp: fee * fp.lpShare }; }
+    const pips = Number(word(d, 5)); // v4: the swap fee actually charged, in the event
+    const fee = base * pips / 1e6;
+    return { usd, fee, lp: fee - base * fp.pf[inIdx] / 1e6 };
+  }
+
+  async function getLogsChunked(ch, filter, from, to, at) {
+    const out = [];
+    let size = ch.chunk;
+    for (let s = from; s <= to;) {
+      const e = Math.min(to, s + size - 1);
+      try {
+        const r = await rpcAny(ch.rpcs, 'eth_getLogs', [Object.assign({ fromBlock: hexN(s), toBlock: hexN(e) }, filter)], at, 20000);
+        out.push(...r.result); s = e + 1;
+      } catch (err) {
+        if (size <= 500) throw err;
+        size = Math.floor(size / 4); // range or result-size limit: smaller windows
+      }
+    }
+    return out;
+  }
+
+  // state: what the last call returned (or null). opts: { epoch, epochStart } from readLive, { chains } to limit.
+  async function scanTrades(state, opts) {
+    const epoch = opts.epoch, epochStart = opts.epochStart;
+    if (!state || state.v !== 1 || state.epoch !== epoch) {
+      state = { v: 1, epoch, epochStart, chains: {}, acc: {} };
+      DEX.forEach((p) => { state.acc[p.id] = { volume: 0, swaps: 0, fees: 0, lpFees: 0 }; });
+    }
+    const errors = [];
+    await Promise.all((opts.chains || Object.keys(CHAINS)).map(async (chain) => {
+      const ch = CHAINS[chain], pools = DEX.filter((p) => p.chain === chain);
+      try {
+        const hb = await rpcAny(ch.rpcs, 'eth_getBlockByNumber', ['latest', false], opts.startAt || 0);
+        const at = hb.idx, head = Number(BigInt(hb.result.number)), headTs = Number(BigInt(hb.result.timestamp));
+        let cs = state.chains[chain];
+        if (!cs) cs = { from: await blockAtOrAfter(ch, epochStart, head, headTs, at), to: null, toTs: null };
+        const from = cs.to == null ? cs.from : cs.to + 1;
+        // opts.until (a timestamp, for checks against a closed epoch of the refresh): stop before that block
+        const to = opts.until ? Math.min(head - ch.lag, (await blockAtOrAfter(ch, opts.until, head, headTs, at)) - 1) : head - ch.lag;
+        if (to >= from) {
+          const plain = pools.filter((p) => p.kind !== 'v4'), v4 = pools.filter((p) => p.kind === 'v4');
+          const parts = await Promise.all([
+            plain.length ? getLogsChunked(ch, { address: plain.map((p) => p.address), topics: [[T.curve, T.v3]] }, from, to, at) : [],
+            v4.length ? getLogsChunked(ch, { address: POOL_MANAGER, topics: [T.v4, v4.map((p) => p.poolId)] }, from, to, at + 1) : [],
+          ]);
+          const logs = parts[0].concat(parts[1]);
+          if (logs.length) {
+            const fp = await feeParams(chain, at);
+            logs.forEach((l) => {
+              const addr = l.address.toLowerCase();
+              const p = addr === POOL_MANAGER ? v4.find((x) => x.poolId === l.topics[1].toLowerCase()) : plain.find((x) => x.address === addr);
+              const t = p && decodeTrade(p, l, fp[p.id]);
+              if (!t || !isFinite(t.usd)) return;
+              const a = state.acc[p.id];
+              a.volume += t.usd; a.swaps++; a.fees += t.fee; a.lpFees += t.lp;
+            });
+          }
+          cs.to = to;
+          cs.toTs = headTs - Math.round((head - to) * (chain === 'op' ? 2 : 12));
+        }
+        state.chains[chain] = cs;
+      } catch (err) { errors.push(chain + ': ' + err.message); }
+    }));
+    const venues = {};
+    DEX.forEach((p) => {
+      const cs = state.chains[p.chain], a = state.acc[p.id];
+      if (!cs || cs.to == null) return;
+      venues[p.id] = { volume: Math.round(a.volume * 100) / 100, swaps: a.swaps, fees: Math.round(a.fees * 100) / 100,
+        lpFees: Math.round(a.lpFees * 100) / 100, toBlock: cs.to, toTs: cs.toTs, chain: p.chain };
+    });
+    return { state, trades: { epoch, epochStart, venues, errors } };
+  }
+
+  const api = { readLive, scanTrades, RPCS, LIVE_VENUES, TRADE_VENUES };
   root.LiveCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

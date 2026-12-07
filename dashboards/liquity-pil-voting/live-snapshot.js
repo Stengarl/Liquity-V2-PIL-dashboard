@@ -1,11 +1,11 @@
 // Writes live.json: the "Live" card's data for the claude.ai artifact. That page cannot reach an RPC (the
 // artifact's content security policy blocks every outside request), so it reads this file, published beside
 // index.html, instead; the GitHub Pages copy reads the chain itself every 30 s and never needs it.
-// Same reader as the page (live-core.js), one Multicall3 call at the latest block, ~1 s.
+// Same reader as the page (live-core.js): one Multicall3 call at the latest block (~1 s), then the epoch's swap logs (~30 s).
 // Usage: node live-snapshot.js [--out=<path>]     (default: live.json next to this script)
 const fs = require('fs');
 const path = require('path');
-const { readLive } = require('./live-core.js');
+const { readLive, scanTrades } = require('./live-core.js');
 
 const outArg = process.argv.find((a) => a.startsWith('--out='));
 const out = outArg ? path.resolve(outArg.slice(6)) : path.join(__dirname, 'live.json');
@@ -18,11 +18,18 @@ const roster = gov.initiatives.map((i) => i.address);
     try {
       const s = await readLive(roster, { startAt: attempt, timeoutMs: 20000 });
       s.source = 'snapshot';
+      // Volume and fees of the epoch so far (swap logs since the epoch's first block, ~30 s); a failure here keeps
+      // the rest of the snapshot, the card then shows the refresh figures only.
+      try {
+        const { trades } = await scanTrades(null, { epoch: s.epoch, epochStart: s.epochStart });
+        s.trades = trades;
+        if (trades.errors.length) console.warn('trades: ' + trades.errors.join(' | '));
+      } catch (err) { console.warn('trades FAILED: ' + err.message); }
       fs.writeFileSync(out, JSON.stringify(s));
       const q = s.initiatives.filter((i) => i.qualifies).length;
       console.log(`live.json: epoch ${s.epoch}, block ${s.block} (${new Date(s.blockTs * 1000).toISOString()}), ` +
         `PIL so far ${s.pil.accrued.toFixed(0)} BOLD, ${q}/${s.initiatives.length} qualifying, ` +
-        `${Object.keys(s.tvl).length} venue TVLs, via ${s.rpc} -> ${out}`);
+        `${Object.keys(s.tvl).length} venue TVLs, ${s.trades ? Object.keys(s.trades.venues).length : 0} venue volumes, via ${s.rpc} -> ${out}`);
       return;
     } catch (err) {
       lastErr = err;

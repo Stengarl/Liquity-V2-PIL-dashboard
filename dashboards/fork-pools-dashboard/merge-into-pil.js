@@ -1,13 +1,14 @@
-// Turns the PIL dashboard (../liquity-pil-voting/dashboard.html) into two pages with header tabs:
-//   "PIL voting" (vote share, BOLD distributed, Liquidity Initiatives, BOLD venues: left as they are) and
-//   "Friendly fork venues" (this project's section, address #forks).
+// Turns the PIL dashboard (../liquity-pil-voting/dashboard.html) into pages with header tabs:
+//   "PIL voting" (vote share, BOLD distributed, Liquidity Initiatives, BOLD venues: left as they are),
+//   "Friendly fork venues" (this project's section, address #forks) and "Methodology" (#methodology, the
+//   PIL dashboard's own page, spliced by ../liquity-pil-voting/splice-methodology.js; both technical notes sit in it).
 // Run after build.js; running it again replaces its own regions, nothing else in the file is touched.
 // Marked regions (<!-- FORK-VENUES:<NAME>:START/END -->):
 //   CSS      - tab styles, before the first </style>;
-//   TABS     - the two tabs, at the start of the topbar (the theme button stays on the right);
+//   TABS     - the three tabs, at the start of the topbar (the theme button stays on the right);
 //   PAGEOPEN - opens the "PIL voting" page container, before the first PIL section;
 //   SECTION  - closes it, then the "Friendly fork venues" page (hidden unless #forks), before <footer>;
-//   FOOTER   - the fork methodology container, after the PIL footer's own <div id="footer">;
+//   FOOTER   - the fork technical notes, after the PIL notes' own <div id="footer"> (on the Methodology page);
 //   SCRIPT   - the tab switcher, then FORK_DATA + this section's code, as <script>s after the PIL dashboard's.
 // The section code uses the PIL dashboard's shared components and keeps its own names in a block, so the PIL
 // code and splice-live-data.js's markers (const DATA / POOLS_DATA / LI_DATA, function assert) stay as they are.
@@ -56,21 +57,22 @@ const CSS = `  /* page tabs (PIL voting / Friendly fork venues) */
 const TABS = `    <nav class="page-tabs" role="tablist" aria-label="Pages">
       <button class="page-tab" type="button" role="tab" id="tabPil" data-page="pil" aria-controls="pagePil" aria-selected="true">PIL voting</button>
       <button class="page-tab" type="button" role="tab" id="tabForks" data-page="forks" aria-controls="pageForks" aria-selected="false">Friendly fork venues</button>
+      <button class="page-tab" type="button" role="tab" id="tabMethod" data-page="method" aria-controls="pageMethod" aria-selected="false">Methodology</button>
     </nav>`;
 const SWITCHER = `<script>
 'use strict';
-// Page tabs: "PIL voting" (default) and "Friendly fork venues" (#forks). Each page shows its own methodology.
+// Page tabs: "PIL voting" (default), "Friendly fork venues" (#forks) and "Methodology" (#methodology).
 try { (function pageTabs() {
   const tabs = [...document.querySelectorAll('.page-tab')];
-  const pages = { pil: document.getElementById('pagePil'), forks: document.getElementById('pageForks') };
-  const notes = { pil: document.getElementById('footer'), forks: document.getElementById('forkFooter') };
-  const keyFromHash = () => (location.hash === '#forks' ? 'forks' : 'pil');
+  const pages = { pil: document.getElementById('pagePil'), forks: document.getElementById('pageForks'), method: document.getElementById('pageMethod') };
+  const hashOf = { pil: '', forks: '#forks', method: '#methodology' };
+  const keyFromHash = () => Object.keys(hashOf).find((k) => hashOf[k] && hashOf[k] === location.hash) || 'pil';
   function show(key, fromClick) {
     tabs.forEach((t) => { const on = t.dataset.page === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
-    Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; if (notes[k]) notes[k].hidden = k !== key; });
+    Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; });
     if (fromClick) {
-      const hash = key === 'forks' ? '#forks' : '';
-      try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { if (hash) location.hash = 'forks'; }
+      const hash = hashOf[key];
+      try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { if (hash) location.hash = hash.slice(1); }
       window.scrollTo(0, 0);
     }
   }
@@ -94,7 +96,7 @@ const results = {
     (b) => before('<section class="page-section" id="section-evolution">', b + "\n  ")),
   SECTION: region("SECTION", '  </div>\n\n  <div class="page" id="pageForks" role="tabpanel" aria-labelledby="tabForks" hidden>\n  ' + section + "\n  </div>",
     (b) => { const k = once("\n  <footer>"); return html.slice(0, k) + "\n\n  " + b + "\n" + html.slice(k); }),
-  FOOTER: region("FOOTER", '      <div class="footer-body" id="forkFooter" hidden></div>', (b) => after('<div class="footer-body" id="footer"></div>', b, "      ")),
+  FOOTER: region("FOOTER", '      <div class="footer-body" id="forkFooter"></div>', (b) => after('<div class="footer-body" id="footer"></div>', b, "      ")),
   SCRIPT: region("SCRIPT", SWITCHER + "\n" + script, (b) => {
     const k = html.lastIndexOf("</script>");
     if (k < 0) throw new Error("no </script> found");

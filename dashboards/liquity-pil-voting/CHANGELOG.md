@@ -254,3 +254,15 @@ parallèle (fichiers de sortie distincts).
 
 ## v70 — 2026-12-05 · Explanatory texts removed
 - At the user's request: Live card subtitle and method note, the "Threshold" / "Counted votes" sub-lines, the BOLD venues category notes, venue counts and the settled / so-far table note (PIL page only; the fork page keeps its own).
+
+## v73 — 2026-12-07 · Live card: trading so far this epoch
+- New table under the live card: "BOLD venues: trading so far this epoch", per swap venue (Curve BOLD/USDC, BOLD/LUSD, BOLD/avUSD, fxUSD/USDC/USDaf/BOLD, HAI/BOLD on Optimism, Uniswap v3 BOLD/USDC, v4 BOLD/USDC and BOLD/ETH, Aero BOLD/USDC): volume so far, pace (× 7 days ÷ days elapsed) vs the last full epoch of the refresh, LP fees so far, fee APR (annualized over TVL now). Header line: total volume, total pace vs last epoch.
+- `LiveCore.scanTrades` reads the venues' swap events (`eth_getLogs`) from the epoch's first block, same decoding and fee rules as the refresh fetchers, at the pools' current fee settings (Curve `fee()` / HAI `dynamic_fee(0,1)` × (1 − admin_fee), Uni v3 fee tier − feeProtocol, Uni v4 per-swap fee − PoolManager slot0 protocolFee, Aero fee × unstaked share). Checked against the refresh: epoch 82 and epoch 83 up to 12-03 12:18 give the same swap counts, volumes and fees on all 9 venues (Aero LP fees differ: staked share now vs at the epoch's end).
+- Incremental: the page keeps the scan state in localStorage (`pil-live-trades-v1`) and reads only new blocks every 30 s (cold scan of a week ≈ 25 s); the last 3 blocks (Optimism 15) are left out. Log RPCs: MEV Blocker, Tenderly, publicnode (recent blocks only) on Ethereum, 10k-block windows; Tenderly, mainnet.optimism.io on Optimism, 40k windows (drpc's free plan stops at 100 blocks).
+- `live-snapshot.js` adds `trades` to `live.json` (~30 s), so the artifact shows the hourly figures.
+
+## v74 — 2026-12-07 · Methodology tab (boldbot-style)
+- "Methodology" is now a third header tab (`#methodology`), next to PIL voting and Friendly fork venues; the footer "Methodology" fold is gone.
+- New page: lead + key figures + key terms, then 9 numbered sections (where PIL comes from, votes and the 2 % threshold, timing N → N+1, venue revenue and APR, lending/vaults/SPs, initiatives and bribes, live card, forks, pipeline), each a short text with one figure. Figures read the data: the last settled epoch's votes vs the threshold, a worked revenue example (top DEX venue of that epoch), fork coins and venue counts.
+- The old detailed bullets (PIL and forks) are kept, folded under "Technical notes, venue by venue" at the end of the page.
+- Source: `methodology/page.css|html|js`, spliced by `splice-methodology.js` (regions `METHOD:CSS/PAGE/SCRIPT`). Tab and switcher in `../fork-pools-dashboard/merge-into-pil.js`. CSS gotcha: an `<!-- … -->` region marker inside `<style>` invalidates the next rule, hence `.m-css-guard {}` first.
