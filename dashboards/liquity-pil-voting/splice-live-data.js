@@ -133,6 +133,10 @@ const spliced =
   // SITE_RATES.html.<key> (lib-site-rates.js) instead of hard-coded text - no more per-refresh footer patch.
   ";\nconst SITE_RATES = " +
   escapeForInlineScript(JSON.stringify(siteRatesForPage(govData))) +
+  // DAILY_DATA (2026-12-10): one value per BOLD venue per UTC day (fetch-daily.js -> data/daily-venues.json), for the
+  // date ranges of the BOLD venues page; null when that file was never built (the page then says so).
+  ";\nconst DAILY_DATA = " +
+  (fs.existsSync("data/daily-venues.json") ? escapeForInlineScript(fs.readFileSync("data/daily-venues.json", "utf8").trim()) : "null") +
   ";" +
   after;
 

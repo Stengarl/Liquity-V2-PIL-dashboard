@@ -28,8 +28,9 @@
 const fs = require("fs");
 const { ethCall, findBlockAtTimestamp, getAnchor, ysyBoldPriceAt, YSYBOLD } = require("./lib-onchain");
 
-const EPOCH_START = 1746662400;
-const EPOCH_DURATION = 604800;
+const PERIOD = require("./lib-period"); // periods = epochs, or UTC days with --daily (2026-12-10)
+const EPOCH_START = PERIOD.START;
+const EPOCH_DURATION = PERIOD.LEN;
 
 const ACTIVE_POOL = "0xB87E1e1c4CC2DEcaDa13025a8DC8A94bdB77fB63";
 const DEFAULT_POOL = "0x27f539ec3fa3e548e10d4ac883534eba891bb212";
@@ -101,7 +102,7 @@ async function main() {
       revenuePerDollarPil: pilUsd > 0 && total != null ? Math.round((total / pilUsd) * 100) / 100 : null,
       // Lender APR = ysyBOLD's own yield (price growth, annualized) + PIL on the end TVL. Not total / end TVL:
       // feesUsd is earned on the previous epoch's TVL, so deposits/withdrawals skewed the ratio (fix 2026-11-05).
-      estApr: prev && tvlUsd ? Math.round(((price / prev.price - 1) * 52 + pilUsd * 52 / tvlUsd) * 10000) / 10000 : null,
+      estApr: prev && tvlUsd ? Math.round(((price / prev.price - 1) * PERIOD.PER_YEAR + pilUsd * PERIOD.PER_YEAR / tvlUsd) * 10000) / 10000 : null,
     });
     prev = { price, tvlUsd };
   }
@@ -124,7 +125,7 @@ async function main() {
       isDex: false,
     }],
   };
-  fs.writeFileSync("data/pools-asymmetry.json", JSON.stringify(output, null, 2));
+  fs.writeFileSync(PERIOD.out("data/pools-asymmetry.json"), JSON.stringify(output, null, 2));
   console.log("Wrote data/pools-asymmetry.json");
 }
 

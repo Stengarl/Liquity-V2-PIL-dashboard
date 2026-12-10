@@ -38,8 +38,9 @@ const RPC_URL = require("../../shared/chains").RPC.optimism[0];
 const LOG_CHUNK = 400_000; // same window fetch-pools-velodrome.js uses on this gateway
 const OP_BLOCK_TIME = 2; // seconds, fixed since Bedrock - block <-> timestamp is linear
 
-const EPOCH_START = 1746662400;
-const EPOCH_DURATION = 604800;
+const PERIOD = require("./lib-period"); // periods = epochs, or UTC days with --daily (2026-12-10)
+const EPOCH_START = PERIOD.START;
+const EPOCH_DURATION = PERIOD.LEN;
 
 const POOL = {
   id: "curve-hai-bold",
@@ -176,7 +177,7 @@ async function main() {
   // KITE price per epoch = median of the epoch's daily DefiLlama prices, not one point: a single
   // weekly point read $1.04 for the epoch starting 2026-08-06, between $0.60 and $0.49 on either side.
   const firstKiteEpoch = epochOf(KITE_RATE_SINCE_TS);
-  const kiteDays = (lastEpoch - firstKiteEpoch + 1) * 7;
+  const kiteDays = (lastEpoch - firstKiteEpoch + 1) * PERIOD.DAYS;
   const kiteChart = await fetchJson(`https://coins.llama.fi/chart/${KITE}?start=${epochStartTs(firstKiteEpoch)}&span=${kiteDays}&period=1d`);
   const kitePrices = kiteChart.coins[KITE].prices; // [{timestamp, price}], one per day
   function kitePriceForEpoch(e) {
@@ -190,9 +191,9 @@ async function main() {
   function kiteForEpoch(e) {
     const start = epochStartTs(e);
     if (epochEndTs(e) <= KITE_RATE_SINCE_TS) return null;
-    if (start >= KITE_RATE_SINCE_TS) return KITE_PER_DAY * 7;
+    if (start >= KITE_RATE_SINCE_TS) return KITE_PER_DAY * PERIOD.DAYS;
     const daysBefore = Math.round((KITE_RATE_SINCE_TS - start) / 86400);
-    return KITE_PREVIOUS_PER_DAY * daysBefore + KITE_PER_DAY * (7 - daysBefore);
+    return KITE_PREVIOUS_PER_DAY * daysBefore + KITE_PER_DAY * (PERIOD.DAYS - daysBefore);
   }
 
   const pilIni = govData.initiatives.find((i) => i.address.toLowerCase() === POOL.address);
@@ -228,7 +229,7 @@ async function main() {
       tvlUsd: tvlUsd != null ? Math.round(tvlUsd) : null,
       volumeUsd: Math.round(volumeUsd * 100) / 100,
       swapCount: epochSwaps.length,
-      volumeToTvlMonthly: tvlUsd ? Math.round((volumeUsd * (30 / 7) / tvlUsd) * 10000) / 10000 : null, // overwritten in-page by 30d vol / TVL
+      volumeToTvlMonthly: tvlUsd ? Math.round((volumeUsd * PERIOD.MONTH / tvlUsd) * 10000) / 10000 : null, // overwritten in-page by 30d vol / TVL
       dynamicFeeRate: feeRate != null ? Math.round(feeRate * 1e8) / 1e8 : null,
       feesUsd,
       totalSwapFeesUsd: Math.round(totalSwapFeesUsd * 100) / 100,
@@ -239,7 +240,7 @@ async function main() {
       otherIncentivesUsd,
       totalRevenueUsd,
       revenuePerDollarPil: pilUsd > 0 ? Math.round((totalRevenueUsd / pilUsd) * 100) / 100 : null,
-      estApr: tvlUsd ? Math.round((totalRevenueUsd * 52 / tvlUsd) * 10000) / 10000 : null,
+      estApr: tvlUsd ? Math.round((totalRevenueUsd * PERIOD.PER_YEAR / tvlUsd) * 10000) / 10000 : null,
     });
   }
 
@@ -257,7 +258,7 @@ async function main() {
       epochRows: rows,
     }],
   };
-  fs.writeFileSync("data/pools-curve-optimism.json", JSON.stringify(output, null, 2));
+  fs.writeFileSync(PERIOD.out("data/pools-curve-optimism.json"), JSON.stringify(output, null, 2));
   console.log(`Wrote data/pools-curve-optimism.json (${rows.length} epochs)`);
 }
 

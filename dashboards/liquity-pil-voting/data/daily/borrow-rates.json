@@ -1,0 +1,3578 @@
+{
+  "generatedAt": "2026-12-10T10:52:46.018Z",
+  "snapshotAt": "2026-12-10T08:26:50.000Z",
+  "pools": {
+    "tangent-curve-bold-usdc": {
+      "byEpoch": {
+        "379": {
+          "borrowRate": 0.030001,
+          "debtUsd": 0
+        },
+        "380": {
+          "borrowRate": 0.030001,
+          "debtUsd": 0
+        },
+        "381": {
+          "borrowRate": 0.030001,
+          "debtUsd": 0
+        },
+        "382": {
+          "borrowRate": 0.030001,
+          "debtUsd": 0
+        },
+        "383": {
+          "borrowRate": 0.030001,
+          "debtUsd": 29190
+        },
+        "384": {
+          "borrowRate": 0.030211,
+          "debtUsd": 171265
+        },
+        "385": {
+          "borrowRate": 0.030421,
+          "debtUsd": 171265
+        },
+        "386": {
+          "borrowRate": 0.030421,
+          "debtUsd": 171265
+        },
+        "387": {
+          "borrowRate": 0.030441,
+          "debtUsd": 174252
+        },
+        "388": {
+          "borrowRate": 0.030395,
+          "debtUsd": 177265
+        },
+        "389": {
+          "borrowRate": 0.030339,
+          "debtUsd": 176279
+        },
+        "390": {
+          "borrowRate": 0.032027,
+          "debtUsd": 176289
+        },
+        "391": {
+          "borrowRate": 0.034772,
+          "debtUsd": 211833
+        },
+        "392": {
+          "borrowRate": 0.035433,
+          "debtUsd": 212601
+        },
+        "393": {
+          "borrowRate": 0.036578,
+          "debtUsd": 208876
+        },
+        "394": {
+          "borrowRate": 0.037952,
+          "debtUsd": 208894
+        },
+        "395": {
+          "borrowRate": 0.037116,
+          "debtUsd": 209415
+        },
+        "396": {
+          "borrowRate": 0.03632,
+          "debtUsd": 209440
+        },
+        "397": {
+          "borrowRate": 0.037715,
+          "debtUsd": 209461
+        },
+        "398": {
+          "borrowRate": 0.040769,
+          "debtUsd": 250000
+        },
+        "399": {
+          "borrowRate": 0.04322,
+          "debtUsd": 250029
+        },
+        "400": {
+          "borrowRate": 0.041641,
+          "debtUsd": 250058
+        },
+        "401": {
+          "borrowRate": 0.039344,
+          "debtUsd": 209188
+        },
+        "402": {
+          "borrowRate": 0.040555,
+          "debtUsd": 209199
+        },
+        "403": {
+          "borrowRate": 0.04147,
+          "debtUsd": 193715
+        },
+        "404": {
+          "borrowRate": 0.041683,
+          "debtUsd": 193528
+        },
+        "405": {
+          "borrowRate": 0.043858,
+          "debtUsd": 193556
+        },
+        "406": {
+          "borrowRate": 0.041448,
+          "debtUsd": 199468
+        },
+        "407": {
+          "borrowRate": 0.038155,
+          "debtUsd": 239483
+        },
+        "408": {
+          "borrowRate": 0.040097,
+          "debtUsd": 194417
+        },
+        "409": {
+          "borrowRate": 0.041043,
+          "debtUsd": 194417
+        },
+        "410": {
+          "borrowRate": 0.04156,
+          "debtUsd": 221439
+        },
+        "411": {
+          "borrowRate": 0.042077,
+          "debtUsd": 221439
+        },
+        "412": {
+          "borrowRate": 0.042389,
+          "debtUsd": 221394
+        },
+        "413": {
+          "borrowRate": 0.042059,
+          "debtUsd": 249975
+        },
+        "414": {
+          "borrowRate": 0.041804,
+          "debtUsd": 250006
+        },
+        "415": {
+          "borrowRate": 0.045236,
+          "debtUsd": 276130
+        },
+        "416": {
+          "borrowRate": 0.046799,
+          "debtUsd": 260187
+        },
+        "417": {
+          "borrowRate": 0.042913,
+          "debtUsd": 374672
+        },
+        "418": {
+          "borrowRate": 0.040511,
+          "debtUsd": 374672
+        },
+        "419": {
+          "borrowRate": 0.040511,
+          "debtUsd": 374672
+        },
+        "420": {
+          "borrowRate": 0.042693,
+          "debtUsd": 374792
+        },
+        "421": {
+          "borrowRate": 0.044914,
+          "debtUsd": 374766
+        },
+        "422": {
+          "borrowRate": 0.044952,
+          "debtUsd": 374766
+        },
+        "423": {
+          "borrowRate": 0.051337,
+          "debtUsd": 337595
+        },
+        "424": {
+          "borrowRate": 0.049374,
+          "debtUsd": 349650
+        },
+        "425": {
+          "borrowRate": 0.041026,
+          "debtUsd": 349650
+        },
+        "426": {
+          "borrowRate": 0.041151,
+          "debtUsd": 331664
+        },
+        "427": {
+          "borrowRate": 0.041278,
+          "debtUsd": 365740
+        },
+        "428": {
+          "borrowRate": 0.03869,
+          "debtUsd": 375014
+        },
+        "429": {
+          "borrowRate": 0.03601,
+          "debtUsd": 375044
+        },
+        "430": {
+          "borrowRate": 0.035919,
+          "debtUsd": 375044
+        },
+        "431": {
+          "borrowRate": 0.035919,
+          "debtUsd": 375044
+        },
+        "432": {
+          "borrowRate": 0.036415,
+          "debtUsd": 375147
+        },
+        "433": {
+          "borrowRate": 0.036937,
+          "debtUsd": 375203
+        },
+        "434": {
+          "borrowRate": 0.037702,
+          "debtUsd": 375233
+        },
+        "435": {
+          "borrowRate": 0.038461,
+          "debtUsd": 375269
+        },
+        "436": {
+          "borrowRate": 0.038213,
+          "debtUsd": 375298
+        },
+        "437": {
+          "borrowRate": 0.037754,
+          "debtUsd": 375355
+        },
+        "438": {
+          "borrowRate": 0.037564,
+          "debtUsd": 375355
+        },
+        "439": {
+          "borrowRate": 0.038618,
+          "debtUsd": 375426
+        },
+        "440": {
+          "borrowRate": 0.039031,
+          "debtUsd": 375465
+        },
+        "441": {
+          "borrowRate": 0.040016,
+          "debtUsd": 499886
+        },
+        "442": {
+          "borrowRate": 0.040755,
+          "debtUsd": 499928
+        },
+        "443": {
+          "borrowRate": 0.041373,
+          "debtUsd": 499981
+        },
+        "444": {
+          "borrowRate": 0.041717,
+          "debtUsd": 449496
+        },
+        "445": {
+          "borrowRate": 0.039835,
+          "debtUsd": 427267
+        },
+        "446": {
+          "borrowRate": 0.039067,
+          "debtUsd": 430016
+        },
+        "447": {
+          "borrowRate": 0.038766,
+          "debtUsd": 399714
+        },
+        "448": {
+          "borrowRate": 0.037588,
+          "debtUsd": 143063
+        },
+        "449": {
+          "borrowRate": 0.037239,
+          "debtUsd": 424486
+        },
+        "450": {
+          "borrowRate": 0.037813,
+          "debtUsd": 424486
+        },
+        "451": {
+          "borrowRate": 0.038161,
+          "debtUsd": 424570
+        },
+        "452": {
+          "borrowRate": 0.037388,
+          "debtUsd": 407058
+        },
+        "453": {
+          "borrowRate": 0.036495,
+          "debtUsd": 341309
+        },
+        "454": {
+          "borrowRate": 0.03857,
+          "debtUsd": 473657
+        },
+        "455": {
+          "borrowRate": 0.039141,
+          "debtUsd": 431903
+        },
+        "456": {
+          "borrowRate": 0.037865,
+          "debtUsd": 431903
+        },
+        "457": {
+          "borrowRate": 0.037257,
+          "debtUsd": 445006
+        },
+        "458": {
+          "borrowRate": 0.037907,
+          "debtUsd": 497250
+        },
+        "459": {
+          "borrowRate": 0.039005,
+          "debtUsd": 475695
+        },
+        "460": {
+          "borrowRate": 0.037967,
+          "debtUsd": 475746
+        },
+        "461": {
+          "borrowRate": 0.041072,
+          "debtUsd": 469782
+        },
+        "462": {
+          "borrowRate": 0.043613,
+          "debtUsd": 469838
+        },
+        "463": {
+          "borrowRate": 0.041178,
+          "debtUsd": 459900
+        },
+        "464": {
+          "borrowRate": 0.03987,
+          "debtUsd": 462461
+        },
+        "465": {
+          "borrowRate": 0.039005,
+          "debtUsd": 462512
+        },
+        "466": {
+          "borrowRate": 0.04006,
+          "debtUsd": 474191
+        },
+        "467": {
+          "borrowRate": 0.041404,
+          "debtUsd": 474236
+        },
+        "468": {
+          "borrowRate": 0.041056,
+          "debtUsd": 474287
+        },
+        "469": {
+          "borrowRate": 0.040831,
+          "debtUsd": 472335
+        },
+        "470": {
+          "borrowRate": 0.039359,
+          "debtUsd": 472387
+        },
+        "471": {
+          "borrowRate": 0.03789,
+          "debtUsd": 472435
+        },
+        "472": {
+          "borrowRate": 0.037448,
+          "debtUsd": 472486
+        },
+        "473": {
+          "borrowRate": 0.037022,
+          "debtUsd": 472530
+        },
+        "474": {
+          "borrowRate": 0.037605,
+          "debtUsd": 472578
+        },
+        "475": {
+          "borrowRate": 0.038943,
+          "debtUsd": 472626
+        },
+        "476": {
+          "borrowRate": 0.042948,
+          "debtUsd": 475456
+        },
+        "477": {
+          "borrowRate": 0.046994,
+          "debtUsd": 499522
+        },
+        "478": {
+          "borrowRate": 0.044577,
+          "debtUsd": 499575
+        },
+        "479": {
+          "borrowRate": 0.04138,
+          "debtUsd": 499633
+        },
+        "480": {
+          "borrowRate": 0.040244,
+          "debtUsd": 499687
+        },
+        "481": {
+          "borrowRate": 0.040796,
+          "debtUsd": 499740
+        },
+        "482": {
+          "borrowRate": 0.041819,
+          "debtUsd": 499797
+        },
+        "483": {
+          "borrowRate": 0.041826,
+          "debtUsd": 494595
+        },
+        "484": {
+          "borrowRate": 0.045023,
+          "debtUsd": 494633
+        },
+        "485": {
+          "borrowRate": 0.045303,
+          "debtUsd": 494718
+        },
+        "486": {
+          "borrowRate": 0.046392,
+          "debtUsd": 494778
+        },
+        "487": {
+          "borrowRate": 0.069783,
+          "debtUsd": 494889
+        },
+        "488": {
+          "borrowRate": 0.065333,
+          "debtUsd": 494982
+        },
+        "489": {
+          "borrowRate": 0.045979,
+          "debtUsd": 495035
+        },
+        "490": {
+          "borrowRate": 0.04581,
+          "debtUsd": 495077
+        },
+        "491": {
+          "borrowRate": 0.041619,
+          "debtUsd": 495152
+        },
+        "492": {
+          "borrowRate": 0.043046,
+          "debtUsd": 495217
+        },
+        "493": {
+          "borrowRate": 0.043447,
+          "debtUsd": 495217
+        },
+        "494": {
+          "borrowRate": 0.043253,
+          "debtUsd": 495336
+        },
+        "495": {
+          "borrowRate": 0.043026,
+          "debtUsd": 441124
+        },
+        "496": {
+          "borrowRate": 0.042914,
+          "debtUsd": 441169
+        },
+        "497": {
+          "borrowRate": 0.042788,
+          "debtUsd": 423813
+        },
+        "498": {
+          "borrowRate": 0.042158,
+          "debtUsd": 423858
+        },
+        "499": {
+          "borrowRate": 0.044003,
+          "debtUsd": 494336
+        },
+        "500": {
+          "borrowRate": 0.04643,
+          "debtUsd": 494336
+        },
+        "501": {
+          "borrowRate": 0.054145,
+          "debtUsd": 494482
+        },
+        "502": {
+          "borrowRate": 0.05179,
+          "debtUsd": 494561
+        },
+        "503": {
+          "borrowRate": 0.049811,
+          "debtUsd": 458527
+        },
+        "504": {
+          "borrowRate": 0.097488,
+          "debtUsd": 458629
+        },
+        "505": {
+          "borrowRate": 0.092768,
+          "debtUsd": 461018
+        },
+        "506": {
+          "borrowRate": 0.047742,
+          "debtUsd": 461078
+        },
+        "507": {
+          "borrowRate": 0.050722,
+          "debtUsd": 461146
+        },
+        "508": {
+          "borrowRate": 0.054366,
+          "debtUsd": 461207
+        },
+        "509": {
+          "borrowRate": 0.05169,
+          "debtUsd": 461264
+        },
+        "510": {
+          "borrowRate": 0.048824,
+          "debtUsd": 461327
+        },
+        "511": {
+          "borrowRate": 0.048592,
+          "debtUsd": 461394
+        },
+        "512": {
+          "borrowRate": 0.051274,
+          "debtUsd": 461449
+        },
+        "513": {
+          "borrowRate": 0.052833,
+          "debtUsd": 461516
+        },
+        "514": {
+          "borrowRate": 0.474749,
+          "debtUsd": 461670
+        },
+        "515": {
+          "borrowRate": 0.473768,
+          "debtUsd": 313034
+        },
+        "516": {
+          "borrowRate": 0.049764,
+          "debtUsd": 313068
+        },
+        "517": {
+          "borrowRate": 0.051219,
+          "debtUsd": 313119
+        },
+        "518": {
+          "borrowRate": 0.047463,
+          "debtUsd": 313148
+        },
+        "519": {
+          "borrowRate": 0.039687,
+          "debtUsd": 313185
+        },
+        "520": {
+          "borrowRate": 0.040461,
+          "debtUsd": 313223
+        },
+        "521": {
+          "borrowRate": 0.042116,
+          "debtUsd": 313259
+        },
+        "522": {
+          "borrowRate": 0.040425,
+          "debtUsd": 313293
+        },
+        "523": {
+          "borrowRate": 0.040501,
+          "debtUsd": 313326
+        },
+        "524": {
+          "borrowRate": 0.040364,
+          "debtUsd": 313360
+        },
+        "525": {
+          "borrowRate": 0.040497,
+          "debtUsd": 313397
+        },
+        "526": {
+          "borrowRate": 0.041296,
+          "debtUsd": 313430
+        },
+        "527": {
+          "borrowRate": 0.041777,
+          "debtUsd": 313463
+        },
+        "528": {
+          "borrowRate": 0.041809,
+          "debtUsd": 313463
+        },
+        "529": {
+          "borrowRate": 0.041748,
+          "debtUsd": 313520
+        },
+        "530": {
+          "borrowRate": 0.041666,
+          "debtUsd": 313564
+        },
+        "531": {
+          "borrowRate": 0.04359,
+          "debtUsd": 313598
+        },
+        "532": {
+          "borrowRate": 0.044991,
+          "debtUsd": 313637
+        },
+        "533": {
+          "borrowRate": 0.04499,
+          "debtUsd": 313673
+        },
+        "534": {
+          "borrowRate": 0.044682,
+          "debtUsd": 313714
+        },
+        "535": {
+          "borrowRate": 0.043545,
+          "debtUsd": 313735
+        },
+        "536": {
+          "borrowRate": 0.042227,
+          "debtUsd": 313780
+        },
+        "537": {
+          "borrowRate": 0.041221,
+          "debtUsd": 313818
+        },
+        "538": {
+          "borrowRate": 0.042177,
+          "debtUsd": 313859
+        },
+        "539": {
+          "borrowRate": 0.046971,
+          "debtUsd": 313901
+        },
+        "540": {
+          "borrowRate": 0.050521,
+          "debtUsd": 313933
+        },
+        "541": {
+          "borrowRate": 0.051299,
+          "debtUsd": 313990
+        },
+        "542": {
+          "borrowRate": 0.052393,
+          "debtUsd": 313990
+        },
+        "543": {
+          "borrowRate": 0.050823,
+          "debtUsd": 314075
+        },
+        "544": {
+          "borrowRate": 0.050455,
+          "debtUsd": 314119
+        },
+        "545": {
+          "borrowRate": 0.047931,
+          "debtUsd": 314160
+        },
+        "546": {
+          "borrowRate": 0.044207,
+          "debtUsd": 314160
+        },
+        "547": {
+          "borrowRate": 0.042994,
+          "debtUsd": 314226
+        },
+        "548": {
+          "borrowRate": 0.042426,
+          "debtUsd": 314275
+        },
+        "549": {
+          "borrowRate": 0.043072,
+          "debtUsd": 314275
+        },
+        "550": {
+          "borrowRate": 0.043825,
+          "debtUsd": 314345
+        },
+        "551": {
+          "borrowRate": 0.042257,
+          "debtUsd": 314378
+        },
+        "552": {
+          "borrowRate": 0.039935,
+          "debtUsd": 314378
+        },
+        "553": {
+          "borrowRate": 0.043054,
+          "debtUsd": 314438
+        },
+        "554": {
+          "borrowRate": 0.04362,
+          "debtUsd": 314474
+        },
+        "555": {
+          "borrowRate": 0.039965,
+          "debtUsd": 314521
+        },
+        "556": {
+          "borrowRate": 0.04554,
+          "debtUsd": 314561
+        },
+        "557": {
+          "borrowRate": 0.050518,
+          "debtUsd": 314583
+        },
+        "558": {
+          "borrowRate": 0.064673,
+          "debtUsd": 314644
+        },
+        "559": {
+          "borrowRate": 0.081782,
+          "debtUsd": 314698
+        },
+        "560": {
+          "borrowRate": 0.069268,
+          "debtUsd": 314748
+        },
+        "561": {
+          "borrowRate": 0.065064,
+          "debtUsd": 384562
+        },
+        "562": {
+          "borrowRate": 0.061381,
+          "debtUsd": 414649
+        },
+        "563": {
+          "borrowRate": 0.05237,
+          "debtUsd": 414692
+        },
+        "564": {
+          "borrowRate": 0.057516,
+          "debtUsd": 499640
+        },
+        "565": {
+          "borrowRate": 0.060638,
+          "debtUsd": 499709
+        },
+        "566": {
+          "borrowRate": 0.067726,
+          "debtUsd": 599998
+        },
+        "567": {
+          "borrowRate": 0.062691,
+          "debtUsd": 600138
+        },
+        "568": {
+          "borrowRate": 0.065295,
+          "debtUsd": 600215
+        },
+        "569": {
+          "borrowRate": 0.076144,
+          "debtUsd": 600356
+        },
+        "570": {
+          "borrowRate": 0.082326,
+          "debtUsd": 592540
+        },
+        "571": {
+          "borrowRate": 0.083044,
+          "debtUsd": 599990
+        },
+        "572": {
+          "borrowRate": 0.06673,
+          "debtUsd": 600138
+        },
+        "573": {
+          "borrowRate": 0.065971,
+          "debtUsd": 600247
+        },
+        "574": {
+          "borrowRate": 0.062924,
+          "debtUsd": 600327
+        },
+        "575": {
+          "borrowRate": 0.050768,
+          "debtUsd": 584337
+        },
+        "576": {
+          "borrowRate": 0.047112,
+          "debtUsd": 599999
+        },
+        "577": {
+          "borrowRate": 0.044137,
+          "debtUsd": 599999
+        },
+        "578": {
+          "borrowRate": 0.044137,
+          "debtUsd": 599999
+        },
+        "579": {
+          "borrowRate": 0.043698,
+          "debtUsd": 600208
+        },
+        "580": {
+          "borrowRate": 0.04326,
+          "debtUsd": 600208
+        },
+        "581": {
+          "borrowRate": 0.04326,
+          "debtUsd": 600208
+        },
+        "582": {
+          "borrowRate": 0.04326,
+          "debtUsd": 600208
+        }
+      }
+    },
+    "flexmeow-ysybold-usdc": {
+      "byEpoch": {
+        "464": {
+          "borrowRate": 0.002587,
+          "debtUsd": 26134
+        },
+        "465": {
+          "borrowRate": 0.002103,
+          "debtUsd": 200001
+        },
+        "466": {
+          "borrowRate": 0.001619,
+          "debtUsd": 200002
+        },
+        "467": {
+          "borrowRate": 0.001619,
+          "debtUsd": 200002
+        },
+        "468": {
+          "borrowRate": 0.001619,
+          "debtUsd": 200002
+        },
+        "469": {
+          "borrowRate": 0.001777,
+          "debtUsd": 200005
+        },
+        "470": {
+          "borrowRate": 0.001935,
+          "debtUsd": 200006
+        },
+        "471": {
+          "borrowRate": 0.002743,
+          "debtUsd": 195200
+        },
+        "472": {
+          "borrowRate": 0.005046,
+          "debtUsd": 200011
+        },
+        "473": {
+          "borrowRate": 0.006542,
+          "debtUsd": 200011
+        },
+        "474": {
+          "borrowRate": 0.007582,
+          "debtUsd": 200021
+        },
+        "475": {
+          "borrowRate": 0.008621,
+          "debtUsd": 200021
+        },
+        "476": {
+          "borrowRate": 0.008621,
+          "debtUsd": 200021
+        },
+        "477": {
+          "borrowRate": 0.008621,
+          "debtUsd": 200021
+        },
+        "478": {
+          "borrowRate": 0.01139,
+          "debtUsd": 200043
+        },
+        "479": {
+          "borrowRate": 0.01461,
+          "debtUsd": 200049
+        },
+        "480": {
+          "borrowRate": 0.01932,
+          "debtUsd": 200075
+        },
+        "481": {
+          "borrowRate": 0.022861,
+          "debtUsd": 200094
+        },
+        "482": {
+          "borrowRate": 0.041174,
+          "debtUsd": 200170
+        },
+        "483": {
+          "borrowRate": 0.060206,
+          "debtUsd": 200170
+        },
+        "484": {
+          "borrowRate": 0.075235,
+          "debtUsd": 200255
+        },
+        "485": {
+          "borrowRate": 0.090264,
+          "debtUsd": 200255
+        },
+        "486": {
+          "borrowRate": 0.090235,
+          "debtUsd": 200383
+        },
+        "487": {
+          "borrowRate": 0.09069,
+          "debtUsd": 200394
+        },
+        "488": {
+          "borrowRate": 0.088475,
+          "debtUsd": 151370
+        },
+        "489": {
+          "borrowRate": 0.085604,
+          "debtUsd": 145320
+        },
+        "490": {
+          "borrowRate": 0.085154,
+          "debtUsd": 145383
+        },
+        "491": {
+          "borrowRate": 0.084878,
+          "debtUsd": 145383
+        },
+        "492": {
+          "borrowRate": 0.084878,
+          "debtUsd": 145383
+        },
+        "493": {
+          "borrowRate": 0.084878,
+          "debtUsd": 145383
+        },
+        "494": {
+          "borrowRate": 0.077257,
+          "debtUsd": 145515
+        },
+        "495": {
+          "borrowRate": 0.049721,
+          "debtUsd": 170169
+        },
+        "496": {
+          "borrowRate": 0.029714,
+          "debtUsd": 167171
+        },
+        "497": {
+          "borrowRate": 0.029658,
+          "debtUsd": 164506
+        },
+        "498": {
+          "borrowRate": 0.029693,
+          "debtUsd": 164522
+        },
+        "499": {
+          "borrowRate": 0.029725,
+          "debtUsd": 162117
+        },
+        "500": {
+          "borrowRate": 0.026239,
+          "debtUsd": 201413
+        },
+        "501": {
+          "borrowRate": 0.02272,
+          "debtUsd": 201413
+        },
+        "502": {
+          "borrowRate": 0.022718,
+          "debtUsd": 201447
+        },
+        "503": {
+          "borrowRate": 0.023052,
+          "debtUsd": 210815
+        },
+        "504": {
+          "borrowRate": 0.023388,
+          "debtUsd": 210815
+        },
+        "505": {
+          "borrowRate": 0.023388,
+          "debtUsd": 210815
+        },
+        "506": {
+          "borrowRate": 0.024948,
+          "debtUsd": 210860
+        },
+        "507": {
+          "borrowRate": 0.026509,
+          "debtUsd": 210860
+        },
+        "508": {
+          "borrowRate": 0.026509,
+          "debtUsd": 210860
+        },
+        "509": {
+          "borrowRate": 0.026509,
+          "debtUsd": 210860
+        },
+        "510": {
+          "borrowRate": 0.026505,
+          "debtUsd": 210921
+        },
+        "511": {
+          "borrowRate": 0.026501,
+          "debtUsd": 210921
+        },
+        "512": {
+          "borrowRate": 0.026501,
+          "debtUsd": 210921
+        },
+        "513": {
+          "borrowRate": 0.026501,
+          "debtUsd": 210921
+        },
+        "514": {
+          "borrowRate": 0.026497,
+          "debtUsd": 210982
+        },
+        "515": {
+          "borrowRate": 0.026686,
+          "debtUsd": 210991
+        },
+        "516": {
+          "borrowRate": 0.026879,
+          "debtUsd": 210991
+        },
+        "517": {
+          "borrowRate": 0.027161,
+          "debtUsd": 211028
+        },
+        "518": {
+          "borrowRate": 0.027665,
+          "debtUsd": 211052
+        },
+        "519": {
+          "borrowRate": 0.027885,
+          "debtUsd": 211052
+        },
+        "520": {
+          "borrowRate": 0.027885,
+          "debtUsd": 211052
+        },
+        "521": {
+          "borrowRate": 0.027885,
+          "debtUsd": 211052
+        },
+        "522": {
+          "borrowRate": 0.027881,
+          "debtUsd": 211117
+        },
+        "523": {
+          "borrowRate": 0.027877,
+          "debtUsd": 211117
+        },
+        "524": {
+          "borrowRate": 0.027877,
+          "debtUsd": 211117
+        },
+        "525": {
+          "borrowRate": 0.027746,
+          "debtUsd": 188389
+        },
+        "526": {
+          "borrowRate": 0.027614,
+          "debtUsd": 188404
+        },
+        "527": {
+          "borrowRate": 0.028223,
+          "debtUsd": 188407
+        },
+        "528": {
+          "borrowRate": 0.028833,
+          "debtUsd": 188407
+        },
+        "529": {
+          "borrowRate": 0.028833,
+          "debtUsd": 188407
+        },
+        "530": {
+          "borrowRate": 0.028829,
+          "debtUsd": 188463
+        },
+        "531": {
+          "borrowRate": 0.028824,
+          "debtUsd": 188463
+        },
+        "532": {
+          "borrowRate": 0.028824,
+          "debtUsd": 188463
+        },
+        "533": {
+          "borrowRate": 0.028906,
+          "debtUsd": 183647
+        },
+        "534": {
+          "borrowRate": 0.028985,
+          "debtUsd": 183673
+        },
+        "535": {
+          "borrowRate": 0.028983,
+          "debtUsd": 183673
+        },
+        "536": {
+          "borrowRate": 0.028983,
+          "debtUsd": 183673
+        },
+        "537": {
+          "borrowRate": 0.028983,
+          "debtUsd": 183673
+        },
+        "538": {
+          "borrowRate": 0.028983,
+          "debtUsd": 183673
+        },
+        "539": {
+          "borrowRate": 0.028978,
+          "debtUsd": 183731
+        },
+        "540": {
+          "borrowRate": 0.028178,
+          "debtUsd": 200545
+        },
+        "541": {
+          "borrowRate": 0.027382,
+          "debtUsd": 200545
+        },
+        "542": {
+          "borrowRate": 0.027382,
+          "debtUsd": 200545
+        },
+        "543": {
+          "borrowRate": 0.027379,
+          "debtUsd": 200579
+        },
+        "544": {
+          "borrowRate": 0.027348,
+          "debtUsd": 201415
+        },
+        "545": {
+          "borrowRate": 0.02732,
+          "debtUsd": 201415
+        },
+        "546": {
+          "borrowRate": 0.029179,
+          "debtUsd": 201455
+        },
+        "547": {
+          "borrowRate": 0.031444,
+          "debtUsd": 172934
+        },
+        "548": {
+          "borrowRate": 0.032208,
+          "debtUsd": 201502
+        },
+        "549": {
+          "borrowRate": 0.032566,
+          "debtUsd": 201502
+        },
+        "550": {
+          "borrowRate": 0.032566,
+          "debtUsd": 201502
+        },
+        "551": {
+          "borrowRate": 0.032637,
+          "debtUsd": 201542
+        },
+        "552": {
+          "borrowRate": 0.032708,
+          "debtUsd": 201542
+        },
+        "553": {
+          "borrowRate": 0.032708,
+          "debtUsd": 201542
+        },
+        "554": {
+          "borrowRate": 0.032708,
+          "debtUsd": 201542
+        },
+        "555": {
+          "borrowRate": 0.032702,
+          "debtUsd": 201612
+        },
+        "556": {
+          "borrowRate": 0.032696,
+          "debtUsd": 201612
+        },
+        "557": {
+          "borrowRate": 0.032696,
+          "debtUsd": 201612
+        },
+        "558": {
+          "borrowRate": 0.032696,
+          "debtUsd": 201612
+        },
+        "559": {
+          "borrowRate": 0.03269,
+          "debtUsd": 201685
+        },
+        "560": {
+          "borrowRate": 0.032685,
+          "debtUsd": 201685
+        },
+        "561": {
+          "borrowRate": 0.032685,
+          "debtUsd": 201685
+        },
+        "562": {
+          "borrowRate": 0.032685,
+          "debtUsd": 201685
+        },
+        "563": {
+          "borrowRate": 0.032679,
+          "debtUsd": 201757
+        },
+        "564": {
+          "borrowRate": 0.032673,
+          "debtUsd": 201757
+        },
+        "565": {
+          "borrowRate": 0.032756,
+          "debtUsd": 189553
+        },
+        "566": {
+          "borrowRate": 0.033185,
+          "debtUsd": 191971
+        },
+        "567": {
+          "borrowRate": 0.033752,
+          "debtUsd": 191986
+        },
+        "568": {
+          "borrowRate": 0.036711,
+          "debtUsd": 192045
+        },
+        "569": {
+          "borrowRate": 0.049288,
+          "debtUsd": 192159
+        },
+        "570": {
+          "borrowRate": 0.063124,
+          "debtUsd": 192245
+        },
+        "571": {
+          "borrowRate": 0.035626,
+          "debtUsd": 188912
+        },
+        "572": {
+          "borrowRate": 0.004121,
+          "debtUsd": 191632
+        },
+        "573": {
+          "borrowRate": 0.004575,
+          "debtUsd": 192331
+        },
+        "574": {
+          "borrowRate": 0.005901,
+          "debtUsd": 190460
+        },
+        "575": {
+          "borrowRate": 0.007515,
+          "debtUsd": 192339
+        },
+        "576": {
+          "borrowRate": 0.008266,
+          "debtUsd": 192339
+        },
+        "577": {
+          "borrowRate": 0.010772,
+          "debtUsd": 192350
+        },
+        "578": {
+          "borrowRate": 0.015332,
+          "debtUsd": 150448
+        },
+        "579": {
+          "borrowRate": 0.017824,
+          "debtUsd": 169957
+        },
+        "580": {
+          "borrowRate": 0.018261,
+          "debtUsd": 169957
+        },
+        "581": {
+          "borrowRate": 0.018117,
+          "debtUsd": 192385
+        },
+        "582": {
+          "borrowRate": 0.018488,
+          "debtUsd": 192392
+        }
+      }
+    },
+    "asymmetry-ysybold-usdaf": {
+      "byEpoch": {
+        "76": {
+          "borrowRate": 0.005,
+          "debtUsd": 2000
+        },
+        "77": {
+          "borrowRate": 0.005,
+          "debtUsd": 2000
+        },
+        "78": {
+          "borrowRate": 0.015,
+          "debtUsd": 2001
+        },
+        "79": {
+          "borrowRate": 0.024999,
+          "debtUsd": 2001
+        },
+        "80": {
+          "borrowRate": 0.024999,
+          "debtUsd": 2001
+        },
+        "81": {
+          "borrowRate": 0.024999,
+          "debtUsd": 2001
+        },
+        "82": {
+          "borrowRate": 0.024999,
+          "debtUsd": 2002
+        },
+        "83": {
+          "borrowRate": 0.024999,
+          "debtUsd": 2002
+        },
+        "84": {
+          "borrowRate": 0.024998,
+          "debtUsd": 2002
+        },
+        "85": {
+          "borrowRate": 0.024997,
+          "debtUsd": 2002
+        },
+        "86": {
+          "borrowRate": 0.024995,
+          "debtUsd": 2002
+        },
+        "87": {
+          "borrowRate": 0.024994,
+          "debtUsd": 2002
+        },
+        "88": {
+          "borrowRate": 0.024994,
+          "debtUsd": 2002
+        },
+        "89": {
+          "borrowRate": 0.023662,
+          "debtUsd": 6004
+        },
+        "90": {
+          "borrowRate": 0.02256,
+          "debtUsd": 537990
+        },
+        "91": {
+          "borrowRate": 0.022767,
+          "debtUsd": 645061
+        },
+        "92": {
+          "borrowRate": 0.022951,
+          "debtUsd": 1047159
+        },
+        "93": {
+          "borrowRate": 0.023179,
+          "debtUsd": 1446515
+        },
+        "94": {
+          "borrowRate": 0.023195,
+          "debtUsd": 1509147
+        },
+        "95": {
+          "borrowRate": 0.023272,
+          "debtUsd": 1582240
+        },
+        "96": {
+          "borrowRate": 0.023361,
+          "debtUsd": 1727233
+        },
+        "97": {
+          "borrowRate": 0.023365,
+          "debtUsd": 1911137
+        },
+        "98": {
+          "borrowRate": 0.023496,
+          "debtUsd": 2166216
+        },
+        "99": {
+          "borrowRate": 0.023649,
+          "debtUsd": 2155558
+        },
+        "100": {
+          "borrowRate": 0.023607,
+          "debtUsd": 2742535
+        },
+        "101": {
+          "borrowRate": 0.023553,
+          "debtUsd": 2702778
+        },
+        "102": {
+          "borrowRate": 0.023733,
+          "debtUsd": 2696897
+        },
+        "103": {
+          "borrowRate": 0.023879,
+          "debtUsd": 2517023
+        },
+        "104": {
+          "borrowRate": 0.023893,
+          "debtUsd": 2510923
+        },
+        "105": {
+          "borrowRate": 0.024018,
+          "debtUsd": 2504970
+        },
+        "106": {
+          "borrowRate": 0.024959,
+          "debtUsd": 2451758
+        },
+        "107": {
+          "borrowRate": 0.025833,
+          "debtUsd": 2528548
+        },
+        "108": {
+          "borrowRate": 0.025929,
+          "debtUsd": 2514577
+        },
+        "109": {
+          "borrowRate": 0.026211,
+          "debtUsd": 2489958
+        },
+        "110": {
+          "borrowRate": 0.026247,
+          "debtUsd": 2749641
+        },
+        "111": {
+          "borrowRate": 0.026097,
+          "debtUsd": 2756989
+        },
+        "112": {
+          "borrowRate": 0.0262,
+          "debtUsd": 2881046
+        },
+        "113": {
+          "borrowRate": 0.026301,
+          "debtUsd": 2850021
+        },
+        "114": {
+          "borrowRate": 0.026331,
+          "debtUsd": 2829422
+        },
+        "115": {
+          "borrowRate": 0.026449,
+          "debtUsd": 3130285
+        },
+        "116": {
+          "borrowRate": 0.026567,
+          "debtUsd": 3107972
+        },
+        "117": {
+          "borrowRate": 0.026609,
+          "debtUsd": 3060510
+        },
+        "118": {
+          "borrowRate": 0.026652,
+          "debtUsd": 3036748
+        },
+        "119": {
+          "borrowRate": 0.026688,
+          "debtUsd": 3009337
+        },
+        "120": {
+          "borrowRate": 0.028602,
+          "debtUsd": 2833119
+        },
+        "121": {
+          "borrowRate": 0.030856,
+          "debtUsd": 2814996
+        },
+        "122": {
+          "borrowRate": 0.031277,
+          "debtUsd": 2790229
+        },
+        "123": {
+          "borrowRate": 0.031343,
+          "debtUsd": 2752652
+        },
+        "124": {
+          "borrowRate": 0.031435,
+          "debtUsd": 2731324
+        },
+        "125": {
+          "borrowRate": 0.031544,
+          "debtUsd": 2751098
+        },
+        "126": {
+          "borrowRate": 0.031566,
+          "debtUsd": 2728018
+        },
+        "127": {
+          "borrowRate": 0.035258,
+          "debtUsd": 3452253
+        },
+        "128": {
+          "borrowRate": 0.039688,
+          "debtUsd": 3414568
+        },
+        "129": {
+          "borrowRate": 0.040858,
+          "debtUsd": 3399214
+        },
+        "130": {
+          "borrowRate": 0.026457,
+          "debtUsd": 3289199
+        },
+        "131": {
+          "borrowRate": 0.011922,
+          "debtUsd": 3326189
+        },
+        "132": {
+          "borrowRate": 0.010748,
+          "debtUsd": 3514580
+        },
+        "133": {
+          "borrowRate": 0.010939,
+          "debtUsd": 3755483
+        },
+        "134": {
+          "borrowRate": 0.013152,
+          "debtUsd": 4008753
+        },
+        "135": {
+          "borrowRate": 0.01418,
+          "debtUsd": 4288586
+        },
+        "136": {
+          "borrowRate": 0.012554,
+          "debtUsd": 4280959
+        },
+        "137": {
+          "borrowRate": 0.010679,
+          "debtUsd": 4536813
+        },
+        "138": {
+          "borrowRate": 0.013036,
+          "debtUsd": 4645784
+        },
+        "139": {
+          "borrowRate": 0.015223,
+          "debtUsd": 4613968
+        },
+        "140": {
+          "borrowRate": 0.015376,
+          "debtUsd": 4520644
+        },
+        "141": {
+          "borrowRate": 0.015743,
+          "debtUsd": 5012567
+        },
+        "142": {
+          "borrowRate": 0.016125,
+          "debtUsd": 4977824
+        },
+        "143": {
+          "borrowRate": 0.016254,
+          "debtUsd": 4941524
+        },
+        "144": {
+          "borrowRate": 0.016305,
+          "debtUsd": 4881181
+        },
+        "145": {
+          "borrowRate": 0.016097,
+          "debtUsd": 4925582
+        },
+        "146": {
+          "borrowRate": 0.01579,
+          "debtUsd": 5066065
+        },
+        "147": {
+          "borrowRate": 0.015705,
+          "debtUsd": 5023048
+        },
+        "148": {
+          "borrowRate": 0.017007,
+          "debtUsd": 4955350
+        },
+        "149": {
+          "borrowRate": 0.017752,
+          "debtUsd": 4872787
+        },
+        "150": {
+          "borrowRate": 0.015151,
+          "debtUsd": 5406456
+        },
+        "151": {
+          "borrowRate": 0.013067,
+          "debtUsd": 5314382
+        },
+        "152": {
+          "borrowRate": 0.013067,
+          "debtUsd": 5284618
+        },
+        "153": {
+          "borrowRate": 0.013187,
+          "debtUsd": 5205769
+        },
+        "154": {
+          "borrowRate": 0.013319,
+          "debtUsd": 5117787
+        },
+        "155": {
+          "borrowRate": 0.012988,
+          "debtUsd": 5000816
+        },
+        "156": {
+          "borrowRate": 0.01284,
+          "debtUsd": 4787128
+        },
+        "157": {
+          "borrowRate": 0.013174,
+          "debtUsd": 4698807
+        },
+        "158": {
+          "borrowRate": 0.013319,
+          "debtUsd": 4638731
+        },
+        "159": {
+          "borrowRate": 0.016558,
+          "debtUsd": 4580886
+        },
+        "160": {
+          "borrowRate": 0.017168,
+          "debtUsd": 4497563
+        },
+        "161": {
+          "borrowRate": 0.014743,
+          "debtUsd": 4524761
+        },
+        "162": {
+          "borrowRate": 0.014989,
+          "debtUsd": 4435493
+        },
+        "163": {
+          "borrowRate": 0.015221,
+          "debtUsd": 4330133
+        },
+        "164": {
+          "borrowRate": 0.015509,
+          "debtUsd": 4262746
+        },
+        "165": {
+          "borrowRate": 0.015804,
+          "debtUsd": 4164509
+        },
+        "166": {
+          "borrowRate": 0.01642,
+          "debtUsd": 4449991
+        },
+        "167": {
+          "borrowRate": 0.021547,
+          "debtUsd": 4688496
+        },
+        "168": {
+          "borrowRate": 0.022686,
+          "debtUsd": 4519303
+        },
+        "169": {
+          "borrowRate": 0.019438,
+          "debtUsd": 4363168
+        },
+        "170": {
+          "borrowRate": 0.020143,
+          "debtUsd": 4425814
+        },
+        "171": {
+          "borrowRate": 0.020839,
+          "debtUsd": 4294391
+        },
+        "172": {
+          "borrowRate": 0.02132,
+          "debtUsd": 4177498
+        },
+        "173": {
+          "borrowRate": 0.021753,
+          "debtUsd": 4079749
+        },
+        "174": {
+          "borrowRate": 0.022181,
+          "debtUsd": 3999697
+        },
+        "175": {
+          "borrowRate": 0.022703,
+          "debtUsd": 3919032
+        },
+        "176": {
+          "borrowRate": 0.027095,
+          "debtUsd": 3929893
+        },
+        "177": {
+          "borrowRate": 0.028521,
+          "debtUsd": 3636589
+        },
+        "178": {
+          "borrowRate": 0.025661,
+          "debtUsd": 3560724
+        },
+        "179": {
+          "borrowRate": 0.026115,
+          "debtUsd": 3922076
+        },
+        "180": {
+          "borrowRate": 0.026983,
+          "debtUsd": 3837730
+        },
+        "181": {
+          "borrowRate": 0.027219,
+          "debtUsd": 3542051
+        },
+        "182": {
+          "borrowRate": 0.027593,
+          "debtUsd": 3614804
+        },
+        "183": {
+          "borrowRate": 0.028305,
+          "debtUsd": 3625348
+        },
+        "184": {
+          "borrowRate": 0.028909,
+          "debtUsd": 3548351
+        },
+        "185": {
+          "borrowRate": 0.032905,
+          "debtUsd": 3524767
+        },
+        "186": {
+          "borrowRate": 0.036709,
+          "debtUsd": 3443992
+        },
+        "187": {
+          "borrowRate": 0.038432,
+          "debtUsd": 3373349
+        },
+        "188": {
+          "borrowRate": 0.040161,
+          "debtUsd": 3296448
+        },
+        "189": {
+          "borrowRate": 0.040458,
+          "debtUsd": 3269891
+        },
+        "190": {
+          "borrowRate": 0.040692,
+          "debtUsd": 3199409
+        },
+        "191": {
+          "borrowRate": 0.040705,
+          "debtUsd": 3139727
+        },
+        "192": {
+          "borrowRate": 0.040718,
+          "debtUsd": 3068630
+        },
+        "193": {
+          "borrowRate": 0.040732,
+          "debtUsd": 3012630
+        },
+        "194": {
+          "borrowRate": 0.043421,
+          "debtUsd": 2960017
+        },
+        "195": {
+          "borrowRate": 0.046226,
+          "debtUsd": 2918766
+        },
+        "196": {
+          "borrowRate": 0.044593,
+          "debtUsd": 2872827
+        },
+        "197": {
+          "borrowRate": 0.043251,
+          "debtUsd": 2843988
+        },
+        "198": {
+          "borrowRate": 0.043907,
+          "debtUsd": 2795835
+        },
+        "199": {
+          "borrowRate": 0.044428,
+          "debtUsd": 2742285
+        },
+        "200": {
+          "borrowRate": 0.044866,
+          "debtUsd": 2720694
+        },
+        "201": {
+          "borrowRate": 0.045179,
+          "debtUsd": 2699878
+        },
+        "202": {
+          "borrowRate": 0.045465,
+          "debtUsd": 2682463
+        },
+        "203": {
+          "borrowRate": 0.047952,
+          "debtUsd": 2649684
+        },
+        "204": {
+          "borrowRate": 0.05037,
+          "debtUsd": 2637843
+        },
+        "205": {
+          "borrowRate": 0.050434,
+          "debtUsd": 2626662
+        },
+        "206": {
+          "borrowRate": 0.050441,
+          "debtUsd": 2618010
+        },
+        "207": {
+          "borrowRate": 0.050449,
+          "debtUsd": 2613021
+        },
+        "208": {
+          "borrowRate": 0.050453,
+          "debtUsd": 2608869
+        },
+        "209": {
+          "borrowRate": 0.050458,
+          "debtUsd": 2607669
+        },
+        "210": {
+          "borrowRate": 0.051621,
+          "debtUsd": 2545698
+        },
+        "211": {
+          "borrowRate": 0.05278,
+          "debtUsd": 2475048
+        },
+        "212": {
+          "borrowRate": 0.052786,
+          "debtUsd": 2454353
+        },
+        "213": {
+          "borrowRate": 0.052751,
+          "debtUsd": 2172405
+        },
+        "214": {
+          "borrowRate": 0.05271,
+          "debtUsd": 2171286
+        },
+        "215": {
+          "borrowRate": 0.052706,
+          "debtUsd": 2174493
+        },
+        "216": {
+          "borrowRate": 0.0527,
+          "debtUsd": 2174791
+        },
+        "217": {
+          "borrowRate": 0.052696,
+          "debtUsd": 2174791
+        },
+        "218": {
+          "borrowRate": 0.052692,
+          "debtUsd": 2164131
+        },
+        "219": {
+          "borrowRate": 0.03004,
+          "debtUsd": 2149901
+        },
+        "220": {
+          "borrowRate": 0.006408,
+          "debtUsd": 2161537
+        },
+        "221": {
+          "borrowRate": 0.005425,
+          "debtUsd": 2161553
+        },
+        "222": {
+          "borrowRate": 0.005426,
+          "debtUsd": 2152569
+        },
+        "223": {
+          "borrowRate": 0.005477,
+          "debtUsd": 1802339
+        },
+        "224": {
+          "borrowRate": 0.005528,
+          "debtUsd": 1801613
+        },
+        "225": {
+          "borrowRate": 0.005529,
+          "debtUsd": 1797384
+        },
+        "226": {
+          "borrowRate": 0.017492,
+          "debtUsd": 1829279
+        },
+        "227": {
+          "borrowRate": 0.030009,
+          "debtUsd": 1724482
+        },
+        "228": {
+          "borrowRate": 0.030582,
+          "debtUsd": 1608820
+        },
+        "229": {
+          "borrowRate": 0.030605,
+          "debtUsd": 1591329
+        },
+        "230": {
+          "borrowRate": 0.037539,
+          "debtUsd": 1424023
+        },
+        "231": {
+          "borrowRate": 0.043986,
+          "debtUsd": 1459906
+        },
+        "232": {
+          "borrowRate": 0.044376,
+          "debtUsd": 1466165
+        },
+        "233": {
+          "borrowRate": 0.045358,
+          "debtUsd": 1456261
+        },
+        "234": {
+          "borrowRate": 0.045272,
+          "debtUsd": 1058636
+        },
+        "235": {
+          "borrowRate": 0.04508,
+          "debtUsd": 1058642
+        },
+        "236": {
+          "borrowRate": 0.045075,
+          "debtUsd": 1058879
+        },
+        "237": {
+          "borrowRate": 0.046042,
+          "debtUsd": 1058263
+        },
+        "238": {
+          "borrowRate": 0.042245,
+          "debtUsd": 1368253
+        },
+        "239": {
+          "borrowRate": 0.036865,
+          "debtUsd": 1375939
+        },
+        "240": {
+          "borrowRate": 0.036286,
+          "debtUsd": 1373120
+        },
+        "241": {
+          "borrowRate": 0.03634,
+          "debtUsd": 1371161
+        },
+        "242": {
+          "borrowRate": 0.036383,
+          "debtUsd": 1369318
+        },
+        "243": {
+          "borrowRate": 0.036412,
+          "debtUsd": 1368543
+        },
+        "244": {
+          "borrowRate": 0.034235,
+          "debtUsd": 1365537
+        },
+        "245": {
+          "borrowRate": 0.032083,
+          "debtUsd": 1362112
+        },
+        "246": {
+          "borrowRate": 0.032139,
+          "debtUsd": 1359871
+        },
+        "247": {
+          "borrowRate": 0.032192,
+          "debtUsd": 1359285
+        },
+        "248": {
+          "borrowRate": 0.032236,
+          "debtUsd": 1358076
+        },
+        "249": {
+          "borrowRate": 0.032063,
+          "debtUsd": 1377431
+        },
+        "250": {
+          "borrowRate": 0.031476,
+          "debtUsd": 1379044
+        },
+        "251": {
+          "borrowRate": 0.030727,
+          "debtUsd": 1380189
+        },
+        "252": {
+          "borrowRate": 0.03043,
+          "debtUsd": 1374759
+        },
+        "253": {
+          "borrowRate": 0.029287,
+          "debtUsd": 1534103
+        },
+        "254": {
+          "borrowRate": 0.027255,
+          "debtUsd": 1533715
+        },
+        "255": {
+          "borrowRate": 0.025515,
+          "debtUsd": 1682113
+        },
+        "256": {
+          "borrowRate": 0.02465,
+          "debtUsd": 1675975
+        },
+        "257": {
+          "borrowRate": 0.024706,
+          "debtUsd": 1672506
+        },
+        "258": {
+          "borrowRate": 0.024659,
+          "debtUsd": 1667437
+        },
+        "259": {
+          "borrowRate": 0.024646,
+          "debtUsd": 1658257
+        },
+        "260": {
+          "borrowRate": 0.024643,
+          "debtUsd": 1655322
+        },
+        "261": {
+          "borrowRate": 0.022773,
+          "debtUsd": 1649161
+        },
+        "262": {
+          "borrowRate": 0.021002,
+          "debtUsd": 1640666
+        },
+        "263": {
+          "borrowRate": 0.021073,
+          "debtUsd": 1634435
+        },
+        "264": {
+          "borrowRate": 0.021118,
+          "debtUsd": 1631533
+        },
+        "265": {
+          "borrowRate": 0.019922,
+          "debtUsd": 1918016
+        },
+        "266": {
+          "borrowRate": 0.0184,
+          "debtUsd": 2033028
+        },
+        "267": {
+          "borrowRate": 0.018038,
+          "debtUsd": 2013192
+        },
+        "268": {
+          "borrowRate": 0.018589,
+          "debtUsd": 1808402
+        },
+        "269": {
+          "borrowRate": 0.019619,
+          "debtUsd": 1688151
+        },
+        "270": {
+          "borrowRate": 0.020109,
+          "debtUsd": 1668085
+        },
+        "271": {
+          "borrowRate": 0.021261,
+          "debtUsd": 1925993
+        },
+        "272": {
+          "borrowRate": 0.020987,
+          "debtUsd": 1903313
+        },
+        "273": {
+          "borrowRate": 0.021676,
+          "debtUsd": 1683186
+        },
+        "274": {
+          "borrowRate": 0.023587,
+          "debtUsd": 1384285
+        },
+        "275": {
+          "borrowRate": 0.02362,
+          "debtUsd": 1359596
+        },
+        "276": {
+          "borrowRate": 0.023976,
+          "debtUsd": 1335629
+        },
+        "277": {
+          "borrowRate": 0.024277,
+          "debtUsd": 1318503
+        },
+        "278": {
+          "borrowRate": 0.024555,
+          "debtUsd": 1301101
+        },
+        "279": {
+          "borrowRate": 0.015869,
+          "debtUsd": 1282914
+        },
+        "280": {
+          "borrowRate": 0.006533,
+          "debtUsd": 1250565
+        },
+        "281": {
+          "borrowRate": 0.006053,
+          "debtUsd": 1222281
+        },
+        "282": {
+          "borrowRate": 0.018078,
+          "debtUsd": 1200475
+        },
+        "283": {
+          "borrowRate": 0.030091,
+          "debtUsd": 1181188
+        },
+        "284": {
+          "borrowRate": 0.030092,
+          "debtUsd": 1165891
+        },
+        "285": {
+          "borrowRate": 0.030093,
+          "debtUsd": 1151600
+        },
+        "286": {
+          "borrowRate": 0.030097,
+          "debtUsd": 1144523
+        },
+        "287": {
+          "borrowRate": 0.0301,
+          "debtUsd": 1129676
+        },
+        "288": {
+          "borrowRate": 0.030101,
+          "debtUsd": 1116956
+        },
+        "289": {
+          "borrowRate": 0.017702,
+          "debtUsd": 1109525
+        },
+        "290": {
+          "borrowRate": 0.005303,
+          "debtUsd": 1106290
+        },
+        "291": {
+          "borrowRate": 0.005304,
+          "debtUsd": 1102821
+        },
+        "292": {
+          "borrowRate": 0.005305,
+          "debtUsd": 1097530
+        },
+        "293": {
+          "borrowRate": 0.005307,
+          "debtUsd": 1089979
+        },
+        "294": {
+          "borrowRate": 0.005308,
+          "debtUsd": 1085796
+        },
+        "295": {
+          "borrowRate": 0.005309,
+          "debtUsd": 1083597
+        },
+        "296": {
+          "borrowRate": 0.00531,
+          "debtUsd": 1081890
+        },
+        "297": {
+          "borrowRate": 0.00531,
+          "debtUsd": 1081184
+        },
+        "298": {
+          "borrowRate": 0.00531,
+          "debtUsd": 1081200
+        },
+        "299": {
+          "borrowRate": 0.005324,
+          "debtUsd": 1106213
+        },
+        "300": {
+          "borrowRate": 0.005337,
+          "debtUsd": 1106213
+        },
+        "301": {
+          "borrowRate": 0.005358,
+          "debtUsd": 1147247
+        },
+        "302": {
+          "borrowRate": 0.005379,
+          "debtUsd": 1147247
+        },
+        "303": {
+          "borrowRate": 0.005379,
+          "debtUsd": 1143604
+        },
+        "304": {
+          "borrowRate": 0.005381,
+          "debtUsd": 1139522
+        },
+        "305": {
+          "borrowRate": 0.005382,
+          "debtUsd": 1136019
+        },
+        "306": {
+          "borrowRate": 0.005383,
+          "debtUsd": 1131019
+        },
+        "307": {
+          "borrowRate": 0.005385,
+          "debtUsd": 1127366
+        },
+        "308": {
+          "borrowRate": 0.005386,
+          "debtUsd": 1121969
+        },
+        "309": {
+          "borrowRate": 0.005389,
+          "debtUsd": 1112635
+        },
+        "310": {
+          "borrowRate": 0.006355,
+          "debtUsd": 1102072
+        },
+        "311": {
+          "borrowRate": 0.00732,
+          "debtUsd": 1095163
+        },
+        "312": {
+          "borrowRate": 0.007322,
+          "debtUsd": 1089459
+        },
+        "313": {
+          "borrowRate": 0.007324,
+          "debtUsd": 1085892
+        },
+        "314": {
+          "borrowRate": 0.007325,
+          "debtUsd": 1081144
+        },
+        "315": {
+          "borrowRate": 0.007326,
+          "debtUsd": 1077182
+        },
+        "316": {
+          "borrowRate": 0.007327,
+          "debtUsd": 1071401
+        },
+        "317": {
+          "borrowRate": 0.007329,
+          "debtUsd": 1065641
+        },
+        "318": {
+          "borrowRate": 0.00637,
+          "debtUsd": 1060752
+        },
+        "319": {
+          "borrowRate": 0.005411,
+          "debtUsd": 1054393
+        },
+        "320": {
+          "borrowRate": 0.005413,
+          "debtUsd": 1049732
+        },
+        "321": {
+          "borrowRate": 0.005415,
+          "debtUsd": 1044706
+        },
+        "322": {
+          "borrowRate": 0.005417,
+          "debtUsd": 1040222
+        },
+        "323": {
+          "borrowRate": 0.005419,
+          "debtUsd": 1035739
+        },
+        "324": {
+          "borrowRate": 0.00542,
+          "debtUsd": 1031322
+        },
+        "325": {
+          "borrowRate": 0.005422,
+          "debtUsd": 1026465
+        },
+        "326": {
+          "borrowRate": 0.005424,
+          "debtUsd": 1022355
+        },
+        "327": {
+          "borrowRate": 0.005426,
+          "debtUsd": 1015892
+        },
+        "328": {
+          "borrowRate": 0.005428,
+          "debtUsd": 1011438
+        },
+        "329": {
+          "borrowRate": 0.00543,
+          "debtUsd": 1007500
+        },
+        "330": {
+          "borrowRate": 0.005432,
+          "debtUsd": 1002284
+        },
+        "331": {
+          "borrowRate": 0.005434,
+          "debtUsd": 998657
+        },
+        "332": {
+          "borrowRate": 0.005435,
+          "debtUsd": 996100
+        },
+        "333": {
+          "borrowRate": 0.005437,
+          "debtUsd": 993386
+        },
+        "334": {
+          "borrowRate": 0.005437,
+          "debtUsd": 991995
+        },
+        "335": {
+          "borrowRate": 0.00544,
+          "debtUsd": 981210
+        },
+        "336": {
+          "borrowRate": 0.005447,
+          "debtUsd": 960658
+        },
+        "337": {
+          "borrowRate": 0.005418,
+          "debtUsd": 870896
+        },
+        "338": {
+          "borrowRate": 0.005389,
+          "debtUsd": 851897
+        },
+        "339": {
+          "borrowRate": 0.005307,
+          "debtUsd": 816577
+        },
+        "340": {
+          "borrowRate": 0.005223,
+          "debtUsd": 795079
+        },
+        "341": {
+          "borrowRate": 0.005228,
+          "debtUsd": 776063
+        },
+        "342": {
+          "borrowRate": 0.005234,
+          "debtUsd": 757996
+        },
+        "343": {
+          "borrowRate": 0.005239,
+          "debtUsd": 744978
+        },
+        "344": {
+          "borrowRate": 0.005243,
+          "debtUsd": 730465
+        },
+        "345": {
+          "borrowRate": 0.005248,
+          "debtUsd": 716358
+        },
+        "346": {
+          "borrowRate": 0.005253,
+          "debtUsd": 700919
+        },
+        "347": {
+          "borrowRate": 0.005258,
+          "debtUsd": 688716
+        },
+        "348": {
+          "borrowRate": 0.005264,
+          "debtUsd": 672371
+        },
+        "349": {
+          "borrowRate": 0.005269,
+          "debtUsd": 664195
+        },
+        "350": {
+          "borrowRate": 0.005271,
+          "debtUsd": 659688
+        },
+        "351": {
+          "borrowRate": 0.005274,
+          "debtUsd": 650012
+        },
+        "352": {
+          "borrowRate": 0.005279,
+          "debtUsd": 635793
+        },
+        "353": {
+          "borrowRate": 0.005285,
+          "debtUsd": 622080
+        },
+        "354": {
+          "borrowRate": 0.005292,
+          "debtUsd": 609529
+        },
+        "355": {
+          "borrowRate": 0.005297,
+          "debtUsd": 599190
+        },
+        "356": {
+          "borrowRate": 0.005771,
+          "debtUsd": 592974
+        },
+        "357": {
+          "borrowRate": 0.006245,
+          "debtUsd": 585692
+        },
+        "358": {
+          "borrowRate": 0.006249,
+          "debtUsd": 575671
+        },
+        "359": {
+          "borrowRate": 0.006252,
+          "debtUsd": 567889
+        },
+        "360": {
+          "borrowRate": 0.006256,
+          "debtUsd": 560916
+        },
+        "361": {
+          "borrowRate": 0.006259,
+          "debtUsd": 554467
+        },
+        "362": {
+          "borrowRate": 0.006261,
+          "debtUsd": 549223
+        },
+        "363": {
+          "borrowRate": 0.006264,
+          "debtUsd": 542410
+        },
+        "364": {
+          "borrowRate": 0.00627,
+          "debtUsd": 539651
+        },
+        "365": {
+          "borrowRate": 0.005809,
+          "debtUsd": 534925
+        },
+        "366": {
+          "borrowRate": 0.005344,
+          "debtUsd": 531301
+        },
+        "367": {
+          "borrowRate": 0.005347,
+          "debtUsd": 528078
+        },
+        "368": {
+          "borrowRate": 0.005614,
+          "debtUsd": 604009
+        },
+        "369": {
+          "borrowRate": 0.005884,
+          "debtUsd": 599812
+        },
+        "370": {
+          "borrowRate": 0.005951,
+          "debtUsd": 614343
+        },
+        "371": {
+          "borrowRate": 0.006071,
+          "debtUsd": 623896
+        },
+        "372": {
+          "borrowRate": 0.006346,
+          "debtUsd": 646517
+        },
+        "373": {
+          "borrowRate": 0.006578,
+          "debtUsd": 637014
+        },
+        "374": {
+          "borrowRate": 0.006601,
+          "debtUsd": 628112
+        },
+        "375": {
+          "borrowRate": 0.00667,
+          "debtUsd": 636862
+        },
+        "376": {
+          "borrowRate": 0.006391,
+          "debtUsd": 634685
+        },
+        "377": {
+          "borrowRate": 0.006063,
+          "debtUsd": 622097
+        },
+        "378": {
+          "borrowRate": 0.006082,
+          "debtUsd": 612469
+        },
+        "379": {
+          "borrowRate": 0.006031,
+          "debtUsd": 605477
+        },
+        "380": {
+          "borrowRate": 0.00598,
+          "debtUsd": 610454
+        },
+        "381": {
+          "borrowRate": 0.005997,
+          "debtUsd": 615998
+        },
+        "382": {
+          "borrowRate": 0.006014,
+          "debtUsd": 606756
+        },
+        "383": {
+          "borrowRate": 0.006043,
+          "debtUsd": 621933
+        },
+        "384": {
+          "borrowRate": 0.006075,
+          "debtUsd": 610587
+        },
+        "385": {
+          "borrowRate": 0.006142,
+          "debtUsd": 618677
+        },
+        "386": {
+          "borrowRate": 0.006207,
+          "debtUsd": 611606
+        },
+        "387": {
+          "borrowRate": 0.006219,
+          "debtUsd": 606517
+        },
+        "388": {
+          "borrowRate": 0.00623,
+          "debtUsd": 613905
+        },
+        "389": {
+          "borrowRate": 0.00625,
+          "debtUsd": 600653
+        },
+        "390": {
+          "borrowRate": 0.006273,
+          "debtUsd": 592112
+        },
+        "391": {
+          "borrowRate": 0.006302,
+          "debtUsd": 573669
+        },
+        "392": {
+          "borrowRate": 0.006336,
+          "debtUsd": 567101
+        },
+        "393": {
+          "borrowRate": 0.006365,
+          "debtUsd": 553437
+        },
+        "394": {
+          "borrowRate": 0.006402,
+          "debtUsd": 537752
+        },
+        "395": {
+          "borrowRate": 0.006606,
+          "debtUsd": 427188
+        },
+        "396": {
+          "borrowRate": 0.006905,
+          "debtUsd": 376846
+        },
+        "397": {
+          "borrowRate": 0.00836,
+          "debtUsd": 373039
+        },
+        "398": {
+          "borrowRate": 0.009712,
+          "debtUsd": 367603
+        },
+        "399": {
+          "borrowRate": 0.009728,
+          "debtUsd": 363730
+        },
+        "400": {
+          "borrowRate": 0.009818,
+          "debtUsd": 358831
+        },
+        "401": {
+          "borrowRate": 0.009927,
+          "debtUsd": 340890
+        },
+        "402": {
+          "borrowRate": 0.009957,
+          "debtUsd": 336922
+        },
+        "403": {
+          "borrowRate": 0.009969,
+          "debtUsd": 332188
+        },
+        "404": {
+          "borrowRate": 0.012573,
+          "debtUsd": 335584
+        },
+        "405": {
+          "borrowRate": 0.01547,
+          "debtUsd": 332032
+        },
+        "406": {
+          "borrowRate": 0.015955,
+          "debtUsd": 308288
+        },
+        "407": {
+          "borrowRate": 0.016202,
+          "debtUsd": 302072
+        },
+        "408": {
+          "borrowRate": 0.016289,
+          "debtUsd": 298914
+        },
+        "409": {
+          "borrowRate": 0.016327,
+          "debtUsd": 297118
+        },
+        "410": {
+          "borrowRate": 0.016369,
+          "debtUsd": 283470
+        },
+        "411": {
+          "borrowRate": 0.016401,
+          "debtUsd": 281773
+        },
+        "412": {
+          "borrowRate": 0.017466,
+          "debtUsd": 280282
+        },
+        "413": {
+          "borrowRate": 0.01853,
+          "debtUsd": 278763
+        },
+        "414": {
+          "borrowRate": 0.018537,
+          "debtUsd": 272784
+        },
+        "415": {
+          "borrowRate": 0.018547,
+          "debtUsd": 268727
+        },
+        "416": {
+          "borrowRate": 0.018554,
+          "debtUsd": 265239
+        },
+        "417": {
+          "borrowRate": 0.014232,
+          "debtUsd": 261191
+        },
+        "418": {
+          "borrowRate": 0.009951,
+          "debtUsd": 256591
+        },
+        "419": {
+          "borrowRate": 0.008001,
+          "debtUsd": 251685
+        },
+        "420": {
+          "borrowRate": 0.006015,
+          "debtUsd": 247554
+        },
+        "421": {
+          "borrowRate": 0.008741,
+          "debtUsd": 244468
+        },
+        "422": {
+          "borrowRate": 0.011462,
+          "debtUsd": 240803
+        },
+        "423": {
+          "borrowRate": 0.011468,
+          "debtUsd": 238523
+        },
+        "424": {
+          "borrowRate": 0.011473,
+          "debtUsd": 235711
+        },
+        "425": {
+          "borrowRate": 0.011477,
+          "debtUsd": 233769
+        },
+        "426": {
+          "borrowRate": 0.011481,
+          "debtUsd": 232273
+        },
+        "427": {
+          "borrowRate": 0.011484,
+          "debtUsd": 230706
+        },
+        "428": {
+          "borrowRate": 0.012342,
+          "debtUsd": 228694
+        },
+        "429": {
+          "borrowRate": 0.013344,
+          "debtUsd": 227532
+        },
+        "430": {
+          "borrowRate": 0.01349,
+          "debtUsd": 226447
+        },
+        "431": {
+          "borrowRate": 0.013492,
+          "debtUsd": 225241
+        },
+        "432": {
+          "borrowRate": 0.013497,
+          "debtUsd": 225998
+        },
+        "433": {
+          "borrowRate": 0.013502,
+          "debtUsd": 225039
+        },
+        "434": {
+          "borrowRate": 0.013503,
+          "debtUsd": 224751
+        },
+        "435": {
+          "borrowRate": 0.013504,
+          "debtUsd": 224098
+        },
+        "436": {
+          "borrowRate": 0.009506,
+          "debtUsd": 223405
+        },
+        "437": {
+          "borrowRate": 0.005508,
+          "debtUsd": 222534
+        },
+        "438": {
+          "borrowRate": 0.00551,
+          "debtUsd": 221774
+        },
+        "439": {
+          "borrowRate": 0.005511,
+          "debtUsd": 221472
+        },
+        "440": {
+          "borrowRate": 0.005512,
+          "debtUsd": 221279
+        },
+        "441": {
+          "borrowRate": 0.005513,
+          "debtUsd": 220641
+        },
+        "442": {
+          "borrowRate": 0.005514,
+          "debtUsd": 220162
+        },
+        "443": {
+          "borrowRate": 0.005515,
+          "debtUsd": 219694
+        },
+        "444": {
+          "borrowRate": 0.005517,
+          "debtUsd": 218524
+        },
+        "445": {
+          "borrowRate": 0.00552,
+          "debtUsd": 217392
+        },
+        "446": {
+          "borrowRate": 0.005522,
+          "debtUsd": 216212
+        },
+        "447": {
+          "borrowRate": 0.005525,
+          "debtUsd": 215540
+        },
+        "448": {
+          "borrowRate": 0.005526,
+          "debtUsd": 214842
+        },
+        "449": {
+          "borrowRate": 0.005527,
+          "debtUsd": 214469
+        },
+        "450": {
+          "borrowRate": 0.005528,
+          "debtUsd": 214470
+        },
+        "451": {
+          "borrowRate": 0.005534,
+          "debtUsd": 218026
+        },
+        "452": {
+          "borrowRate": 0.005541,
+          "debtUsd": 217102
+        },
+        "453": {
+          "borrowRate": 0.005542,
+          "debtUsd": 216871
+        },
+        "454": {
+          "borrowRate": 0.005543,
+          "debtUsd": 216510
+        },
+        "455": {
+          "borrowRate": 0.005543,
+          "debtUsd": 216512
+        },
+        "456": {
+          "borrowRate": 0.005544,
+          "debtUsd": 215943
+        },
+        "457": {
+          "borrowRate": 0.005546,
+          "debtUsd": 215196
+        },
+        "458": {
+          "borrowRate": 0.005548,
+          "debtUsd": 214372
+        },
+        "459": {
+          "borrowRate": 0.005549,
+          "debtUsd": 214001
+        },
+        "460": {
+          "borrowRate": 0.00555,
+          "debtUsd": 214003
+        },
+        "461": {
+          "borrowRate": 0.00555,
+          "debtUsd": 214004
+        },
+        "462": {
+          "borrowRate": 0.00555,
+          "debtUsd": 213464
+        },
+        "463": {
+          "borrowRate": 0.005552,
+          "debtUsd": 212790
+        },
+        "464": {
+          "borrowRate": 0.005553,
+          "debtUsd": 212791
+        },
+        "465": {
+          "borrowRate": 0.005554,
+          "debtUsd": 211981
+        },
+        "466": {
+          "borrowRate": 0.005555,
+          "debtUsd": 211448
+        },
+        "467": {
+          "borrowRate": 0.005557,
+          "debtUsd": 210908
+        },
+        "468": {
+          "borrowRate": 0.005558,
+          "debtUsd": 210759
+        },
+        "469": {
+          "borrowRate": 0.005558,
+          "debtUsd": 210386
+        },
+        "470": {
+          "borrowRate": 0.005559,
+          "debtUsd": 210389
+        },
+        "471": {
+          "borrowRate": 0.005559,
+          "debtUsd": 210392
+        },
+        "472": {
+          "borrowRate": 0.005558,
+          "debtUsd": 211115
+        },
+        "473": {
+          "borrowRate": 0.005561,
+          "debtUsd": 208057
+        },
+        "474": {
+          "borrowRate": 0.005567,
+          "debtUsd": 206497
+        },
+        "475": {
+          "borrowRate": 0.005571,
+          "debtUsd": 205253
+        },
+        "476": {
+          "borrowRate": 0.00568,
+          "debtUsd": 201720
+        },
+        "477": {
+          "borrowRate": 0.006687,
+          "debtUsd": 199448
+        },
+        "478": {
+          "borrowRate": 0.007592,
+          "debtUsd": 196044
+        },
+        "479": {
+          "borrowRate": 0.007602,
+          "debtUsd": 193100
+        },
+        "480": {
+          "borrowRate": 0.00761,
+          "debtUsd": 190647
+        },
+        "481": {
+          "borrowRate": 0.007617,
+          "debtUsd": 188895
+        },
+        "482": {
+          "borrowRate": 0.007622,
+          "debtUsd": 187503
+        },
+        "483": {
+          "borrowRate": 0.007626,
+          "debtUsd": 186348
+        },
+        "484": {
+          "borrowRate": 0.00774,
+          "debtUsd": 185669
+        },
+        "485": {
+          "borrowRate": 0.007853,
+          "debtUsd": 185487
+        },
+        "486": {
+          "borrowRate": 0.007146,
+          "debtUsd": 184686
+        },
+        "487": {
+          "borrowRate": 0.008041,
+          "debtUsd": 181653
+        },
+        "488": {
+          "borrowRate": 0.009646,
+          "debtUsd": 179916
+        },
+        "489": {
+          "borrowRate": 0.009652,
+          "debtUsd": 178524
+        },
+        "490": {
+          "borrowRate": 0.009655,
+          "debtUsd": 177786
+        },
+        "491": {
+          "borrowRate": 0.009658,
+          "debtUsd": 176862
+        },
+        "492": {
+          "borrowRate": 0.009661,
+          "debtUsd": 176271
+        },
+        "493": {
+          "borrowRate": 0.009663,
+          "debtUsd": 175500
+        },
+        "494": {
+          "borrowRate": 0.010477,
+          "debtUsd": 174917
+        },
+        "495": {
+          "borrowRate": 0.011595,
+          "debtUsd": 174582
+        },
+        "496": {
+          "borrowRate": 0.011908,
+          "debtUsd": 176878
+        },
+        "497": {
+          "borrowRate": 0.011916,
+          "debtUsd": 176733
+        },
+        "498": {
+          "borrowRate": 0.011916,
+          "debtUsd": 176738
+        },
+        "499": {
+          "borrowRate": 0.011916,
+          "debtUsd": 176738
+        },
+        "500": {
+          "borrowRate": 0.011916,
+          "debtUsd": 176738
+        },
+        "501": {
+          "borrowRate": 0.011916,
+          "debtUsd": 176738
+        },
+        "502": {
+          "borrowRate": 0.010274,
+          "debtUsd": 176600
+        },
+        "503": {
+          "borrowRate": 0.007536,
+          "debtUsd": 176605
+        },
+        "504": {
+          "borrowRate": 0.00644,
+          "debtUsd": 176433
+        },
+        "505": {
+          "borrowRate": 0.006441,
+          "debtUsd": 176434
+        },
+        "506": {
+          "borrowRate": 0.006441,
+          "debtUsd": 176436
+        },
+        "507": {
+          "borrowRate": 0.006442,
+          "debtUsd": 176165
+        },
+        "508": {
+          "borrowRate": 0.006444,
+          "debtUsd": 175916
+        },
+        "509": {
+          "borrowRate": 0.006445,
+          "debtUsd": 175916
+        },
+        "510": {
+          "borrowRate": 0.006445,
+          "debtUsd": 175916
+        },
+        "511": {
+          "borrowRate": 0.006444,
+          "debtUsd": 176077
+        },
+        "512": {
+          "borrowRate": 0.006444,
+          "debtUsd": 176078
+        },
+        "513": {
+          "borrowRate": 0.006445,
+          "debtUsd": 184938
+        },
+        "514": {
+          "borrowRate": 0.006446,
+          "debtUsd": 184942
+        },
+        "515": {
+          "borrowRate": 0.006446,
+          "debtUsd": 184943
+        },
+        "516": {
+          "borrowRate": 0.006446,
+          "debtUsd": 184943
+        },
+        "517": {
+          "borrowRate": 0.006446,
+          "debtUsd": 184943
+        },
+        "518": {
+          "borrowRate": 0.006446,
+          "debtUsd": 184943
+        },
+        "519": {
+          "borrowRate": 0.006445,
+          "debtUsd": 185084
+        },
+        "520": {
+          "borrowRate": 0.006445,
+          "debtUsd": 185084
+        },
+        "521": {
+          "borrowRate": 0.006445,
+          "debtUsd": 185084
+        },
+        "522": {
+          "borrowRate": 0.006445,
+          "debtUsd": 185084
+        },
+        "523": {
+          "borrowRate": 0.006445,
+          "debtUsd": 185084
+        },
+        "524": {
+          "borrowRate": 0.006445,
+          "debtUsd": 185084
+        },
+        "525": {
+          "borrowRate": 0.006446,
+          "debtUsd": 185175
+        },
+        "526": {
+          "borrowRate": 0.006447,
+          "debtUsd": 185177
+        },
+        "527": {
+          "borrowRate": 0.006447,
+          "debtUsd": 185177
+        },
+        "528": {
+          "borrowRate": 0.006454,
+          "debtUsd": 183571
+        },
+        "529": {
+          "borrowRate": 0.006468,
+          "debtUsd": 181546
+        },
+        "530": {
+          "borrowRate": 0.006486,
+          "debtUsd": 179070
+        },
+        "531": {
+          "borrowRate": 0.006504,
+          "debtUsd": 177163
+        },
+        "532": {
+          "borrowRate": 0.006518,
+          "debtUsd": 175914
+        },
+        "533": {
+          "borrowRate": 0.006526,
+          "debtUsd": 175159
+        },
+        "534": {
+          "borrowRate": 0.006535,
+          "debtUsd": 174044
+        },
+        "535": {
+          "borrowRate": 0.006543,
+          "debtUsd": 173189
+        },
+        "536": {
+          "borrowRate": 0.006551,
+          "debtUsd": 172175
+        },
+        "537": {
+          "borrowRate": 0.006593,
+          "debtUsd": 164363
+        },
+        "538": {
+          "borrowRate": 0.00663,
+          "debtUsd": 164366
+        },
+        "539": {
+          "borrowRate": 0.006637,
+          "debtUsd": 163003
+        },
+        "540": {
+          "borrowRate": 0.006651,
+          "debtUsd": 161497
+        },
+        "541": {
+          "borrowRate": 0.006672,
+          "debtUsd": 158861
+        },
+        "542": {
+          "borrowRate": 0.006697,
+          "debtUsd": 156849
+        },
+        "543": {
+          "borrowRate": 0.006612,
+          "debtUsd": 138965
+        },
+        "544": {
+          "borrowRate": 0.00652,
+          "debtUsd": 138303
+        },
+        "545": {
+          "borrowRate": 0.006528,
+          "debtUsd": 137526
+        },
+        "546": {
+          "borrowRate": 0.006536,
+          "debtUsd": 136735
+        },
+        "547": {
+          "borrowRate": 0.006544,
+          "debtUsd": 136238
+        },
+        "548": {
+          "borrowRate": 0.006549,
+          "debtUsd": 135810
+        },
+        "549": {
+          "borrowRate": 0.006553,
+          "debtUsd": 135406
+        },
+        "550": {
+          "borrowRate": 0.006557,
+          "debtUsd": 135144
+        },
+        "551": {
+          "borrowRate": 0.006561,
+          "debtUsd": 134701
+        },
+        "552": {
+          "borrowRate": 0.006567,
+          "debtUsd": 134157
+        },
+        "553": {
+          "borrowRate": 0.006572,
+          "debtUsd": 133803
+        },
+        "554": {
+          "borrowRate": 0.006576,
+          "debtUsd": 133401
+        },
+        "555": {
+          "borrowRate": 0.006581,
+          "debtUsd": 133052
+        },
+        "556": {
+          "borrowRate": 0.006583,
+          "debtUsd": 132957
+        },
+        "557": {
+          "borrowRate": 0.006586,
+          "debtUsd": 132690
+        },
+        "558": {
+          "borrowRate": 0.006589,
+          "debtUsd": 132298
+        },
+        "559": {
+          "borrowRate": 0.006593,
+          "debtUsd": 132102
+        },
+        "560": {
+          "borrowRate": 0.006597,
+          "debtUsd": 131664
+        },
+        "561": {
+          "borrowRate": 0.006603,
+          "debtUsd": 131005
+        },
+        "562": {
+          "borrowRate": 0.006613,
+          "debtUsd": 126359
+        },
+        "563": {
+          "borrowRate": 0.006623,
+          "debtUsd": 125890
+        },
+        "564": {
+          "borrowRate": 0.006631,
+          "debtUsd": 125044
+        },
+        "565": {
+          "borrowRate": 0.006642,
+          "debtUsd": 124227
+        },
+        "566": {
+          "borrowRate": 0.006651,
+          "debtUsd": 123687
+        },
+        "567": {
+          "borrowRate": 0.006659,
+          "debtUsd": 123045
+        },
+        "568": {
+          "borrowRate": 0.006667,
+          "debtUsd": 122430
+        },
+        "569": {
+          "borrowRate": 0.006676,
+          "debtUsd": 121714
+        },
+        "570": {
+          "borrowRate": 0.006686,
+          "debtUsd": 120963
+        },
+        "571": {
+          "borrowRate": 0.006695,
+          "debtUsd": 120372
+        },
+        "572": {
+          "borrowRate": 0.006702,
+          "debtUsd": 120028
+        },
+        "573": {
+          "borrowRate": 0.006708,
+          "debtUsd": 119488
+        },
+        "574": {
+          "borrowRate": 0.006834,
+          "debtUsd": 121850
+        },
+        "575": {
+          "borrowRate": 0.006955,
+          "debtUsd": 121985
+        },
+        "576": {
+          "borrowRate": 0.006956,
+          "debtUsd": 121788
+        },
+        "577": {
+          "borrowRate": 0.006978,
+          "debtUsd": 119307
+        },
+        "578": {
+          "borrowRate": 0.007012,
+          "debtUsd": 117644
+        },
+        "579": {
+          "borrowRate": 0.007037,
+          "debtUsd": 116433
+        },
+        "580": {
+          "borrowRate": 0.007059,
+          "debtUsd": 115062
+        },
+        "581": {
+          "borrowRate": 0.007086,
+          "debtUsd": 113431
+        },
+        "582": {
+          "borrowRate": 0.007105,
+          "debtUsd": 113044
+        }
+      }
+    },
+    "inverse-firm-ysybold": {
+      "byEpoch": {
+        "524": {
+          "borrowRate": 0.046832,
+          "dbrPricePoints": 3
+        },
+        "525": {
+          "borrowRate": 0.046844,
+          "dbrPricePoints": 6
+        },
+        "526": {
+          "borrowRate": 0.046728,
+          "dbrPricePoints": 6
+        },
+        "527": {
+          "borrowRate": 0.046655,
+          "dbrPricePoints": 6
+        },
+        "528": {
+          "borrowRate": 0.04627,
+          "dbrPricePoints": 6
+        },
+        "529": {
+          "borrowRate": 0.046371,
+          "dbrPricePoints": 6
+        },
+        "530": {
+          "borrowRate": 0.046508,
+          "dbrPricePoints": 6
+        },
+        "531": {
+          "borrowRate": 0.046505,
+          "dbrPricePoints": 6
+        },
+        "532": {
+          "borrowRate": 0.04639,
+          "dbrPricePoints": 6
+        },
+        "533": {
+          "borrowRate": 0.046705,
+          "dbrPricePoints": 6
+        },
+        "534": {
+          "borrowRate": 0.04664,
+          "dbrPricePoints": 6
+        },
+        "535": {
+          "borrowRate": 0.046481,
+          "dbrPricePoints": 6
+        },
+        "536": {
+          "borrowRate": 0.046339,
+          "dbrPricePoints": 6
+        },
+        "537": {
+          "borrowRate": 0.046497,
+          "dbrPricePoints": 6
+        },
+        "538": {
+          "borrowRate": 0.046421,
+          "dbrPricePoints": 6
+        },
+        "539": {
+          "borrowRate": 0.046375,
+          "dbrPricePoints": 6
+        },
+        "540": {
+          "borrowRate": 0.046299,
+          "dbrPricePoints": 6
+        },
+        "541": {
+          "borrowRate": 0.046148,
+          "dbrPricePoints": 6
+        },
+        "542": {
+          "borrowRate": 0.04642,
+          "dbrPricePoints": 6
+        },
+        "543": {
+          "borrowRate": 0.045996,
+          "dbrPricePoints": 6
+        },
+        "544": {
+          "borrowRate": 0.046177,
+          "dbrPricePoints": 6
+        },
+        "545": {
+          "borrowRate": 0.046598,
+          "dbrPricePoints": 6
+        },
+        "546": {
+          "borrowRate": 0.046631,
+          "dbrPricePoints": 6
+        },
+        "547": {
+          "borrowRate": 0.046509,
+          "dbrPricePoints": 6
+        },
+        "548": {
+          "borrowRate": 0.046055,
+          "dbrPricePoints": 6
+        },
+        "549": {
+          "borrowRate": 0.045381,
+          "dbrPricePoints": 6
+        },
+        "550": {
+          "borrowRate": 0.044856,
+          "dbrPricePoints": 6
+        },
+        "551": {
+          "borrowRate": 0.044795,
+          "dbrPricePoints": 6
+        },
+        "552": {
+          "borrowRate": 0.044434,
+          "dbrPricePoints": 6
+        },
+        "553": {
+          "borrowRate": 0.044544,
+          "dbrPricePoints": 6
+        },
+        "554": {
+          "borrowRate": 0.044279,
+          "dbrPricePoints": 6
+        },
+        "555": {
+          "borrowRate": 0.044389,
+          "dbrPricePoints": 6
+        },
+        "556": {
+          "borrowRate": 0.044052,
+          "dbrPricePoints": 6
+        },
+        "557": {
+          "borrowRate": 0.043099,
+          "dbrPricePoints": 6
+        },
+        "558": {
+          "borrowRate": 0.041823,
+          "dbrPricePoints": 6
+        },
+        "559": {
+          "borrowRate": 0.04136,
+          "dbrPricePoints": 6
+        },
+        "560": {
+          "borrowRate": 0.040457,
+          "dbrPricePoints": 6
+        },
+        "561": {
+          "borrowRate": 0.039614,
+          "dbrPricePoints": 6
+        },
+        "562": {
+          "borrowRate": 0.038613,
+          "dbrPricePoints": 6
+        },
+        "563": {
+          "borrowRate": 0.036855,
+          "dbrPricePoints": 6
+        },
+        "564": {
+          "borrowRate": 0.036986,
+          "dbrPricePoints": 6
+        },
+        "565": {
+          "borrowRate": 0.036551,
+          "dbrPricePoints": 6
+        },
+        "566": {
+          "borrowRate": 0.03648,
+          "dbrPricePoints": 6
+        },
+        "567": {
+          "borrowRate": 0.039071,
+          "dbrPricePoints": 6
+        },
+        "568": {
+          "borrowRate": 0.040385,
+          "dbrPricePoints": 6
+        },
+        "569": {
+          "borrowRate": 0.039552,
+          "dbrPricePoints": 6
+        },
+        "570": {
+          "borrowRate": 0.03908,
+          "dbrPricePoints": 6
+        },
+        "571": {
+          "borrowRate": 0.038613,
+          "dbrPricePoints": 6
+        },
+        "572": {
+          "borrowRate": 0.038127,
+          "dbrPricePoints": 6
+        },
+        "573": {
+          "borrowRate": 0.03783,
+          "dbrPricePoints": 6
+        },
+        "574": {
+          "borrowRate": 0.037392,
+          "dbrPricePoints": 6
+        },
+        "575": {
+          "borrowRate": 0.039527,
+          "dbrPricePoints": 6
+        },
+        "576": {
+          "borrowRate": 0.037889,
+          "dbrPricePoints": 6
+        },
+        "577": {
+          "borrowRate": 0.037218,
+          "dbrPricePoints": 6
+        },
+        "578": {
+          "borrowRate": 0.03851,
+          "dbrPricePoints": 6
+        },
+        "579": {
+          "borrowRate": 0.039219,
+          "dbrPricePoints": 6
+        },
+        "580": {
+          "borrowRate": 0.039157,
+          "dbrPricePoints": 6
+        },
+        "581": {
+          "borrowRate": 0.037891,
+          "dbrPricePoints": 6
+        },
+        "582": {
+          "borrowRate": 0.038503,
+          "dbrPricePoints": 3
+        }
+      }
+    }
+  }
+}

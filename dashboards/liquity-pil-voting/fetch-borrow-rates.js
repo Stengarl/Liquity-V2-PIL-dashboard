@@ -42,8 +42,9 @@
 const fs = require("fs");
 const { ethCall, findBlockAtTimestamp, getAnchor, fetchJson, snapshotTs } = require("./lib-onchain");
 
-const EPOCH_START = 1746662400;
-const EPOCH_DURATION = 604800;
+const PERIOD = require("./lib-period"); // periods = epochs, or UTC days with --daily (2026-12-10)
+const EPOCH_START = PERIOD.START;
+const EPOCH_DURATION = PERIOD.LEN;
 const YEAR = 365 * 86400;
 function epochOf(ts) { return Math.floor((ts - EPOCH_START) / EPOCH_DURATION) + 1; }
 function epochStartTs(e) { return EPOCH_START + (e - 1) * EPOCH_DURATION; }
@@ -182,8 +183,9 @@ const READERS = {
 };
 
 function poolRows(id) {
-  for (const f of fs.readdirSync("data").filter((x) => /^pools-.*\.json$/.test(x))) {
-    const p = JSON.parse(fs.readFileSync(`data/${f}`, "utf8")).pools.find((pp) => pp.id === id);
+  const dir = PERIOD.DAILY ? "data/daily" : "data";
+  for (const f of fs.readdirSync(dir).filter((x) => /^pools-.*\.json$/.test(x))) {
+    const p = JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8")).pools.find((pp) => pp.id === id);
     if (p) return p.epochRows;
   }
   throw new Error(`pool ${id} not found in data/pools-*.json`);
@@ -226,7 +228,7 @@ async function main() {
   {
     const id = "inverse-firm-ysybold";
     const rows = poolRows(id);
-    const firstTs = rows.length ? Date.parse(JSON.parse(fs.readFileSync("data/pools-inverse.json", "utf8")).pools[0].firstDepositAt) / 1000 : null;
+    const firstTs = rows.length ? Date.parse(JSON.parse(fs.readFileSync(PERIOD.out("data/pools-inverse.json"), "utf8")).pools[0].firstDepositAt) / 1000 : null;
     const byEpoch = {};
     if (firstTs) {
       const start = firstTs - 4 * 3600;
@@ -245,7 +247,7 @@ async function main() {
     console.log(`${id}: ${Object.entries(byEpoch).map(([e, v]) => `ep${e} DBR $${v.borrowRate.toFixed(4)} (${v.dbrPricePoints} pts)`).join(", ")}`);
   }
 
-  fs.writeFileSync("data/borrow-rates.json", JSON.stringify(out, null, 2));
+  fs.writeFileSync(PERIOD.out("data/borrow-rates.json"), JSON.stringify(out, null, 2));
   console.log("Wrote data/borrow-rates.json");
 }
 

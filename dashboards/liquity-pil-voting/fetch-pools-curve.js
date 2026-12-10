@@ -10,8 +10,9 @@ const RPC_URLS = [
   require("../../shared/chains").RPC.ethereum[0],
 ];
 
-const EPOCH_START = 1746662400;
-const EPOCH_DURATION = 604800;
+const PERIOD = require("./lib-period"); // periods = epochs, or UTC days with --daily (2026-12-10)
+const EPOCH_START = PERIOD.START;
+const EPOCH_DURATION = PERIOD.LEN;
 
 const TOPICS = {
   TOKEN_EXCHANGE: "0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140",
@@ -308,7 +309,7 @@ async function main() {
       const apyReward = tvlPoint ? tvlPoint.apyReward : null;
       const pilUsd = pilMap[row.epoch] || 0;
       // approximate weekly reward $ implied by DefiLlama's reward APY, residual after known PIL
-      const impliedWeeklyRewardUsd = (tvlUsd && apyReward) ? (tvlUsd * (apyReward / 100) / 52) : 0;
+      const impliedWeeklyRewardUsd = (tvlUsd && apyReward) ? (tvlUsd * (apyReward / 100) / PERIOD.PER_YEAR) : 0;
       const otherIncentivesUsd = pool.pilOnlyIncentives ? 0 : Math.max(0, Math.round((impliedWeeklyRewardUsd - pilUsd) * 100) / 100);
       const totalRevenueUsd = Math.round((row.feesUsd + pilUsd + otherIncentivesUsd) * 100) / 100;
       return {
@@ -318,7 +319,7 @@ async function main() {
         tvlUsd: tvlUsd !== null ? Math.round(tvlUsd) : null,
         volumeUsd: row.volumeUsd,
         swapCount: row.swapCount,
-        volumeToTvlMonthly: tvlUsd ? Math.round((row.volumeUsd * (30 / 7) / tvlUsd) * 10000) / 10000 : null,
+        volumeToTvlMonthly: tvlUsd ? Math.round((row.volumeUsd * PERIOD.MONTH / tvlUsd) * 10000) / 10000 : null,
         feesUsd: row.feesUsd, // LP share only (50% of total swap fees - see admin_fee note above)
         totalSwapFeesUsd: row.totalSwapFeesUsd,
         veCrvFeesUsd: row.veCrvFeesUsd,
@@ -326,7 +327,7 @@ async function main() {
         otherIncentivesUsd,
         totalRevenueUsd,
         revenuePerDollarPil: pilUsd > 0 ? Math.round((totalRevenueUsd / pilUsd) * 100) / 100 : null,
-        estApr: tvlUsd ? Math.round((totalRevenueUsd * 52 / tvlUsd) * 10000) / 10000 : null,
+        estApr: tvlUsd ? Math.round((totalRevenueUsd * PERIOD.PER_YEAR / tvlUsd) * 10000) / 10000 : null,
       };
     });
 
@@ -342,7 +343,7 @@ async function main() {
   }
 
   fs.mkdirSync("data", { recursive: true });
-  fs.writeFileSync("data/pools-curve.json", JSON.stringify(output, null, 2));
+  fs.writeFileSync(PERIOD.out("data/pools-curve.json"), JSON.stringify(output, null, 2));
   console.log(`\nWrote data/pools-curve.json (${output.pools.length} pools)`);
 }
 

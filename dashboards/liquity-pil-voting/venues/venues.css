@@ -1,0 +1,28 @@
+  /* BOLD venues page: type picker + date range (2026-12-10) */
+  .vr-filters { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 18px; }
+  .vr-cats { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; align-self: flex-start; }
+  .vr-cats button {
+    display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border: 1px solid transparent; border-radius: 9px;
+    background: none; color: var(--ink-muted); font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .vr-cats button:hover { color: var(--ink); }
+  .vr-cats button[aria-pressed="true"] { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+  .vr-cats .cnt { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; color: var(--ink-muted); }
+  .vr-cats button[aria-pressed="true"] .cnt { background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent); }
+  .vr-range { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .vr-label { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+  .vr-range .seg button { height: 30px; padding: 0 12px; font-size: 13px; }
+  .vr-dates { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-muted); }
+  .vr-dates input {
+    height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--ink); font: inherit; font-size: 13px; color-scheme: light dark;
+  }
+  .vr-dates input:hover { border-color: var(--border-strong); }
+  .vr-dates input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .vr-live { font-size: 12px; color: var(--ink-muted); }
+  .vr-live b { color: var(--ink); font-weight: 600; }
+  #venueChart .cc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  #venueChart .chart-card { margin-bottom: 8px; }
+  .vr-empty { padding: 40px 0; text-align: center; color: var(--ink-muted); font-size: 13px; }
+  @media (max-width: 560px) { .vr-cats button { height: 34px; padding: 0 11px; font-size: 13px; } }
+  .compare-bar[hidden] { display: none; } /* was always shown ("0 venues selected"): display:flex beat the hidden attribute */

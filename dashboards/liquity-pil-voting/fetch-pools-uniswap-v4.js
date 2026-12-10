@@ -24,8 +24,9 @@
 const RPC_URLS = require("../../shared/chains").RPC.ethereum.slice(0, 1);
 const POOL_MANAGER = "0x000000000004444c5dc75cb358380d2e3de08a90";
 
-const EPOCH_START = 1746662400;
-const EPOCH_DURATION = 604800;
+const PERIOD = require("./lib-period"); // periods = epochs, or UTC days with --daily (2026-12-10)
+const EPOCH_START = PERIOD.START;
+const EPOCH_DURATION = PERIOD.LEN;
 
 const TOPICS = {
   SWAP: "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f",
@@ -233,18 +234,18 @@ async function main() {
         epoch: row.epoch, startsAt: row.startsAt, endsAt: row.endsAt,
         tvlUsd: tvlUsd !== null ? Math.round(tvlUsd) : null,
         volumeUsd: row.volumeUsd, swapCount: row.swapCount,
-        volumeToTvlMonthly: tvlUsd ? Math.round((row.volumeUsd * (30 / 7) / tvlUsd) * 10000) / 10000 : null,
+        volumeToTvlMonthly: tvlUsd ? Math.round((row.volumeUsd * PERIOD.MONTH / tvlUsd) * 10000) / 10000 : null,
         feesUsd: row.feesUsd, totalSwapFeesUsd: row.totalSwapFeesUsd, protocolFeesUsd: row.protocolFeesUsd,
         pilUsd: Math.round(pilUsd * 100) / 100, otherIncentivesUsd, totalRevenueUsd,
         revenuePerDollarPil: pilUsd > 0 ? Math.round((totalRevenueUsd / pilUsd) * 100) / 100 : null,
-        estApr: tvlUsd ? Math.round((totalRevenueUsd * 52 / tvlUsd) * 10000) / 10000 : null,
+        estApr: tvlUsd ? Math.round((totalRevenueUsd * PERIOD.PER_YEAR / tvlUsd) * 10000) / 10000 : null,
       };
     });
     output.pools.push({ id: pool.id, label: pool.label, chain: "Ethereum", address: pool.poolId, pilInitiative: pool.pilInitiative, epochRows: rows });
   }
 
   fs.mkdirSync("data", { recursive: true });
-  fs.writeFileSync("data/pools-uniswap-v4.json", JSON.stringify(output, null, 2));
+  fs.writeFileSync(PERIOD.out("data/pools-uniswap-v4.json"), JSON.stringify(output, null, 2));
   console.log(`\nWrote data/pools-uniswap-v4.json (${output.pools.length} pools)`);
 }
 

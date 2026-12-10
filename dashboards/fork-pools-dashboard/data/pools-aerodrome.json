@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-03T11:28:02.000Z",
- "headBlock": 65534534,
+ "generatedAt": "2026-12-10T08:35:06.000Z",
+ "headBlock": 68506655,
  "pools": [
   {
    "id": "aerodrome-bd-usdc",
@@ -397,13 +397,32 @@
      "epoch": 83,
      "startsAt": 1796256000,
      "endsAt": 1796860800,
+     "inProgress": false,
+     "tvlUsd": 0,
+     "balances": [
+      0.22,
+      0.14
+     ],
+     "bdPrice": 0.13462,
+     "volumeUsd": 0,
+     "swapCount": 1,
+     "totalSwapFeesUsd": 0,
+     "votersFeesUsd": 0,
+     "feesUsd": 0,
+     "stakedSharePct": 0.49,
+     "incentives": []
+    },
+    {
+     "epoch": 84,
+     "startsAt": 1796860800,
+     "endsAt": 1797465600,
      "inProgress": true,
      "tvlUsd": 0,
      "balances": [
       0.22,
       0.14
      ],
-     "bdPrice": 0.1358,
+     "bdPrice": 0.13462,
      "volumeUsd": 0,
      "swapCount": 0,
      "totalSwapFeesUsd": 0,

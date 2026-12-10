@@ -38,8 +38,9 @@
 
 const { ethCall, findBlockAtTimestamp, getAnchor, fetchJson, ysyBoldPriceAt, snapshotTs } = require("./lib-onchain");
 
-const EPOCH_START = 1746662400;
-const EPOCH_DURATION = 604800;
+const PERIOD = require("./lib-period"); // periods = epochs, or UTC days with --daily (2026-12-10)
+const EPOCH_START = PERIOD.START;
+const EPOCH_DURATION = PERIOD.LEN;
 const SBOLD_ADDRESS = "0x50Bd66D59911F5e086Ec87aE43C811e0D059DD11";
 const WETH_PRICE_COIN = "ethereum:0x0000000000000000000000000000000000000000"; // DefiLlama's native-ETH convention
 
@@ -94,11 +95,20 @@ async function main() {
     if (e % 10 === 0) console.log(`  epoch ${e}/${currentEpoch} -> block ${block}`);
   }
 
-  const ethPriceResp = await fetchJson(`https://coins.llama.fi/chart/${WETH_PRICE_COIN}?start=${EPOCH_START}&span=80&period=7d`);
-  const ethPrices = ethPriceResp.coins[WETH_PRICE_COIN].prices; // [{timestamp, price}]
+  // ETH price: DefiLlama daily points (00:00:03 UTC each day), 400 days per request (a span of 800 is refused),
+  // and the point NEAREST the reading's time. Until 2026-12-10 epoch rows used weekly points and the last one at
+  // or before the epoch's end: its points sit 3 s after each boundary, so that was the previous week's price
+  // (IPOR TVL 9.25M instead of 7.61M at the end of epoch 81).
+  const ethPrices = []; // [{timestamp, price}]
+  for (let t = EPOCH_START; t < lastTs; t += 400 * 86400) {
+    const part = (await fetchJson(`https://coins.llama.fi/chart/${WETH_PRICE_COIN}?start=${t}&span=400&period=1d`)).coins[WETH_PRICE_COIN].prices;
+    ethPrices.push(...part.filter((p) => !ethPrices.length || p.timestamp > ethPrices[ethPrices.length - 1].timestamp));
+  }
   function ethPriceAt(ts) {
-    const applicable = ethPrices.filter((p) => p.timestamp <= ts).slice(-1)[0];
-    return applicable ? applicable.price : ethPrices[0].price;
+    let best = ethPrices[0];
+    for (const p of ethPrices) if (Math.abs(p.timestamp - ts) < Math.abs(best.timestamp - ts)) best = p;
+    if (Math.abs(best.timestamp - ts) > 2 * 86400) throw new Error(`no ETH price within 2 days of ${new Date(ts * 1000).toISOString()}`);
+    return best.price;
   }
 
   // sBOLD's own share price (BOLD per sBOLD) at each epoch, needed to convert esBOLD-1's holdings
@@ -150,7 +160,7 @@ async function main() {
         pilUsd: 0, otherIncentivesUsd: 0,
         totalRevenueUsd: revenueUsd != null ? Math.round(revenueUsd * 100) / 100 : null,
         revenuePerDollarPil: null,
-        estApr: (revenueUsd != null && dollarTvl) ? Math.round((revenueUsd * 52 / dollarTvl) * 10000) / 10000 : null,
+        estApr: (revenueUsd != null && dollarTvl) ? Math.round((revenueUsd * PERIOD.PER_YEAR / dollarTvl) * 10000) / 10000 : null,
       });
       prevSharePrice = sharePrice; prevDollarTvl = dollarTvl;
     }
@@ -203,7 +213,7 @@ async function main() {
         otherIncentivesUsd: 0,
         totalRevenueUsd,
         revenuePerDollarPil: (pilUsd > 0 && totalRevenueUsd != null) ? Math.round((totalRevenueUsd / pilUsd) * 100) / 100 : null,
-        estApr: (totalRevenueUsd != null && dollarTvl) ? Math.round((totalRevenueUsd * 52 / dollarTvl) * 10000) / 10000 : null,
+        estApr: (totalRevenueUsd != null && dollarTvl) ? Math.round((totalRevenueUsd * PERIOD.PER_YEAR / dollarTvl) * 10000) / 10000 : null,
       });
       prevSharePrice = sharePrice; prevDollarTvl = dollarTvl;
     }
@@ -263,7 +273,7 @@ async function main() {
         revenuePerDollarPil: null,
         // Lender APR = ysyBOLD's own yield over the epoch (price growth, annualized). Not revenueUsd / end TVL:
         // revenueUsd is earned on the previous epoch's TVL, so deposits/withdrawals skewed the ratio (fix 2026-11-05).
-        estApr: prev ? Math.round(((price / prev.price - 1) * 52) * 10000) / 10000 : null,
+        estApr: prev ? Math.round(((price / prev.price - 1) * PERIOD.PER_YEAR) * 10000) / 10000 : null,
       });
       prev = { price, tvlUsd };
     }
@@ -273,7 +283,7 @@ async function main() {
   }
 
   fs.mkdirSync("data", { recursive: true });
-  fs.writeFileSync("data/pools-vaults.json", JSON.stringify(output, null, 2));
+  fs.writeFileSync(PERIOD.out("data/pools-vaults.json"), JSON.stringify(output, null, 2));
   console.log(`\nWrote data/pools-vaults.json (${output.pools.length} pools)`);
 }
 

@@ -13,7 +13,7 @@
 // Order (same as the hand-run refreshes up to v48):
 //   backup -> [forks refresh-all, in parallel from the start] -> fetch-data -> pool batches (4 at a time, Tenderly
 //   rate-limits beyond that; a failed batch is retried alone at the end) -> site rates -> CRV emissions -> Convex CRV
-//   -> borrow rates -> apply site rates -> splice -> forks build + merge -> headless Edge check -> report.
+//   -> borrow rates -> apply site rates -> daily rows (fetch-daily.js) -> splice -> forks build + merge -> headless Edge check -> report.
 // Everything goes to logs/<stamp>/; only a ~20-line report is printed. Publishing the artifact stays a separate step.
 // Takes ~15 min with the forks: run it in the background.
 
@@ -72,7 +72,8 @@ function snapshot(dataDir) {
 
   // 5. Post-processing chain (each needs the previous one)
   await siteRates;
-  for (const s of ["fetch-crv-gauge-emissions.js", "fetch-convex-crv-attributable.js", "fetch-borrow-rates.js", "apply-vault-site-rates.js", "splice-live-data.js"]) {
+  // fetch-daily.js (2026-12-10): the same batches again, one row per UTC day, for the BOLD venues date ranges
+  for (const s of ["fetch-crv-gauge-emissions.js", "fetch-convex-crv-attributable.js", "fetch-borrow-rates.js", "apply-vault-site-rates.js", "fetch-daily.js", "splice-live-data.js"]) {
     if (!(await steps.run(s, [], { tries: s.startsWith("fetch") ? 2 : 1 }))) return finish(`${s} failed: dashboard.html not updated (backup intact)`);
   }
 

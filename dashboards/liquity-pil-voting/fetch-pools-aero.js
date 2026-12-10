@@ -35,8 +35,9 @@
 const fs = require("fs");
 const { rpcCall, ethCall, getBlockTimestamp, findBlockAtTimestamp, getAnchor, word, uintFromWord, fetchJson, sleep, pace, snapshotTs } = require("./lib-onchain");
 
-const EPOCH_START = 1746662400;
-const EPOCH_DURATION = 604800;
+const PERIOD = require("./lib-period"); // periods = epochs, or UTC days with --daily (2026-12-10)
+const EPOCH_START = PERIOD.START;
+const EPOCH_DURATION = PERIOD.LEN;
 const epochOf = (ts) => Math.floor((ts - EPOCH_START) / EPOCH_DURATION) + 1;
 const epochStartTs = (e) => EPOCH_START + (e - 1) * EPOCH_DURATION;
 const epochEndTs = (e) => EPOCH_START + e * EPOCH_DURATION;
@@ -182,7 +183,7 @@ async function main() {
       balances: tvl ? { BOLD: +tvl.bold.toFixed(2), USDC: +tvl.usdc.toFixed(2) } : null,
       volumeUsd: Math.round(volumeUsd * 100) / 100,
       swapCount: n,
-      volumeToTvlMonthly: tvl?.usd ? Math.round((volumeUsd * (30 / 7) / tvl.usd) * 10000) / 10000 : null,
+      volumeToTvlMonthly: tvl?.usd ? Math.round((volumeUsd * PERIOD.MONTH / tvl.usd) * 10000) / 10000 : null,
       feesUsd,
       totalSwapFeesUsd: Math.round(feesTotal * 100) / 100,
       votersFeesUsd: Math.round(feesTotal * stakedShare * 100) / 100,
@@ -193,7 +194,7 @@ async function main() {
       incentives: [{ token: "xAERO", amount: +emitted.toFixed(4), priceUsd: px.xaero }],
       totalRevenueUsd,
       revenuePerDollarPil: null,
-      estApr: aprBase ? Math.round((totalRevenueUsd * 52 / aprBase) * 10000) / 10000 : null,
+      estApr: aprBase ? Math.round((totalRevenueUsd * PERIOD.PER_YEAR / aprBase) * 10000) / 10000 : null,
     });
     console.log(`  epoch ${e}${end < epochEndTs(e) ? " (to snapshot)" : ""}: TVL $${tvl ? Math.round(tvl.usd) : "?"} (time-weighted $${avgTvlUsd != null ? Math.round(avgTvlUsd) : "?"}), ${n} swaps $${Math.round(volumeUsd)}, fees $${feesTotal.toFixed(2)} (staked ${(stakedShare * 100).toFixed(1)}% -> voters), ${emitted.toFixed(3)} xAERO ($${otherIncentivesUsd})`);
   }
@@ -211,7 +212,7 @@ async function main() {
   const pxNow = (await fetchJson(`https://coins.llama.fi/prices/current/ethereum:${XAERO},ethereum:${BOLD},ethereum:${USDC}`)).coins;
   const pxLive = { xaero: pxNow[`ethereum:${XAERO}`]?.price ?? null, bold: pxNow[`ethereum:${BOLD}`]?.price ?? 1, usdc: pxNow[`ethereum:${USDC}`]?.price ?? 1 };
   const tvlNow = await tvlAt(hex(head), pxLive);
-  const xaeroPerWeek = (c1 - c0) / (headTs - fromTs) * EPOCH_DURATION;
+  const xaeroPerWeek = (c1 - c0) / (headTs - fromTs) * PERIOD.WEEK;
   const usdPerWeek = pxLive.xaero != null ? xaeroPerWeek * pxLive.xaero : null;
   const incentivesProjection = {
     measuredAt: new Date(headTs * 1000).toISOString(), windowSeconds: headTs - fromTs, block: head,
@@ -233,7 +234,7 @@ async function main() {
       epochRows: rows,
     }],
   };
-  fs.writeFileSync("data/pools-aero.json", JSON.stringify(out, null, 2));
+  fs.writeFileSync(PERIOD.out("data/pools-aero.json"), JSON.stringify(out, null, 2));
   console.log("Wrote data/pools-aero.json");
 }
 

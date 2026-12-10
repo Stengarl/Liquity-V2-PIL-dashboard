@@ -24,6 +24,7 @@
 // Run AFTER fetch-pools-curve.js, fetch-pools-vaults.js and fetch-pools-pendle.js, BEFORE build.js.
 
 const fs = require("fs");
+const PERIOD = require("./lib-period"); // --daily: patches data/daily/*.json, one UTC day per row (2026-12-10)
 
 const EPOCH_OVERRIDE_START = 70;
 
@@ -54,7 +55,10 @@ console.log(`Site rates of ${lastOf("tangent").date}: Tangent ${(VAULT_WEEKLY_RA
 const GOV = JSON.parse(fs.readFileSync("data/pil-voting-data.json", "utf8"));
 const CURRENT_EPOCH = GOV.currentEpoch.number;
 const SO_FAR = Math.max(0, Math.min(1, GOV.currentEpoch.secondsWithinEpoch / (7 * 86400)));
-const weekShare = (row) => (row.epoch === CURRENT_EPOCH ? SO_FAR : row.epoch > CURRENT_EPOCH ? 0 : 1);
+// Share of a row's period elapsed by the governance snapshot (1 for a finished period, 0 after the snapshot).
+const SNAP_TS = PERIOD.START + (CURRENT_EPOCH - 1) * PERIOD.WEEK + GOV.currentEpoch.secondsWithinEpoch;
+const weekShare = (row) => Math.max(0, Math.min(1, (SNAP_TS - PERIOD.startTs(row.epoch)) / PERIOD.LEN));
+const epochOfRow = (row) => PERIOD.epochOfPeriod(row.epoch);
 console.log(`Epoch ${CURRENT_EPOCH} in progress: flat weekly figures x ${SO_FAR.toFixed(4)} (${(SO_FAR * 7).toFixed(2)} of 7 days)`);
 
 function recompute(row) {
@@ -62,11 +66,11 @@ function recompute(row) {
   const total = Math.round((row.feesUsd + pilUsd + row.otherIncentivesUsd) * 100) / 100;
   row.totalRevenueUsd = total;
   row.revenuePerDollarPil = pilUsd > 0 ? Math.round((total / pilUsd) * 100) / 100 : null;
-  row.estApr = row.tvlUsd ? Math.round((total * 52 / row.tvlUsd) * 10000) / 10000 : null;
+  row.estApr = row.tvlUsd ? Math.round((total * PERIOD.PER_YEAR / row.tvlUsd) * 10000) / 10000 : null;
 }
 
 function patchCurveFile() {
-  const path = "data/pools-curve.json";
+  const path = PERIOD.out("data/pools-curve.json");
   const data = JSON.parse(fs.readFileSync(path, "utf8"));
   for (const pool of data.pools) {
     const perEpoch = CRV_EMISSIONS.pools[pool.id];
@@ -75,12 +79,12 @@ function patchCurveFile() {
     let touched = 0;
     const summary = [];
     for (const row of pool.epochRows) {
-      if (row.epoch < EPOCH_OVERRIDE_START) continue;
-      const crvPerWeek = perEpoch.byEpoch[row.epoch];
+      if (epochOfRow(row) < EPOCH_OVERRIDE_START) continue;
+      const crvPerWeek = perEpoch.byEpoch[epochOfRow(row)];
       if (crvPerWeek == null) {
         throw new Error(`${pool.id}: no CRV emission for epoch ${row.epoch} in data/crv-gauge-emissions.json - rerun fetch-crv-gauge-emissions.js`);
       }
-      row.otherIncentivesUsd = Math.round(crvPerWeek * weekShare(row) * CRV_PRICE_USD * 100) / 100;
+      row.otherIncentivesUsd = Math.round(crvPerWeek * (PERIOD.DAYS / 7) * weekShare(row) * CRV_PRICE_USD * 100) / 100;
       recompute(row);
       summary.push(`${row.epoch}:${crvPerWeek}CRV=$${row.otherIncentivesUsd}`);
       touched++;
@@ -97,8 +101,8 @@ function patchTvlScaledFile(path) {
     if (rate == null) continue;
     let touched = 0;
     for (const row of pool.epochRows) {
-      if (row.epoch < EPOCH_OVERRIDE_START || row.tvlUsd == null) continue;
-      row.feesUsd = Math.round(row.tvlUsd * rate * (7 * weekShare(row) / 365) * 100) / 100;
+      if (epochOfRow(row) < EPOCH_OVERRIDE_START || row.tvlUsd == null) continue;
+      row.feesUsd = Math.round(row.tvlUsd * rate * (PERIOD.DAYS * weekShare(row) / 365) * 100) / 100;
       row.otherIncentivesUsd = row.otherIncentivesUsd || 0;
       recompute(row);
       touched++;
@@ -111,6 +115,6 @@ function patchTvlScaledFile(path) {
 console.log("Curve (CRV gauge emissions, per epoch from data/crv-gauge-emissions.json, flat spot CRV price):");
 patchCurveFile();
 console.log("Vaults (site Supply APY / vAPR, scales with each epoch's own TVL):");
-patchTvlScaledFile("data/pools-vaults.json");
-patchTvlScaledFile("data/pools-curve.json"); // no-op if no TVL-scaled ids present there, kept for symmetry
+patchTvlScaledFile(PERIOD.out("data/pools-vaults.json"));
+patchTvlScaledFile(PERIOD.out("data/pools-curve.json")); // no-op if no TVL-scaled ids present there, kept for symmetry
 console.log("\nDone.");

@@ -15,6 +15,7 @@ TVL, volume, revenus, APR, côté emprunteur) et **Liquidity Initiatives** (vote
 La carte « Epoch N in progress » en tête de page lit la chaîne elle-même (`live-core.js`, un seul appel Multicall3) :
 votes de l'epoch en cours, PIL accumulé, TVL des venues BOLD ; et depuis le 07/12 (v73) volume, frais LP et APR
 frais de l'epoch en cours pour les 9 venues à swaps (`scanTrades` : logs Swap depuis le 1er bloc de l'epoch, incrémental).
+Depuis le 10/12 (v75), la carte n'affiche plus que les votes : TVL et volume/frais LP **par jour** partent vers la page BOLD venues (événement `pil-live`), qui prolonge ses plages de dates jusqu'au dernier bloc.
 - **Copie GitHub Pages** : lecture directe d'un RPC public toutes les 30 s, sans backend.
 - **Artifact claude.ai** : sa CSP bloque toute requête sortante, la carte lit donc `live.json`, publié à côté
   d'`index.html` par la tâche planifiée Claude `pil-live-snapshot` (toutes les heures, app desktop ouverte :
@@ -24,6 +25,10 @@ frais de l'epoch en cours pour les 9 venues à swaps (`scanTrades` : logs Swap d
 Le refresh complet ci-dessous reste manuel (le refresh horaire GitHub Actions a été retiré le 03/12). Ce dossier vit
 dans le dépôt `Stengarl/Liquity-V2-PIL-dashboard` (jonction depuis l'ancien chemin) : `git pull` avant de toucher
 aux données.
+
+## Page BOLD venues : plages de dates (depuis le 10/12/2026)
+
+Chaque venue est aussi mesurée **jour par jour** (UTC) avec la même méthode que ses lignes d'epoch (`node fetch-daily.js`, 7 jours = l'epoch). Le choix du type (DEX / lending / vaults / SP) et de la plage (1W, 1M, 3M, 6M, 1Y, All ou deux dates) pilote le graphique (métrique au choix) et le tableau. Au-delà du dernier refresh, la carte live envoie TVL et volume/frais LP par jour (logs) à la page. Le premier `fetch-daily.js` lit chaque jour depuis mai 2025 (long) ; ensuite le cache RPC répond sauf pour les nouveaux jours.
 
 ## Rafraîchir à la main : une seule commande
 
@@ -65,6 +70,8 @@ taux des sites, projection Aero, contrôle Edge. Il reste à publier `dashboard.
 | `splice-live-data.js` + `lib-site-rates.js` | réinjecte DATA / POOLS_DATA / LI_DATA / SITE_RATES dans `dashboard.html`, calcule l'epoch réglée |
 | `lib-onchain.js` | RPC, recherche de bloc par timestamp, prix ysyBOLD, `pace()` |
 | `check-page.js` | contrôle Edge des trois pages (PIL, #forks, #methodology) |
+| `splice-venues.js` + `venues/` | page BOLD venues (onglet `#venues`, depuis le 10/12/2026) : régions `VENUES` de `dashboard.html`, à relancer après une modif de `venues/` |
+| `fetch-daily.js` + `lib-period.js` | lignes **journalières** des venues (`--daily` sur chaque lot → `data/daily/`, puis `data/daily-venues.json` = DAILY_DATA) pour les plages de dates de la page BOLD venues ; lancé par `refresh.js` ; `--build-only` = ne fait que reconditionner |
 | `splice-methodology.js` + `methodology/` | page Méthodologie (onglet `#methodology`) : régions `METHOD` de `dashboard.html`, à relancer après une modif de `methodology/` |
 | `live-core.js`, `live-snapshot.js`, `inline-live-core.js` | carte Live : lecteur on-chain commun (page + Node), `live.json` pour l'artifact, injection dans `dashboard.html` |
 | `make-preview.js` | `_preview.html` = page enveloppée comme l'Artifact (c'est l'`index.html` du dépôt GitHub) |

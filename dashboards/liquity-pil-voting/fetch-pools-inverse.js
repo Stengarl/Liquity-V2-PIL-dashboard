@@ -52,8 +52,9 @@
 const fs = require("fs");
 const { rpcCall, ethCall, getBlockTimestamp, findBlockAtTimestamp, getAnchor, fetchJson, sleep, pace, ysyBoldPriceAt, snapshotTs, YSYBOLD } = require("./lib-onchain");
 
-const EPOCH_START = 1746662400;
-const EPOCH_DURATION = 604800;
+const PERIOD = require("./lib-period"); // periods = epochs, or UTC days with --daily (2026-12-10)
+const EPOCH_START = PERIOD.START;
+const EPOCH_DURATION = PERIOD.LEN;
 const DAY = 86400;
 const YEAR = 365 * DAY; // Merkl annualizes APR campaigns over 365 days
 
@@ -77,7 +78,7 @@ const SELECTORS = { totalDebt: "0xfc7b9c18", balanceOf: "0x70a08231" };
 
 const args = process.argv.slice(2);
 const LIVE = args.includes("--live");
-const OUT = (args.find((a) => a.startsWith("--out=")) || "--out=data/pools-inverse.json").slice(6);
+const OUT = (args.find((a) => a.startsWith("--out=")) || "--out=" + PERIOD.out("data/pools-inverse.json")).slice(6);
 
 function epochOf(ts) { return Math.floor((ts - EPOCH_START) / EPOCH_DURATION) + 1; }
 function epochStartTs(e) { return EPOCH_START + (e - 1) * EPOCH_DURATION; }
@@ -288,7 +289,7 @@ async function main() {
           incentivesBorrowersUsd,
           totalRevenueUsd: total,
           revenuePerDollarPil: pilUsd > 0 ? r2(total / pilUsd) : null,
-          estApr: tvlSeconds > 0 ? Math.round(((lenderSide * 52 * EPOCH_DURATION) / tvlSeconds) * 10000) / 10000 : null,
+          estApr: tvlSeconds > 0 ? Math.round(((lenderSide * PERIOD.PER_YEAR * EPOCH_DURATION) / tvlSeconds) * 10000) / 10000 : null,
         });
       }
 

@@ -119,6 +119,11 @@
       "date": "2026-12-03",
       "apr": 0.20170184024382898,
       "label": "Current vAPR"
+    },
+    {
+      "date": "2026-12-10",
+      "apr": 0.14841324173879392,
+      "label": "Current vAPR"
     }
   ],
   "pendle": [

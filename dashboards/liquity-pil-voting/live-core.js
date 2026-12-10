@@ -341,9 +341,10 @@
   // state: what the last call returned (or null). opts: { epoch, epochStart } from readLive, { chains } to limit.
   async function scanTrades(state, opts) {
     const epoch = opts.epoch, epochStart = opts.epochStart;
-    if (!state || state.v !== 1 || state.epoch !== epoch) {
-      state = { v: 1, epoch, epochStart, chains: {}, acc: {} };
-      DEX.forEach((p) => { state.acc[p.id] = { volume: 0, swaps: 0, fees: 0, lpFees: 0 }; });
+    // v2 (2026-12-10): also per UTC day (acc.days[day index] = [volume, lpFees]) for the BOLD venues date ranges
+    if (!state || state.v !== 2 || state.epoch !== epoch) {
+      state = { v: 2, epoch, epochStart, chains: {}, acc: {} };
+      DEX.forEach((p) => { state.acc[p.id] = { volume: 0, swaps: 0, fees: 0, lpFees: 0, days: {} }; });
     }
     const errors = [];
     await Promise.all((opts.chains || Object.keys(CHAINS)).map(async (chain) => {
@@ -372,6 +373,9 @@
               if (!t || !isFinite(t.usd)) return;
               const a = state.acc[p.id];
               a.volume += t.usd; a.swaps++; a.fees += t.fee; a.lpFees += t.lp;
+              const ts = l.blockTimestamp ? Number(BigInt(l.blockTimestamp)) : headTs - (head - Number(BigInt(l.blockNumber))) * (chain === 'op' ? 2 : 12);
+              const day = Math.floor((ts - EPOCH0) / 86400) + 1, dd = (a.days[day] = a.days[day] || [0, 0]);
+              dd[0] += t.usd; dd[1] += t.lp;
             });
           }
           cs.to = to;
@@ -385,7 +389,8 @@
       const cs = state.chains[p.chain], a = state.acc[p.id];
       if (!cs || cs.to == null) return;
       venues[p.id] = { volume: Math.round(a.volume * 100) / 100, swaps: a.swaps, fees: Math.round(a.fees * 100) / 100,
-        lpFees: Math.round(a.lpFees * 100) / 100, toBlock: cs.to, toTs: cs.toTs, chain: p.chain };
+        lpFees: Math.round(a.lpFees * 100) / 100, toBlock: cs.to, toTs: cs.toTs, chain: p.chain,
+        days: Object.fromEntries(Object.entries(a.days).map(([d, v]) => [d, [Math.round(v[0] * 100) / 100, Math.round(v[1] * 100) / 100]])) };
     });
     return { state, trades: { epoch, epochStart, venues, errors } };
   }

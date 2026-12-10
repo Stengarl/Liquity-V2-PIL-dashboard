@@ -38,12 +38,27 @@ const POOLS = [
 ];
 const TRANSFER = "0x" + k.keccak256("Transfer(address,address,uint256)");
 const ZERO_TOPIC = "0x" + "0".repeat(64);
-const OUT = path.join(__dirname, "data", "pools-liquity-sp.json");
+const PERIOD = require("./lib-period"); // epochs, or UTC days with --daily (2026-12-10)
+const OUT = path.join(__dirname, PERIOD.out("data/pools-liquity-sp.json"));
 const RAW = path.join(__dirname, "data", "raw-sp-ethereum.json");
 
 // "0x" (no code yet at that block) -> null; otherwise the first 32-byte word
 const word0 = (h) => (h && h !== "0x" ? BigInt("0x" + h.slice(2, 66)) : null);
 const e18 = (b) => Number(b) / 1e18;
+
+// Daily mode: first block of each UTC day since epoch 1, cached in data/daily/day-blocks-ethereum.json (a past
+// boundary never moves), with the same shape as the fork pages' epochBlocks().
+async function dayBlocks(nowTs) {
+  const FILE = path.join(__dirname, PERIOD.out("data/day-blocks-ethereum.json"));
+  const cache = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : {};
+  const toEpoch = PERIOD.of(nowTs);
+  for (let d = 1; d <= toEpoch; d++) if (cache[d] == null) {
+    cache[d] = (await L.blockAt(CHAIN, PERIOD.startTs(d) - 1)) + 1;
+    if (d % 50 === 0) { fs.writeFileSync(FILE, JSON.stringify(cache)); console.log(`  day blocks ${d}/${toEpoch}`); }
+  }
+  fs.writeFileSync(FILE, JSON.stringify(cache));
+  return { first: cache, toEpoch, epochOfBlock(b) { let e = toEpoch; while (e > 1 && cache[e] > b) e--; return e; } };
+}
 
 async function deployBlock(addr, lo, hi) {
   while (lo < hi) {
@@ -57,7 +72,7 @@ async function deployBlock(addr, lo, hi) {
 (async () => {
   const gov = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "pil-voting-data.json"), "utf8"));
   const snapTs = Math.floor(Date.parse(gov.generatedAt) / 1000);
-  const EB = await epochBlocks(CHAIN, 1, snapTs);
+  const EB = PERIOD.DAILY ? await dayBlocks(snapTs) : await epochBlocks(CHAIN, 1, snapTs);
   const snapBlock = await L.blockAt(CHAIN, snapTs);
   const lastBlockOf = (e) => (e < EB.toEpoch ? EB.first[e + 1] - 1 : snapBlock);
   console.log(`Snapshot ${gov.generatedAt} = block ${snapBlock}, epochs 1..${EB.toEpoch} (${EB.toEpoch} in progress)`);
@@ -110,12 +125,12 @@ async function deployBlock(addr, lo, hi) {
         const fees = +yieldBold.toFixed(2);
         const q = LQ.liquidationSums(liqCache.events.filter((x) => x[0] <= snapBlock), EB.first[e], bEnd);
         const liq = +q.gain.toFixed(2);
-        return { epoch: e, startsAt: L.epochStart(e), endsAt: L.epochEnd(e), inProgress: e === EB.toEpoch,
+        return { epoch: e, startsAt: PERIOD.startTs(e), endsAt: PERIOD.endTs(e), inProgress: e === EB.toEpoch,
           tvlUsd, deposits: +deposits.toFixed(2), feesUsd: fees, mintedBold: +minted.toFixed(2), pendingDelta: +pendingDelta.toFixed(2),
           spCollBalance: collRaw == null ? null : +e18(collRaw).toFixed(4), pilUsd: 0, otherIncentivesUsd: 0,
           liqRevenueUsd: liq, liqDebtOffset: +q.debtOffset.toFixed(2), liqCollSent: +q.collSent.toFixed(6), liqCount: q.count,
           totalRevenueUsd: +(fees + liq).toFixed(2), revenuePerDollarPil: null,
-          estApr: tvlUsd > 0 ? Math.round((fees * 52 / tvlUsd) * 10000) / 10000 : null };
+          estApr: tvlUsd > 0 ? Math.round((fees * PERIOD.PER_YEAR / tvlUsd) * 10000) / 10000 : null };
       }));
       for (const r of batch) if (r) rows.push(r);
     }
