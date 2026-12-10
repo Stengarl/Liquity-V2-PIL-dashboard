@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Liquity PIL Voting</title>
+<meta name="claude:search" content="Dashboard of Liquity V2 Protocol Incentivized Liquidity (PIL): weekly LQTY votes on initiatives, the BOLD paid to each, and a live card for the epoch in progress. Tabs for BOLD venues (DEX pools, lending markets, vaults, Stability Pools) with date-range charts of TVL, volume, revenue and APR, friendly fork venues, and a two-part methodology. Dark data-dashboard look with stacked bar charts and sortable tables.">
 <style>
   @font-face {
     font-family: 'NB International';
@@ -417,16 +418,39 @@
   .m-hero { padding: 6px 0 4px; }
   .m-title { font-size: clamp(26px, 4vw, 34px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; margin: 6px 0 10px; text-wrap: balance; }
   .m-lead { font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 68ch; margin: 0; }
-  .m-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 22px 0 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .m-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
   .m-stat { padding: 14px 16px; border-right: 1px solid var(--border); }
   .m-stat:last-child { border-right: 0; }
   .m-stat b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .m-stat span { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
-  .m-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; }
+  .m-lead b { color: var(--ink); font-weight: 600; }
+  /* two parts: cards in the hero (with their section buttons), then one block per part with its own header band */
+  .m-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; }
+  .m-part-card { padding: 16px 18px; border: 1px solid var(--border); border-top: 3px solid var(--m-pil); border-radius: 14px; background: var(--surface); }
+  .m-part-card[data-part="venues"], .m-part-head.v { --m-part: var(--m-fee); }
+  .m-part-card[data-part="venues"] { border-top-color: var(--m-fee); }
+  .m-part-card h3 { margin: 0 0 4px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .m-part-card > p:not(.m-part-num) { margin: 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
+  .m-part-num { margin: 0 0 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--m-part, var(--m-pil)); }
+  .m-part-card[data-part="venues"] .m-part-num { color: var(--m-fee); }
+  .m-part { margin-top: 64px; scroll-margin-top: 16px; }
+  .m-part + .m-part { padding-top: 8px; border-top: 1px solid var(--border-strong); }
+  .m-part-head { --m-part: var(--m-pil); display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; padding: 22px 24px; border-radius: 16px;
+    background: color-mix(in srgb, var(--m-part) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--m-part) 30%, var(--border)); }
+  .m-part-head h2 { margin: 0 0 6px; font-size: clamp(24px, 3.4vw, 30px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
+  .m-part-head p:not(.m-part-num) { margin: 0; max-width: 68ch; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+  .m-part-head p b { color: var(--ink); font-weight: 600; }
+  .m-open { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--m-part); background: var(--surface); color: var(--m-part); font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .m-open:hover { background: var(--m-part); color: #fff; }
+  .m-part .m-kicker { color: var(--m-part-k, var(--accent)); }
+  #m-part-venues { --m-part-k: var(--m-fee); }
+  .m-tag { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--accent-wash); color: var(--accent); white-space: nowrap; }
+  .m-tag.v { background: color-mix(in srgb, var(--m-fee) 14%, var(--surface)); color: var(--m-fee); }
+  .m-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
   .m-toc button { min-height: 32px; padding: 5px 12px; text-align: left; max-width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); font-size: 13px; cursor: pointer; }
   .m-toc button:hover { border-color: var(--accent); color: var(--accent); }
   .m-toc button span { color: var(--ink-muted); margin-right: 4px; font-variant-numeric: tabular-nums; }
-  .m-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 26px 0 0; padding: 0; }
+  .m-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 22px 0 0; padding: 0; }
   .m-terms div { padding: 12px 16px 12px 0; border-top: 1px solid var(--border); }
   .m-terms dt { font-weight: 600; font-size: 13.5px; }
   .m-terms dd { margin: 2px 0 0; font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
@@ -502,6 +526,32 @@
   .m-s2 .pr { background: color-mix(in srgb, var(--m-off) 35%, var(--surface)); color: var(--ink-2); }
   .m-s2 .var { background: repeating-linear-gradient(90deg, var(--m-fee) 0 50%, color-mix(in srgb, var(--m-off) 35%, var(--surface)) 50% 100%); color: var(--ink); }
 
+  .m-two.one { grid-template-columns: minmax(0, 1fr); }
+  .m-two.one > div:empty { display: none; }
+
+  /* 2.3: seven daily bars summing to the epoch, metric kinds */
+  .m-dbars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; }
+  .m-dbar { display: grid; gap: 4px; text-align: center; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .m-dbar .val { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-dbar .col { position: relative; height: 110px; border-radius: 5px; background: var(--surface-2); }
+  .m-dbar .col i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 5px; background: var(--m-fee); min-height: 2px; }
+  .m-dbar .wd { color: var(--ink-muted); }
+  .m-dsum { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 8px; border-top: 2px solid var(--ink); font-size: 13px; }
+  .m-dsum b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .m-kinds { display: grid; gap: 8px; }
+  .m-kind { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--page); border: 1px solid var(--border); font-size: 12.5px; }
+  .m-kind b { grid-row: span 2; font-size: 13.5px; font-weight: 600; }
+  .m-kind span { color: var(--ink-2); line-height: 1.45; }
+  .m-kind em { font-style: normal; color: var(--m-fee); font-weight: 600; }
+
+  /* 2.4: refresh rows, then live readings */
+  .m-live { display: grid; grid-template-columns: 3fr 1.4fr; gap: 3px; }
+  .m-live > div { padding: 12px 14px; border-radius: 9px; }
+  .m-live b { display: block; font-size: 13.5px; font-weight: 600; }
+  .m-live span { display: block; font-size: 12.5px; line-height: 1.45; margin-top: 3px; }
+  .m-live-a { background: color-mix(in srgb, var(--m-fee) 16%, var(--surface)); color: var(--ink-2); }
+  .m-live-b { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--m-fee) 22%, var(--surface)) 0 6px, var(--surface) 6px 12px); border: 1px dashed var(--m-fee); color: var(--ink-2); }
+
   /* figure 5: share-price growth */
   .m-sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
   .m-sp svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -523,9 +573,10 @@
   footer.m-notes { margin-top: 56px; }
 
   @media (max-width: 900px) {
-    .m-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .m-stat:nth-child(3) { border-right: 0; }
-    .m-stat:nth-child(-n+3) { border-bottom: 1px solid var(--border); }
+    .m-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .m-stat:nth-child(2n) { border-right: 0; }
+    .m-stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .m-parts { grid-template-columns: minmax(0, 1fr); }
     .m-two, .m-sp { grid-template-columns: minmax(0, 1fr); }
     .m-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -541,11 +592,10 @@
     .m-ep + .m-ep { padding: 14px 0 0; border-left: 0; border-top: 2px solid var(--ink); }
   }
   @media (max-width: 520px) {
-    .m-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .m-stat { border-bottom: 1px solid var(--border); }
-    .m-stat:nth-child(3) { border-right: 1px solid var(--border); }
-    .m-stat:nth-child(2n) { border-right: 0; }
-    .m-stat:last-child { grid-column: 1 / -1; border-bottom: 0; }
+    .m-part-head { padding: 18px 16px; }
+    .m-live { grid-template-columns: minmax(0, 1fr); }
+    .m-kind { grid-template-columns: minmax(0, 1fr); }
+    .m-kind b { grid-row: auto; }
     .m-steps { grid-template-columns: minmax(0, 1fr); }
     .m-fig { padding: 14px; }
     .m-s2 { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -717,169 +767,251 @@
   <section class="page-section m-page" id="section-methodology">
     <div class="m-hero">
       <h2 class="m-title">How every figure on this dashboard is measured</h2>
-      <p class="m-lead">Votes and PIL come from Liquity's Governance contract, venue revenue from each pool's or vault's own onchain events and state, prices from DefiLlama. App front-ends are only used as a cross-check, never as a source.</p>
-      <div class="m-stats" id="mStats"></div>
-      <nav class="m-toc" id="mToc" aria-label="Methodology sections"></nav>
-    </div>
-
-    <dl class="m-terms">
-      <div><dt>Epoch</dt><dd>One week of Liquity V2 governance, from Thursday 00:00 UTC. Epoch 1 began on 8 May 2025.</dd></div>
-      <div><dt>PIL</dt><dd>Protocol Incentivized Liquidity: the share of borrower interest that LQTY stakers vote to send to initiatives.</dd></div>
-      <div><dt>Initiative</dt><dd>A contract registered in Governance that receives PIL and passes it on, usually to one venue.</dd></div>
-      <div><dt>Venue</dt><dd>A place to put BOLD to work: DEX pool, lending market, vault or Stability Pool.</dd></div>
-      <div><dt>Settled epoch</dt><dd>A finished epoch whose PIL is known for every qualifying initiative, claimed or still claimable.</dd></div>
-      <div><dt>Bribe</dt><dd>Tokens deposited on an initiative to reward the LQTY stakers who vote for it.</dd></div>
-    </dl>
-
-    <div class="m-sec" id="m-source">
-      <p class="m-kicker">1 · Where PIL comes from</p>
-      <h3>A quarter of all borrower interest is voted out every week</h3>
-      <p>Borrowers pay interest on their BOLD debt. <b>75&nbsp;%</b> goes to the Stability Pool of their collateral branch. The other <b>25&nbsp;%</b> accrues in the Governance contract. Each epoch, LQTY stakers vote on how to split it between initiatives, which pass it on to a venue's liquidity providers or lenders.</p>
-      <div class="m-fig">
-        <div class="m-split" role="img" aria-label="Borrower interest: 75 percent to Stability Pools, 25 percent to PIL"><div class="off">75&nbsp;% Stability Pools</div><div class="pil">25&nbsp;% PIL</div></div>
-        <div class="m-split-lab"><span>100&nbsp;% of the interest borrowers pay</span><span>→ the PIL pot, one per epoch</span></div>
-        <div class="m-chain" style="--n:4">
-          <div class="m-node hl"><b>Governance pot</b><span>BOLD accrues all week</span></div>
-          <div class="m-node"><b>LQTY stakers vote</b><span>Votes weighted by LQTY × time staked</span></div>
-          <div class="m-node"><b>Initiatives</b><span>Each gets its share of the pot</span></div>
-          <div class="m-node"><b>Venues</b><span>LPs and lenders earn it as an incentive</span></div>
+      <p class="m-lead">Two parts, one per page of the dashboard. <b>PIL voting</b> explains where the PIL pot comes from, how votes split it and when it is paid. <b>BOLD venues</b> explains how each venue's TVL, revenue and APR are measured, day by day. Everything is read onchain: votes and PIL from Liquity's Governance contract, venue revenue from each pool's or vault's own events and state, prices from DefiLlama. App front-ends are only a cross-check, never a source.</p>
+      <div class="m-parts">
+        <div class="m-part-card" data-part="pil">
+          <p class="m-part-num">Part 1</p>
+          <h3>PIL voting</h3>
+          <p>Votes, the PIL pot and its timing, initiatives and bribes, the live epoch card.</p>
+          <nav class="m-toc" data-toc="m-part-pil" aria-label="PIL voting sections"></nav>
+        </div>
+        <div class="m-part-card" data-part="venues">
+          <p class="m-part-num">Part 2</p>
+          <h3>BOLD venues</h3>
+          <p>Revenue and APR per venue type, daily rows and date ranges, live readings, fork venues.</p>
+          <nav class="m-toc" data-toc="m-part-venues" aria-label="BOLD venues sections"></nav>
         </div>
       </div>
     </div>
 
-    <div class="m-sec" id="m-votes">
-      <p class="m-kicker">2 · Votes</p>
-      <h3>Initiatives need 2&nbsp;% of the votes, then get a pro-rata share</h3>
-      <p>Voting power grows the longer LQTY stays staked. The dashboard uses the contract's own formula, <code>votes = LQTY allocated × time − offset</code>, read at the end of each epoch. Each initiative gets the pot in proportion to its votes. One under <b>2&nbsp;%</b> of the counted votes receives nothing: its share stays in Governance and rolls into the next epoch's pot. Allocations for the epoch that just closed are read straight from the contract, not from Liquity's API, which lags for up to ~1.5 h after the boundary.</p>
-      <div class="m-fx"><b>PIL</b><sub>i</sub> = pot × votes<sub>i</sub> ÷ all counted votes, if votes<sub>i</sub> ≥ 2&nbsp;% (else 0)</div>
-      <div class="m-fig" id="mVotesFig"></div>
-    </div>
+    <!-- ===================== Part 1: PIL voting ===================== -->
+    <div class="m-part" id="m-part-pil">
+      <header class="m-part-head">
+        <div>
+          <p class="m-part-num">Part 1</p>
+          <h2>PIL voting</h2>
+          <p>Covers the <b>PIL voting</b> tab: the live epoch card, PIL per epoch, initiatives and incentive flows. Everything here is counted per epoch, never per day.</p>
+        </div>
+        <button type="button" class="m-open" data-tab="tabPil">Open PIL voting →</button>
+      </header>
+      <div class="m-stats" id="mStatsPil"></div>
 
-    <div class="m-sec" id="m-timing">
-      <p class="m-kicker">3 · Timing</p>
-      <h3>PIL is voted in one epoch and paid in the next</h3>
-      <p>The amount an initiative earns is fixed onchain the moment epoch N ends. It is paid out during epoch N+1, when someone calls <code>claimForInitiative</code>, hours to days later. Until then it is read from <code>getInitiativeState</code> and shown as <b>claimable</b>. Voting charts book PIL in epoch N, the week it was voted. Venue tables book it in N+1, the week LPs actually receive it.</p>
-      <div class="m-fig">
-        <div class="m-tl">
-          <div class="m-ep">
-            <h4>Epoch N <small>· voting</small></h4>
-            <div class="m-days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="veto"></i></div>
-            <p class="m-ev"><b>Days 1–6:</b> stakers vote and the pot fills.</p>
-            <p class="m-ev"><b>Day 7:</b> vetoes only, no new votes.</p>
-            <p class="m-ev"><b>Thursday 00:00 UTC:</b> each initiative's amount is fixed.</p>
-          </div>
-          <div class="m-ep">
-            <h4>Epoch N+1 <small>· payout</small></h4>
-            <div class="m-days" aria-hidden="true"><i class="pay"></i><i class="pay"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i></div>
-            <p class="m-ev"><b>Claim:</b> <code>claimForInitiative</code> moves the BOLD to the initiative.</p>
-            <p class="m-ev"><b>Payout:</b> the initiative funds its venue (gauge, Merkl campaign, vault…).</p>
-            <p class="m-ev"><b>Dashboard:</b> venue tables count it here.</p>
+      <dl class="m-terms">
+        <div><dt>Epoch</dt><dd>One week of Liquity V2 governance, from Thursday 00:00 UTC. Epoch 1 began on 8 May 2025.</dd></div>
+        <div><dt>PIL</dt><dd>Protocol Incentivized Liquidity: the share of borrower interest that LQTY stakers vote to send to initiatives.</dd></div>
+        <div><dt>Initiative</dt><dd>A contract registered in Governance that receives PIL and passes it on, usually to one venue.</dd></div>
+        <div><dt>Settled epoch</dt><dd>A finished epoch whose PIL is known for every qualifying initiative, claimed or still claimable.</dd></div>
+        <div><dt>Bribe</dt><dd>Tokens deposited on an initiative to reward the LQTY stakers who vote for it.</dd></div>
+        <div><dt>Voting power</dt><dd>LQTY allocated × time staked: older stakes weigh more.</dd></div>
+      </dl>
+
+      <div class="m-sec" id="m-source">
+        <p class="m-kicker">1.1 · Where PIL comes from</p>
+        <h3>A quarter of all borrower interest is voted out every week</h3>
+        <p>Borrowers pay interest on their BOLD debt. <b>75&nbsp;%</b> goes to the Stability Pool of their collateral branch. The other <b>25&nbsp;%</b> accrues in the Governance contract. Each epoch, LQTY stakers vote on how to split it between initiatives, which pass it on to a venue's liquidity providers or lenders.</p>
+        <div class="m-fig">
+          <div class="m-split" role="img" aria-label="Borrower interest: 75 percent to Stability Pools, 25 percent to PIL"><div class="off">75&nbsp;% Stability Pools</div><div class="pil">25&nbsp;% PIL</div></div>
+          <div class="m-split-lab"><span>100&nbsp;% of the interest borrowers pay</span><span>→ the PIL pot, one per epoch</span></div>
+          <div class="m-chain" style="--n:4">
+            <div class="m-node hl"><b>Governance pot</b><span>BOLD accrues all week</span></div>
+            <div class="m-node"><b>LQTY stakers vote</b><span>Votes weighted by LQTY × time staked</span></div>
+            <div class="m-node"><b>Initiatives</b><span>Each gets its share of the pot</span></div>
+            <div class="m-node"><b>Venues</b><span>LPs and lenders earn it as an incentive</span></div>
           </div>
         </div>
-        <div class="m-tl-axis"><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span></div>
       </div>
-    </div>
 
-    <div class="m-sec" id="m-revenue">
-      <p class="m-kicker">4 · Venue revenue and APR</p>
-      <h3>Revenue is what LPs keep, plus PIL, plus other incentives</h3>
-      <p>For each venue and epoch, the dashboard adds three things. <b>LP fees</b> are the trading fees that liquidity providers keep, not the total fees traders pay. <b>PIL</b> is joined to the venue only when an initiative's contract points at it; the address is read onchain, never matched by name. <b>Other incentives</b> are CRV, xAERO, Merkl campaigns and similar rewards, at DefiLlama prices. Volume comes from each pool's swap events.</p>
-      <div class="m-fx"><b>APR</b> = revenue of the epoch × 52 ÷ TVL at the end of the epoch &nbsp;·&nbsp; <b>Revenue / $1 PIL</b> = revenue ÷ PIL</div>
-      <div class="m-fig">
-        <div class="m-two">
-          <div id="mRevFig"></div>
-          <div>
-            <h4>Who keeps the trading fee</h4>
-            <div class="m-split2">
-              <div class="m-s2"><span>Curve (all pools)</span><div class="bar"><span class="lp" style="flex:50">LPs 50&nbsp;%</span><span class="pr" style="flex:50">veCRV 50&nbsp;%</span></div></div>
-              <div class="m-s2"><span>Uniswap v3</span><div class="bar"><span class="lp" style="flex:75">LPs 75&nbsp;%</span><span class="pr" style="flex:25">25&nbsp;%</span></div></div>
-              <div class="m-s2"><span>Uniswap v4</span><div class="bar"><span class="lp" style="flex:80">LPs 80&nbsp;%</span><span class="pr" style="flex:20">20&nbsp;%</span></div></div>
-              <div class="m-s2"><span>Aero</span><div class="bar"><span class="var" style="flex:1">unstaked → LPs · staked → voters</span></div></div>
+      <div class="m-sec" id="m-votes">
+        <p class="m-kicker">1.2 · Votes</p>
+        <h3>Initiatives need 2&nbsp;% of the votes, then get a pro-rata share</h3>
+        <p>Voting power grows the longer LQTY stays staked. The dashboard uses the contract's own formula, <code>votes = LQTY allocated × time − offset</code>, read at the end of each epoch. Each initiative gets the pot in proportion to its votes. One under <b>2&nbsp;%</b> of the counted votes receives nothing: its share stays in Governance and rolls into the next epoch's pot. Allocations for the epoch that just closed are read straight from the contract, not from Liquity's API, which lags for up to ~1.5 h after the boundary.</p>
+        <div class="m-fx"><b>PIL</b><sub>i</sub> = pot × votes<sub>i</sub> ÷ all counted votes, if votes<sub>i</sub> ≥ 2&nbsp;% (else 0)</div>
+        <div class="m-fig" id="mVotesFig"></div>
+      </div>
+
+      <div class="m-sec" id="m-timing">
+        <p class="m-kicker">1.3 · Timing</p>
+        <h3>PIL is voted in one epoch and paid in the next</h3>
+        <p>The amount an initiative earns is fixed onchain the moment epoch N ends. It is paid out during epoch N+1, when someone calls <code>claimForInitiative</code>, hours to days later. Until then it is read from <code>getInitiativeState</code> and shown as <b>claimable</b>. The PIL voting tab books PIL in epoch N, the week it was voted. The BOLD venues tab books it in N+1, the week LPs actually receive it (see 2.3).</p>
+        <div class="m-fig">
+          <div class="m-tl">
+            <div class="m-ep">
+              <h4>Epoch N <small>· voting</small></h4>
+              <div class="m-days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="veto"></i></div>
+              <p class="m-ev"><b>Days 1–6:</b> stakers vote and the pot fills.</p>
+              <p class="m-ev"><b>Day 7:</b> vetoes only, no new votes.</p>
+              <p class="m-ev"><b>Thursday 00:00 UTC:</b> each initiative's amount is fixed. <span class="m-tag">PIL voting tab</span></p>
             </div>
-            <p class="m-cap">Read live, not assumed: Curve's <code>admin_fee</code> and dynamic fee, Uniswap's protocol fee switch, the fee carried by each Uniswap v4 swap, and Aero's staked liquidity at the epoch's last block.</p>
+            <div class="m-ep">
+              <h4>Epoch N+1 <small>· payout</small></h4>
+              <div class="m-days" aria-hidden="true"><i class="pay"></i><i class="pay"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i></div>
+              <p class="m-ev"><b>Claim:</b> <code>claimForInitiative</code> moves the BOLD to the initiative.</p>
+              <p class="m-ev"><b>Payout:</b> the initiative funds its venue (gauge, Merkl campaign, vault…).</p>
+              <p class="m-ev"><b>Venue revenue:</b> counted here. <span class="m-tag v">BOLD venues tab</span></p>
+            </div>
+          </div>
+          <div class="m-tl-axis"><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span></div>
+        </div>
+      </div>
+
+      <div class="m-sec" id="m-initiatives">
+        <p class="m-kicker">1.4 · Initiatives and bribes</p>
+        <h3>Bribes reward voters; one initiative pays bribes elsewhere</h3>
+        <p>Anyone can deposit a <b>bribe</b> on an initiative built on Liquity's <code>BribeInitiative</code>. LQTY stakers who voted for it claim the bribe in proportion to their votes. Deposits are read from <code>DepositBribe</code> events. <b>Bribes BOLD/USDC</b> works the other way round: it forwards its PIL to Votium as bribes for Convex votes on the Curve BOLD/USDC gauge. Its return is the CRV attributable to Convex's votes, drawn dashed in the incentive flows.</p>
+        <div class="m-fig">
+          <div class="m-chain" style="--n:3">
+            <div class="m-node"><b>Briber</b><span>Deposits BOLD or a token on an initiative</span></div>
+            <div class="m-node"><b>Initiative</b><span>Holds the bribe for that epoch</span></div>
+            <div class="m-node hl"><b>LQTY voters</b><span>Claim it pro-rata to their votes</span></div>
+          </div>
+          <div class="m-chain" style="--n:4;margin-top:18px">
+            <div class="m-node hl"><b>PIL</b><span>Voted to Bribes BOLD/USDC</span></div>
+            <div class="m-node"><b>Votium</b><span>Paid out as bribes to vlCVX voters</span></div>
+            <div class="m-node"><b>Convex votes</b><span>Raise the gauge's weight on Curve</span></div>
+            <div class="m-node dash"><b>CRV to Curve BOLD/USDC</b><span>Share of emissions from Convex's votes</span></div>
+          </div>
+        </div>
+        <p class="m-cap">The incentive flows on the PIL voting tab chain these steps: $1 of PIL voted to an initiative → the incentives its venue ends up paying, at DefiLlama prices.</p>
+      </div>
+
+      <div class="m-sec" id="m-live">
+        <p class="m-kicker">1.5 · The live epoch card</p>
+        <h3>The epoch in progress, read in one call at one block</h3>
+        <p>The "Epoch in progress" card reads each initiative's votes and the PIL accrued so far with a single Multicall3 call, so every figure comes from the same block. The PIL accrued so far is the BOLD held by Governance minus what the last epoch still owes. Vote shares are projected to the epoch's end with the contract's own denominator, so they add up to 100&nbsp;%.</p>
+        <div class="m-fig">
+          <div class="m-chain" style="--n:3">
+            <div class="m-node"><b>Ethereum</b><span>Governance: allocations, global state, BOLD balance</span></div>
+            <div class="m-node hl"><b>One Multicall3 read</b><span>Votes and PIL accrued at the same block</span></div>
+            <div class="m-node"><b>This page</b><span>GitHub Pages: refreshed every 30 s from a public RPC. claude.ai: a snapshot published hourly, since the page cannot reach an RPC.</span></div>
+          </div>
+        </div>
+        <div class="m-callout"><b>Checks that hold today:</b> vote totals equal the contract's own epoch snapshot to the wei; every past PIL claim is reproduced to 4 decimals.</div>
+      </div>
+    </div>
+
+    <!-- ===================== Part 2: BOLD venues ===================== -->
+    <div class="m-part" id="m-part-venues">
+      <header class="m-part-head v">
+        <div>
+          <p class="m-part-num">Part 2</p>
+          <h2>BOLD venues</h2>
+          <p>Covers the <b>BOLD venues</b> tab (and, with the same rules, <b>Friendly fork venues</b>): TVL, volume, revenue and APR of every place BOLD is put to work, one value per venue per day.</p>
+        </div>
+        <button type="button" class="m-open" data-tab="tabVenues">Open BOLD venues →</button>
+      </header>
+      <div class="m-stats" id="mStatsVenues"></div>
+
+      <dl class="m-terms">
+        <div><dt>Venue</dt><dd>A place to put BOLD to work. Four types: DEX pools, lending markets, vaults and Liquity's Stability Pools.</dd></div>
+        <div><dt>TVL</dt><dd>Value held by the venue at the end of a UTC day, at DefiLlama prices (BOLD at $1 unless a pool says otherwise).</dd></div>
+        <div><dt>Revenue</dt><dd>What the venue's LPs or lenders earn: fees or interest they keep, PIL, other incentives.</dd></div>
+        <div><dt>Daily row</dt><dd>One venue, one UTC day, measured exactly like an epoch. Seven of them make the epoch.</dd></div>
+        <div><dt>Date range</dt><dd>The days the chart and table cover: 1W to All, or two dates of your choice.</dd></div>
+        <div><dt>APR</dt><dd>Revenue over the range, annualized, over the range's average TVL. Past yield, not a forecast.</dd></div>
+      </dl>
+
+      <div class="m-sec" id="m-revenue">
+        <p class="m-kicker">2.1 · DEX pools: revenue and APR</p>
+        <h3>Revenue is what LPs keep, plus PIL, plus other incentives</h3>
+        <p>For each venue and day, the dashboard adds three things. <b>LP fees</b> are the trading fees that liquidity providers keep, not the total fees traders pay. <b>PIL</b> is joined to the venue only when an initiative's contract points at it; the address is read onchain, never matched by name. <b>Other incentives</b> are CRV, xAERO, Merkl campaigns and similar rewards, at DefiLlama prices. Volume comes from each pool's swap events.</p>
+        <div class="m-fx"><b>APR</b> = revenue over the range × 365 ÷ days ÷ average daily TVL &nbsp;·&nbsp; <b>Revenue / $1 PIL</b> = revenue ÷ PIL</div>
+        <div class="m-fig">
+          <div class="m-two">
+            <div id="mRevFig"></div>
+            <div>
+              <h4>Who keeps the trading fee</h4>
+              <div class="m-split2">
+                <div class="m-s2"><span>Curve (all pools)</span><div class="bar"><span class="lp" style="flex:50">LPs 50&nbsp;%</span><span class="pr" style="flex:50">veCRV 50&nbsp;%</span></div></div>
+                <div class="m-s2"><span>Uniswap v3</span><div class="bar"><span class="lp" style="flex:75">LPs 75&nbsp;%</span><span class="pr" style="flex:25">25&nbsp;%</span></div></div>
+                <div class="m-s2"><span>Uniswap v4</span><div class="bar"><span class="lp" style="flex:80">LPs 80&nbsp;%</span><span class="pr" style="flex:20">20&nbsp;%</span></div></div>
+                <div class="m-s2"><span>Aero</span><div class="bar"><span class="var" style="flex:1">unstaked → LPs · staked → voters</span></div></div>
+              </div>
+              <p class="m-cap">Read live, not assumed: Curve's <code>admin_fee</code> and dynamic fee, Uniswap's protocol fee switch, the fee carried by each Uniswap v4 swap, and Aero's staked liquidity at each day's last block. An Aero LP either stakes (earns xAERO) or not (keeps the swap fees), never both: its APR is the better of the two.</p>
+            </div>
+          </div>
+        </div>
+        <div class="m-callout"><b>An APR here is past yield, annualized.</b> It is not a forecast. In concentrated-liquidity pools, in-range positions earn more than the average and out-of-range positions earn nothing.</div>
+      </div>
+
+      <div class="m-sec" id="m-state">
+        <p class="m-kicker">2.2 · Lending markets, vaults, Stability Pools</p>
+        <h3>No swaps to read: revenue is measured from state at each day's last block</h3>
+        <p><b>Vaults and yield-bearing collateral</b> (IPOR, and the ysyBOLD held by Flexmeow, Asymmetry and Inverse FiRM) earn what their share price grows over the day. Any PIL a vault receives is shown separately, so the rest can be negative. In <b>lending markets</b>, PIL and incentives paid to borrowers count in total revenue but not in the lender APR; <b>Borrow APR</b> is the debt-weighted rate borrowers pay minus what is paid back to them. <b>Stability Pools</b> earn interest (BOLD minted to the pool, plus the change in yield accrued but not yet minted) and liquidation gains (collateral received × oracle price − BOLD burned, 5&nbsp;% of the debt on every liquidation); their APR counts interest only.</p>
+        <div class="m-fig">
+          <div class="m-sp">
+            <svg viewBox="0 0 360 170" role="img" aria-label="Share price rising from p0 at the start of the day to p1 at the end">
+              <line x1="40" y1="140" x2="340" y2="140" stroke="var(--baseline)"/>
+              <line x1="40" y1="20" x2="40" y2="140" stroke="var(--baseline)"/>
+              <rect x="300" y="44" width="40" height="64" fill="var(--accent-wash)"/>
+              <path d="M40 108 C 90 104, 120 100, 160 92 S 240 70, 300 58 L 340 44" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="108" r="5" fill="var(--accent)"/><circle cx="340" cy="44" r="5" fill="var(--accent)"/>
+              <line x1="40" y1="108" x2="340" y2="108" stroke="var(--ink-muted)" stroke-dasharray="4 4"/>
+              <line x1="320" y1="104" x2="320" y2="48" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="48" y="128">p₀</text><text x="318" y="36" text-anchor="end">p₁</text>
+              <text x="270" y="80" text-anchor="end" style="fill:var(--ink);font-weight:600">Δ price</text>
+              <text x="40" y="160">day start</text><text x="340" y="160" text-anchor="end">day end</text>
+            </svg>
+            <div>
+              <div class="m-fx"><b>Revenue</b> = (p₁ ÷ p₀ − 1) × TVL at the start</div>
+              <p class="m-cap">p is the vault's share price (<code>totalAssets ÷ totalSupply</code>, or <code>convertToAssets</code> for ysyBOLD), read at an exact block each day. Inverse FiRM is also read at every collateral change, because the market opened mid-epoch.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="m-callout"><b>An APR here is last week's yield, annualized.</b> It is not a forecast. In concentrated-liquidity pools, in-range positions earn more than the average and out-of-range positions earn nothing.</div>
-    </div>
 
-    <div class="m-sec" id="m-state">
-      <p class="m-kicker">5 · Lending markets, vaults, Stability Pools</p>
-      <h3>No swaps to read: revenue is measured from state at the epoch's last block</h3>
-      <p><b>Vaults and yield-bearing collateral</b> (IPOR, and the ysyBOLD held by Flexmeow, Asymmetry and Inverse FiRM) earn what their share price grows over the epoch. Any PIL a vault receives is shown separately, so the rest can be negative. <b>Borrow APR</b> is the rate borrowers pay minus the incentives paid to them. <b>Stability Pools</b> earn interest (BOLD minted to the pool, plus the change in yield accrued but not yet minted) and liquidation gains (collateral received × oracle price − BOLD burned, 5&nbsp;% of the debt on every liquidation).</p>
-      <div class="m-fig">
-        <div class="m-sp">
-          <svg viewBox="0 0 360 170" role="img" aria-label="Share price rising from p0 at the start of the epoch to p1 at the end">
-            <line x1="40" y1="140" x2="340" y2="140" stroke="var(--baseline)"/>
-            <line x1="40" y1="20" x2="40" y2="140" stroke="var(--baseline)"/>
-            <rect x="300" y="44" width="40" height="64" fill="var(--accent-wash)"/>
-            <path d="M40 108 C 90 104, 120 100, 160 92 S 240 70, 300 58 L 340 44" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="40" cy="108" r="5" fill="var(--accent)"/><circle cx="340" cy="44" r="5" fill="var(--accent)"/>
-            <line x1="40" y1="108" x2="340" y2="108" stroke="var(--ink-muted)" stroke-dasharray="4 4"/>
-            <line x1="320" y1="104" x2="320" y2="48" stroke="var(--ink)" stroke-width="1.5"/>
-            <text x="48" y="128">p₀</text><text x="318" y="36" text-anchor="end">p₁</text>
-            <text x="270" y="80" text-anchor="end" style="fill:var(--ink);font-weight:600">Δ price</text>
-            <text x="40" y="160">epoch start</text><text x="340" y="160" text-anchor="end">epoch end</text>
-          </svg>
-          <div>
-            <div class="m-fx"><b>Revenue</b> = (p₁ ÷ p₀ − 1) × TVL at the start</div>
-            <p class="m-cap">p is the vault's share price (<code>totalAssets ÷ totalSupply</code>, or <code>convertToAssets</code> for ysyBOLD). Each state is read at an exact block per epoch. Inverse FiRM is read daily and at every collateral change, because the market opened mid-epoch.</p>
+      <div class="m-sec" id="m-daily">
+        <p class="m-kicker">2.3 · Daily rows and date ranges</p>
+        <h3>Seven daily rows make an epoch; any range is a sum of days</h3>
+        <p>Each venue is measured once per UTC day with the same reads as its epoch row, so seven days of volume, LP fees and PIL add up to their epoch. Revenue read from a share price compounds day by day, so it can differ by a few percent from the weekly reading. Over the range you pick, <b>flows</b> are summed, <b>stocks</b> take the value of the last day, and <b>rates</b> divide the summed revenue by the average TVL. PIL arrives the epoch after its vote (1.3) and is spread evenly over that epoch's seven days. The chart's <b>Bar width</b> groups days into one bar per day or one per epoch; it changes the bars, not the totals.</p>
+        <div class="m-fig">
+          <div class="m-two">
+            <div id="mDailyFig"></div>
+            <div>
+              <h4>What a range does to each metric</h4>
+              <div class="m-kinds">
+                <div class="m-kind"><b>Flow</b><span>Volume, LP fees, PIL, other incentives, liquidation gains, total revenue</span><em>summed over the days</em></div>
+                <div class="m-kind"><b>Stock</b><span>TVL, borrowed</span><em>value at the end of the last day</em></div>
+                <div class="m-kind"><b>Rate</b><span>APR, lender APR, borrow APR</span><em>revenue × 365 ÷ days ÷ average TVL</em></div>
+                <div class="m-kind"><b>Ratio</b><span>Vol/TVL, revenue / $1 PIL</span><em>flow over average TVL, or over PIL</em></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="m-sec" id="m-initiatives">
-      <p class="m-kicker">6 · Initiatives and bribes</p>
-      <h3>Bribes reward voters; one initiative pays bribes elsewhere</h3>
-      <p>Anyone can deposit a <b>bribe</b> on an initiative built on Liquity's <code>BribeInitiative</code>. LQTY stakers who voted for it claim the bribe in proportion to their votes. Deposits are read from <code>DepositBribe</code> events. <b>Bribes BOLD/USDC</b> works the other way round: it forwards its PIL to Votium as bribes for Convex votes on the Curve BOLD/USDC gauge. Its return is the CRV attributable to Convex's votes, drawn dashed in the incentive flows.</p>
-      <div class="m-fig">
-        <div class="m-chain" style="--n:3">
-          <div class="m-node"><b>Briber</b><span>Deposits BOLD or a token on an initiative</span></div>
-          <div class="m-node"><b>Initiative</b><span>Holds the bribe for that epoch</span></div>
-          <div class="m-node hl"><b>LQTY voters</b><span>Claim it pro-rata to their votes</span></div>
-        </div>
-        <div class="m-chain" style="--n:4;margin-top:18px">
-          <div class="m-node hl"><b>PIL</b><span>Voted to Bribes BOLD/USDC</span></div>
-          <div class="m-node"><b>Votium</b><span>Paid out as bribes to vlCVX voters</span></div>
-          <div class="m-node"><b>Convex votes</b><span>Raise the gauge's weight on Curve</span></div>
-          <div class="m-node dash"><b>CRV to Curve BOLD/USDC</b><span>Share of emissions from Convex's votes</span></div>
+      <div class="m-sec" id="m-venues-live">
+        <p class="m-kicker">2.4 · After the last refresh</p>
+        <h3>Days past the refresh come from live readings</h3>
+        <p>A refresh measures every venue up to its snapshot. Ranges that run past it are completed with the live epoch card's readings, up to the latest block: <b>TVL now</b> for the venues it reads, and <b>volume and LP fees</b> per day for the swap venues, added up from their swap logs since the epoch's first block. PIL and other incentives of those days keep the refresh's own daily pace for the same epoch. Venues the live card cannot read stop at the snapshot.</p>
+        <div class="m-fig">
+          <div class="m-live" id="mLiveFig">
+            <div class="m-live-a"><b>Refresh rows</b><span>Every venue, every metric, one row per day</span></div>
+            <div class="m-live-b"><b>Live readings</b><span>TVL now · volume and LP fees from swap logs · PIL and incentives at the refresh's daily pace</span></div>
+          </div>
+          <div class="m-tl-axis"><span>8 May 2025</span><span id="mSnapLab">Refresh snapshot</span><span>Latest block</span></div>
         </div>
       </div>
-    </div>
 
-    <div class="m-sec" id="m-live">
-      <p class="m-kicker">7 · The live card</p>
-      <h3>The epoch in progress, read in one call at one block</h3>
-      <p>The "Epoch in progress" card reads, with a single Multicall3 call at one block, each initiative's votes, the PIL accrued so far and venue TVL. The PIL accrued so far is the BOLD held by Governance minus what the last epoch still owes. Trading volume and LP fees add up the swap logs since the epoch's first block, day by day: with the venue TVL, they carry the BOLD venues page's date ranges past the last refresh, up to the latest block.</p>
-      <div class="m-fig">
-        <div class="m-chain" style="--n:3">
-          <div class="m-node"><b>Ethereum, Optimism</b><span>Governance, venues, swap logs</span></div>
-          <div class="m-node hl"><b>One Multicall3 read</b><span>Votes, PIL accrued and TVL at the same block</span></div>
-          <div class="m-node"><b>This page</b><span>GitHub Pages: refreshed every 30 s from a public RPC. claude.ai: a snapshot published hourly, since the page cannot reach an RPC.</span></div>
-        </div>
+      <div class="m-sec" id="m-forks">
+        <p class="m-kicker">2.5 · Friendly fork venues</p>
+        <h3>Same rules, applied to the stablecoins of Liquity V2 forks</h3>
+        <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains, per epoch. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. Venues under about $5k of TVL are left out.</p>
+        <div class="m-chips" id="mForkChips"></div>
       </div>
-    </div>
 
-    <div class="m-sec" id="m-forks">
-      <p class="m-kicker">8 · Friendly fork venues</p>
-      <h3>Same rules, applied to the stablecoins of Liquity V2 forks</h3>
-      <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. Venues under about $5k of TVL are left out.</p>
-      <div class="m-chips" id="mForkChips"></div>
-    </div>
-
-    <div class="m-sec" id="m-pipeline">
-      <p class="m-kicker">9 · From chain to dashboard</p>
-      <h3>Four steps, then the page is published by hand</h3>
-      <div class="m-fig">
-        <div class="m-steps">
-          <div class="m-step"><em>01</em><b>Scan</b><span>Event logs and archive state from public RPCs on every chain covered. No paid source.</span></div>
-          <div class="m-step"><em>02</em><b>Join</b><span>Each initiative is matched to its venue by the address its contract pays, read onchain.</span></div>
-          <div class="m-step"><em>03</em><b>Price</b><span>DefiLlama prices at each epoch, BOLD at $1 unless a pool says otherwise.</span></div>
-          <div class="m-step"><em>04</em><b>Check</b><span>Cross-checks before publishing, then a refresh rebuilds every table.</span></div>
+      <div class="m-sec" id="m-pipeline">
+        <p class="m-kicker">2.6 · From chain to table</p>
+        <h3>Four steps, then the page is published by hand</h3>
+        <div class="m-fig">
+          <div class="m-steps">
+            <div class="m-step"><em>01</em><b>Scan</b><span>Event logs and archive state from public RPCs on every chain covered, per epoch and per day. No paid source.</span></div>
+            <div class="m-step"><em>02</em><b>Join</b><span>Each initiative is matched to its venue by the address its contract pays, read onchain.</span></div>
+            <div class="m-step"><em>03</em><b>Price</b><span>DefiLlama prices at each point, BOLD at $1 unless a pool says otherwise.</span></div>
+            <div class="m-step"><em>04</em><b>Check</b><span>Cross-checks before publishing, then a refresh rebuilds every table.</span></div>
+          </div>
         </div>
+        <div class="m-callout"><b>Checks that hold today:</b> seven daily volumes and PIL amounts add up to their epoch row; DEX volume is within 3&nbsp;% of DefiLlama (BOLD) and 0.2&nbsp;% of GeckoTerminal (forks); the live trading scan matched the refresh exactly on the epochs it was tested on.</div>
       </div>
-      <div class="m-callout"><b>Checks that hold today:</b> vote totals equal the contract's own epoch snapshot to the wei; every past PIL claim is reproduced to 4 decimals; DEX volume is within 3&nbsp;% of DefiLlama (BOLD) and 0.2&nbsp;% of GeckoTerminal (forks).</div>
     </div>
 
     <footer class="m-notes">
@@ -10764,35 +10896,53 @@ try { (function renderFooter() {
 <!-- METHOD:SCRIPT:START -->
 <script>
 'use strict';
-// Methodology page (#methodology): fills the figures that come from the data (key figures, the votes of the
-// last settled epoch, a worked revenue example, the fork coins). Runs once every data script has run.
+// Methodology page (#methodology), two parts (2026-12-10): Part 1 "PIL voting" and Part 2 "BOLD venues", each with
+// its key figures and section buttons. Fills the figures that come from the data (votes of the last settled epoch,
+// a worked revenue example and its 7 daily rows from DAILY_DATA, the refresh snapshot, the fork coins).
+// Runs once every data script has run.
 (function methodologyPage() {
   function render() {
     const $m = (id) => document.getElementById(id);
     const thr = DATA.config && DATA.config.votingThresholdFactor != null ? DATA.config.votingThresholdFactor : 0.02;
     const E = SETTLED_EPOCH;
     const nFork = typeof FORK_DATA !== 'undefined' ? FORK_DATA.pools.length : 0;
+    const D = typeof DAILY_DATA !== 'undefined' ? DAILY_DATA : null;
+    const SNAP = D && D.snapshotAt ? Math.floor(Date.parse(D.snapshotAt) / 1000) : null;
+    const stat = (v, l) => '<div class="m-stat"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>';
 
-    // key figures
-    const stats = [
+    // key figures, per part
+    $m('mStatsPil').innerHTML = [
       ['7 days', 'Epoch, from Thursday 00:00 UTC'],
-      [fmtPctD(thr, 0), 'Votes needed to receive PIL'],
       ['25%', 'Of borrower interest goes to PIL'],
+      [fmtPctD(thr, 0), 'Votes needed to receive PIL'],
       ['Epoch ' + E, 'Last settled epoch'],
-      [String(POOLS_DATA.pools.length + nFork), 'Venues tracked (' + POOLS_DATA.pools.length + ' BOLD, ' + nFork + ' forks)'],
-    ];
-    $m('mStats').innerHTML = stats.map(([v, l]) => '<div class="m-stat"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('');
+    ].map(([v, l]) => stat(v, l)).join('');
+    const nCats = new Set(POOLS_DATA.pools.map((p) => poolCategory(p))).size;
+    const firstD = D ? Math.min(...Object.values(D.pools).map((s) => s.d0)) : null;
+    const nDays = D && SNAP ? Math.floor((SNAP - (D.start + (firstD - 1) * 86400)) / 86400) + 1 : null;
+    $m('mStatsVenues').innerHTML = [
+      [String(POOLS_DATA.pools.length), 'BOLD venues, ' + nCats + ' types'],
+      [nDays ? fmtInt(nDays) : '—', 'Days of daily rows'],
+      [SNAP ? fmtDateShort(SNAP) : '—', 'Last refresh, then live'],
+      [String(nFork), 'Friendly fork venues'],
+    ].map(([v, l]) => stat(v, l)).join('');
 
-    // section buttons (no #anchors: the hash selects the page)
-    const secs = [...document.querySelectorAll('#section-methodology .m-sec')];
-    $m('mToc').innerHTML = secs.map((s, i) => '<button type="button" data-go="' + s.id + '"><span>' + (i + 1) + '</span>' +
-      esc(s.querySelector('.m-kicker').textContent.replace(/^\d+ · /, '')) + '</button>').join('');
-    $m('mToc').addEventListener('click', (ev) => {
-      const b = ev.target.closest('button[data-go]');
-      if (b) document.getElementById(b.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // section buttons, one list per part (no #anchors: the hash selects the page)
+    document.querySelectorAll('#section-methodology [data-toc]').forEach((nav) => {
+      const secs = [...document.querySelectorAll('#' + nav.dataset.toc + ' .m-sec')];
+      nav.innerHTML = secs.map((s) => {
+        const k = s.querySelector('.m-kicker').textContent, m = k.match(/^([\d.]+) · (.*)$/);
+        return '<button type="button" data-go="' + s.id + '"><span>' + esc(m ? m[1] : '') + '</span>' + esc(m ? m[2] : k) + '</button>';
+      }).join('');
+    });
+    $m('section-methodology').addEventListener('click', (ev) => {
+      const go = ev.target.closest('button[data-go]');
+      if (go) { document.getElementById(go.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      const tab = ev.target.closest('button[data-tab]');
+      if (tab && $m(tab.dataset.tab)) { $m(tab.dataset.tab).click(); window.scrollTo({ top: 0 }); }
     });
 
-    // figure 2: votes of the last settled epoch against the threshold
+    // 1.2: votes of the last settled epoch against the threshold
     const name = (i) => (i.group && !i.name.toLowerCase().includes(i.group.toLowerCase()) ? i.group + ' ' : '') + i.name;
     const rows = DATA.initiatives
       .map((i) => ({ i, h: (i.epochHistory || []).find((x) => x.epoch === E) }))
@@ -10803,7 +10953,7 @@ try { (function renderFooter() {
     const pot = rows.reduce((s, r) => s + (r.h.boldClaimed || 0) + (r.h.boldPending || 0), 0);
     const nOut = rows.filter((r) => !r.h.passedThreshold).length;
     $m('mVotesFig').innerHTML =
-      '<h4 style="margin:0 0 12px;font-size:13.5px;font-weight:600">Epoch ' + E + ': ' + fmtInt(pot) + ' BOLD paid to ' +(rows.length - nOut) + ' initiatives</h4>' +
+      '<h4 style="margin:0 0 12px;font-size:13.5px;font-weight:600">Epoch ' + E + ': ' + fmtInt(pot) + ' BOLD paid to ' + (rows.length - nOut) + ' initiatives</h4>' +
       '<div class="m-votes">' +
       '<div class="m-vrow head"><span>Initiative</span><span><span class="m-thr-lab">┆ ' + fmtPctD(thr, 0) + ' threshold</span></span><span class="num">Votes</span><span class="num">PIL, BOLD</span></div>' +
       rows.map((r) => {
@@ -10815,25 +10965,55 @@ try { (function renderFooter() {
       '<p class="m-cap">Read from the Governance contract at the end of epoch ' + E + '. ' +
       (nOut ? nOut + (nOut > 1 ? ' initiatives' : ' initiative') + ' under ' + fmtPctD(thr, 0) + ' got nothing; ' + (nOut > 1 ? 'their shares' : 'its share') + ' rolled into the next pot.' : 'Every initiative with votes cleared the threshold.') + '</p>';
 
-    // figure 4: worked example, the DEX venue with the most revenue in the last settled epoch
-    const cands = POOLS_DATA.pools.filter((p) => poolCategory(p) === 'dex')
-      .map((p) => ({ p, r: p.epochRows.find((x) => x.epoch === E) }))
-      .filter((c) => c.r && c.r.totalRevenueUsd > 0 && c.r.tvlUsd > 0)
-      .sort((a, b) => b.r.totalRevenueUsd - a.r.totalRevenueUsd);
+    // Part 2 figures read the 7 daily rows of epoch E (days 7E-6 … 7E), as the BOLD venues tab does for that range
+    const d1 = (E - 1) * 7 + 1, d7 = E * 7;
+    const days = (id, k) => {
+      const s = D && D.pools[id];
+      if (!s || !s[k]) return null;
+      const out = [];
+      for (let d = d1; d <= d7; d++) { const v = s[k][d - s.d0]; out.push(v == null ? null : v); }
+      return out.some((v) => v != null) ? out : null;
+    };
+    const sum = (a) => (a || []).reduce((s, v) => s + (v || 0), 0);
+    const avg = (a) => { const v = (a || []).filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+    const dex = POOLS_DATA.pools.filter((p) => poolCategory(p) === 'dex');
+
+    // 2.1: worked example, the DEX venue with the most revenue over epoch E's 7 days
+    const cands = dex.map((p) => {
+      const fees = sum(days(p.id, 'fees')), pil = sum(days(p.id, 'pil')), oth = sum(days(p.id, 'oth')), tvl = avg(days(p.id, 'tvl'));
+      return { p, fees, pil, oth, tot: fees + pil + oth, tvl };
+    }).filter((c) => c.tot > 0 && c.tvl > 0).sort((a, b) => b.tot - a.tot);
     if (cands.length) {
-      const { p, r } = cands[0];
-      const parts = [['LP fees', r.feesUsd || 0, 'var(--m-fee)'], ['PIL', r.pilUsd || 0, 'var(--m-pil)'], ['Other incentives', r.otherIncentivesUsd || 0, 'var(--m-inc)']];
+      const c = cands[0];
+      const parts = [['LP fees', c.fees, 'var(--m-fee)'], ['PIL', c.pil, 'var(--m-pil)'], ['Other incentives', c.oth, 'var(--m-inc)']];
       const tot = parts.reduce((s, x) => s + Math.max(0, x[1]), 0) || 1;
-      const apr = r.totalRevenueUsd * 52 / r.tvlUsd;
-      $m('mRevFig').innerHTML = '<h4>Worked example: ' + esc(p.label) + ', epoch ' + E + '</h4>' +
+      const apr = c.tot * 365 / 7 / c.tvl;
+      $m('mRevFig').innerHTML = '<h4>Worked example: ' + esc(c.p.label) + ', epoch ' + E + ' (7 days)</h4>' +
         '<div class="m-stack" role="img" aria-label="Revenue split">' + parts.map((x) => '<div style="flex:' + Math.max(0, x[1]) / tot + ';background:' + x[2] + '" title="' + x[0] + '"></div>').join('') + '</div>' +
         '<div class="m-leg">' + parts.map((x) => '<div><i style="background:' + x[2] + '"></i><span>' + x[0] + '</span><span class="num">$' + fmtInt(x[1]) + '</span></div>').join('') +
-        '<div class="tot"><i></i><span>Revenue</span><span class="num">$' + fmtInt(r.totalRevenueUsd) + '</span></div></div>' +
-        '<p class="m-cap" style="font-size:13px;color:var(--ink-2)">$' + fmtInt(r.totalRevenueUsd) + ' × 52 ÷ $' + fmtInt(r.tvlUsd) + ' TVL = <b style="color:var(--ink)">' + fmtPctD(apr, 1) + ' APR</b>' +
-        (r.pilUsd > 0 ? ' · $' + (r.totalRevenueUsd / r.pilUsd).toFixed(2) + ' of revenue per $1 of PIL' : '') + '</p>';
-    }
+        '<div class="tot"><i></i><span>Revenue</span><span class="num">$' + fmtInt(c.tot) + '</span></div></div>' +
+        '<p class="m-cap" style="font-size:13px;color:var(--ink-2)">$' + fmtInt(c.tot) + ' × 365 ÷ 7 days ÷ $' + fmtInt(c.tvl) + ' average TVL = <b style="color:var(--ink)">' + fmtPctD(apr, 1) + ' APR</b>' +
+        (c.pil > 0 ? ' · $' + (c.tot / c.pil).toFixed(2) + ' of revenue per $1 of PIL' : '') + '</p>';
+    } else $m('mRevFig').closest('.m-two').classList.add('one');
 
-    // section 8: fork coins and venue counts
+    // 2.3: the 7 daily volumes of epoch E's busiest DEX pool add up to its epoch row
+    const busiest = dex.map((p) => ({ p, v: days(p.id, 'vol'), r: (p.epochRows || []).find((x) => x.epoch === E) }))
+      .filter((c) => c.v && sum(c.v) > 0).sort((a, b) => sum(b.v) - sum(a.v))[0];
+    if (busiest) {
+      const v = busiest.v, mx = Math.max(...v.map((x) => x || 0)) || 1, total = sum(v);
+      const wd = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+      const epochVol = busiest.r && busiest.r.volumeUsd;
+      $m('mDailyFig').innerHTML = '<h4>' + esc(busiest.p.label) + ': volume of epoch ' + E + ', day by day</h4>' +
+        '<div class="m-dbars" role="img" aria-label="Seven daily volumes">' + v.map((x, i) =>
+          '<div class="m-dbar"><span class="val">' + (x == null ? '—' : '$' + fmtCompact(x)) + '</span><div class="col"><i style="height:' + ((x || 0) / mx * 100).toFixed(1) + '%"></i></div><span class="wd">' + wd[i] + '</span></div>').join('') + '</div>' +
+        '<div class="m-dsum"><span>7 days summed</span><b>$' + fmtInt(total) + '</b></div>' +
+        (epochVol != null ? '<p class="m-cap">The epoch row, measured in one go over the week: $' + fmtInt(epochVol) + (Math.abs(epochVol - total) <= Math.max(1, epochVol * 0.001) ? ', the same.' : '.') + '</p>' : '');
+    } else $m('mDailyFig').closest('.m-two').classList.add('one');
+
+    // 2.4: the refresh snapshot on the live timeline
+    if (SNAP) $m('mSnapLab').textContent = 'Refresh of ' + fmtDate(SNAP);
+
+    // 2.5: fork coins and venue counts
     if (typeof FORK_DATA !== 'undefined') {
       const chainName = { ethereum: 'Ethereum', base: 'Base', hyperevm: 'HyperEVM', flare: 'Flare' };
       const byCoin = {};
@@ -10841,6 +11021,10 @@ try { (function renderFooter() {
       $m('mForkChips').innerHTML = Object.entries(FORK_DATA.coins)
         .map(([c, o]) => '<span><b>' + esc(c) + '</b> · ' + esc(o.fork) + ', ' + esc(chainName[o.chain] || o.chain) + ' · ' + (byCoin[c] || 0) + ' venues</span>').join('');
     }
+  }
+  function fmtCompact(x) {
+    const a = Math.abs(x);
+    return a >= 1e6 ? (x / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M' : a >= 1e3 ? (x / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'k' : Math.round(x).toString();
   }
   const run = () => { try { render(); } catch (err) { console.error('methodology page failed:', err); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();

@@ -2,169 +2,251 @@
   <section class="page-section m-page" id="section-methodology">
     <div class="m-hero">
       <h2 class="m-title">How every figure on this dashboard is measured</h2>
-      <p class="m-lead">Votes and PIL come from Liquity's Governance contract, venue revenue from each pool's or vault's own onchain events and state, prices from DefiLlama. App front-ends are only used as a cross-check, never as a source.</p>
-      <div class="m-stats" id="mStats"></div>
-      <nav class="m-toc" id="mToc" aria-label="Methodology sections"></nav>
-    </div>
-
-    <dl class="m-terms">
-      <div><dt>Epoch</dt><dd>One week of Liquity V2 governance, from Thursday 00:00 UTC. Epoch 1 began on 8 May 2025.</dd></div>
-      <div><dt>PIL</dt><dd>Protocol Incentivized Liquidity: the share of borrower interest that LQTY stakers vote to send to initiatives.</dd></div>
-      <div><dt>Initiative</dt><dd>A contract registered in Governance that receives PIL and passes it on, usually to one venue.</dd></div>
-      <div><dt>Venue</dt><dd>A place to put BOLD to work: DEX pool, lending market, vault or Stability Pool.</dd></div>
-      <div><dt>Settled epoch</dt><dd>A finished epoch whose PIL is known for every qualifying initiative, claimed or still claimable.</dd></div>
-      <div><dt>Bribe</dt><dd>Tokens deposited on an initiative to reward the LQTY stakers who vote for it.</dd></div>
-    </dl>
-
-    <div class="m-sec" id="m-source">
-      <p class="m-kicker">1 · Where PIL comes from</p>
-      <h3>A quarter of all borrower interest is voted out every week</h3>
-      <p>Borrowers pay interest on their BOLD debt. <b>75&nbsp;%</b> goes to the Stability Pool of their collateral branch. The other <b>25&nbsp;%</b> accrues in the Governance contract. Each epoch, LQTY stakers vote on how to split it between initiatives, which pass it on to a venue's liquidity providers or lenders.</p>
-      <div class="m-fig">
-        <div class="m-split" role="img" aria-label="Borrower interest: 75 percent to Stability Pools, 25 percent to PIL"><div class="off">75&nbsp;% Stability Pools</div><div class="pil">25&nbsp;% PIL</div></div>
-        <div class="m-split-lab"><span>100&nbsp;% of the interest borrowers pay</span><span>→ the PIL pot, one per epoch</span></div>
-        <div class="m-chain" style="--n:4">
-          <div class="m-node hl"><b>Governance pot</b><span>BOLD accrues all week</span></div>
-          <div class="m-node"><b>LQTY stakers vote</b><span>Votes weighted by LQTY × time staked</span></div>
-          <div class="m-node"><b>Initiatives</b><span>Each gets its share of the pot</span></div>
-          <div class="m-node"><b>Venues</b><span>LPs and lenders earn it as an incentive</span></div>
+      <p class="m-lead">Two parts, one per page of the dashboard. <b>PIL voting</b> explains where the PIL pot comes from, how votes split it and when it is paid. <b>BOLD venues</b> explains how each venue's TVL, revenue and APR are measured, day by day. Everything is read onchain: votes and PIL from Liquity's Governance contract, venue revenue from each pool's or vault's own events and state, prices from DefiLlama. App front-ends are only a cross-check, never a source.</p>
+      <div class="m-parts">
+        <div class="m-part-card" data-part="pil">
+          <p class="m-part-num">Part 1</p>
+          <h3>PIL voting</h3>
+          <p>Votes, the PIL pot and its timing, initiatives and bribes, the live epoch card.</p>
+          <nav class="m-toc" data-toc="m-part-pil" aria-label="PIL voting sections"></nav>
+        </div>
+        <div class="m-part-card" data-part="venues">
+          <p class="m-part-num">Part 2</p>
+          <h3>BOLD venues</h3>
+          <p>Revenue and APR per venue type, daily rows and date ranges, live readings, fork venues.</p>
+          <nav class="m-toc" data-toc="m-part-venues" aria-label="BOLD venues sections"></nav>
         </div>
       </div>
     </div>
 
-    <div class="m-sec" id="m-votes">
-      <p class="m-kicker">2 · Votes</p>
-      <h3>Initiatives need 2&nbsp;% of the votes, then get a pro-rata share</h3>
-      <p>Voting power grows the longer LQTY stays staked. The dashboard uses the contract's own formula, <code>votes = LQTY allocated × time − offset</code>, read at the end of each epoch. Each initiative gets the pot in proportion to its votes. One under <b>2&nbsp;%</b> of the counted votes receives nothing: its share stays in Governance and rolls into the next epoch's pot. Allocations for the epoch that just closed are read straight from the contract, not from Liquity's API, which lags for up to ~1.5 h after the boundary.</p>
-      <div class="m-fx"><b>PIL</b><sub>i</sub> = pot × votes<sub>i</sub> ÷ all counted votes, if votes<sub>i</sub> ≥ 2&nbsp;% (else 0)</div>
-      <div class="m-fig" id="mVotesFig"></div>
-    </div>
+    <!-- ===================== Part 1: PIL voting ===================== -->
+    <div class="m-part" id="m-part-pil">
+      <header class="m-part-head">
+        <div>
+          <p class="m-part-num">Part 1</p>
+          <h2>PIL voting</h2>
+          <p>Covers the <b>PIL voting</b> tab: the live epoch card, PIL per epoch, initiatives and incentive flows. Everything here is counted per epoch, never per day.</p>
+        </div>
+        <button type="button" class="m-open" data-tab="tabPil">Open PIL voting →</button>
+      </header>
+      <div class="m-stats" id="mStatsPil"></div>
 
-    <div class="m-sec" id="m-timing">
-      <p class="m-kicker">3 · Timing</p>
-      <h3>PIL is voted in one epoch and paid in the next</h3>
-      <p>The amount an initiative earns is fixed onchain the moment epoch N ends. It is paid out during epoch N+1, when someone calls <code>claimForInitiative</code>, hours to days later. Until then it is read from <code>getInitiativeState</code> and shown as <b>claimable</b>. Voting charts book PIL in epoch N, the week it was voted. Venue tables book it in N+1, the week LPs actually receive it.</p>
-      <div class="m-fig">
-        <div class="m-tl">
-          <div class="m-ep">
-            <h4>Epoch N <small>· voting</small></h4>
-            <div class="m-days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="veto"></i></div>
-            <p class="m-ev"><b>Days 1–6:</b> stakers vote and the pot fills.</p>
-            <p class="m-ev"><b>Day 7:</b> vetoes only, no new votes.</p>
-            <p class="m-ev"><b>Thursday 00:00 UTC:</b> each initiative's amount is fixed.</p>
-          </div>
-          <div class="m-ep">
-            <h4>Epoch N+1 <small>· payout</small></h4>
-            <div class="m-days" aria-hidden="true"><i class="pay"></i><i class="pay"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i></div>
-            <p class="m-ev"><b>Claim:</b> <code>claimForInitiative</code> moves the BOLD to the initiative.</p>
-            <p class="m-ev"><b>Payout:</b> the initiative funds its venue (gauge, Merkl campaign, vault…).</p>
-            <p class="m-ev"><b>Dashboard:</b> venue tables count it here.</p>
+      <dl class="m-terms">
+        <div><dt>Epoch</dt><dd>One week of Liquity V2 governance, from Thursday 00:00 UTC. Epoch 1 began on 8 May 2025.</dd></div>
+        <div><dt>PIL</dt><dd>Protocol Incentivized Liquidity: the share of borrower interest that LQTY stakers vote to send to initiatives.</dd></div>
+        <div><dt>Initiative</dt><dd>A contract registered in Governance that receives PIL and passes it on, usually to one venue.</dd></div>
+        <div><dt>Settled epoch</dt><dd>A finished epoch whose PIL is known for every qualifying initiative, claimed or still claimable.</dd></div>
+        <div><dt>Bribe</dt><dd>Tokens deposited on an initiative to reward the LQTY stakers who vote for it.</dd></div>
+        <div><dt>Voting power</dt><dd>LQTY allocated × time staked: older stakes weigh more.</dd></div>
+      </dl>
+
+      <div class="m-sec" id="m-source">
+        <p class="m-kicker">1.1 · Where PIL comes from</p>
+        <h3>A quarter of all borrower interest is voted out every week</h3>
+        <p>Borrowers pay interest on their BOLD debt. <b>75&nbsp;%</b> goes to the Stability Pool of their collateral branch. The other <b>25&nbsp;%</b> accrues in the Governance contract. Each epoch, LQTY stakers vote on how to split it between initiatives, which pass it on to a venue's liquidity providers or lenders.</p>
+        <div class="m-fig">
+          <div class="m-split" role="img" aria-label="Borrower interest: 75 percent to Stability Pools, 25 percent to PIL"><div class="off">75&nbsp;% Stability Pools</div><div class="pil">25&nbsp;% PIL</div></div>
+          <div class="m-split-lab"><span>100&nbsp;% of the interest borrowers pay</span><span>→ the PIL pot, one per epoch</span></div>
+          <div class="m-chain" style="--n:4">
+            <div class="m-node hl"><b>Governance pot</b><span>BOLD accrues all week</span></div>
+            <div class="m-node"><b>LQTY stakers vote</b><span>Votes weighted by LQTY × time staked</span></div>
+            <div class="m-node"><b>Initiatives</b><span>Each gets its share of the pot</span></div>
+            <div class="m-node"><b>Venues</b><span>LPs and lenders earn it as an incentive</span></div>
           </div>
         </div>
-        <div class="m-tl-axis"><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span></div>
       </div>
-    </div>
 
-    <div class="m-sec" id="m-revenue">
-      <p class="m-kicker">4 · Venue revenue and APR</p>
-      <h3>Revenue is what LPs keep, plus PIL, plus other incentives</h3>
-      <p>For each venue and epoch, the dashboard adds three things. <b>LP fees</b> are the trading fees that liquidity providers keep, not the total fees traders pay. <b>PIL</b> is joined to the venue only when an initiative's contract points at it; the address is read onchain, never matched by name. <b>Other incentives</b> are CRV, xAERO, Merkl campaigns and similar rewards, at DefiLlama prices. Volume comes from each pool's swap events.</p>
-      <div class="m-fx"><b>APR</b> = revenue of the epoch × 52 ÷ TVL at the end of the epoch &nbsp;·&nbsp; <b>Revenue / $1 PIL</b> = revenue ÷ PIL</div>
-      <div class="m-fig">
-        <div class="m-two">
-          <div id="mRevFig"></div>
-          <div>
-            <h4>Who keeps the trading fee</h4>
-            <div class="m-split2">
-              <div class="m-s2"><span>Curve (all pools)</span><div class="bar"><span class="lp" style="flex:50">LPs 50&nbsp;%</span><span class="pr" style="flex:50">veCRV 50&nbsp;%</span></div></div>
-              <div class="m-s2"><span>Uniswap v3</span><div class="bar"><span class="lp" style="flex:75">LPs 75&nbsp;%</span><span class="pr" style="flex:25">25&nbsp;%</span></div></div>
-              <div class="m-s2"><span>Uniswap v4</span><div class="bar"><span class="lp" style="flex:80">LPs 80&nbsp;%</span><span class="pr" style="flex:20">20&nbsp;%</span></div></div>
-              <div class="m-s2"><span>Aero</span><div class="bar"><span class="var" style="flex:1">unstaked → LPs · staked → voters</span></div></div>
+      <div class="m-sec" id="m-votes">
+        <p class="m-kicker">1.2 · Votes</p>
+        <h3>Initiatives need 2&nbsp;% of the votes, then get a pro-rata share</h3>
+        <p>Voting power grows the longer LQTY stays staked. The dashboard uses the contract's own formula, <code>votes = LQTY allocated × time − offset</code>, read at the end of each epoch. Each initiative gets the pot in proportion to its votes. One under <b>2&nbsp;%</b> of the counted votes receives nothing: its share stays in Governance and rolls into the next epoch's pot. Allocations for the epoch that just closed are read straight from the contract, not from Liquity's API, which lags for up to ~1.5 h after the boundary.</p>
+        <div class="m-fx"><b>PIL</b><sub>i</sub> = pot × votes<sub>i</sub> ÷ all counted votes, if votes<sub>i</sub> ≥ 2&nbsp;% (else 0)</div>
+        <div class="m-fig" id="mVotesFig"></div>
+      </div>
+
+      <div class="m-sec" id="m-timing">
+        <p class="m-kicker">1.3 · Timing</p>
+        <h3>PIL is voted in one epoch and paid in the next</h3>
+        <p>The amount an initiative earns is fixed onchain the moment epoch N ends. It is paid out during epoch N+1, when someone calls <code>claimForInitiative</code>, hours to days later. Until then it is read from <code>getInitiativeState</code> and shown as <b>claimable</b>. The PIL voting tab books PIL in epoch N, the week it was voted. The BOLD venues tab books it in N+1, the week LPs actually receive it (see 2.3).</p>
+        <div class="m-fig">
+          <div class="m-tl">
+            <div class="m-ep">
+              <h4>Epoch N <small>· voting</small></h4>
+              <div class="m-days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="veto"></i></div>
+              <p class="m-ev"><b>Days 1–6:</b> stakers vote and the pot fills.</p>
+              <p class="m-ev"><b>Day 7:</b> vetoes only, no new votes.</p>
+              <p class="m-ev"><b>Thursday 00:00 UTC:</b> each initiative's amount is fixed. <span class="m-tag">PIL voting tab</span></p>
             </div>
-            <p class="m-cap">Read live, not assumed: Curve's <code>admin_fee</code> and dynamic fee, Uniswap's protocol fee switch, the fee carried by each Uniswap v4 swap, and Aero's staked liquidity at the epoch's last block.</p>
+            <div class="m-ep">
+              <h4>Epoch N+1 <small>· payout</small></h4>
+              <div class="m-days" aria-hidden="true"><i class="pay"></i><i class="pay"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i></div>
+              <p class="m-ev"><b>Claim:</b> <code>claimForInitiative</code> moves the BOLD to the initiative.</p>
+              <p class="m-ev"><b>Payout:</b> the initiative funds its venue (gauge, Merkl campaign, vault…).</p>
+              <p class="m-ev"><b>Venue revenue:</b> counted here. <span class="m-tag v">BOLD venues tab</span></p>
+            </div>
+          </div>
+          <div class="m-tl-axis"><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span><span>Thu 00:00 UTC</span></div>
+        </div>
+      </div>
+
+      <div class="m-sec" id="m-initiatives">
+        <p class="m-kicker">1.4 · Initiatives and bribes</p>
+        <h3>Bribes reward voters; one initiative pays bribes elsewhere</h3>
+        <p>Anyone can deposit a <b>bribe</b> on an initiative built on Liquity's <code>BribeInitiative</code>. LQTY stakers who voted for it claim the bribe in proportion to their votes. Deposits are read from <code>DepositBribe</code> events. <b>Bribes BOLD/USDC</b> works the other way round: it forwards its PIL to Votium as bribes for Convex votes on the Curve BOLD/USDC gauge. Its return is the CRV attributable to Convex's votes, drawn dashed in the incentive flows.</p>
+        <div class="m-fig">
+          <div class="m-chain" style="--n:3">
+            <div class="m-node"><b>Briber</b><span>Deposits BOLD or a token on an initiative</span></div>
+            <div class="m-node"><b>Initiative</b><span>Holds the bribe for that epoch</span></div>
+            <div class="m-node hl"><b>LQTY voters</b><span>Claim it pro-rata to their votes</span></div>
+          </div>
+          <div class="m-chain" style="--n:4;margin-top:18px">
+            <div class="m-node hl"><b>PIL</b><span>Voted to Bribes BOLD/USDC</span></div>
+            <div class="m-node"><b>Votium</b><span>Paid out as bribes to vlCVX voters</span></div>
+            <div class="m-node"><b>Convex votes</b><span>Raise the gauge's weight on Curve</span></div>
+            <div class="m-node dash"><b>CRV to Curve BOLD/USDC</b><span>Share of emissions from Convex's votes</span></div>
+          </div>
+        </div>
+        <p class="m-cap">The incentive flows on the PIL voting tab chain these steps: $1 of PIL voted to an initiative → the incentives its venue ends up paying, at DefiLlama prices.</p>
+      </div>
+
+      <div class="m-sec" id="m-live">
+        <p class="m-kicker">1.5 · The live epoch card</p>
+        <h3>The epoch in progress, read in one call at one block</h3>
+        <p>The "Epoch in progress" card reads each initiative's votes and the PIL accrued so far with a single Multicall3 call, so every figure comes from the same block. The PIL accrued so far is the BOLD held by Governance minus what the last epoch still owes. Vote shares are projected to the epoch's end with the contract's own denominator, so they add up to 100&nbsp;%.</p>
+        <div class="m-fig">
+          <div class="m-chain" style="--n:3">
+            <div class="m-node"><b>Ethereum</b><span>Governance: allocations, global state, BOLD balance</span></div>
+            <div class="m-node hl"><b>One Multicall3 read</b><span>Votes and PIL accrued at the same block</span></div>
+            <div class="m-node"><b>This page</b><span>GitHub Pages: refreshed every 30 s from a public RPC. claude.ai: a snapshot published hourly, since the page cannot reach an RPC.</span></div>
+          </div>
+        </div>
+        <div class="m-callout"><b>Checks that hold today:</b> vote totals equal the contract's own epoch snapshot to the wei; every past PIL claim is reproduced to 4 decimals.</div>
+      </div>
+    </div>
+
+    <!-- ===================== Part 2: BOLD venues ===================== -->
+    <div class="m-part" id="m-part-venues">
+      <header class="m-part-head v">
+        <div>
+          <p class="m-part-num">Part 2</p>
+          <h2>BOLD venues</h2>
+          <p>Covers the <b>BOLD venues</b> tab (and, with the same rules, <b>Friendly fork venues</b>): TVL, volume, revenue and APR of every place BOLD is put to work, one value per venue per day.</p>
+        </div>
+        <button type="button" class="m-open" data-tab="tabVenues">Open BOLD venues →</button>
+      </header>
+      <div class="m-stats" id="mStatsVenues"></div>
+
+      <dl class="m-terms">
+        <div><dt>Venue</dt><dd>A place to put BOLD to work. Four types: DEX pools, lending markets, vaults and Liquity's Stability Pools.</dd></div>
+        <div><dt>TVL</dt><dd>Value held by the venue at the end of a UTC day, at DefiLlama prices (BOLD at $1 unless a pool says otherwise).</dd></div>
+        <div><dt>Revenue</dt><dd>What the venue's LPs or lenders earn: fees or interest they keep, PIL, other incentives.</dd></div>
+        <div><dt>Daily row</dt><dd>One venue, one UTC day, measured exactly like an epoch. Seven of them make the epoch.</dd></div>
+        <div><dt>Date range</dt><dd>The days the chart and table cover: 1W to All, or two dates of your choice.</dd></div>
+        <div><dt>APR</dt><dd>Revenue over the range, annualized, over the range's average TVL. Past yield, not a forecast.</dd></div>
+      </dl>
+
+      <div class="m-sec" id="m-revenue">
+        <p class="m-kicker">2.1 · DEX pools: revenue and APR</p>
+        <h3>Revenue is what LPs keep, plus PIL, plus other incentives</h3>
+        <p>For each venue and day, the dashboard adds three things. <b>LP fees</b> are the trading fees that liquidity providers keep, not the total fees traders pay. <b>PIL</b> is joined to the venue only when an initiative's contract points at it; the address is read onchain, never matched by name. <b>Other incentives</b> are CRV, xAERO, Merkl campaigns and similar rewards, at DefiLlama prices. Volume comes from each pool's swap events.</p>
+        <div class="m-fx"><b>APR</b> = revenue over the range × 365 ÷ days ÷ average daily TVL &nbsp;·&nbsp; <b>Revenue / $1 PIL</b> = revenue ÷ PIL</div>
+        <div class="m-fig">
+          <div class="m-two">
+            <div id="mRevFig"></div>
+            <div>
+              <h4>Who keeps the trading fee</h4>
+              <div class="m-split2">
+                <div class="m-s2"><span>Curve (all pools)</span><div class="bar"><span class="lp" style="flex:50">LPs 50&nbsp;%</span><span class="pr" style="flex:50">veCRV 50&nbsp;%</span></div></div>
+                <div class="m-s2"><span>Uniswap v3</span><div class="bar"><span class="lp" style="flex:75">LPs 75&nbsp;%</span><span class="pr" style="flex:25">25&nbsp;%</span></div></div>
+                <div class="m-s2"><span>Uniswap v4</span><div class="bar"><span class="lp" style="flex:80">LPs 80&nbsp;%</span><span class="pr" style="flex:20">20&nbsp;%</span></div></div>
+                <div class="m-s2"><span>Aero</span><div class="bar"><span class="var" style="flex:1">unstaked → LPs · staked → voters</span></div></div>
+              </div>
+              <p class="m-cap">Read live, not assumed: Curve's <code>admin_fee</code> and dynamic fee, Uniswap's protocol fee switch, the fee carried by each Uniswap v4 swap, and Aero's staked liquidity at each day's last block. An Aero LP either stakes (earns xAERO) or not (keeps the swap fees), never both: its APR is the better of the two.</p>
+            </div>
+          </div>
+        </div>
+        <div class="m-callout"><b>An APR here is past yield, annualized.</b> It is not a forecast. In concentrated-liquidity pools, in-range positions earn more than the average and out-of-range positions earn nothing.</div>
+      </div>
+
+      <div class="m-sec" id="m-state">
+        <p class="m-kicker">2.2 · Lending markets, vaults, Stability Pools</p>
+        <h3>No swaps to read: revenue is measured from state at each day's last block</h3>
+        <p><b>Vaults and yield-bearing collateral</b> (IPOR, and the ysyBOLD held by Flexmeow, Asymmetry and Inverse FiRM) earn what their share price grows over the day. Any PIL a vault receives is shown separately, so the rest can be negative. In <b>lending markets</b>, PIL and incentives paid to borrowers count in total revenue but not in the lender APR; <b>Borrow APR</b> is the debt-weighted rate borrowers pay minus what is paid back to them. <b>Stability Pools</b> earn interest (BOLD minted to the pool, plus the change in yield accrued but not yet minted) and liquidation gains (collateral received × oracle price − BOLD burned, 5&nbsp;% of the debt on every liquidation); their APR counts interest only.</p>
+        <div class="m-fig">
+          <div class="m-sp">
+            <svg viewBox="0 0 360 170" role="img" aria-label="Share price rising from p0 at the start of the day to p1 at the end">
+              <line x1="40" y1="140" x2="340" y2="140" stroke="var(--baseline)"/>
+              <line x1="40" y1="20" x2="40" y2="140" stroke="var(--baseline)"/>
+              <rect x="300" y="44" width="40" height="64" fill="var(--accent-wash)"/>
+              <path d="M40 108 C 90 104, 120 100, 160 92 S 240 70, 300 58 L 340 44" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="108" r="5" fill="var(--accent)"/><circle cx="340" cy="44" r="5" fill="var(--accent)"/>
+              <line x1="40" y1="108" x2="340" y2="108" stroke="var(--ink-muted)" stroke-dasharray="4 4"/>
+              <line x1="320" y1="104" x2="320" y2="48" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="48" y="128">p₀</text><text x="318" y="36" text-anchor="end">p₁</text>
+              <text x="270" y="80" text-anchor="end" style="fill:var(--ink);font-weight:600">Δ price</text>
+              <text x="40" y="160">day start</text><text x="340" y="160" text-anchor="end">day end</text>
+            </svg>
+            <div>
+              <div class="m-fx"><b>Revenue</b> = (p₁ ÷ p₀ − 1) × TVL at the start</div>
+              <p class="m-cap">p is the vault's share price (<code>totalAssets ÷ totalSupply</code>, or <code>convertToAssets</code> for ysyBOLD), read at an exact block each day. Inverse FiRM is also read at every collateral change, because the market opened mid-epoch.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="m-callout"><b>An APR here is last week's yield, annualized.</b> It is not a forecast. In concentrated-liquidity pools, in-range positions earn more than the average and out-of-range positions earn nothing.</div>
-    </div>
 
-    <div class="m-sec" id="m-state">
-      <p class="m-kicker">5 · Lending markets, vaults, Stability Pools</p>
-      <h3>No swaps to read: revenue is measured from state at the epoch's last block</h3>
-      <p><b>Vaults and yield-bearing collateral</b> (IPOR, and the ysyBOLD held by Flexmeow, Asymmetry and Inverse FiRM) earn what their share price grows over the epoch. Any PIL a vault receives is shown separately, so the rest can be negative. <b>Borrow APR</b> is the rate borrowers pay minus the incentives paid to them. <b>Stability Pools</b> earn interest (BOLD minted to the pool, plus the change in yield accrued but not yet minted) and liquidation gains (collateral received × oracle price − BOLD burned, 5&nbsp;% of the debt on every liquidation).</p>
-      <div class="m-fig">
-        <div class="m-sp">
-          <svg viewBox="0 0 360 170" role="img" aria-label="Share price rising from p0 at the start of the epoch to p1 at the end">
-            <line x1="40" y1="140" x2="340" y2="140" stroke="var(--baseline)"/>
-            <line x1="40" y1="20" x2="40" y2="140" stroke="var(--baseline)"/>
-            <rect x="300" y="44" width="40" height="64" fill="var(--accent-wash)"/>
-            <path d="M40 108 C 90 104, 120 100, 160 92 S 240 70, 300 58 L 340 44" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="40" cy="108" r="5" fill="var(--accent)"/><circle cx="340" cy="44" r="5" fill="var(--accent)"/>
-            <line x1="40" y1="108" x2="340" y2="108" stroke="var(--ink-muted)" stroke-dasharray="4 4"/>
-            <line x1="320" y1="104" x2="320" y2="48" stroke="var(--ink)" stroke-width="1.5"/>
-            <text x="48" y="128">p₀</text><text x="318" y="36" text-anchor="end">p₁</text>
-            <text x="270" y="80" text-anchor="end" style="fill:var(--ink);font-weight:600">Δ price</text>
-            <text x="40" y="160">epoch start</text><text x="340" y="160" text-anchor="end">epoch end</text>
-          </svg>
-          <div>
-            <div class="m-fx"><b>Revenue</b> = (p₁ ÷ p₀ − 1) × TVL at the start</div>
-            <p class="m-cap">p is the vault's share price (<code>totalAssets ÷ totalSupply</code>, or <code>convertToAssets</code> for ysyBOLD). Each state is read at an exact block per epoch. Inverse FiRM is read daily and at every collateral change, because the market opened mid-epoch.</p>
+      <div class="m-sec" id="m-daily">
+        <p class="m-kicker">2.3 · Daily rows and date ranges</p>
+        <h3>Seven daily rows make an epoch; any range is a sum of days</h3>
+        <p>Each venue is measured once per UTC day with the same reads as its epoch row, so seven days of volume, LP fees and PIL add up to their epoch. Revenue read from a share price compounds day by day, so it can differ by a few percent from the weekly reading. Over the range you pick, <b>flows</b> are summed, <b>stocks</b> take the value of the last day, and <b>rates</b> divide the summed revenue by the average TVL. PIL arrives the epoch after its vote (1.3) and is spread evenly over that epoch's seven days. The chart's <b>Bar width</b> groups days into one bar per day or one per epoch; it changes the bars, not the totals.</p>
+        <div class="m-fig">
+          <div class="m-two">
+            <div id="mDailyFig"></div>
+            <div>
+              <h4>What a range does to each metric</h4>
+              <div class="m-kinds">
+                <div class="m-kind"><b>Flow</b><span>Volume, LP fees, PIL, other incentives, liquidation gains, total revenue</span><em>summed over the days</em></div>
+                <div class="m-kind"><b>Stock</b><span>TVL, borrowed</span><em>value at the end of the last day</em></div>
+                <div class="m-kind"><b>Rate</b><span>APR, lender APR, borrow APR</span><em>revenue × 365 ÷ days ÷ average TVL</em></div>
+                <div class="m-kind"><b>Ratio</b><span>Vol/TVL, revenue / $1 PIL</span><em>flow over average TVL, or over PIL</em></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="m-sec" id="m-initiatives">
-      <p class="m-kicker">6 · Initiatives and bribes</p>
-      <h3>Bribes reward voters; one initiative pays bribes elsewhere</h3>
-      <p>Anyone can deposit a <b>bribe</b> on an initiative built on Liquity's <code>BribeInitiative</code>. LQTY stakers who voted for it claim the bribe in proportion to their votes. Deposits are read from <code>DepositBribe</code> events. <b>Bribes BOLD/USDC</b> works the other way round: it forwards its PIL to Votium as bribes for Convex votes on the Curve BOLD/USDC gauge. Its return is the CRV attributable to Convex's votes, drawn dashed in the incentive flows.</p>
-      <div class="m-fig">
-        <div class="m-chain" style="--n:3">
-          <div class="m-node"><b>Briber</b><span>Deposits BOLD or a token on an initiative</span></div>
-          <div class="m-node"><b>Initiative</b><span>Holds the bribe for that epoch</span></div>
-          <div class="m-node hl"><b>LQTY voters</b><span>Claim it pro-rata to their votes</span></div>
-        </div>
-        <div class="m-chain" style="--n:4;margin-top:18px">
-          <div class="m-node hl"><b>PIL</b><span>Voted to Bribes BOLD/USDC</span></div>
-          <div class="m-node"><b>Votium</b><span>Paid out as bribes to vlCVX voters</span></div>
-          <div class="m-node"><b>Convex votes</b><span>Raise the gauge's weight on Curve</span></div>
-          <div class="m-node dash"><b>CRV to Curve BOLD/USDC</b><span>Share of emissions from Convex's votes</span></div>
+      <div class="m-sec" id="m-venues-live">
+        <p class="m-kicker">2.4 · After the last refresh</p>
+        <h3>Days past the refresh come from live readings</h3>
+        <p>A refresh measures every venue up to its snapshot. Ranges that run past it are completed with the live epoch card's readings, up to the latest block: <b>TVL now</b> for the venues it reads, and <b>volume and LP fees</b> per day for the swap venues, added up from their swap logs since the epoch's first block. PIL and other incentives of those days keep the refresh's own daily pace for the same epoch. Venues the live card cannot read stop at the snapshot.</p>
+        <div class="m-fig">
+          <div class="m-live" id="mLiveFig">
+            <div class="m-live-a"><b>Refresh rows</b><span>Every venue, every metric, one row per day</span></div>
+            <div class="m-live-b"><b>Live readings</b><span>TVL now · volume and LP fees from swap logs · PIL and incentives at the refresh's daily pace</span></div>
+          </div>
+          <div class="m-tl-axis"><span>8 May 2025</span><span id="mSnapLab">Refresh snapshot</span><span>Latest block</span></div>
         </div>
       </div>
-    </div>
 
-    <div class="m-sec" id="m-live">
-      <p class="m-kicker">7 · The live card</p>
-      <h3>The epoch in progress, read in one call at one block</h3>
-      <p>The "Epoch in progress" card reads, with a single Multicall3 call at one block, each initiative's votes, the PIL accrued so far and venue TVL. The PIL accrued so far is the BOLD held by Governance minus what the last epoch still owes. Trading volume and LP fees add up the swap logs since the epoch's first block, day by day: with the venue TVL, they carry the BOLD venues page's date ranges past the last refresh, up to the latest block.</p>
-      <div class="m-fig">
-        <div class="m-chain" style="--n:3">
-          <div class="m-node"><b>Ethereum, Optimism</b><span>Governance, venues, swap logs</span></div>
-          <div class="m-node hl"><b>One Multicall3 read</b><span>Votes, PIL accrued and TVL at the same block</span></div>
-          <div class="m-node"><b>This page</b><span>GitHub Pages: refreshed every 30 s from a public RPC. claude.ai: a snapshot published hourly, since the page cannot reach an RPC.</span></div>
-        </div>
+      <div class="m-sec" id="m-forks">
+        <p class="m-kicker">2.5 · Friendly fork venues</p>
+        <h3>Same rules, applied to the stablecoins of Liquity V2 forks</h3>
+        <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains, per epoch. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. Venues under about $5k of TVL are left out.</p>
+        <div class="m-chips" id="mForkChips"></div>
       </div>
-    </div>
 
-    <div class="m-sec" id="m-forks">
-      <p class="m-kicker">8 · Friendly fork venues</p>
-      <h3>Same rules, applied to the stablecoins of Liquity V2 forks</h3>
-      <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. Venues under about $5k of TVL are left out.</p>
-      <div class="m-chips" id="mForkChips"></div>
-    </div>
-
-    <div class="m-sec" id="m-pipeline">
-      <p class="m-kicker">9 · From chain to dashboard</p>
-      <h3>Four steps, then the page is published by hand</h3>
-      <div class="m-fig">
-        <div class="m-steps">
-          <div class="m-step"><em>01</em><b>Scan</b><span>Event logs and archive state from public RPCs on every chain covered. No paid source.</span></div>
-          <div class="m-step"><em>02</em><b>Join</b><span>Each initiative is matched to its venue by the address its contract pays, read onchain.</span></div>
-          <div class="m-step"><em>03</em><b>Price</b><span>DefiLlama prices at each epoch, BOLD at $1 unless a pool says otherwise.</span></div>
-          <div class="m-step"><em>04</em><b>Check</b><span>Cross-checks before publishing, then a refresh rebuilds every table.</span></div>
+      <div class="m-sec" id="m-pipeline">
+        <p class="m-kicker">2.6 · From chain to table</p>
+        <h3>Four steps, then the page is published by hand</h3>
+        <div class="m-fig">
+          <div class="m-steps">
+            <div class="m-step"><em>01</em><b>Scan</b><span>Event logs and archive state from public RPCs on every chain covered, per epoch and per day. No paid source.</span></div>
+            <div class="m-step"><em>02</em><b>Join</b><span>Each initiative is matched to its venue by the address its contract pays, read onchain.</span></div>
+            <div class="m-step"><em>03</em><b>Price</b><span>DefiLlama prices at each point, BOLD at $1 unless a pool says otherwise.</span></div>
+            <div class="m-step"><em>04</em><b>Check</b><span>Cross-checks before publishing, then a refresh rebuilds every table.</span></div>
+          </div>
         </div>
+        <div class="m-callout"><b>Checks that hold today:</b> seven daily volumes and PIL amounts add up to their epoch row; DEX volume is within 3&nbsp;% of DefiLlama (BOLD) and 0.2&nbsp;% of GeckoTerminal (forks); the live trading scan matched the refresh exactly on the epochs it was tested on.</div>
       </div>
-      <div class="m-callout"><b>Checks that hold today:</b> vote totals equal the contract's own epoch snapshot to the wei; every past PIL claim is reproduced to 4 decimals; DEX volume is within 3&nbsp;% of DefiLlama (BOLD) and 0.2&nbsp;% of GeckoTerminal (forks).</div>
     </div>
 
     <footer class="m-notes">
