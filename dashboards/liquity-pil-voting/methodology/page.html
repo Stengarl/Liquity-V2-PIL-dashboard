@@ -91,7 +91,7 @@
 
       <div class="m-sec" id="m-initiatives">
         <p class="m-kicker">1.4 · Initiatives and bribes</p>
-        <h3>Bribes reward voters; one initiative pays bribes elsewhere</h3>
+        <h3>Bribes, and the one initiative that pays them out</h3>
         <p>Anyone can deposit a <b>bribe</b> on an initiative built on Liquity's <code>BribeInitiative</code>. LQTY stakers who voted for it claim the bribe in proportion to their votes. Deposits are read from <code>DepositBribe</code> events. <b>Bribes BOLD/USDC</b> works the other way round: it forwards its PIL to Votium as bribes for Convex votes on the Curve BOLD/USDC gauge. Its return is the CRV attributable to Convex's votes, drawn dashed in the incentive flows.</p>
         <div class="m-fig">
           <div class="m-chain" style="--n:3">
@@ -161,16 +161,16 @@
                 <div class="m-s2"><span>Uniswap v4</span><div class="bar"><span class="lp" style="flex:80">LPs 80&nbsp;%</span><span class="pr" style="flex:20">20&nbsp;%</span></div></div>
                 <div class="m-s2"><span>Aero</span><div class="bar"><span class="var" style="flex:1">unstaked → LPs · staked → voters</span></div></div>
               </div>
-              <p class="m-cap">Read live, not assumed: Curve's <code>admin_fee</code> and dynamic fee, Uniswap's protocol fee switch, the fee carried by each Uniswap v4 swap, and Aero's staked liquidity at each day's last block. An Aero LP either stakes (earns xAERO) or not (keeps the swap fees), never both: its APR is the better of the two.</p>
+              <p class="m-cap">Read from the chain every time: Curve's <code>admin_fee</code> and dynamic fee, Uniswap's protocol fee switch, the fee carried by each Uniswap v4 swap, and Aero's staked liquidity at each day's last block. An Aero LP either stakes (earns xAERO) or not (keeps the swap fees), never both: its APR is the better of the two.</p>
             </div>
           </div>
         </div>
-        <div class="m-callout"><b>An APR here is past yield, annualized.</b> It is not a forecast. In concentrated-liquidity pools, in-range positions earn more than the average and out-of-range positions earn nothing.</div>
+        <div class="m-callout"><b>APRs are past yield, annualized.</b> In concentrated-liquidity pools, in-range positions earn more than the average and out-of-range positions earn nothing.</div>
       </div>
 
       <div class="m-sec" id="m-state">
         <p class="m-kicker">2.2 · Lending markets, vaults, Stability Pools</p>
-        <h3>No swaps to read: revenue is measured from state at each day's last block</h3>
+        <h3>Revenue read from state at each day's last block</h3>
         <p><b>Vaults and yield-bearing collateral</b> (IPOR, and the ysyBOLD held by Flexmeow, Asymmetry and Inverse FiRM) earn what their share price grows over the day. Any PIL a vault receives is shown separately, so the rest can be negative. In <b>lending markets</b>, PIL and incentives paid to borrowers count in total revenue but not in the lender APR; <b>Borrow APR</b> is the debt-weighted rate borrowers pay minus what is paid back to them. <b>Stability Pools</b> earn interest (BOLD minted to the pool, plus the change in yield accrued but not yet minted) and liquidation gains (collateral received × oracle price − BOLD burned, 5&nbsp;% of the debt on every liquidation); their APR counts interest only.</p>
         <div class="m-fig">
           <div class="m-sp">
@@ -196,7 +196,7 @@
 
       <div class="m-sec" id="m-daily">
         <p class="m-kicker">2.3 · Daily rows and date ranges</p>
-        <h3>Seven daily rows make an epoch; any range is a sum of days</h3>
+        <h3>Any range is a sum of days</h3>
         <p>Each venue is measured once per UTC day with the same reads as its epoch row, so seven days of volume, LP fees and PIL add up to their epoch. Revenue read from a share price compounds day by day, so it can differ by a few percent from the weekly reading. Over the range you pick, <b>flows</b> are summed, <b>stocks</b> take the value of the last day, and <b>rates</b> divide the summed revenue by the average TVL. PIL arrives the epoch after its vote (1.3) and is spread evenly over that epoch's seven days. The chart's <b>Bar width</b> groups days into one bar per day or one per epoch; it changes the bars, not the totals.</p>
         <div class="m-fig">
           <div class="m-two">
@@ -229,14 +229,14 @@
 
       <div class="m-sec" id="m-forks">
         <p class="m-kicker">2.5 · Friendly fork venues</p>
-        <h3>Same rules, applied to the stablecoins of Liquity V2 forks</h3>
+        <h3>Fork stablecoins, same rules</h3>
         <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains, per epoch. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. Venues under about $5k of TVL are left out.</p>
         <div class="m-chips" id="mForkChips"></div>
       </div>
 
       <div class="m-sec" id="m-pipeline">
         <p class="m-kicker">2.6 · From chain to table</p>
-        <h3>Four steps, then the page is published by hand</h3>
+        <h3>From the chain to the page</h3>
         <div class="m-fig">
           <div class="m-steps">
             <div class="m-step"><em>01</em><b>Scan</b><span>Event logs and archive state from public RPCs on every chain covered, per epoch and per day. No paid source.</span></div>
