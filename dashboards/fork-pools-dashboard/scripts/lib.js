@@ -19,7 +19,11 @@ const CHAINS = {
 };
 
 const EPOCH1_START = 1746662400; // 2025-05-08 00:00 UTC (Liquity governance epoch 1)
-const EPOCH_LEN = 604800;
+// FORK_PERIOD=day (2026-12-10, refresh-all.js's daily pass): periods of one UTC day instead of 7-day epochs, same
+// reads, outputs in data/daily/ (day d sits in epoch ceil(d / 7)). An environment variable, not --daily: the BOLD
+// page's fetch-pools-liquity-sp.js loads this file too and has its own --daily.
+const DAILY = process.env.FORK_PERIOD === "day";
+const EPOCH_LEN = DAILY ? 86400 : 604800;
 const epochStart = (e) => EPOCH1_START + (e - 1) * EPOCH_LEN;
 const epochEnd = (e) => epochStart(e + 1);
 const epochOf = (ts) => Math.floor((ts - EPOCH1_START) / EPOCH_LEN) + 1;
@@ -43,7 +47,7 @@ async function rpc(chain, method, params, attempt = 0, urlsOverride = null, offs
     if (json.error) {
       const msg = JSON.stringify(json.error);
       // "too many results" style errors must reach the caller (it halves the range); rate limits retry here
-      if (/range|too many|exceed|limit.*result|response size/i.test(msg) && !/rate|request limit/i.test(msg)) throw Object.assign(new Error(msg), { tooBig: true });
+      if (/range|too many|exceed|limit.*result|response size/i.test(msg) && !/rate|request limit|timeout/i.test(msg)) throw Object.assign(new Error(msg), { tooBig: true });
       throw Object.assign(new Error(msg), { retry: RETRY_CODES.has(json.error.code) || /rate|timeout|upstream|busy/i.test(msg) });
     }
     return json.result;
@@ -170,7 +174,9 @@ async function priceSeries(coinKey, fromTs, toTs) {
 }
 
 const DATA_DIR = path.join(__dirname, "..", "data");
-const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), "utf8"));
-const writeJson = (f, obj) => fs.writeFileSync(path.join(DATA_DIR, f), JSON.stringify(obj, null, 1));
+const OUT_DIR = DAILY ? path.join(DATA_DIR, "daily") : DATA_DIR; // pools-*.json and epoch-block caches; raw log caches stay in data/raw
+if (DAILY) fs.mkdirSync(OUT_DIR, { recursive: true });
+const readJson = (f) => JSON.parse(fs.readFileSync(path.join(OUT_DIR, f), "utf8"));
+const writeJson = (f, obj) => fs.writeFileSync(path.join(OUT_DIR, f), JSON.stringify(obj, null, 1));
 
-module.exports = { CHAINS, EPOCH1_START, EPOCH_LEN, epochStart, epochEnd, epochOf, sleep, rpc, ethCall, blockNumber, blockTs, blockAt, getLogs, word, uint, int, addrTopic, pad, toNum, balanceOf, priceSeries, readJson, writeJson, DATA_DIR };
+module.exports = { DAILY, OUT_DIR, CHAINS, EPOCH1_START, EPOCH_LEN, epochStart, epochEnd, epochOf, sleep, rpc, ethCall, blockNumber, blockTs, blockAt, getLogs, word, uint, int, addrTopic, pad, toNum, balanceOf, priceSeries, readJson, writeJson, DATA_DIR };

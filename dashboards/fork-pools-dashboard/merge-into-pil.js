@@ -46,6 +46,9 @@ const after = (needle, block, indent = "") => { const k = once(needle) + needle.
 const CSS = `  /* page tabs (PIL voting / Friendly fork venues) */
   /* fork venues: one table per venue type, spaced like the BOLD venues tables */
   #forkTable > .pools-subhead:first-child { margin-top: 6px; }
+  /* fork date ranges (2026-12-10): type picker + stablecoin filter on one row; the rest is the BOLD venues CSS (VENUES:CSS) */
+  .vr-catrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  #forkChart .cc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .topbar { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .page-tabs { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 3px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
   .page-tab {

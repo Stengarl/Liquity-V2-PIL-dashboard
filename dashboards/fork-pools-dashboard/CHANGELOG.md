@@ -62,3 +62,10 @@ partagés du PIL dashboard (identiques au 26/10) : aucun nom ne se télescope, e
 (`const DATA = `, `POOLS_DATA`, `LI_DATA`, `function assert(`) restent uniques. Ordre conseillé lors d'un rafraîchissement
 commun : pipeline PIL habituel (splice + patches de footer), puis étapes 1-3 ci-dessus.
 
+
+## 2026-12-10 · Date ranges, as on the BOLD venues tab
+- The page now works like the BOLD venues tab: venue-type picker (DEX pools / Lending markets / Stability Pools, with counts) + stablecoin filter, a chart range (1W, 1M, 3M, 6M, 1Y, All or two UTC dates) scoping a chart of a picked metric (stacked by venue, top 7 by TVL + "Other"; days up to 3 months, epochs beyond) and the table below it (flows summed over the range, TVL at its end, APR on the range's average TVL, Vol/TVL = volume / average TVL). Epoch-by-epoch detail and compare views unchanged.
+- Removed: the 30-day volume (and 30-day Vol/TVL), the epoch picker, and the summary chart "Fork stablecoin pools, epoch by epoch" (the type chart replaces it).
+- Daily rows: `scripts/lib.js` reads `FORK_PERIOD=day` (an env variable: the BOLD SP fetcher loads this lib too) → periods of one UTC day, `data/daily/`; `refresh-all.js` runs a daily pass after the epoch pass (`--daily-only` for that pass alone; the Ēnosys incentive readings stay per epoch). `build.js` packs them as `FORK_DATA.daily`, incentives = each epoch's figure spread over its days. Page code: `src/range.js` (adapted from ../liquity-pil-voting/venues/venues.js), inserted into app.js at `/*FORK-RANGE*/`.
+- Checked: 7 daily rows = the epoch row (volume, fees, TVL) for every DEX and lending venue, epochs 81-83; SP interest within rounding, liquidations within 0.1 % (daily collateral price).
+- First backfill: the four Felix SPs (HyperEVM) are missing — drpc's free quota ran out; `FORK_SP_SKIP=hyperevm` skips a chain and keeps its previous pools. They show "no daily rows yet" until a later run fills them. Fix in passing: an RPC "timeout ... exceeded" was read as "range too big" (lib.js) and not retried.

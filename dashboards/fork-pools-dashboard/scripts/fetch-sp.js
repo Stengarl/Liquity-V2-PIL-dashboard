@@ -73,6 +73,9 @@ async function deployBlock(chain, addr, lo, hi) {
   const out = [];
 
   for (const [chain, pools] of Object.entries(byChain)) {
+    // FORK_SP_SKIP=hyperevm,... leaves those chains' pools as they were (their previous rows are kept): used when a
+    // public RPC's quota is spent, e.g. the first daily backfill of the four Felix pools on drpc (2026-12-10).
+    if ((process.env.FORK_SP_SKIP || "").split(",").includes(chain)) { console.log(`[${chain}] skipped (FORK_SP_SKIP)`); continue; }
     const nowTs = Math.floor(Date.now() / 1000);
     const fromEpoch = Math.max(1, Math.min(...pools.map((p) => p.fromEpoch)));
     const EB = await epochBlocks(chain, fromEpoch, nowTs);
@@ -193,5 +196,6 @@ async function deployBlock(chain, addr, lo, hi) {
       L.writeJson("pools-sp.json", { generatedAt: new Date().toISOString(), pools: merged });
     }
   }
-  L.writeJson("pools-sp.json", { generatedAt: new Date().toISOString(), pools: out });
+  // a skipped chain keeps its previous pools
+  L.writeJson("pools-sp.json", { generatedAt: new Date().toISOString(), pools: out.concat(Object.values(previous).filter((q) => !out.some((o) => o.id === q.id) && (process.env.FORK_SP_SKIP || "").split(",").includes(q.chain))) });
 })().catch((e) => { console.error("FATAL", e); process.exit(1); });

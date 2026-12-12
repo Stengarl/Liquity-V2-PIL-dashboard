@@ -1,0 +1,1182 @@
+{
+ "generatedAt": "2026-12-10T14:08:35.000Z",
+ "headBlock": 68606698,
+ "pools": [
+  {
+   "id": "aero-bd-usdc",
+   "label": "Aero BD/USDC",
+   "coin": "BD",
+   "chain": "base",
+   "dex": "Aero",
+   "address": "0x11cc6f32930c20e3cfb01fc35bd37ed20d3ed82f",
+   "gauge": "0xfc3e0bb01b4c395eb9b4ab3aa9d068938b31c8e4",
+   "tokens": [
+    "BD",
+    "USDC"
+   ],
+   "isDex": true,
+   "epochRows": [
+    {
+     "epoch": 537,
+     "startsAt": 1792972800,
+     "endsAt": 1793059200,
+     "inProgress": false,
+     "tvlUsd": 28882,
+     "balances": [
+      16697.89,
+      12315.17
+     ],
+     "bdPrice": 0.99263,
+     "volumeUsd": 15732.42,
+     "swapCount": 150,
+     "totalSwapFeesUsd": 7.92,
+     "votersFeesUsd": 7.92,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 9.45,
+       "usd": 6.41
+      }
+     ]
+    },
+    {
+     "epoch": 538,
+     "startsAt": 1793059200,
+     "endsAt": 1793145600,
+     "inProgress": false,
+     "tvlUsd": 28816,
+     "balances": [
+      17055.87,
+      11960.32
+     ],
+     "bdPrice": 0.98873,
+     "volumeUsd": 564,
+     "swapCount": 2,
+     "totalSwapFeesUsd": 0.28,
+     "votersFeesUsd": 0.28,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 5.11,
+       "usd": 3.47
+      }
+     ]
+    },
+    {
+     "epoch": 539,
+     "startsAt": 1793145600,
+     "endsAt": 1793232000,
+     "inProgress": false,
+     "tvlUsd": 28855,
+     "balances": [
+      16870.65,
+      12143.77
+     ],
+     "bdPrice": 0.99089,
+     "volumeUsd": 1100.61,
+     "swapCount": 13,
+     "totalSwapFeesUsd": 0.55,
+     "votersFeesUsd": 0.55,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 4.51,
+       "usd": 3.15
+      }
+     ]
+    },
+    {
+     "epoch": 540,
+     "startsAt": 1793232000,
+     "endsAt": 1793318400,
+     "inProgress": false,
+     "tvlUsd": 25420,
+     "balances": [
+      15758.87,
+      10022.34
+     ],
+     "bdPrice": 0.97771,
+     "volumeUsd": 3886.83,
+     "swapCount": 27,
+     "totalSwapFeesUsd": 1.94,
+     "votersFeesUsd": 1.94,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 5.81,
+       "usd": 4.05
+      }
+     ]
+    },
+    {
+     "epoch": 541,
+     "startsAt": 1793318400,
+     "endsAt": 1793404800,
+     "inProgress": false,
+     "tvlUsd": 25556,
+     "balances": [
+      15331.96,
+      10441.8
+     ],
+     "bdPrice": 0.98593,
+     "volumeUsd": 2797.19,
+     "swapCount": 24,
+     "totalSwapFeesUsd": 1.39,
+     "votersFeesUsd": 1.39,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 7.01,
+       "usd": 4.37
+      }
+     ]
+    },
+    {
+     "epoch": 542,
+     "startsAt": 1793404800,
+     "endsAt": 1793491200,
+     "inProgress": false,
+     "tvlUsd": 25657,
+     "balances": [
+      14847.23,
+      10921.65
+     ],
+     "bdPrice": 0.99245,
+     "volumeUsd": 480.2,
+     "swapCount": 8,
+     "totalSwapFeesUsd": 0.24,
+     "votersFeesUsd": 0.24,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 4.86,
+       "usd": 3.01
+      }
+     ]
+    },
+    {
+     "epoch": 543,
+     "startsAt": 1793491200,
+     "endsAt": 1793577600,
+     "inProgress": false,
+     "tvlUsd": 25665,
+     "balances": [
+      14778.84,
+      10989.58
+     ],
+     "bdPrice": 0.99316,
+     "volumeUsd": 230.96,
+     "swapCount": 7,
+     "totalSwapFeesUsd": 0.12,
+     "votersFeesUsd": 0.12,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 5.14,
+       "usd": 3.31
+      }
+     ]
+    },
+    {
+     "epoch": 544,
+     "startsAt": 1793577600,
+     "endsAt": 1793664000,
+     "inProgress": false,
+     "tvlUsd": 25665,
+     "balances": [
+      14746.06,
+      11022.16
+     ],
+     "bdPrice": 0.99348,
+     "volumeUsd": 252.47,
+     "swapCount": 4,
+     "totalSwapFeesUsd": 0.13,
+     "votersFeesUsd": 0.13,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 5.93,
+       "usd": 3.72
+      }
+     ]
+    },
+    {
+     "epoch": 545,
+     "startsAt": 1793664000,
+     "endsAt": 1793750400,
+     "inProgress": false,
+     "tvlUsd": 25669,
+     "balances": [
+      14729.13,
+      11038.99
+     ],
+     "bdPrice": 0.99364,
+     "volumeUsd": 1015.43,
+     "swapCount": 8,
+     "totalSwapFeesUsd": 0.51,
+     "votersFeesUsd": 0.51,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 6.62,
+       "usd": 3.99
+      }
+     ]
+    },
+    {
+     "epoch": 546,
+     "startsAt": 1793750400,
+     "endsAt": 1793836800,
+     "inProgress": false,
+     "tvlUsd": 33676,
+     "balances": [
+      19005.91,
+      14759.27
+     ],
+     "bdPrice": 0.99553,
+     "volumeUsd": 224.5,
+     "swapCount": 5,
+     "totalSwapFeesUsd": 0.11,
+     "votersFeesUsd": 0.11,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 5.93,
+       "usd": 3.74
+      }
+     ]
+    },
+    {
+     "epoch": 547,
+     "startsAt": 1793836800,
+     "endsAt": 1793923200,
+     "inProgress": false,
+     "tvlUsd": 21151,
+     "balances": [
+      11711.17,
+      9477.65
+     ],
+     "bdPrice": 0.99716,
+     "volumeUsd": 6739.75,
+     "swapCount": 10,
+     "totalSwapFeesUsd": 3.36,
+     "votersFeesUsd": 3.36,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 6.58,
+       "usd": 4.16
+      }
+     ]
+    },
+    {
+     "epoch": 548,
+     "startsAt": 1793923200,
+     "endsAt": 1794009600,
+     "inProgress": false,
+     "tvlUsd": 21131,
+     "balances": [
+      11988.61,
+      9206.15
+     ],
+     "bdPrice": 0.99498,
+     "volumeUsd": 721.37,
+     "swapCount": 10,
+     "totalSwapFeesUsd": 0.36,
+     "votersFeesUsd": 0.36,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.83,
+       "usd": 0.5
+      }
+     ]
+    },
+    {
+     "epoch": 549,
+     "startsAt": 1794009600,
+     "endsAt": 1794096000,
+     "inProgress": false,
+     "tvlUsd": 21129,
+     "balances": [
+      11990.64,
+      9204.12
+     ],
+     "bdPrice": 0.99496,
+     "volumeUsd": 2.02,
+     "swapCount": 1,
+     "totalSwapFeesUsd": 0,
+     "votersFeesUsd": 0,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 5.51,
+       "usd": 3.38
+      }
+     ]
+    },
+    {
+     "epoch": 550,
+     "startsAt": 1794096000,
+     "endsAt": 1794182400,
+     "inProgress": false,
+     "tvlUsd": 21129,
+     "balances": [
+      11991.94,
+      9202.83
+     ],
+     "bdPrice": 0.99495,
+     "volumeUsd": 1.7,
+     "swapCount": 5,
+     "totalSwapFeesUsd": 0,
+     "votersFeesUsd": 0,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": []
+    },
+    {
+     "epoch": 551,
+     "startsAt": 1794182400,
+     "endsAt": 1794268800,
+     "inProgress": false,
+     "tvlUsd": 21130,
+     "balances": [
+      11991.94,
+      9202.83
+     ],
+     "bdPrice": 0.99495,
+     "volumeUsd": 0,
+     "swapCount": 0,
+     "totalSwapFeesUsd": 0,
+     "votersFeesUsd": 0,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": []
+    },
+    {
+     "epoch": 552,
+     "startsAt": 1794268800,
+     "endsAt": 1794355200,
+     "inProgress": false,
+     "tvlUsd": 21087,
+     "balances": [
+      12286.7,
+      8909.89
+     ],
+     "bdPrice": 0.99144,
+     "volumeUsd": 292.94,
+     "swapCount": 1,
+     "totalSwapFeesUsd": 0.15,
+     "votersFeesUsd": 0.15,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": []
+    },
+    {
+     "epoch": 553,
+     "startsAt": 1794355200,
+     "endsAt": 1794441600,
+     "inProgress": false,
+     "tvlUsd": 21183,
+     "balances": [
+      10699.4,
+      10493.78
+     ],
+     "bdPrice": 0.9995,
+     "volumeUsd": 4760.03,
+     "swapCount": 13,
+     "totalSwapFeesUsd": 2.38,
+     "votersFeesUsd": 2.38,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 26.81,
+       "usd": 14.6
+      }
+     ]
+    },
+    {
+     "epoch": 554,
+     "startsAt": 1794441600,
+     "endsAt": 1794528000,
+     "inProgress": false,
+     "tvlUsd": 18938,
+     "balances": [
+      10698.92,
+      8291.53
+     ],
+     "bdPrice": 0.99543,
+     "volumeUsd": 1110.96,
+     "swapCount": 2,
+     "totalSwapFeesUsd": 0.55,
+     "votersFeesUsd": 0.55,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.75,
+       "usd": 0.4
+      }
+     ]
+    },
+    {
+     "epoch": 555,
+     "startsAt": 1794528000,
+     "endsAt": 1794614400,
+     "inProgress": false,
+     "tvlUsd": 17814,
+     "balances": [
+      9534.16,
+      8292.75
+     ],
+     "bdPrice": 0.99882,
+     "volumeUsd": 515.08,
+     "swapCount": 9,
+     "totalSwapFeesUsd": 0.26,
+     "votersFeesUsd": 0.26,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 8.48,
+       "usd": 4.42
+      }
+     ]
+    },
+    {
+     "epoch": 556,
+     "startsAt": 1794614400,
+     "endsAt": 1794700800,
+     "inProgress": false,
+     "tvlUsd": 17824,
+     "balances": [
+      8383.16,
+      9443.71
+     ],
+     "bdPrice": 0.99992,
+     "volumeUsd": 1154.19,
+     "swapCount": 5,
+     "totalSwapFeesUsd": 0.58,
+     "votersFeesUsd": 0.58,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": []
+    },
+    {
+     "epoch": 557,
+     "startsAt": 1794700800,
+     "endsAt": 1794787200,
+     "inProgress": false,
+     "tvlUsd": 17817,
+     "balances": [
+      9386.69,
+      8440.16
+     ],
+     "bdPrice": 0.9992,
+     "volumeUsd": 1003.55,
+     "swapCount": 9,
+     "totalSwapFeesUsd": 0.5,
+     "votersFeesUsd": 0.5,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 6.03,
+       "usd": 2.6
+      }
+     ]
+    },
+    {
+     "epoch": 558,
+     "startsAt": 1794787200,
+     "endsAt": 1794873600,
+     "inProgress": false,
+     "tvlUsd": 17815,
+     "balances": [
+      9386.87,
+      8438.88
+     ],
+     "bdPrice": 0.9992,
+     "volumeUsd": 0.75,
+     "swapCount": 2,
+     "totalSwapFeesUsd": 0,
+     "votersFeesUsd": 0,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.98,
+       "usd": 0.42
+      }
+     ]
+    },
+    {
+     "epoch": 559,
+     "startsAt": 1794873600,
+     "endsAt": 1794960000,
+     "inProgress": false,
+     "tvlUsd": 17725,
+     "balances": [
+      10398.21,
+      7430.93
+     ],
+     "bdPrice": 0.99032,
+     "volumeUsd": 1008.1,
+     "swapCount": 3,
+     "totalSwapFeesUsd": 0.5,
+     "votersFeesUsd": 0.5,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.92,
+       "usd": 0.4
+      }
+     ]
+    },
+    {
+     "epoch": 560,
+     "startsAt": 1794960000,
+     "endsAt": 1795046400,
+     "inProgress": false,
+     "tvlUsd": 13716,
+     "balances": [
+      7473.42,
+      6259.44
+     ],
+     "bdPrice": 0.99812,
+     "volumeUsd": 5708.99,
+     "swapCount": 5,
+     "totalSwapFeesUsd": 2.87,
+     "votersFeesUsd": 2.87,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 1.03,
+       "usd": 0.46
+      }
+     ]
+    },
+    {
+     "epoch": 561,
+     "startsAt": 1795046400,
+     "endsAt": 1795132800,
+     "inProgress": false,
+     "tvlUsd": 13716,
+     "balances": [
+      7474.12,
+      6258.75
+     ],
+     "bdPrice": 0.99811,
+     "volumeUsd": 0.7,
+     "swapCount": 1,
+     "totalSwapFeesUsd": 0,
+     "votersFeesUsd": 0,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": []
+    },
+    {
+     "epoch": 562,
+     "startsAt": 1795132800,
+     "endsAt": 1795219200,
+     "inProgress": false,
+     "tvlUsd": 13714,
+     "balances": [
+      7474.33,
+      6258.54
+     ],
+     "bdPrice": 0.99811,
+     "volumeUsd": 0.21,
+     "swapCount": 1,
+     "totalSwapFeesUsd": 0,
+     "votersFeesUsd": 0,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 8.83,
+       "usd": 3.66
+      }
+     ]
+    },
+    {
+     "epoch": 563,
+     "startsAt": 1795219200,
+     "endsAt": 1795305600,
+     "inProgress": false,
+     "tvlUsd": 13714,
+     "balances": [
+      7474.33,
+      6258.54
+     ],
+     "bdPrice": 0.99811,
+     "volumeUsd": 0,
+     "swapCount": 1,
+     "totalSwapFeesUsd": 0,
+     "votersFeesUsd": 0,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.55,
+       "usd": 0.22
+      }
+     ]
+    },
+    {
+     "epoch": 564,
+     "startsAt": 1795305600,
+     "endsAt": 1795392000,
+     "inProgress": false,
+     "tvlUsd": 13709,
+     "balances": [
+      7674.23,
+      6068.04
+     ],
+     "bdPrice": 0.99631,
+     "volumeUsd": 204.45,
+     "swapCount": 2,
+     "totalSwapFeesUsd": 0.1,
+     "votersFeesUsd": 0.1,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 1.12,
+       "usd": 0.45
+      }
+     ]
+    },
+    {
+     "epoch": 565,
+     "startsAt": 1795392000,
+     "endsAt": 1795478400,
+     "inProgress": false,
+     "tvlUsd": 13525,
+     "balances": [
+      8500.11,
+      5252.23
+     ],
+     "bdPrice": 0.97349,
+     "volumeUsd": 2017.08,
+     "swapCount": 6,
+     "totalSwapFeesUsd": 1.01,
+     "votersFeesUsd": 1.01,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 1.53,
+       "usd": 0.65
+      }
+     ]
+    },
+    {
+     "epoch": 566,
+     "startsAt": 1795478400,
+     "endsAt": 1795564800,
+     "inProgress": false,
+     "tvlUsd": 13729,
+     "balances": [
+      7384.06,
+      6357.68
+     ],
+     "bdPrice": 0.99866,
+     "volumeUsd": 1106,
+     "swapCount": 7,
+     "totalSwapFeesUsd": 0.55,
+     "votersFeesUsd": 0.55,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.83,
+       "usd": 0.35
+      }
+     ]
+    },
+    {
+     "epoch": 567,
+     "startsAt": 1795564800,
+     "endsAt": 1795651200,
+     "inProgress": false,
+     "tvlUsd": 13699,
+     "balances": [
+      7784.3,
+      5958.41
+     ],
+     "bdPrice": 0.99481,
+     "volumeUsd": 626.42,
+     "swapCount": 6,
+     "totalSwapFeesUsd": 0.31,
+     "votersFeesUsd": 0.31,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.31,
+       "usd": 0.12
+      }
+     ]
+    },
+    {
+     "epoch": 568,
+     "startsAt": 1795651200,
+     "endsAt": 1795737600,
+     "inProgress": false,
+     "tvlUsd": 13709,
+     "balances": [
+      7699.36,
+      6043
+     ],
+     "bdPrice": 0.996,
+     "volumeUsd": 184.29,
+     "swapCount": 6,
+     "totalSwapFeesUsd": 0.09,
+     "votersFeesUsd": 0.09,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": []
+    },
+    {
+     "epoch": 569,
+     "startsAt": 1795737600,
+     "endsAt": 1795824000,
+     "inProgress": false,
+     "tvlUsd": 13705,
+     "balances": [
+      7645.65,
+      6087.58
+     ],
+     "bdPrice": 0.99658,
+     "volumeUsd": 148.32,
+     "swapCount": 3,
+     "totalSwapFeesUsd": 0.07,
+     "votersFeesUsd": 0.07,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 1.51,
+       "usd": 0.61
+      }
+     ]
+    },
+    {
+     "epoch": 570,
+     "startsAt": 1795824000,
+     "endsAt": 1795910400,
+     "inProgress": false,
+     "tvlUsd": 13532,
+     "balances": [
+      8456.66,
+      5285.76
+     ],
+     "bdPrice": 0.97522,
+     "volumeUsd": 3683.27,
+     "swapCount": 33,
+     "totalSwapFeesUsd": 1.84,
+     "votersFeesUsd": 1.84,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.43,
+       "usd": 0.17
+      }
+     ]
+    },
+    {
+     "epoch": 571,
+     "startsAt": 1795910400,
+     "endsAt": 1795996800,
+     "inProgress": false,
+     "tvlUsd": 13586,
+     "balances": [
+      8294.06,
+      5445
+     ],
+     "bdPrice": 0.98181,
+     "volumeUsd": 4295.06,
+     "swapCount": 56,
+     "totalSwapFeesUsd": 2.17,
+     "votersFeesUsd": 2.17,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 2.55,
+       "usd": 0.96
+      }
+     ]
+    },
+    {
+     "epoch": 572,
+     "startsAt": 1795996800,
+     "endsAt": 1796083200,
+     "inProgress": false,
+     "tvlUsd": 13642,
+     "balances": [
+      8073.86,
+      5662.11
+     ],
+     "bdPrice": 0.98872,
+     "volumeUsd": 1004.59,
+     "swapCount": 29,
+     "totalSwapFeesUsd": 0.5,
+     "votersFeesUsd": 0.5,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 5.52,
+       "usd": 2.1
+      }
+     ]
+    },
+    {
+     "epoch": 573,
+     "startsAt": 1796083200,
+     "endsAt": 1796169600,
+     "inProgress": false,
+     "tvlUsd": 13681,
+     "balances": [
+      7853.75,
+      5880.41
+     ],
+     "bdPrice": 0.99358,
+     "volumeUsd": 219.07,
+     "swapCount": 9,
+     "totalSwapFeesUsd": 0.11,
+     "votersFeesUsd": 0.11,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 4.09,
+       "usd": 1.59
+      }
+     ]
+    },
+    {
+     "epoch": 574,
+     "startsAt": 1796169600,
+     "endsAt": 1796256000,
+     "inProgress": false,
+     "tvlUsd": 13631,
+     "balances": [
+      8124.58,
+      5612.01
+     ],
+     "bdPrice": 0.98733,
+     "volumeUsd": 1218.66,
+     "swapCount": 26,
+     "totalSwapFeesUsd": 0.61,
+     "votersFeesUsd": 0.61,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 0.68,
+       "usd": 0.27
+      }
+     ]
+    },
+    {
+     "epoch": 575,
+     "startsAt": 1796256000,
+     "endsAt": 1796342400,
+     "inProgress": false,
+     "tvlUsd": 13473,
+     "balances": [
+      8593.06,
+      5153.31
+     ],
+     "bdPrice": 0.96864,
+     "volumeUsd": 3999.33,
+     "swapCount": 45,
+     "totalSwapFeesUsd": 2,
+     "votersFeesUsd": 2,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 1.18,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 21.76,
+       "usd": 8.29
+      }
+     ]
+    },
+    {
+     "epoch": 576,
+     "startsAt": 1796342400,
+     "endsAt": 1796428800,
+     "inProgress": false,
+     "tvlUsd": 13647,
+     "balances": [
+      8060.64,
+      5675.41
+     ],
+     "bdPrice": 0.98907,
+     "volumeUsd": 1307.46,
+     "swapCount": 40,
+     "totalSwapFeesUsd": 0.66,
+     "votersFeesUsd": 0.66,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 26.56,
+       "usd": 9.77
+      }
+     ]
+    },
+    {
+     "epoch": 577,
+     "startsAt": 1796428800,
+     "endsAt": 1796515200,
+     "inProgress": false,
+     "tvlUsd": 13559,
+     "balances": [
+      8378.49,
+      5362.45
+     ],
+     "bdPrice": 0.97856,
+     "volumeUsd": 4062.04,
+     "swapCount": 71,
+     "totalSwapFeesUsd": 2.04,
+     "votersFeesUsd": 2.04,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 4.5,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 11.19,
+       "usd": 3.48
+      }
+     ]
+    },
+    {
+     "epoch": 578,
+     "startsAt": 1796515200,
+     "endsAt": 1796601600,
+     "inProgress": false,
+     "tvlUsd": 13666,
+     "balances": [
+      7957.64,
+      5777.66
+     ],
+     "bdPrice": 0.99153,
+     "volumeUsd": 448.56,
+     "swapCount": 49,
+     "totalSwapFeesUsd": 0.22,
+     "votersFeesUsd": 0.22,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 2.76,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 18.94,
+       "usd": 5.91
+      }
+     ]
+    },
+    {
+     "epoch": 579,
+     "startsAt": 1796601600,
+     "endsAt": 1796688000,
+     "inProgress": false,
+     "tvlUsd": 13702,
+     "balances": [
+      7696.15,
+      6037.7
+     ],
+     "bdPrice": 0.99598,
+     "volumeUsd": 5282.53,
+     "swapCount": 14,
+     "totalSwapFeesUsd": 2.63,
+     "votersFeesUsd": 2.63,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 2.12,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 18.36,
+       "usd": 6
+      }
+     ]
+    },
+    {
+     "epoch": 580,
+     "startsAt": 1796688000,
+     "endsAt": 1796774400,
+     "inProgress": false,
+     "tvlUsd": 13665,
+     "balances": [
+      7965.75,
+      5769.61
+     ],
+     "bdPrice": 0.99135,
+     "volumeUsd": 588.01,
+     "swapCount": 25,
+     "totalSwapFeesUsd": 0.29,
+     "votersFeesUsd": 0.29,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 4.31,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 7.96,
+       "usd": 2.47
+      }
+     ]
+    },
+    {
+     "epoch": 581,
+     "startsAt": 1796774400,
+     "endsAt": 1796860800,
+     "inProgress": false,
+     "tvlUsd": 13699,
+     "balances": [
+      7730.21,
+      6003.76
+     ],
+     "bdPrice": 0.99553,
+     "volumeUsd": 255.72,
+     "swapCount": 22,
+     "totalSwapFeesUsd": 0.13,
+     "votersFeesUsd": 0.13,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 1.34,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 6.47,
+       "usd": 2.02
+      }
+     ]
+    },
+    {
+     "epoch": 582,
+     "startsAt": 1796860800,
+     "endsAt": 1796947200,
+     "inProgress": true,
+     "tvlUsd": 13695,
+     "balances": [
+      7769.89,
+      5964.25
+     ],
+     "bdPrice": 0.99496,
+     "volumeUsd": 159.48,
+     "swapCount": 4,
+     "totalSwapFeesUsd": 0.08,
+     "votersFeesUsd": 0.08,
+     "feesUsd": 0,
+     "stakedSharePct": 100,
+     "cappedAeroAmount": 0,
+     "incentives": [
+      {
+       "token": "AERO",
+       "amount": 2.57,
+       "usd": 0.86
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

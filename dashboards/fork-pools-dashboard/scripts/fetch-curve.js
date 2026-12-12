@@ -97,7 +97,7 @@ async function run(chain) {
         if (crvRate[e] == null) { const bb = await L.blockAt(chain, Math.min(t, EB.headTs)); crvRate[e] = L.toNum(BigInt(await L.ethCall(chain, CRV, "0x2c4e722e", bb)), 18); }
         let w = 0;
         try { w = L.toNum(BigInt(await L.ethCall(chain, GAUGE_CONTROLLER, "0xd3078c94" + L.pad(p.gauge) + L.pad(L.epochStart(e)), "latest")), 18); } catch {}
-        const days = e < EB.toEpoch ? 7 : (EB.headTs - L.epochStart(e)) / 86400;
+        const days = e < EB.toEpoch ? L.EPOCH_LEN / 86400 : (EB.headTs - L.epochStart(e)) / 86400;
         const crv = crvRate[e] * w * days * 86400;
         if (crv > 0) incentives.push({ token: "CRV", amount: +crv.toFixed(2), usd: +(crv * (crvPx.at(t) ?? 0)).toFixed(2), note: (w * 100).toFixed(3) + " % of CRV emissions" });
       }

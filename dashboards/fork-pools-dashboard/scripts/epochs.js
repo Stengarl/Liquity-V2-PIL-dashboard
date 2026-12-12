@@ -7,7 +7,7 @@ const L = require("./lib");
 
 
 async function epochBlocks(chain, fromEpoch, nowTs) {
-  const FILE = path.join(L.DATA_DIR, `epoch-blocks-${chain}.json`); // one file per chain: fetchers for different chains run in parallel
+  const FILE = path.join(L.OUT_DIR, `${L.DAILY ? "day" : "epoch"}-blocks-${chain}.json`); // one file per chain: fetchers for different chains run in parallel
   const cache = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : {};
   cache[chain] = cache[chain] || {};
   const toEpoch = L.epochOf(nowTs);
