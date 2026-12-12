@@ -18,7 +18,7 @@ process.chdir(__dirname);
 const BATCHES = [
   "fetch-pools-curve.js", "fetch-pools-uniswap-v3.js", "fetch-pools-uniswap-v4.js", "fetch-pools-vaults.js",
   "fetch-pools-asymmetry.js", "fetch-pools-curve-optimism.js", "fetch-pools-inverse.js", "fetch-pools-liquity-sp.js",
-  "fetch-pools-aero.js",
+  "fetch-pools-aero.js", "fetch-pools-auto.js",
 ];
 
 // Packed per venue: d0 = day index of the first value, then one array per field, one value per day.

@@ -1,0 +1,164 @@
+{
+ "at": "2026-12-12T13:09:50.726Z",
+ "dry": false,
+ "added": [],
+ "updated": 3,
+ "rejected": [
+  {
+   "side": "bold",
+   "name": "Balancer v3 BOLD / waEthUSDT / USDaf / waEthUSDC 0.3%",
+   "net": "eth",
+   "tvl": 282060.5973,
+   "why": "$0 traded in 30 days (under 5 % of the TVL)"
+  },
+  {
+   "side": "bold",
+   "name": "Balancer v3 BOLD / waEthUSDC 0.01%",
+   "net": "eth",
+   "tvl": 5631.4794,
+   "why": "under the line"
+  },
+  {
+   "side": "bold",
+   "name": "Uniswap v4 BOLD / RPL 1%",
+   "net": "eth",
+   "tvl": 6120.1065,
+   "why": "under the line"
+  },
+  {
+   "side": "bold",
+   "name": "Bunni BOLD / USND",
+   "net": "arbitrum",
+   "tvl": 63356.4244,
+   "why": "$0 traded in 30 days (under 5 % of the TVL)"
+  },
+  {
+   "side": "fork",
+   "name": "Laminar feUSD / WHYPE 0.3%",
+   "net": "hyperevm",
+   "tvl": 3612.9086,
+   "why": "under the line"
+  },
+  {
+   "side": "fork",
+   "name": "Uniswap v4 BOARDED / BD",
+   "net": "base",
+   "tvl": 62080.5396,
+   "why": "$0 traded in 30 days (under 5 % of the TVL)"
+  },
+  {
+   "side": "bold",
+   "name": "yearn-finance BOLD",
+   "net": "eth",
+   "tvl": 7653695,
+   "why": "wrapper (yBOLD: BOLD in the Stability Pools)"
+  },
+  {
+   "side": "bold",
+   "name": "liquity-v2 BOLD BOLD deposited in the WSTETH Stability Pool earns continuous BOLD yield and periodic WSTETH rewards from Trove liquidations",
+   "net": "eth",
+   "tvl": 6395852,
+   "why": "Stability Pool (own batch)"
+  },
+  {
+   "side": "bold",
+   "name": "liquity-v2 BOLD BOLD deposited in the ETH Stability Pool earns continuous BOLD yield and periodic ETH rewards from Trove liquidations",
+   "net": "eth",
+   "tvl": 3552893,
+   "why": "Stability Pool (own batch)"
+  },
+  {
+   "side": "fork",
+   "name": "felix-cdp FEUSD WHYPE Stability Pool",
+   "net": "hyperevm",
+   "tvl": 3195214,
+   "why": "Stability Pool (own batch)"
+  },
+  {
+   "side": "bold",
+   "name": "liquity-v2 BOLD BOLD deposited in the RETH Stability Pool earns continuous BOLD yield and periodic RETH rewards from Trove liquidations",
+   "net": "eth",
+   "tvl": 1727099,
+   "why": "Stability Pool (own batch)"
+  },
+  {
+   "side": "fork",
+   "name": "felix-cdp FEUSD feUBTC Stability Pool",
+   "net": "hyperevm",
+   "tvl": 1217590,
+   "why": "Stability Pool (own batch)"
+  },
+  {
+   "side": "bold",
+   "name": "stake-dao-yield BOLD-USDC Curve",
+   "net": "eth",
+   "tvl": 1036862,
+   "why": "wrapper of a Curve pool"
+  },
+  {
+   "side": "bold",
+   "name": "beefy BOLD-LUSD Curve",
+   "net": "eth",
+   "tvl": 413431,
+   "why": "wrapper of a DEX pool"
+  },
+  {
+   "side": "fork",
+   "name": "felix-cdp FEUSD kHYPE Stability Pool",
+   "net": "hyperevm",
+   "tvl": 337872,
+   "why": "Stability Pool (own batch)"
+  },
+  {
+   "side": "bold",
+   "name": "convex-finance BOLD-USDC",
+   "net": "eth",
+   "tvl": 310655,
+   "why": "wrapper of a Curve pool"
+  },
+  {
+   "side": "bold",
+   "name": "beefy BOLD-USDC Curve",
+   "net": "eth",
+   "tvl": 141047,
+   "why": "wrapper of a DEX pool"
+  },
+  {
+   "side": "bold",
+   "name": "stake-dao-yield BOLD-AVUSD Curve",
+   "net": "eth",
+   "tvl": 68545,
+   "why": "wrapper of a Curve pool"
+  },
+  {
+   "side": "fork",
+   "name": "stake-dao-yield USDAF-FRXUSD Curve",
+   "net": "eth",
+   "tvl": 40567,
+   "why": "wrapper of a Curve pool"
+  },
+  {
+   "side": "bold",
+   "name": "convex-finance BOLD-AVUSD",
+   "net": "eth",
+   "tvl": 24298,
+   "why": "wrapper of a Curve pool"
+  },
+  {
+   "side": "fork",
+   "name": "felix-cdp FEUSD wstHYPE Stability Pool",
+   "net": "hyperevm",
+   "tvl": 23978,
+   "why": "Stability Pool (own batch)"
+  },
+  {
+   "side": "bold",
+   "name": "frankencoin YSYBOLD PositionV2",
+   "net": "eth",
+   "tvl": 10816,
+   "why": "under the line"
+  }
+ ],
+ "dropped": [],
+ "errors": []
+}

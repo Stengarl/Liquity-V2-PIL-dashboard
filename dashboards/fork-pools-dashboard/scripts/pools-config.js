@@ -156,4 +156,16 @@ for (const p of SP_POOLS) {
     url: SP_URL[p.id] });
 }
 
+// ---- Venues found by discover-venues.js (2026-12-12), measured by ../liquity-pil-voting/fetch-pools-auto.js ----
+// Family "auto": no fetcher of this folder reads them; build.js takes their rows from data/pools-auto.json.
+{
+  const f = require("path").join(__dirname, "..", "..", "liquity-pil-voting", "data", "venue-registry.json");
+  const reg = require("fs").existsSync(f) ? JSON.parse(require("fs").readFileSync(f, "utf8")) : { venues: {} };
+  for (const [id, v] of Object.entries(reg.venues)) {
+    if (v.side !== "fork" || v.status !== "active") continue;
+    POOLS.push({ id, label: v.label, coin: v.coin, chain: v.chain, family: "auto", auto: true, dex: v.dex, isDex: v.kind === "dex",
+      address: v.address, created: v.created || v.addedAt + "T00:00:00Z", url: v.url });
+  }
+}
+
 module.exports = { COINS, TOKENS, POOLS, SP_EXCLUDED };

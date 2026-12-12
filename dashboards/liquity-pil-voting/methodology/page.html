@@ -236,12 +236,20 @@
       <div class="m-sec" id="m-forks">
         <p class="m-kicker">2.6 · Friendly fork venues</p>
         <h3>Fork stablecoins, same rules</h3>
-        <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains, per epoch. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. Venues under about $5k of TVL are left out.</p>
+        <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains, per epoch. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. The venue list follows the rules of 2.7, with a $10,000 line instead of $20,000.</p>
         <div class="m-chips" id="mForkChips"></div>
       </div>
 
+      <div class="m-sec" id="m-venue-list">
+        <p class="m-kicker">2.7 · Venue list</p>
+        <h3>Venues join and leave the tables on their own</h3>
+        <p>Each refresh looks for new venues. GeckoTerminal lists every DEX pool holding BOLD (on Ethereum, Optimism, Base, Arbitrum and Sonic), ysyBOLD or one of the five fork stablecoins. DefiLlama lists the lending markets and vaults built on them. A venue not yet on the dashboard is added once it holds at least <b>$20,000</b> (BOLD) or <b>$10,000</b> (fork stablecoin). Two checks keep out TVL that is not really there. The coin's own balance in the pool must reach a tenth of the line. A pool that keeps no balance of its own (Uniswap v4, Balancer) must have traded at least 5&nbsp;% of its TVL over the last 30 days; empty Balancer pools that GeckoTerminal shows at $280k fail this. Wrappers of a venue already counted (Convex, Stake DAO, Beefy, Yearn's yBOLD) are not added, nor Stability Pools, which have their own readers.</p>
+        <p>A venue found this way gets no hand-written reader. It is measured from DefiLlama's daily TVL and APY and GeckoTerminal's daily volume: LP fees are the volume times the pool's fee tier, other incentives are the reward APY times the TVL, and a lending market's borrow rate and debt come from DefiLlama too. Protocol fee cuts are not known, so LP fees are the whole fee. These are the only figures on the dashboard not read onchain; such venues are marked <i>auto-added</i> in the tables.</p>
+        <p>A venue leaves the tables when its TVL stayed under the line on each of the last 14 days, unless it received PIL over those days. It is still measured and its history stays in the data, so it comes back the first day it is above the line again. Retired venues are listed under each table. <span id="mVenueListNow"></span></p>
+      </div>
+
       <div class="m-sec" id="m-pipeline">
-        <p class="m-kicker">2.7 · From chain to table</p>
+        <p class="m-kicker">2.8 · From chain to table</p>
         <h3>From the chain to the page</h3>
         <div class="m-fig">
           <div class="m-steps">

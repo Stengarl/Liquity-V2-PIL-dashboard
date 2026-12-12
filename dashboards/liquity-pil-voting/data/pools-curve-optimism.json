@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T08:27:33.317Z",
-  "snapshotAt": "2026-12-10T08:26:50.235Z",
+  "generatedAt": "2026-12-12T13:09:55.562Z",
+  "snapshotAt": "2026-12-12T13:07:21.303Z",
   "pools": [
     {
       "id": "curve-hai-bold",
@@ -1635,21 +1635,21 @@
           "epoch": 84,
           "startsAt": 1796860800,
           "endsAt": 1797465600,
-          "tvlUsd": 12204,
-          "volumeUsd": 2950.68,
-          "swapCount": 226,
-          "volumeToTvlMonthly": 1.0362,
-          "dynamicFeeRate": 0.00086054,
-          "feesUsd": 1.27,
-          "totalSwapFeesUsd": 2.54,
-          "adminFeesUsd": 1.27,
+          "tvlUsd": 12259,
+          "volumeUsd": 3907.25,
+          "swapCount": 753,
+          "volumeToTvlMonthly": 1.366,
+          "dynamicFeeRate": 0.0008878,
+          "feesUsd": 1.73,
+          "totalSwapFeesUsd": 3.47,
+          "adminFeesUsd": 1.73,
           "pilUsd": 0,
           "kitePerWeek": 350,
-          "kitePriceUsd": 0.4365,
-          "otherIncentivesUsd": 7.68,
-          "totalRevenueUsd": 8.95,
+          "kitePriceUsd": 0.4393,
+          "otherIncentivesUsd": 55.94,
+          "totalRevenueUsd": 57.67,
           "revenuePerDollarPil": null,
-          "estApr": 0.0381
+          "estApr": 0.2446
         }
       ]
     }

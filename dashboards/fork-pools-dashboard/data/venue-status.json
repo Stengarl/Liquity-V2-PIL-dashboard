@@ -1,0 +1,127 @@
+{
+ "at": "2026-12-12T13:07:01.144Z",
+ "min": 10000,
+ "days": 14,
+ "retired": [
+  {
+   "id": "curve-usdaf-scrvusd",
+   "label": "Curve USDaf/scrvUSD",
+   "coin": "USDaf",
+   "chain": "ethereum",
+   "kind": "dex",
+   "since": "2026-11-08",
+   "maxTvl": 9428,
+   "auto": false
+  },
+  {
+   "id": "aerodrome-bd-usdc",
+   "label": "Aerodrome BD/USDC",
+   "coin": "BD",
+   "chain": "base",
+   "kind": "dex",
+   "since": "2026-10-25",
+   "maxTvl": 0,
+   "auto": false
+  },
+  {
+   "id": "hyperswap-feusd-usdxl",
+   "label": "HyperSwap feUSD/USDXL",
+   "coin": "feUSD",
+   "chain": "hyperevm",
+   "kind": "dex",
+   "since": "2026-08-11",
+   "maxTvl": 9859,
+   "auto": false
+  },
+  {
+   "id": "hyperswap-feusd-usdt0",
+   "label": "HyperSwap feUSD/USDT0",
+   "coin": "feUSD",
+   "chain": "hyperevm",
+   "kind": "dex",
+   "since": "2026-08-29",
+   "maxTvl": 8411,
+   "auto": false
+  },
+  {
+   "id": "hyperswap-feusd-usdhl",
+   "label": "HyperSwap feUSD/USDHL",
+   "coin": "feUSD",
+   "chain": "hyperevm",
+   "kind": "dex",
+   "since": "2026-05-30",
+   "maxTvl": 8605,
+   "auto": false
+  },
+  {
+   "id": "projectx-feusd-usdt0",
+   "label": "Project X feUSD/USDT0",
+   "coin": "feUSD",
+   "chain": "hyperevm",
+   "kind": "dex",
+   "since": "2026-09-16",
+   "maxTvl": 5221,
+   "auto": false
+  },
+  {
+   "id": "hypurrfi-feusd",
+   "label": "HypurrFi feUSD",
+   "coin": "feUSD",
+   "chain": "hyperevm",
+   "kind": "lending",
+   "since": "2026-06-18",
+   "maxTvl": 7600,
+   "auto": false
+  },
+  {
+   "id": "sp-bd-weth",
+   "label": "Base Dollar SP WETH",
+   "coin": "BD",
+   "chain": "base",
+   "kind": "sp",
+   "since": "2026-10-31",
+   "maxTvl": 1588,
+   "auto": false
+  },
+  {
+   "id": "sp-bd-wsteth",
+   "label": "Base Dollar SP wstETH",
+   "coin": "BD",
+   "chain": "base",
+   "kind": "sp",
+   "since": "2026-10-27",
+   "maxTvl": 5856,
+   "auto": false
+  },
+  {
+   "id": "sp-bd-wcbbtc",
+   "label": "Base Dollar SP wcbBTC",
+   "coin": "BD",
+   "chain": "base",
+   "kind": "sp",
+   "since": "2026-08-01",
+   "maxTvl": 4161,
+   "auto": false
+  },
+  {
+   "id": "sp-bd-cbeth",
+   "label": "Base Dollar SP cbETH",
+   "coin": "BD",
+   "chain": "base",
+   "kind": "sp",
+   "since": "2026-08-01",
+   "maxTvl": 6227,
+   "auto": false
+  },
+  {
+   "id": "sp-usdaf-tbtc",
+   "label": "Asymmetry SP tBTC",
+   "coin": "USDaf",
+   "chain": "ethereum",
+   "kind": "sp",
+   "since": "2026-10-17",
+   "maxTvl": 6767,
+   "auto": false
+  }
+ ]
+}

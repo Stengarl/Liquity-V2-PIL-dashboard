@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:26:50.000Z",
+  "generatedAt": "2026-12-12T13:07:21.000Z",
   "pools": [
     {
       "id": "aero-bold-usdc",
@@ -12,14 +12,14 @@
       "pilInitiative": null,
       "isDex": true,
       "incentivesProjection": {
-        "measuredAt": "2026-12-10T10:37:35.000Z",
-        "windowSeconds": 86388,
-        "block": 26599245,
-        "xaeroPerWeek": 241.6,
-        "xaeroPriceUsd": 0.328024413,
-        "usdPerWeek": 79,
-        "tvlUsd": 253212,
-        "aprOnTvl": 0.0163
+        "measuredAt": "2026-12-12T13:16:23.000Z",
+        "windowSeconds": 86400,
+        "block": 26614394,
+        "xaeroPerWeek": 60.6,
+        "xaeroPriceUsd": 0.3394302,
+        "usdPerWeek": 21,
+        "tvlUsd": 219635,
+        "aprOnTvl": 0.0049
       },
       "firstDepositAt": "2026-10-21T14:44:23.000Z",
       "epochRows": [
@@ -171,15 +171,15 @@
           "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 106.53,
+          "otherIncentivesUsd": 106.51,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 165.3551,
+              "amount": 165.3278,
               "priceUsd": 0.6442634255549449
             }
           ],
-          "totalRevenueUsd": 106.53,
+          "totalRevenueUsd": 106.51,
           "revenuePerDollarPil": null,
           "estApr": 0.1485
         },
@@ -203,17 +203,17 @@
           "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 97.74,
+          "otherIncentivesUsd": 97.76,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 155.9141,
+              "amount": 155.9414,
               "priceUsd": 0.6269106890583861
             }
           ],
-          "totalRevenueUsd": 97.74,
+          "totalRevenueUsd": 97.76,
           "revenuePerDollarPil": null,
-          "estApr": 0.1362
+          "estApr": 0.1363
         },
         {
           "epoch": 544,
@@ -239,7 +239,7 @@
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 51.3994,
+              "amount": 51.3875,
               "priceUsd": 0.6020460913040134
             }
           ],
@@ -267,15 +267,15 @@
           "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 105.1,
+          "otherIncentivesUsd": 105.11,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 166.5463,
+              "amount": 166.5581,
               "priceUsd": 0.6310838475759865
             }
           ],
-          "totalRevenueUsd": 105.1,
+          "totalRevenueUsd": 105.11,
           "revenuePerDollarPil": null,
           "estApr": 0.1107
         },
@@ -555,15 +555,15 @@
           "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 352.83,
+          "otherIncentivesUsd": 352.88,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 676.9892,
+              "amount": 677.0847,
               "priceUsd": 0.521175401
             }
           ],
-          "totalRevenueUsd": 352.83,
+          "totalRevenueUsd": 352.88,
           "revenuePerDollarPil": null,
           "estApr": 0.1987
         },
@@ -587,15 +587,15 @@
           "stakedSharePct": 67.36,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 343.12,
+          "otherIncentivesUsd": 343.07,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 732.3545,
+              "amount": 732.259,
               "priceUsd": 0.468510861
             }
           ],
-          "totalRevenueUsd": 512,
+          "totalRevenueUsd": 511.95,
           "revenuePerDollarPil": null,
           "estApr": 0.1676
         },
@@ -651,17 +651,17 @@
           "stakedSharePct": 80.57,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 466.12,
+          "otherIncentivesUsd": 466.2,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 1098.1493,
+              "amount": 1098.337,
               "priceUsd": 0.42445678425
             }
           ],
-          "totalRevenueUsd": 527.09,
+          "totalRevenueUsd": 527.17,
           "revenuePerDollarPil": null,
-          "estApr": 0.1535
+          "estApr": 0.1536
         },
         {
           "epoch": 558,
@@ -683,15 +683,15 @@
           "stakedSharePct": 80.43,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 242.78,
+          "otherIncentivesUsd": 242.76,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 556.0265,
+              "amount": 555.9735,
               "priceUsd": 0.436638015
             }
           ],
-          "totalRevenueUsd": 287.6,
+          "totalRevenueUsd": 287.58,
           "revenuePerDollarPil": null,
           "estApr": 0.0985
         },
@@ -715,15 +715,15 @@
           "stakedSharePct": 72.39,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 204.56,
+          "otherIncentivesUsd": 204.5,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 454.744,
+              "amount": 454.6092,
               "priceUsd": 0.449831688
             }
           ],
-          "totalRevenueUsd": 239.29,
+          "totalRevenueUsd": 239.23,
           "revenuePerDollarPil": null,
           "estApr": 0.0883
         },
@@ -1099,15 +1099,15 @@
           "stakedSharePct": 53.97,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 84.92,
+          "otherIncentivesUsd": 84.94,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 223.6761,
+              "amount": 223.7302,
               "priceUsd": 0.379642791
             }
           ],
-          "totalRevenueUsd": 194.64,
+          "totalRevenueUsd": 194.66,
           "revenuePerDollarPil": null,
           "estApr": 0.1016
         },
@@ -1131,15 +1131,15 @@
           "stakedSharePct": 57.2,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 121.76,
+          "otherIncentivesUsd": 121.74,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 313.5922,
+              "amount": 313.5612,
               "priceUsd": 0.3882600395
             }
           ],
-          "totalRevenueUsd": 166.46,
+          "totalRevenueUsd": 166.44,
           "revenuePerDollarPil": null,
           "estApr": 0.0865
         },
@@ -1163,15 +1163,15 @@
           "stakedSharePct": 47.9,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 57.88,
+          "otherIncentivesUsd": 57.87,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 147.0402,
+              "amount": 147.0171,
               "priceUsd": 0.39362245575
             }
           ],
-          "totalRevenueUsd": 84.13,
+          "totalRevenueUsd": 84.12,
           "revenuePerDollarPil": null,
           "estApr": 0.0443
         },
@@ -1359,7 +1359,7 @@
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 123.7006,
+              "amount": 123.6975,
               "priceUsd": 0.30963730975000003
             }
           ],
@@ -1391,7 +1391,7 @@
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 99.5646,
+              "amount": 99.583,
               "priceUsd": 0.312646551
             }
           ],
@@ -1423,7 +1423,7 @@
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 22.6347,
+              "amount": 22.6194,
               "priceUsd": 0.33416476624999997
             }
           ],
@@ -1435,33 +1435,97 @@
           "epoch": 582,
           "startsAt": 1796860800,
           "endsAt": 1796947200,
-          "inProgress": true,
-          "tvlUsd": 253191,
-          "avgTvlUsd": 89115,
+          "inProgress": false,
+          "tvlUsd": 216727,
+          "avgTvlUsd": 216727,
           "balances": {
-            "BOLD": 12615.19,
-            "USDC": 240493.19
+            "BOLD": 20574.73,
+            "USDC": 196022.82
           },
-          "volumeUsd": 13615.77,
-          "swapCount": 7,
-          "volumeToTvlMonthly": 1.6133,
-          "feesUsd": 4.32,
-          "totalSwapFeesUsd": 4.76,
-          "votersFeesUsd": 0.45,
-          "stakedSharePct": 9.37,
+          "volumeUsd": 24317.4,
+          "swapCount": 12,
+          "volumeToTvlMonthly": 3.3661,
+          "feesUsd": 8.41,
+          "totalSwapFeesUsd": 8.5,
+          "votersFeesUsd": 0.1,
+          "stakedSharePct": 1.16,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 7.47,
+          "otherIncentivesUsd": 12.14,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 22.1786,
-              "priceUsd": 0.3367140905
+              "amount": 36.8957,
+              "priceUsd": 0.328941674
             }
           ],
-          "totalRevenueUsd": 11.79,
+          "totalRevenueUsd": 20.55,
           "revenuePerDollarPil": null,
-          "estApr": 0.0483
+          "estApr": 0.0346
+        },
+        {
+          "epoch": 583,
+          "startsAt": 1796947200,
+          "endsAt": 1797033600,
+          "inProgress": false,
+          "tvlUsd": 219631,
+          "avgTvlUsd": 219631,
+          "balances": {
+            "BOLD": 59.37,
+            "USDC": 219605.99
+          },
+          "volumeUsd": 22777.98,
+          "swapCount": 17,
+          "volumeToTvlMonthly": 3.1113,
+          "feesUsd": 0,
+          "totalSwapFeesUsd": 7.97,
+          "votersFeesUsd": 7.97,
+          "stakedSharePct": 100,
+          "feePips": 350,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 12.32,
+          "incentives": [
+            {
+              "token": "xAERO",
+              "amount": 37.0499,
+              "priceUsd": 0.332453574
+            }
+          ],
+          "totalRevenueUsd": 12.32,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0205
+        },
+        {
+          "epoch": 584,
+          "startsAt": 1797033600,
+          "endsAt": 1797120000,
+          "inProgress": true,
+          "tvlUsd": 219639,
+          "avgTvlUsd": 120092,
+          "balances": {
+            "BOLD": 64.25,
+            "USDC": 219601.08
+          },
+          "volumeUsd": 97.21,
+          "swapCount": 2,
+          "volumeToTvlMonthly": 0.0133,
+          "feesUsd": 0,
+          "totalSwapFeesUsd": 0.03,
+          "votersFeesUsd": 0.03,
+          "stakedSharePct": 100,
+          "feePips": 350,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 1.61,
+          "incentives": [
+            {
+              "token": "xAERO",
+              "amount": 4.7256,
+              "priceUsd": 0.340627896
+            }
+          ],
+          "totalRevenueUsd": 1.61,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0049
         }
       ]
     }

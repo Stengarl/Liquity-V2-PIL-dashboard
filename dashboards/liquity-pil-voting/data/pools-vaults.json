@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:06:50.716Z",
+  "generatedAt": "2026-12-12T13:10:00.521Z",
   "pools": [
     {
       "id": "ipor-liquity-eth-carry",
@@ -157,10 +157,10 @@
           "startsAt": 1779321600,
           "endsAt": 1779926400,
           "tvlUsd": 977703,
-          "feesUsd": 2677.91,
+          "feesUsd": 2677.95,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 2677.91,
+          "totalRevenueUsd": 2677.95,
           "revenuePerDollarPil": null,
           "estApr": 0.1424
         },
@@ -169,10 +169,10 @@
           "startsAt": 1779926400,
           "endsAt": 1780531200,
           "tvlUsd": 1004973,
-          "feesUsd": 4132.48,
+          "feesUsd": 4132.5,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 4132.48,
+          "totalRevenueUsd": 4132.5,
           "revenuePerDollarPil": null,
           "estApr": 0.2138
         },
@@ -181,10 +181,10 @@
           "startsAt": 1780531200,
           "endsAt": 1781136000,
           "tvlUsd": 1056736,
-          "feesUsd": -1247.68,
+          "feesUsd": -1247.7,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": -1247.68,
+          "totalRevenueUsd": -1247.7,
           "revenuePerDollarPil": null,
           "estApr": -0.0614
         },
@@ -337,10 +337,10 @@
           "startsAt": 1788393600,
           "endsAt": 1788998400,
           "tvlUsd": 9849657,
-          "feesUsd": 6829.09,
+          "feesUsd": 6829.05,
           "pilUsd": 969.31,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 7798.4,
+          "totalRevenueUsd": 7798.36,
           "revenuePerDollarPil": 8.05,
           "estApr": 0.0412
         },
@@ -349,10 +349,10 @@
           "startsAt": 1788998400,
           "endsAt": 1789603200,
           "tvlUsd": 12725393,
-          "feesUsd": 14018.01,
+          "feesUsd": 14018.08,
           "pilUsd": 840.88,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 14858.89,
+          "totalRevenueUsd": 14858.96,
           "revenuePerDollarPil": 17.67,
           "estApr": 0.0607
         },
@@ -504,13 +504,13 @@
           "epoch": 84,
           "startsAt": 1796860800,
           "endsAt": 1797465600,
-          "tvlUsd": 2997058,
-          "feesUsd": 886.97,
+          "tvlUsd": 2863608,
+          "feesUsd": -2588.99,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 886.97,
+          "totalRevenueUsd": -2588.99,
           "revenuePerDollarPil": null,
-          "estApr": 0.0154
+          "estApr": -0.047
         }
       ],
       "isDex": false
@@ -707,180 +707,180 @@
           "startsAt": 1788393600,
           "endsAt": 1788998400,
           "tvlUsd": 566697,
-          "feesUsd": 1612.98,
+          "feesUsd": 1265.24,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1612.98,
+          "totalRevenueUsd": 1265.24,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 71,
           "startsAt": 1788998400,
           "endsAt": 1789603200,
           "tvlUsd": 483482,
-          "feesUsd": 1376.13,
+          "feesUsd": 1079.45,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1376.13,
+          "totalRevenueUsd": 1079.45,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 72,
           "startsAt": 1789603200,
           "endsAt": 1790208000,
           "tvlUsd": 522451,
-          "feesUsd": 1487.04,
+          "feesUsd": 1166.45,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1487.04,
+          "totalRevenueUsd": 1166.45,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 73,
           "startsAt": 1790208000,
           "endsAt": 1790812800,
           "tvlUsd": 525361,
-          "feesUsd": 1495.33,
+          "feesUsd": 1172.95,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1495.33,
+          "totalRevenueUsd": 1172.95,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 74,
           "startsAt": 1790812800,
           "endsAt": 1791417600,
           "tvlUsd": 361811,
-          "feesUsd": 1029.82,
+          "feesUsd": 807.8,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1029.82,
+          "totalRevenueUsd": 807.8,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 75,
           "startsAt": 1791417600,
           "endsAt": 1792022400,
           "tvlUsd": 361811,
-          "feesUsd": 1029.82,
+          "feesUsd": 807.8,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1029.82,
+          "totalRevenueUsd": 807.8,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 76,
           "startsAt": 1792022400,
           "endsAt": 1792627200,
           "tvlUsd": 361811,
-          "feesUsd": 1029.82,
+          "feesUsd": 807.8,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1029.82,
+          "totalRevenueUsd": 807.8,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 77,
           "startsAt": 1792627200,
           "endsAt": 1793232000,
           "tvlUsd": 361975,
-          "feesUsd": 1030.28,
+          "feesUsd": 808.16,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1030.28,
+          "totalRevenueUsd": 808.16,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 78,
           "startsAt": 1793232000,
           "endsAt": 1793836800,
           "tvlUsd": 361975,
-          "feesUsd": 1030.28,
+          "feesUsd": 808.16,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1030.28,
+          "totalRevenueUsd": 808.16,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 79,
           "startsAt": 1793836800,
           "endsAt": 1794441600,
           "tvlUsd": 362022,
-          "feesUsd": 1030.42,
+          "feesUsd": 808.27,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1030.42,
+          "totalRevenueUsd": 808.27,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 80,
           "startsAt": 1794441600,
           "endsAt": 1795046400,
           "tvlUsd": 362022,
-          "feesUsd": 1030.42,
+          "feesUsd": 808.27,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1030.42,
+          "totalRevenueUsd": 808.27,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 81,
           "startsAt": 1795046400,
           "endsAt": 1795651200,
           "tvlUsd": 681332,
-          "feesUsd": 1939.26,
+          "feesUsd": 1521.18,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1939.26,
+          "totalRevenueUsd": 1521.18,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 82,
           "startsAt": 1795651200,
           "endsAt": 1796256000,
           "tvlUsd": 680269,
-          "feesUsd": 1936.24,
+          "feesUsd": 1518.8,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1936.24,
+          "totalRevenueUsd": 1518.8,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 83,
           "startsAt": 1796256000,
           "endsAt": 1796860800,
           "tvlUsd": 681531,
-          "feesUsd": 1939.83,
+          "feesUsd": 1521.62,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 1939.83,
+          "totalRevenueUsd": 1521.62,
           "revenuePerDollarPil": null,
-          "estApr": 0.148
+          "estApr": 0.1161
         },
         {
           "epoch": 84,
           "startsAt": 1796860800,
           "endsAt": 1797465600,
-          "tvlUsd": 681531,
-          "feesUsd": 97.54,
+          "tvlUsd": 681779,
+          "feesUsd": 553.8,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 97.54,
+          "totalRevenueUsd": 553.8,
           "revenuePerDollarPil": null,
-          "estApr": 0.0074
+          "estApr": 0.0422
         }
       ],
       "isDex": false
@@ -975,10 +975,10 @@
           "debtUsd": 164506,
           "collateralYsyBold": 195428.5,
           "ysyBoldPriceBold": 1.094833,
-          "feesUsd": 130.12,
+          "feesUsd": 130.13,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 130.12,
+          "totalRevenueUsd": 130.13,
           "revenuePerDollarPil": null,
           "estApr": 0.0358
         },
@@ -1166,16 +1166,16 @@
           "epoch": 84,
           "startsAt": 1796860800,
           "endsAt": 1797465600,
-          "tvlUsd": 258001,
-          "debtUsd": 192392,
-          "collateralYsyBold": 228153.92,
-          "ysyBoldPriceBold": 1.130819,
-          "feesUsd": 40.68,
+          "tvlUsd": 250828,
+          "debtUsd": 185609,
+          "collateralYsyBold": 221605.45,
+          "ysyBoldPriceBold": 1.131869,
+          "feesUsd": 280.3,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 40.68,
+          "totalRevenueUsd": 280.3,
           "revenuePerDollarPil": null,
-          "estApr": 0.0082
+          "estApr": 0.0565
         }
       ],
       "isDex": false

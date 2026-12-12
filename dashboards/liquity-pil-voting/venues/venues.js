@@ -448,11 +448,26 @@ try { (function renderVenues() {
       columns: cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) })),
       allItems: () => venues, visibleItems: () => venues,
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,
-      subOf: (p) => { const n = poolOpeningNote(p); return p.chain + (n ? ' · ' + n.short : ''); },
+      subOf: (p) => { const n = poolOpeningNote(p); return p.chain + (p.auto ? ' · auto-added ' + fmtDateShort(Date.parse(p.auto.addedAt) / 1000) : '') + (n ? ' · ' + n.short : ''); },
       defaultOrder: (list) => list.sort((x, y) => (POOL_TVL_RANK[x.id] ?? 99) - (POOL_TVL_RANK[y.id] ?? 99)),
       linkOf: venueLink, onOpen: openDetail, onSelect: () => compareBar.update(selected.size),
     });
-    $('poolsTableNote').textContent = '';
+    $('poolsTableNote').innerHTML = venueListNote(state.cat);
+  }
+  // Venue list rules (2026-12-12, lib-venue-status.js): retired venues of this type, and the rule in one sentence.
+  function venueListNote(catKey) {
+    const R = POOLS_DATA.venueRules;
+    if (!R) return '';
+    const line = money(R.min);
+    // retired venues of this type, plus those of a type left with no venue at all (it has no tab any more)
+    const shown = new Set(POOLS_DATA.pools.map((p) => poolCategory(p)));
+    const out = R.retired.filter((x) => x.kind === catKey || !shown.has(x.kind));
+    const auto = POOLS_DATA.pools.filter((p) => p.auto && poolCategory(p) === catKey);
+    const parts = [];
+    if (out.length) parts.push('<b>Not shown</b>, TVL under ' + line + ' for ' + R.days + ' days: ' + out.map((x) => esc(x.label) + ' (since ' + fmtDateShort(Date.parse(x.since) / 1000) + ')').join(', ') + '.');
+    if (auto.length) parts.push('<b>Auto-added</b>: ' + auto.map((p) => esc(p.label)).join(', ') + ', measured from DefiLlama and GeckoTerminal.');
+    parts.push('Each refresh adds any new venue holding ' + line + ' or more and retires a venue after ' + R.days + ' days under ' + line + ' (unless it gets PIL); it comes back once above the line (Methodology 2.7).');
+    return parts.join(' ');
   }
 
   function liveSummary() {
@@ -482,11 +497,13 @@ try { (function renderVenues() {
     const p = byId[id];
     if (!p) return;
     const slotColor = colorOf(p);
-    const explorerAddr = p.address.length > 42 ? '0x000000000004444c5dc75cb358380d2e3de08a90' : p.address;
-    const base = p.chain === 'Base' ? 'https://basescan.org' : p.chain === 'Optimism' ? 'https://optimistic.etherscan.io' : 'https://etherscan.io';
+    // auto-added lending markets / vaults come from DefiLlama without an address; v4 pool ids point to the PoolManager
+    const explorerAddr = !p.address ? null : p.address.length > 42 ? (p.chain === 'Ethereum' ? '0x000000000004444c5dc75cb358380d2e3de08a90' : null) : p.address;
+    const base = { Base: 'https://basescan.org', Optimism: 'https://optimistic.etherscan.io', Arbitrum: 'https://arbiscan.io', Sonic: 'https://sonicscan.org' }[p.chain] || 'https://etherscan.io';
     detail.card.setTitle(p.label + ', epoch by epoch', slotColor);
     const venue = venueLink(p);
-    detail.card.setSubtitle([p.chain + ' · ', explorerLink(base, explorerAddr),
+    detail.card.setSubtitle([p.chain + (explorerAddr ? ' · ' : ''), explorerAddr ? explorerLink(base, explorerAddr) : null,
+      p.auto ? el('span', { class: 'warn-note', style: 'margin-left:10px', text: 'Auto-added ' + fmtDate(Date.parse(p.auto.addedAt) / 1000) + ': measured from ' + p.auto.source + ' (Methodology 2.7)' }) : null,
       venue ? el('a', { class: 'venue-link', href: venue.url, target: '_blank', rel: 'noopener' }, 'Open on ' + venue.app, el('span', { html: ICON.ext, style: 'display:contents' })) : null,
       projectionOf(p) ? el('div', { class: 'proj-note', text: projectionText(p) }) : null,
       poolOpeningNote(p) ? el('span', { class: 'warn-note', style: 'margin-left:10px' }, el('span', { html: ICON.warn, style: 'display:contents' }), poolOpeningNote(p).long) : null]);

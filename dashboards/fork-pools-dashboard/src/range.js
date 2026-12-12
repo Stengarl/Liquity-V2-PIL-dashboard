@@ -401,11 +401,25 @@ try { (function renderForkRanges() {
         .concat(cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) }))),
       allItems: () => venues, visibleItems: () => venues, emptyText: 'No ' + cat.title.toLowerCase() + ' for this stablecoin.',
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,
-      subOf: (p) => { const n = poolOpeningNote(p, LAST); return CHAIN_NAME[p.chain] + ' · ' + p.dex + (n ? ' · ' + n.short : '') + (D.pools[p.id] ? '' : ' · no daily rows yet'); },
+      subOf: (p) => { const n = poolOpeningNote(p, LAST); return (CHAIN_NAME[p.chain] || p.chain) + ' · ' + p.dex + (p.auto ? ' · auto-added ' + fmtDateShort(Date.parse(p.auto.addedAt) / 1000) : '') + (n ? ' · ' + n.short : '') + (D.pools[p.id] ? '' : ' · no daily rows yet'); },
       defaultOrder: (list) => list.sort((x, y) => (!D.pools[x.id] - !D.pools[y.id]) || TVL_RANK[x.id] - TVL_RANK[y.id]),
       linkOf: forkVenueLink, onOpen: openDetail, onSelect: () => compareBar.update(selected.size),
     });
-    $('forkTableNote').textContent = '';
+    $('forkTableNote').innerHTML = forkVenueListNote(state.cat);
+  }
+  // Venue list rules (2026-12-12, ../liquity-pil-voting/lib-venue-status.js): retired venues of this type + the rule.
+  function forkVenueListNote(catKey) {
+    const R = FORK_DATA.venueRules;
+    if (!R) return '';
+    // retired venues of this type, plus those of a type left with no venue at all (it has no tab any more)
+    const shown = new Set(FORK_CATEGORIES.filter((c) => FORK_DATA.pools.some((p) => kindOf(p) === c.key)).map((c) => c.key));
+    const line = money(R.min), out = R.retired.filter((x) => (x.kind === catKey || !shown.has(x.kind)) && (state.coin === 'all' || x.coin === state.coin));
+    const auto = FORK_DATA.pools.filter((p) => p.auto && kindOf(p) === catKey);
+    const parts = [];
+    if (out.length) parts.push('<b>Not shown</b>, TVL under ' + line + ' for ' + R.days + ' days: ' + out.map((x) => esc(x.label) + ' (since ' + fmtDateShort(Date.parse(x.since) / 1000) + ')').join(', ') + '.');
+    if (auto.length) parts.push('<b>Auto-added</b>: ' + auto.map((p) => esc(p.label)).join(', ') + ', measured from DefiLlama and GeckoTerminal.');
+    parts.push('Each refresh adds any new venue holding ' + line + ' or more and retires a venue after ' + R.days + ' days under ' + line + '; it comes back once above the line (Methodology 2.7).');
+    return parts.join(' ');
   }
 
   function update() {
@@ -430,10 +444,11 @@ try { (function renderForkRanges() {
     const p = byId[id];
     if (!p) return;
     const color = colorOf(p);
-    const explorerAddr = p.address.length > 42 ? p.poolManager : p.address;
+    const explorerAddr = !p.address ? null : p.address.length > 42 ? p.poolManager || null : p.address; // auto-added lending/vaults: no address
     const note = poolOpeningNote(p, LAST);
     detail.card.setTitle(p.label + ', epoch by epoch', color);
-    detail.card.setSubtitle([CHAIN_NAME[p.chain] + ' · ' + p.dex + ' · ' + p.coin + ' (' + FORK_DATA.coins[p.coin].fork + ') · ', explorerLink(EXPLORER[p.chain], explorerAddr),
+    detail.card.setSubtitle([CHAIN_NAME[p.chain] + ' · ' + p.dex + ' · ' + p.coin + ' (' + FORK_DATA.coins[p.coin].fork + ')' + (explorerAddr && EXPLORER[p.chain] ? ' · ' : ''), explorerAddr && EXPLORER[p.chain] ? explorerLink(EXPLORER[p.chain], explorerAddr) : null,
+      p.auto ? el('span', { class: 'warn-note', style: 'margin-left:10px', text: 'Auto-added ' + fmtDate(Date.parse(p.auto.addedAt) / 1000) + ': measured from ' + p.auto.source + ' (Methodology 2.7)' }) : null,
       forkVenueLink(p) ? el('a', { class: 'venue-link', href: p.url, target: '_blank', rel: 'noopener' }, 'Open on ' + forkVenueLink(p).app, el('span', { html: ICON.ext, style: 'display:contents' })) : null,
       note ? el('span', { class: 'warn-note', style: 'margin-left:10px' }, el('span', { html: ICON.warn, style: 'display:contents' }), note.long) : null,
       p.caveat ? el('span', { class: 'warn-note', style: 'margin-left:10px', title: p.caveat }, el('span', { html: ICON.warn, style: 'display:contents' }), p.caveatShort || 'Read the note') : null]);

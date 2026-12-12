@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:26:50.000Z",
+  "generatedAt": "2026-12-12T13:07:21.000Z",
   "pools": [
     {
       "id": "aero-bold-usdc",
@@ -12,14 +12,14 @@
       "pilInitiative": null,
       "isDex": true,
       "incentivesProjection": {
-        "measuredAt": "2026-12-10T08:28:23.000Z",
+        "measuredAt": "2026-12-12T13:10:11.000Z",
         "windowSeconds": 86400,
-        "block": 26598601,
-        "xaeroPerWeek": 241.5,
-        "xaeroPriceUsd": 0.3365491415,
-        "usdPerWeek": 81,
-        "tvlUsd": 253211,
-        "aprOnTvl": 0.0167
+        "block": 26614363,
+        "xaeroPerWeek": 60.6,
+        "xaeroPriceUsd": 0.3399316505,
+        "usdPerWeek": 21,
+        "tvlUsd": 219639,
+        "aprOnTvl": 0.0049
       },
       "firstDepositAt": "2026-10-21T14:44:23.000Z",
       "epochRows": [
@@ -252,32 +252,32 @@
           "startsAt": 1796860800,
           "endsAt": 1797465600,
           "inProgress": true,
-          "tvlUsd": 253191,
-          "avgTvlUsd": 12731,
+          "tvlUsd": 219639,
+          "avgTvlUsd": 79570,
           "balances": {
-            "BOLD": 12615.19,
-            "USDC": 240493.19
+            "BOLD": 64.25,
+            "USDC": 219601.08
           },
-          "volumeUsd": 13615.77,
-          "swapCount": 7,
-          "volumeToTvlMonthly": 0.2305,
-          "feesUsd": 4.32,
-          "totalSwapFeesUsd": 4.76,
-          "votersFeesUsd": 0.45,
-          "stakedSharePct": 9.37,
+          "volumeUsd": 47198.17,
+          "swapCount": 31,
+          "volumeToTvlMonthly": 0.921,
+          "feesUsd": 0,
+          "totalSwapFeesUsd": 16.54,
+          "votersFeesUsd": 16.54,
+          "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 7.47,
+          "otherIncentivesUsd": 26.8,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 22.1774,
-              "priceUsd": 0.3367140905
+              "amount": 78.6713,
+              "priceUsd": 0.340627896
             }
           ],
-          "totalRevenueUsd": 11.79,
+          "totalRevenueUsd": 26.8,
           "revenuePerDollarPil": null,
-          "estApr": 0.0482
+          "estApr": 0.0175
         }
       ]
     }

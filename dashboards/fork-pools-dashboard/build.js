@@ -16,7 +16,7 @@ const exists = (f) => fs.existsSync(path.join(__dirname, "data", f));
 const SRC = (f) => fs.readFileSync(path.join(__dirname, "src", f), "utf8");
 
 // ---------- pools ----------
-const files = ["pools-univ4.json", "pools-curve-ethereum.json", "pools-v3-flare.json", "pools-aero.json", "pools-aerodrome.json", "pools-curve-hyperevm.json", "pools-v3-hyperevm.json", "pools-hypurrfi.json", "pools-sp.json"];
+const files = ["pools-univ4.json", "pools-curve-ethereum.json", "pools-v3-flare.json", "pools-aero.json", "pools-aerodrome.json", "pools-curve-hyperevm.json", "pools-v3-hyperevm.json", "pools-hypurrfi.json", "pools-sp.json", "pools-auto.json"];
 const loaded = files.filter(exists).map(read);
 const missing = files.filter((f) => !exists(f));
 if (missing.length) console.warn("missing data files (their pools are left out):", missing.join(", "));
@@ -220,7 +220,23 @@ let daily = null;
   if (Object.keys(dpools).length) daily = { start: L.EPOCH1_START, snapshotAt: new Date(generatedAtTs * 1000).toISOString(), pools: dpools };
   console.log(daily ? `daily rows: ${Object.keys(dpools).length} venues` : "no daily rows (data/daily missing): the fork page's date ranges stay empty");
 }
-const FORK_DATA = { generatedAtTs, currentEpoch: CURRENT, latestCompletedEpoch: LAST, coins: COINS, epochs, pools, footerHtml, daily };
+// ---------- venue list rules (2026-12-12, ../liquity-pil-voting/lib-venue-status.js) ----------
+// A venue whose daily TVL stayed under $10,000 on each of the last 14 days is retired: out of the tables, charts and
+// daily rows, listed under the tables instead. It comes back on its own the first day it is above the line again.
+const VS = require("../liquity-pil-voting/lib-venue-status");
+const retired = [];
+if (daily) for (const p of pools.slice()) {
+  const d = daily.pools[p.id];
+  const r = d && VS.retirement(d.tvl, null, VS.MIN_TVL.fork, d.d0);
+  if (!r) continue;
+  retired.push({ id: p.id, label: p.label, coin: p.coin, chain: p.chain, kind: p.kind === "sp" ? "sp" : p.isDex === false ? "lending" : "dex", since: VS.dayIso(daily.start, r.since), maxTvl: Math.round(r.maxTvl), auto: !!p.auto });
+  pools.splice(pools.indexOf(p), 1);
+  delete daily.pools[p.id];
+}
+if (retired.length) console.log(`retired (TVL under $${VS.MIN_TVL.fork} for ${VS.RETIRE_DAYS} days): ${retired.map((x) => x.label).join(", ")}`);
+const venueRules = { min: VS.MIN_TVL.fork, days: VS.RETIRE_DAYS, retired };
+fs.writeFileSync(path.join(__dirname, "data", "venue-status.json"), JSON.stringify({ at: new Date().toISOString(), ...venueRules }, null, 1));
+const FORK_DATA = { generatedAtTs, currentEpoch: CURRENT, latestCompletedEpoch: LAST, coins: COINS, epochs, pools, footerHtml, daily, venueRules };
 const json = JSON.stringify(FORK_DATA).replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 // Two outputs from the same parts:
 // - fork-pools.html: the standalone page (shared components + this section);

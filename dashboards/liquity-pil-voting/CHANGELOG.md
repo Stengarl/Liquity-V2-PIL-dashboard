@@ -280,3 +280,13 @@ parallèle (fichiers de sortie distincts).
 - The Methodology tab is split in two, one part per page: **Part 1 · PIL voting** (1.1 where PIL comes from, 1.2 votes and the 2 % threshold, 1.3 timing N → N+1, 1.4 initiatives and bribes, 1.5 the live epoch card) and **Part 2 · BOLD venues** (2.1 DEX revenue and APR, 2.2 lending/vaults/SPs, 2.3 daily rows and date ranges, 2.4 after the last refresh, 2.5 friendly fork venues, 2.6 from chain to table). Each part has a header band with an "Open … →" button to its tab, its own key figures and key terms; the hero shows both parts as cards with their section buttons.
 - Formulas follow the v75 venues page: APR = revenue over the range × 365 ÷ days ÷ average daily TVL (was × 52 ÷ end-of-epoch TVL). The worked example now sums the 7 daily rows of the last settled epoch. New figures: the 7 daily volumes of that epoch's busiest DEX pool against its epoch row (equal), a flow/stock/rate/ratio table, and the refresh-rows → live-readings timeline with the snapshot date.
 - `<meta name="claude:search">` added after the `<title>` of dashboard.html.
+
+## 12/12/2026 — liste des venues automatique
+
+Demande : « le dashboard doit chercher les nouvelles venues, les intégrer, et retirer les venues obsolètes de façon
+automatique » (venue intéressante = ≥ 20 000 $ de TVL pour Liquity, ≥ 10 000 $ pour un fork). Ajout de
+`discover-venues.js`, `fetch-pools-auto.js`, `lib-venue-status.js`, `data/venue-registry.json` ; méthodologie 2.7.
+Premier passage : 3 venues BOLD ajoutées (Uniswap v4 BOLD/USDC 0,001 % à hook, Beets v3 waSonUSDC/ONE/BOLD sur Sonic,
+Frankencoin ysyBOLD) ; écartées par les garde-fous : Balancer v3 BOLD/USDT/USDaf/USDC (282 k$ affichés, 0 volume),
+Bunni BOLD/USND (Arbitrum, 0 volume depuis août 2025), Uniswap v4 BOARDED/BD (mèmecoin). 12 venues de forks retirées
+(SP Base Dollar ×4, SP USDaf tBTC, HyperSwap ×3, Project X, HypurrFi, Aerodrome BD/USDC, Curve USDaf/scrvUSD), aucune BOLD.

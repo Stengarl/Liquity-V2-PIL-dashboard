@@ -88,7 +88,25 @@ console.log(`Merged ${poolsMerged.length} pools from ${poolBatchFiles.length} ba
   }
   console.log(`Attached borrow rates to ${Object.keys(br.pools).length} lending market(s) (snapshot ${br.snapshotAt})`);
 }
-const poolsData = { generatedAt: new Date().toISOString(), pools: poolsMerged };
+// Venue list rules (2026-12-12, lib-venue-status.js): a venue whose daily TVL stayed under $20,000 on each of the
+// last 14 days, with no PIL over those days, leaves POOLS_DATA and DAILY_DATA and is listed in
+// POOLS_DATA.venueRules.retired (shown under the tables). It comes back on its own once above the line again.
+const VS = require("./lib-venue-status");
+const daily = fs.existsSync("data/daily-venues.json") ? JSON.parse(fs.readFileSync("data/daily-venues.json", "utf8")) : null;
+const retired = [];
+if (daily) for (const p of poolsMerged.slice()) {
+  const d = daily.pools[p.id];
+  const r = d && VS.retirement(d.tvl, d.pil, VS.MIN_TVL.bold, d.d0);
+  if (!r) continue;
+  retired.push({ id: p.id, label: p.label, chain: p.chain, kind: p.kind === "sp" ? "sp" : p.isDex === false ? (p.borrowSide ? "lending" : "vault") : "dex",
+    since: VS.dayIso(daily.start, r.since), maxTvl: Math.round(r.maxTvl), auto: !!p.auto });
+  poolsMerged.splice(poolsMerged.indexOf(p), 1);
+  delete daily.pools[p.id];
+}
+const venueRules = { min: VS.MIN_TVL.bold, forkMin: VS.MIN_TVL.fork, days: VS.RETIRE_DAYS, retired };
+fs.writeFileSync("data/venue-status.json", JSON.stringify({ at: new Date().toISOString(), ...venueRules }, null, 1));
+console.log(retired.length ? `Retired (TVL under $${VS.MIN_TVL.bold} for ${VS.RETIRE_DAYS} days): ${retired.map((x) => x.label).join(", ")}` : "No venue retired");
+const poolsData = { generatedAt: new Date().toISOString(), pools: poolsMerged, venueRules };
 
 const html = fs.readFileSync("dashboard.html", "utf8");
 
@@ -136,7 +154,7 @@ const spliced =
   // DAILY_DATA (2026-12-10): one value per BOLD venue per UTC day (fetch-daily.js -> data/daily-venues.json), for the
   // date ranges of the BOLD venues page; null when that file was never built (the page then says so).
   ";\nconst DAILY_DATA = " +
-  (fs.existsSync("data/daily-venues.json") ? escapeForInlineScript(fs.readFileSync("data/daily-venues.json", "utf8").trim()) : "null") +
+  (daily ? escapeForInlineScript(JSON.stringify(daily)) : "null") +
   ";" +
   after;
 

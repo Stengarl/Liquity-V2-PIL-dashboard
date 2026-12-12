@@ -14,14 +14,15 @@ const LAST = FORK_DATA.latestCompletedEpoch, CURRENT = FORK_DATA.currentEpoch;
 const COIN_ORDER = ['feUSD', 'CDP', 'BD', 'USDaf', 'JPYdf'];
 const COIN_SLOT = { feUSD: 1, CDP: 2, BD: 3, USDaf: 5, JPYdf: 7 };
 const coinColor = (c) => colorVar(COIN_SLOT[c] || 0);
-const CHAIN_NAME = { ethereum: 'Ethereum', hyperevm: 'HyperEVM', flare: 'Flare', base: 'Base' };
-const EXPLORER = { ethereum: 'https://etherscan.io', hyperevm: 'https://hyperevmscan.io', flare: 'https://flare-explorer.flare.network', base: 'https://basescan.org' };
+const CHAIN_NAME = { ethereum: 'Ethereum', hyperevm: 'HyperEVM', flare: 'Flare', base: 'Base', optimism: 'Optimism', arbitrum: 'Arbitrum', sonic: 'Sonic' };
+const EXPLORER = { ethereum: 'https://etherscan.io', hyperevm: 'https://hyperevmscan.io', flare: 'https://flare-explorer.flare.network', base: 'https://basescan.org', optimism: 'https://optimistic.etherscan.io', arbitrum: 'https://arbiscan.io', sonic: 'https://sonicscan.org' };
 const isDex = (p) => p.isDex !== false;
 const KIND_LABEL = { dex: 'DEX', lending: 'Lending', sp: 'Stability Pool' };
 // Each venue's own page in its app (checked live 2026-11-04), as on the BOLD venues page: icon on the row, "Open on …"
 // in the detail. The app name comes from the host; a venue without a page (the dead Aerodrome pool) gets no link.
 const FORK_APP = { 'uniswap.org': 'Uniswap', 'curve.finance': 'Curve', 'enosys.global': 'Ēnosys', 'aero.xyz': 'Aero', 'hyperswap.exchange': 'HyperSwap',
-  'prjx.com': 'Project X', 'hypurrfi.com': 'HypurrFi', 'usefelix.xyz': 'Felix', 'basedollar.org': 'Base Dollar', 'asymmetry.finance': 'Asymmetry', 'jpydf.com': 'JPY DeFi' };
+  'prjx.com': 'Project X', 'hypurrfi.com': 'HypurrFi', 'usefelix.xyz': 'Felix', 'basedollar.org': 'Base Dollar', 'asymmetry.finance': 'Asymmetry', 'jpydf.com': 'JPY DeFi',
+  'geckoterminal.com': 'GeckoTerminal', 'defillama.com': 'DefiLlama' };
 const forkVenueLink = (p) => {
   if (!p.url) return null;
   const host = new URL(p.url).hostname;

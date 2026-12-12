@@ -9,9 +9,10 @@
 //                         index.html, then commit and push: Pages serves index.html from main)
 //   --forks-optional      a failed fork refresh does not count as a failure (the fork page keeps its previous data)
 //   --strict              exit 1 also when an epoch known before is missing now (useful to gate a publish)
+//   --skip-discovery      do not look for new venues this time (discover-venues.js, ~2.5 min of GeckoTerminal calls)
 //
-// Order (same as the hand-run refreshes up to v48):
-//   backup -> [forks refresh-all, in parallel from the start] -> fetch-data -> pool batches (4 at a time, Tenderly
+// Order (same as the hand-run refreshes up to v48, plus venue discovery since 2026-12-12):
+//   backup -> venue discovery (new venues join data/venue-registry.json, so the batches below fetch them) -> [forks refresh-all, in parallel from the start] -> fetch-data -> pool batches (4 at a time, Tenderly
 //   rate-limits beyond that; a failed batch is retried alone at the end) -> site rates -> CRV emissions -> Convex CRV
 //   -> borrow rates -> apply site rates -> daily rows (fetch-daily.js) -> splice -> forks build + merge -> headless Edge check -> report.
 // Everything goes to logs/<stamp>/; only a ~20-line report is printed. Publishing the artifact stays a separate step.
@@ -30,6 +31,7 @@ const POOL_FETCHERS = [
   "fetch-pools-curve.js", "fetch-pools-uniswap-v3.js", "fetch-pools-uniswap-v4.js", // fetch-pools-pendle.js: sBOLD drained on 2026-11-18 12:32 UTC (block 26441965): Euler esBOLD-1 and Pendle sBOLD removed 2026-11-19
   "fetch-pools-vaults.js", "fetch-pools-asymmetry.js", "fetch-pools-curve-optimism.js", "fetch-pools-inverse.js",
   "fetch-pools-liquity-sp.js", "fetch-pools-aero.js", "fetch-liquidity-initiatives.js",
+  "fetch-pools-auto.js", // venues found by discover-venues.js (2026-12-12)
 ];
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
@@ -53,13 +55,19 @@ function snapshot(dataDir) {
   const before = snapshot("data");
   console.log(`backup -> backups/${id}`);
 
-  // 2. Forks run on their own chains/RPCs: start them now, join them before the merge.
+  // 2. Venue discovery (2026-12-12): new BOLD / fork venues are written to data/venue-registry.json before any batch
+  // runs (the fork config reads it at start). A failure is not fatal: the venues already known are refreshed.
+  // Governance runs meanwhile (it does not depend on the venue list).
+  const govRun = steps.run("fetch-data.js", [], { tries: 2 });
+  if (!flag("skip-discovery")) await steps.run("discover-venues.js", [], { name: "venue discovery" });
+
+  // Forks run on their own chains/RPCs: start them now, join them before the merge.
   const forks = flag("skip-forks") ? Promise.resolve(true)
     : steps.run("scripts/refresh-all.js", [], { cwd: FORKS, name: "forks refresh-all" });
 
   // 3. Governance first: every pool batch stops at its generatedAt.
   const siteRates = steps.run("fetch-site-rates.js", argv.filter((a) => /^--(checked|tangent)=/.test(a)), { tries: 2 });
-  if (!(await steps.run("fetch-data.js", [], { tries: 2 }))) return finish("fetch-data failed: nothing else can run");
+  if (!(await govRun)) return finish("fetch-data failed: nothing else can run");
 
   // 4. Pool batches, 4 at a time; failures retried once, alone.
   await steps.pool(POOL_FETCHERS.map((f) => () => steps.run(f)), 4);
@@ -140,6 +148,16 @@ function snapshot(dataDir) {
     try {
       const pr = readJson("data/pools-aero.json").pools[0].incentivesProjection;
       L.push(`Aero live: ${Math.round(pr.xaeroPerWeek).toLocaleString("en-US")} xAERO/wk ≈ $${pr.usdPerWeek}/wk, ${(pr.aprOnTvl * 100).toFixed(1)} % on $${Math.round(pr.tvlUsd / 1000)}k`);
+    } catch {}
+    // venue list: what discovery added this run, what the TVL rule keeps out of the tables (lib-venue-status.js)
+    try {
+      const dr = readJson("data/venue-discovery-report.json");
+      if (Date.parse(dr.at) > Date.parse(id.replace(/_(\d\d)h(\d\d)/, "T$1:$2Z"))) L.push(`venue discovery: ${dr.added.length ? "added " + dr.added.map((v) => `${v.label} [${v.side}] $${Math.round(v.tvl / 1000)}k`).join(", ") : "nothing new"}${dr.dropped.length ? "; dropped " + dr.dropped.map((v) => v.label).join(", ") : ""}${dr.errors.length ? "; ERRORS " + dr.errors.length : ""}`);
+      for (const [side, f] of [["BOLD", "data/venue-status.json"], ["forks", path.join(FORKS, "data", "venue-status.json")]]) {
+        if (!fs.existsSync(f)) continue;
+        const vs = readJson(f);
+        if (vs.retired.length) L.push(`  retired ${side} venues (TVL < $${vs.min / 1000}k for ${vs.days} days): ${vs.retired.map((x) => x.label).join(", ")}`);
+      }
     } catch {}
     const check = steps.results.find((r) => r.name === "edge check");
     if (check) L.push(`page check: ${steps.tail(check.log, 2).replace(/\n\s*/g, " | ")}`);

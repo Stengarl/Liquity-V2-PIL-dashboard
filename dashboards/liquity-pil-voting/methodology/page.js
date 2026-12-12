@@ -31,6 +31,17 @@
       [String(nFork), 'Friendly fork venues'],
     ].map(([v, l]) => stat(v, l)).join('');
 
+    // 2.7 venue list: what the rules do today (POOLS_DATA.venueRules from splice-live-data.js, FORK_DATA.venueRules)
+    if ($m('mVenueListNow')) {
+      const autoB = POOLS_DATA.pools.filter((p) => p.auto), autoF = typeof FORK_DATA !== 'undefined' ? FORK_DATA.pools.filter((p) => p.auto) : [];
+      const retB = (POOLS_DATA.venueRules || { retired: [] }).retired, retF = typeof FORK_DATA !== 'undefined' && FORK_DATA.venueRules ? FORK_DATA.venueRules.retired : [];
+      const names = (xs) => xs.map((x) => esc(x.label)).join(', ');
+      $m('mVenueListNow').innerHTML = 'At this refresh: ' +
+        (autoB.length + autoF.length ? (autoB.length + autoF.length) + ' auto-added (' + names(autoB.concat(autoF)) + ')' : 'no auto-added venue') + '; ' +
+        (retB.length ? retB.length + ' BOLD venue' + (retB.length > 1 ? 's' : '') + ' retired (' + names(retB) + ')' : 'no BOLD venue retired') + '; ' +
+        (retF.length ? retF.length + ' fork venue' + (retF.length > 1 ? 's' : '') + ' retired (' + names(retF) + ').' : 'no fork venue retired.');
+    }
+
     // section buttons, one list per part (no #anchors: the hash selects the page)
     document.querySelectorAll('#section-methodology [data-toc]').forEach((nav) => {
       const secs = [...document.querySelectorAll('#' + nav.dataset.toc + ' .m-sec')];

@@ -1,0 +1,101 @@
+{
+ "note": "Venues found by discover-venues.js (source auto). Edit `status` to \"blocked\" to keep a venue out for good.",
+ "updatedAt": "2026-12-12T13:09:50.726Z",
+ "venues": {
+  "auto-uniswap-v4-bold-usdc-0-001": {
+   "key": "gt:eth_0x025793319b41fb1fb7505ed01271d82b28b07f6c4291eca8139a9e766b34d2ac",
+   "side": "bold",
+   "source": "auto",
+   "status": "active",
+   "kind": "dex",
+   "addedAt": "2026-12-12",
+   "label": "Uniswap v4 BOLD/USDC 0.001%",
+   "coin": "BOLD",
+   "chain": "ethereum",
+   "net": "eth",
+   "address": "0x025793319b41fb1fb7505ed01271d82b28b07f6c4291eca8139a9e766b34d2ac",
+   "dex": "Uniswap v4",
+   "tokens": [
+    "BOLD",
+    "USDC"
+   ],
+   "feeRate": null,
+   "created": "2026-10-17T10:25:11Z",
+   "llama": "2c04b04e-f5e3-566b-b717-873ae9ef8a97",
+   "url": "https://www.geckoterminal.com/eth/pools/0x025793319b41fb1fb7505ed01271d82b28b07f6c4291eca8139a9e766b34d2ac",
+   "check": {
+    "vol30d": 33319
+   },
+   "foundTvl": 221469,
+   "tvlNow": 221469,
+   "lastSeen": "2026-12-12",
+   "tvlSnapshots": [
+    {
+     "d": "2026-12-12",
+     "tvl": 221469
+    }
+   ]
+  },
+  "auto-beets-v3-sonic-wasonusdc-one-bold-0-01": {
+   "key": "gt:sonic_0x60ad427d0864866e70b3e63a89bce689ce06db94",
+   "side": "bold",
+   "source": "auto",
+   "status": "active",
+   "kind": "dex",
+   "addedAt": "2026-12-12",
+   "label": "Beets v3 waSonUSDC/ONE/BOLD 0.01% (Sonic)",
+   "coin": "BOLD",
+   "chain": "sonic",
+   "net": "sonic",
+   "address": "0x60ad427d0864866e70b3e63a89bce689ce06db94",
+   "dex": "Beets v3",
+   "tokens": [
+    "waSonUSDC",
+    "ONE",
+    "BOLD"
+   ],
+   "feeRate": null,
+   "created": "2025-09-29T08:14:53Z",
+   "llama": "1d34a192-a3ab-49ff-a838-8629924b01a0",
+   "url": "https://www.geckoterminal.com/sonic/pools/0x60ad427d0864866e70b3e63a89bce689ce06db94",
+   "check": {
+    "vol30d": 2106
+   },
+   "foundTvl": 30697,
+   "tvlNow": 30697,
+   "lastSeen": "2026-12-12",
+   "tvlSnapshots": [
+    {
+     "d": "2026-12-12",
+     "tvl": 30697
+    }
+   ]
+  },
+  "auto-frankencoin-ysybold-positionv2": {
+   "key": "llama:71930e73-8840-52c4-8941-88a910b9e0d1",
+   "side": "bold",
+   "source": "auto",
+   "status": "active",
+   "kind": "lending",
+   "addedAt": "2026-12-12",
+   "label": "Frankencoin YSYBOLD (PositionV2)",
+   "coin": "ysyBOLD",
+   "chain": "ethereum",
+   "net": "eth",
+   "address": null,
+   "dex": "Frankencoin",
+   "category": "CDP",
+   "llama": "71930e73-8840-52c4-8941-88a910b9e0d1",
+   "url": "https://defillama.com/yields/pool/71930e73-8840-52c4-8941-88a910b9e0d1",
+   "foundTvl": 44756,
+   "tvlNow": 44756,
+   "lastSeen": "2026-12-12",
+   "tvlSnapshots": [
+    {
+     "d": "2026-12-12",
+     "tvl": 44756
+    }
+   ]
+  }
+ }
+}

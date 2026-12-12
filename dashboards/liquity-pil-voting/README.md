@@ -30,6 +30,24 @@ aux données.
 
 Chaque venue est aussi mesurée **jour par jour** (UTC) avec la même méthode que ses lignes d'epoch (`node fetch-daily.js`, 7 jours = l'epoch). Le choix du type (DEX / lending / vaults / SP) et de la plage (1W, 1M, 3M, 6M, 1Y, All ou deux dates) pilote le graphique (métrique au choix) et le tableau. Au-delà du dernier refresh, la carte live envoie TVL et volume/frais LP par jour (logs) à la page. Le premier `fetch-daily.js` lit chaque jour depuis mai 2025 (long) ; ensuite le cache RPC répond sauf pour les nouveaux jours.
 
+## Liste des venues : découverte et retrait automatiques (depuis le 12/12/2026)
+
+Chaque `refresh.js` commence par `discover-venues.js` (~2,5 min, `--skip-discovery` pour s'en passer, `--dry` en
+direct pour un rapport sans rien écrire). Règles dans `lib-venue-status.js` :
+- **Ajout** : toute pool DEX (GeckoTerminal, par adresse de jeton : BOLD sur Ethereum / Optimism / Base / Arbitrum /
+  Sonic, ysyBOLD, les 5 stablecoins des forks) ou tout marché de prêt / coffre (DefiLlama yields) qui n'est pas déjà
+  au tableau et détient **≥ 20 000 $ (BOLD) / ≥ 10 000 $ (fork)**. Garde-fous contre les TVL fictives : solde du
+  jeton suivi dans la pool ≥ 10 % du seuil (lu on-chain), sinon (v4, Balancer : pas de solde propre) volume 30 j ≥ 5 %
+  de la TVL. Exclus : wrappers (Convex, Stake DAO, Beefy, Yearn…), Stability Pools, venues déjà couvertes (`KNOWN_LLAMA`).
+  Les venues trouvées vont dans `data/venue-registry.json` (source `auto`) ; `"status": "blocked"` à la main = exclue pour de bon.
+- **Mesure** : `fetch-pools-auto.js` (BOLD ; `--side=fork` pour les forks, lancé par leur `refresh-all.js`) — TVL et APY
+  journaliers DefiLlama, volume journalier GeckoTerminal, frais = volume × fee tier. Seules données non lues on-chain du dashboard.
+- **Retrait** : une venue (manuelle ou auto) dont la TVL journalière est restée sous le seuil les 14 derniers jours,
+  sans PIL reçu, sort des tableaux (`splice-live-data.js` / `build.js` des forks) et est listée sous le tableau ; elle
+  revient seule dès qu'elle repasse au-dessus. Ses données restent dans `data/` et elle reste mesurée. Une venue auto
+  sous le seuil 90 jours n'est plus mesurée (`dropped`).
+- Rapport : `data/venue-discovery-report.json`, `data/venue-status.json` (+ celui des forks) ; résumé dans le rapport de `refresh.js`.
+
 ## Rafraîchir à la main : une seule commande
 
 ```
@@ -71,6 +89,7 @@ taux des sites, projection Aero, contrôle Edge. Il reste à publier `dashboard.
 | `lib-onchain.js` | RPC, recherche de bloc par timestamp, prix ysyBOLD, `pace()` |
 | `check-page.js` | contrôle Edge des trois pages (PIL, #forks, #methodology) |
 | `splice-venues.js` + `venues/` | page BOLD venues (onglet `#venues`, depuis le 10/12/2026) : régions `VENUES` de `dashboard.html`, à relancer après une modif de `venues/` |
+| `discover-venues.js` + `lib-venue-status.js` + `fetch-pools-auto.js` | liste des venues : découverte (GeckoTerminal + DefiLlama → `data/venue-registry.json`), mesure générique des venues auto, règle de retrait (voir plus haut) |
 | `fetch-daily.js` + `lib-period.js` | lignes **journalières** des venues (`--daily` sur chaque lot → `data/daily/`, puis `data/daily-venues.json` = DAILY_DATA) pour les plages de dates de la page BOLD venues ; lancé par `refresh.js` ; `--build-only` = ne fait que reconditionner |
 | `splice-methodology.js` + `methodology/` | page Méthodologie (onglet `#methodology`) : régions `METHOD` de `dashboard.html`, à relancer après une modif de `methodology/` |
 | `live-core.js`, `live-snapshot.js`, `inline-live-core.js` | carte Live : lecteur on-chain commun (page + Node), `live.json` pour l'artifact, injection dans `dashboard.html` |

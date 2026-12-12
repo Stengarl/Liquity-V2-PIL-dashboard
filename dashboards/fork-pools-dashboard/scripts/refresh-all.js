@@ -33,6 +33,8 @@ async function pass(daily) {
     daily ? r("fetch-v3.js", ["flare"]) : seq(() => r("fetch-v3.js", ["flare"]), () => r("fetch-enosys-incentives.js")),
     seq(() => r("fetch-aero.js"), () => r("fetch-aerodrome.js")),
     seq(() => r("fetch-univ4.js"), () => r("fetch-curve.js", ["ethereum"])),
+    // venues found by ../liquity-pil-voting/discover-venues.js (2026-12-12): DefiLlama + GeckoTerminal, any chain
+    r("../../liquity-pil-voting/fetch-pools-auto.js", ["--side=fork"]),
   ]);
   // The Stability Pools touch all four chains (and read the BD quote from the Aero files), so they run last, alone.
   await r("fetch-sp.js");

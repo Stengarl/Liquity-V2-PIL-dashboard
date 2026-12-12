@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:26:50.235Z",
+  "generatedAt": "2026-12-12T13:07:21.303Z",
   "chain": "ethereum",
   "governanceAddress": "0x807def5e7d057df05c796f4bc75c3fe82bd6eee1",
   "dataSources": [
@@ -27,7 +27,7 @@
     "number": 84,
     "startsAt": 1796860800,
     "endsAt": 1797465600,
-    "secondsWithinEpoch": 30410,
+    "secondsWithinEpoch": 220041,
     "isVotingPhase": true
   },
   "latestCompletedEpoch": 83,
@@ -1035,7 +1035,7 @@
         {
           "epoch": 84,
           "voteLQTY": 17199784.57909828,
-          "voteShare": 0.543598,
+          "voteShare": 0.543359,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -1821,7 +1821,7 @@
         {
           "epoch": 84,
           "voteLQTY": 12523170.913982185,
-          "voteShare": 0.302693,
+          "voteShare": 0.30292,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -2831,7 +2831,7 @@
         {
           "epoch": 84,
           "voteLQTY": 2437783.8013909897,
-          "voteShare": 0.074602,
+          "voteShare": 0.074578,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -3141,7 +3141,7 @@
         {
           "epoch": 84,
           "voteLQTY": 2369640.6713533667,
-          "voteShare": 0.060898,
+          "voteShare": 0.060926,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -3467,7 +3467,7 @@
         {
           "epoch": 84,
           "voteLQTY": 709905.8471138298,
-          "voteShare": 0.018206,
+          "voteShare": 0.018215,
           "passedThreshold": false,
           "boldClaimed": 0,
           "boldPending": 0
@@ -6966,9 +6966,9 @@
       "inProgress": true,
       "activeInitiatives": 5,
       "qualifyingInitiatives": 4,
-      "top1Share": 0.543598,
-      "top3Share": 0.920893,
-      "hhi": 3967,
+      "top1Share": 0.543359,
+      "top3Share": 0.920857,
+      "hhi": 3966,
       "totalBoldClaimed": 0,
       "totalBoldPending": 0
     }
