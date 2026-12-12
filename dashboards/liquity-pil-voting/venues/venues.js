@@ -115,6 +115,45 @@ try { (function renderVenues() {
     return o;
   }
 
+  // ---------- APR now (2026-12-12): today's rate, whatever the chart range ----------
+  // Revenue of the last 24 h over TVL now, annualized. Fees (LP fees, lender revenues, SP interest): the 24 h to the
+  // latest live log reading for the swap venues, else the last full UTC day before the refresh (the refresh day itself
+  // is cut part-way). PIL and other incentives are paid at a flat rate per epoch: the current epoch's amount per day.
+  // Not for vaults: their share price moves in steps, so one day annualized means nothing.
+  function aprNow(p) {
+    const id = p.id, snapDay = dayOf(SNAP_TS), sp = isSp(p);
+    const liveEnd = live.toTs[id] > SNAP_TS ? live.toTs[id] : null;
+    let dEnd, from, to, flow;
+    if (liveEnd) {
+      dEnd = dayOf(liveEnd - 1);
+      const f = frac(id, dEnd);
+      flow = (k) => { const a = get(id, k, dEnd), b = get(id, k, dEnd - 1); return a == null && b == null ? null : (a || 0) + (b || 0) * (1 - f); };
+      from = liveEnd - DAY; to = liveEnd;
+    } else {
+      dEnd = snapDay - 1;
+      flow = (k) => raw(id, k, dEnd);
+      from = dayStart(dEnd); to = from + DAY;
+    }
+    const perDay = (k) => { const f = flatDay(id, k, dEnd); return f != null ? f : raw(id, k, snapDay - 1); };
+    let tvl = live.ts && live.tvl[id] != null ? live.tvl[id] : null;
+    for (let d = Math.min(lastRawDay(id) ?? -1, snapDay); tvl == null && d >= snapDay - 7 && d >= 0; d--) tvl = raw(id, 'tvl', d);
+    const fees = flow('fees');
+    if (!(tvl > 0) || fees == null) return null;
+    const ann = 365 / tvl;
+    const o = { tvl, from, to, live: !!liveEnd, fee: fees * ann, pil: sp ? 0 : (perDay('pil') || 0) * ann, oth: sp ? 0 : (perDay('oth') || 0) * ann };
+    o.apr = o.fee + o.pil + o.oth;
+    if (series(id, 'stk')) { // Aero: an LP stakes (xAERO) or not (swap fees), never both - as in the range APR
+      const stk = (get(id, 'stk', dEnd) ?? raw(id, 'stk', snapDay - 1)) || 0;
+      let swap = flow('swap');
+      if (swap == null) { swap = raw(id, 'swap', snapDay - 1); o.swapDay = snapDay - 1; } // the live card has no staked/unstaked split
+      o.unstaked = swap != null ? swap * ann : null;
+      o.staked = stk > 0 ? (perDay('oth') || 0) * ann / (stk / 100) : null;
+      const best = [o.staked, o.unstaked].filter((x) => x != null);
+      if (best.length) { o.apr = Math.max(...best); o.mode = o.apr === o.unstaked ? 'unstaked' : 'staked'; }
+    }
+    return o;
+  }
+
   // ---------- metrics: table columns and chart choices, per venue type ----------
   // kind: 'stock' (value at the end of each bar), 'flow' (sum over each bar), 'rate' (whole type, one line).
   const M = {
@@ -131,18 +170,21 @@ try { (function renderVenues() {
     total: { label: 'Total revenue', short: 'Total rev.', kind: 'flow', fmt: money, v: (o) => (o.feesKnown ? o.total : null) },
     revPerPil: { label: 'Revenue / $1 PIL', short: 'Rev/$1 PIL', kind: 'none', fmt: (v) => nf1.format(v) + 'x', v: (o) => o.revPerPil },
     apr: { label: 'APR', short: 'APR', kind: 'rate', fmt: (v) => fmtPctD(v, 1), v: (o) => o.apr },
+    now: { label: 'APR now (last 24 h of fees + this epoch\'s PIL and incentives, over TVL now; ignores the chart range)', short: 'APR now', kind: 'none', fmt: (v) => fmtPctD(v, 1), v: (o) => (o.now ? o.now.apr : null) },
     borrowApr: { label: 'Borrow APR (rate minus borrower PIL and incentives)', short: 'Borrow APR', kind: 'rate', fmt: (v) => fmtPctD(v, 2), v: (o) => o.borrowApr, heat: true },
   };
   const metric = (key, over) => Object.assign({ key }, M[key], over || {});
   const CATS = {
-    dex: { cols: ['tvl', 'vol', 'volTvl', 'fees', 'pil', 'oth', 'total', 'revPerPil', 'apr'].map((k) => metric(k)), chartDefault: 'vol' },
+    dex: { cols: ['tvl', 'vol', 'volTvl', 'fees', 'pil', 'oth', 'total', 'revPerPil', 'apr', 'now'].map((k) => metric(k)), chartDefault: 'vol' },
     lending: { cols: [metric('tvl'), metric('debt'), metric('fees', { label: 'Lender revenues', short: 'Lender rev.' }), metric('pil', { label: 'PIL for lenders', short: 'PIL lenders' }),
       metric('oth', { label: 'Incentives for lenders', short: 'Inc. lenders' }), metric('pilB'), metric('incB'), metric('total'), metric('revPerPil'),
-      metric('apr', { label: 'Lender APR', short: 'Lender APR' }), metric('borrowApr')], chartDefault: 'tvl' },
+      metric('apr', { label: 'Lender APR', short: 'Lender APR' }),
+      metric('now', { label: 'Lender APR now (last 24 h of lender revenues + this epoch\'s PIL and incentives, over TVL now; ignores the chart range)', short: 'Lender APR now' }), metric('borrowApr')], chartDefault: 'tvl' },
     vault: { cols: [metric('tvl'), metric('fees', { label: 'Lender revenues', short: 'Lender rev.' }), metric('pil', { label: 'PIL for lenders', short: 'PIL lenders' }),
       metric('oth', { label: 'Incentives for lenders', short: 'Inc. lenders' }), metric('total'), metric('revPerPil'), metric('apr', { label: 'Lender APR', short: 'Lender APR' })], chartDefault: 'tvl' },
     sp: { cols: [metric('tvl'), metric('fees', { label: 'Interest revenues (borrower interest)', short: 'Interest rev.' }), metric('liq'),
-      metric('total'), metric('apr', { label: 'APR (interest only)', short: 'APR' })], chartDefault: 'tvl' },
+      metric('total'), metric('apr', { label: 'APR (interest only)', short: 'APR' }),
+      metric('now', { label: 'APR now (last 24 h of interest over TVL now, liquidations left out; ignores the chart range)' })], chartDefault: 'tvl' },
   };
 
   // ---------- state ----------
@@ -376,6 +418,16 @@ try { (function renderVenues() {
       const tip = span + 'average borrow rate ' + fmtPctD(o.avgRate, 2) + (o.backApr > 0 ? ' minus ' + fmtPctD(o.backApr, 2) + ' paid back to borrowers (PIL + incentives)' : ', no PIL or incentive for borrowers');
       return '<span class="heat" style="' + heatStyle(v) + '" title="' + esc(tip) + '">' + m.fmt(v) + '</span>';
     }
+    if (m.key === 'now') {
+      const n = o.now, t = (ts) => new Date(ts * 1000).toISOString().slice(11, 16) + ' UTC';
+      const when = n.live ? 'the 24 h to ' + fmtDateShort(n.to) + ' ' + t(n.to) + ', live' : fmtDay(dayOf(n.from)) + ', the last full day before the refresh';
+      const feeName = isSp(p) ? 'interest' : poolCategory(p) === 'dex' ? 'LP fees' : 'lender revenues';
+      let tip = 'Today\'s rate, not tied to the chart range. ';
+      if (n.mode) tip += 'An LP either stakes or not, never both. Unstaked: ' + (n.unstaked != null ? fmtPctD(n.unstaked, 1) : 'n/a') + ' (swap fees of ' + (n.swapDay ? fmtDay(n.swapDay) + ', the last full day before the refresh' : when) + '). Staked: ' + (n.staked != null ? fmtPctD(n.staked, 1) : 'n/a') + ' (this epoch\'s xAERO on the staked liquidity). The column shows the better one.';
+      else tip += fmtPctD(n.fee, 2) + ' from ' + feeName + ' (' + when + ')' + (isSp(p) ? '' : ' + ' + fmtPctD(n.pil, 2) + ' from PIL + ' + fmtPctD(n.oth, 2) + ' from other incentives (this epoch\'s daily rate)') + '.';
+      tip += ' Over TVL now: ' + money(n.tvl) + '.';
+      return '<span title="' + esc(tip) + '">' + m.fmt(v) + (n.mode ? '<span class="proj">' + n.mode + '</span>' : '') + '</span>';
+    }
     if (m.key === 'apr' && o.aprMode) {
       const tip = span + 'an LP either stakes or not, never both. Unstaked: ' + fmtPctD(o.aprUnstaked, 1) + ' (swap fees, no xAERO). Staked: ' +
         (o.aprStaked != null ? fmtPctD(o.aprStaked, 1) : 'n/a') + ' (xAERO on the staked liquidity; its swap fees go to the voters). The column shows the better one.';
@@ -388,7 +440,7 @@ try { (function renderVenues() {
   function drawTable() {
     const cfg = CATS[state.cat], cat = POOL_CATEGORIES.find((c) => c.key === state.cat);
     const venues = venuesOf(state.cat), aggs = {};
-    venues.forEach((p) => { aggs[p.id] = agg(p, state.a, state.b); });
+    venues.forEach((p) => { aggs[p.id] = agg(p, state.a, state.b); aggs[p.id].now = state.cat === 'vault' ? null : aprNow(p); });
     const host = el('div');
     $('poolsTable').replaceChildren(el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })), host);
     table = createEntityTable({

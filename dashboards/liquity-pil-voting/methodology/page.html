@@ -227,15 +227,21 @@
         </div>
       </div>
 
+      <div class="m-sec" id="m-apr-now">
+        <p class="m-kicker">2.5 · APR now</p>
+        <h3>"APR now" is today's rate and ignores the chart range</h3>
+        <p>The APR column covers the chart range. <b>APR now</b> is what a deposit earns today: revenue of the last 24 hours over TVL now, annualized. For the swap venues the live card reads, fees are the 24 hours to the latest block. For the others, fees are the last full UTC day before the refresh. PIL and other incentives are paid at a flat rate per epoch, so this epoch's daily amount is used. Stability Pools count interest only, as in their APR. Aerodrome shows the better of staked and unstaked. Vaults have no APR now: their share price moves in steps, and one day annualized means little. A large gap between the two columns means the venue changed recently, often a new epoch with more or less PIL.</p>
+      </div>
+
       <div class="m-sec" id="m-forks">
-        <p class="m-kicker">2.5 · Friendly fork venues</p>
+        <p class="m-kicker">2.6 · Friendly fork venues</p>
         <h3>Fork stablecoins, same rules</h3>
         <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains, per epoch. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. Venues under about $5k of TVL are left out.</p>
         <div class="m-chips" id="mForkChips"></div>
       </div>
 
       <div class="m-sec" id="m-pipeline">
-        <p class="m-kicker">2.6 · From chain to table</p>
+        <p class="m-kicker">2.7 · From chain to table</p>
         <h3>From the chain to the page</h3>
         <div class="m-fig">
           <div class="m-steps">

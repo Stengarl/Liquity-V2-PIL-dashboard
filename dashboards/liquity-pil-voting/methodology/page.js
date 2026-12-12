@@ -117,7 +117,7 @@
     // 2.4: the refresh snapshot on the live timeline
     if (SNAP) $m('mSnapLab').textContent = 'Refresh of ' + fmtDate(SNAP);
 
-    // 2.5: fork coins and venue counts
+    // 2.6: fork coins and venue counts
     if (typeof FORK_DATA !== 'undefined') {
       const chainName = { ethereum: 'Ethereum', base: 'Base', hyperevm: 'HyperEVM', flare: 'Flare' };
       const byCoin = {};
