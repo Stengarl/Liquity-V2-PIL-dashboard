@@ -290,3 +290,23 @@ First pass: 3 BOLD venues added (Uniswap v4 BOLD/USDC 0.001 % with a hook, Beets
 Frankencoin ysyBOLD); rejected by the guards: Balancer v3 BOLD/USDT/USDaf/USDC ($282k shown, 0 volume),
 Bunni BOLD/USND (Arbitrum, 0 volume since August 2025), Uniswap v4 BOARDED/BD (memecoin). 12 fork venues retired
 (Base Dollar SP ×4, USDaf tBTC SP, HyperSwap ×3, Project X, HypurrFi, Aerodrome BD/USDC, Curve USDaf/scrvUSD), no BOLD ones.
+
+## 2026-12-13 — one chart range for every tab, venue rows tick in and out of the chart
+
+- **Shared chart range** (`venues/range-bar.js`, spliced by `splice-venues.js` as regions BAR + RANGE): a single
+  1W/1M/3M/6M/1Y/All + two-date bar, sticky at the top of the screen on PIL voting, BOLD venues and Friendly fork
+  venues (hidden on Methodology). A preset is read against each tab's own last day; picked dates are the same days
+  everywhere. The page switcher (`../fork-pools-dashboard/merge-into-pil.js`) calls `RangeBar.setPage`.
+- **PIL voting follows the range**: every epoch it touches. BOLD distributed per epoch shows those epochs (the
+  "All epochs / Last 26 / Last 12" picker is gone). Incentive flows and the Initiatives table count the settled ones
+  (the flows' Epoch / Last 4 / Since launch / Custom picker is gone): Rewards, Bribes, Volume summed; TVL of the last
+  epoch; Vote share and APR averaged; Rev/$1 PIL and Rewards/Bribes = summed numerator ÷ summed denominator. The
+  initiative detail and compare charts show the range's epochs.
+- **BOLD and fork venues: rows tick in and out of the chart.** Every row starts ticked, a header box ticks or unticks
+  all, unticked rows leave the chart (and the type APR line); legend entries tick and untick the same rows. The
+  venue compare bar/view is removed (the chart compares the ticked rows); Initiatives keep theirs.
+- Type picker, stablecoin filter, range presets and date fields share one size (40 px, like the page tabs).
+- Fix: the region markers (`<!-- … -->` inside `<style>`) made CSS drop the rule after them, e.g. the type picker's
+  bottom margin; empty guard rules now sit after each marker.
+- Links: Inverse Finance ysyBOLD/DOLA → firm.inverse.finance/markets/ysyBOLD, Asymmetry ysyBOLD/USDaf →
+  usdaf.asymmetry.finance/borrow/ysybold.

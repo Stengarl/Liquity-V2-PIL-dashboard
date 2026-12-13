@@ -2,6 +2,10 @@
 
 Moved out of the README on 2026-11-11 (the commands from before `refresh-all.js` / `refresh.js` are kept for the record).
 
+## 2026-12-13 — shared chart range, ticked rows
+
+The range bar is shared with the PIL dashboard (`../liquity-pil-voting/venues/range-bar.js`, included in the standalone `fork-pools.html` by build.js); `src/range.js` registers as the `forks` page. Rows start ticked; unticked rows leave the chart; the compare bar is gone. `src/_table.txt`: tick-all header box (`checkAll`, `checkLabel`).
+
 ## 2026-11-24 — Uniswap v4 JPYdf/JPYC added (18 DEX/lending venues + 16 SPs)
 
 Venue scan of 11-24 (GeckoTerminal, DefiLlama, Morpho, Euler, Merkl, Pendle, liquity.org/earn, onchain branches): the only new venue kept is **Uniswap v4 JPYdf/JPYC** 0.05 % (poolId `0x494f…2e27`, opened 10-28, no hook, protocol fee 125/125 pips). No USD side and no DefiLlama pool → `fetch-univ4.js` values it at the **epoch's JPYdf price** (last price of the JPYdf/USDC pool, which must stay first in the config) and **rebuilds its TVL from the positions** (`ModifyLiquidity`: tick range × liquidity, converted at the epoch's last price, uncollected fees excluded). A `tvlPositionsUsd` field is written for the three v4 pools as a check on DefiLlama: JPYdf/USDC ~$500k in positions against $383–419k at DefiLlama (GeckoTerminal $495k), USDaf/USDT $88k on both sides. JPYdf/JPYC checks: TVL $47.1k (GT $46.5k), epoch 80 volume $82.3k (sum of GT OHLCV $82.0k). JPYC (`0xe7c3…3c29`, 18 dec.) added to `TOKENS.ethereum`.

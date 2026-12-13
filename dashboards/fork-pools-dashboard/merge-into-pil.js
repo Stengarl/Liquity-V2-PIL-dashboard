@@ -44,6 +44,7 @@ const before = (needle, block, indent = "") => { const k = once(needle); return 
 const after = (needle, block, indent = "") => { const k = once(needle) + needle.length; return html.slice(0, k) + "\n" + indent + block + html.slice(k); };
 
 const CSS = `  /* page tabs (PIL voting / Friendly fork venues) */
+  .fork-marker-guard {} /* the region marker (an HTML comment inside <style>) makes CSS drop the next rule */
   /* fork venues: one table per venue type, spaced like the BOLD venues tables */
   #forkTable > .pools-subhead:first-child { margin-top: 6px; }
   /* fork date ranges (2026-12-10): type picker + stablecoin filter on one row; the rest is the BOLD venues CSS (VENUES:CSS) */
@@ -75,6 +76,7 @@ try { (function pageTabs() {
   function show(key, fromClick) {
     tabs.forEach((t) => { const on = t.dataset.page === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; });
+    if (typeof RangeBar !== 'undefined') RangeBar.setPage(key); // the shared chart range shows on the tabs that use it
     if (fromClick) {
       const hash = hashOf[key];
       try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { if (hash) location.hash = hash.slice(1); }

@@ -11,7 +11,6 @@ try { (function renderForkRanges() {
   const dayOf = (ts) => Math.floor((ts - START) / DAY) + 1;
   const epochOfDay = (d) => Math.floor((d - 1) / 7) + 1;
   const isoDay = (d) => new Date(dayStart(d) * 1000).toISOString().slice(0, 10);
-  const dayFromIso = (s) => { const t = Date.parse(s + 'T00:00:00Z'); return Number.isFinite(t) ? dayOf(t / 1000) : null; };
   const fmtDay = (d) => fmtDate(dayStart(d) + 43200);
   const SNAP_TS = D ? Math.floor(Date.parse(D.snapshotAt) / 1000) : 0;
   const byId = {};
@@ -144,12 +143,11 @@ try { (function renderForkRanges() {
 
   // ---------- state ----------
   const cats = FORK_CATEGORIES.filter((c) => FORK_DATA.pools.some((p) => kindOf(p) === c.key));
-  const state = { cat: cats.length ? cats[0].key : 'dex', coin: 'all', preset: '1M', a: null, b: null, unit: 'auto', metric: {} };
+  const state = { cat: cats.length ? cats[0].key : 'dex', coin: 'all', a: null, b: null, unit: 'auto', metric: {} };
   const tvlNow = (p) => { const r = p.epochRows[p.epochRows.length - 1]; return (r && r.tvlUsd) || 0; };
   const TVL_RANK = {};
   FORK_DATA.pools.slice().sort((x, y) => tvlNow(y) - tvlNow(x)).forEach((p, i) => { TVL_RANK[p.id] = i; });
   const inCoin = (p) => state.coin === 'all' || p.coin === state.coin;
-  const PRESETS = [{ key: '1W', days: 7 }, { key: '1M', days: 30 }, { key: '3M', days: 91 }, { key: '6M', days: 182 }, { key: '1Y', days: 365 }, { key: 'All', days: null }];
   const venuesAll = (cat) => FORK_DATA.pools.filter((p) => kindOf(p) === cat).sort((x, y) => TVL_RANK[x.id] - TVL_RANK[y.id]);
   const venuesOf = (cat) => venuesAll(cat).filter(inCoin);
   // Colors per type, by TVL rank (fixed, whatever the range): 7 named hues, the rest share "Other".
@@ -158,15 +156,11 @@ try { (function renderForkRanges() {
   const colorOf = (p) => colorVar(slot[p.id] ?? 0);
   const allLast = () => Math.max(...FORK_DATA.pools.map((p) => lastDay(p.id) ?? -Infinity));
   const allFirst = () => Math.min(...FORK_DATA.pools.map((p) => firstDay(p.id) ?? Infinity));
-  function applyPreset() {
-    if (!state.preset) return;
-    const last = allLast(), first = allFirst(), pr = PRESETS.find((x) => x.key === state.preset);
-    state.b = last;
-    state.a = pr.days ? Math.max(first, last - pr.days + 1) : first;
-  }
+  // Ticked rows are charted (2026-12-13): every venue starts ticked; unticking a row (or its legend entry) takes it off the chart.
+  const ticked = new Set((FORK_DATA.pools).map((p) => p.id));
 
   // ---------- filters ----------
-  const catHost = $('forkCatPick'), rangeHost = $('forkRangePick');
+  const catHost = $('forkCatPick');
   if (!D) {
     $('forkChart').replaceChildren(el('p', { class: 'vr-empty', text: 'No daily data in this copy: run node scripts/refresh-all.js --daily-only, then build.js and merge-into-pil.js.' }));
     return;
@@ -180,26 +174,6 @@ try { (function renderForkRanges() {
     state.coin, (k) => { state.coin = k; update(); }, 'Stablecoin');
   catHost.replaceChildren(el('div', { class: 'vr-cats', role: 'group', 'aria-label': 'Venue type' }, catBtns), coinSeg);
   const syncCounts = () => catBtns.forEach((b, i) => { b.querySelector('.cnt').textContent = String(venuesOf(cats[i].key).length); });
-  const presetSeg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Range presets' });
-  const presetBtns = PRESETS.map((pr) => {
-    const b = el('button', { type: 'button', 'aria-pressed': String(pr.key === state.preset), text: pr.key, title: pr.days ? 'Last ' + pr.days + ' days' : 'Every day with data' });
-    b.addEventListener('click', () => { state.preset = pr.key; applyPreset(); update(); });
-    return b;
-  });
-  presetSeg.append(...presetBtns);
-  const inFrom = el('input', { type: 'date', 'aria-label': 'From (UTC day)' }), inTo = el('input', { type: 'date', 'aria-label': 'To (UTC day, included)' });
-  function onDates() {
-    const a = dayFromIso(inFrom.value), b = dayFromIso(inTo.value);
-    if (a == null || b == null) return;
-    state.preset = null;
-    state.a = Math.max(allFirst(), Math.min(a, b));
-    state.b = Math.min(allLast(), Math.max(a, b));
-    update();
-  }
-  inFrom.addEventListener('change', onDates); inTo.addEventListener('change', onDates);
-  const liveNote = el('span', { class: 'vr-live' });
-  rangeHost.replaceChildren(el('div', { class: 'vr-range' }, el('span', { class: 'vr-label', text: 'Chart range' }), presetSeg,
-    el('span', { class: 'vr-dates' }, inFrom, el('span', { 'aria-hidden': 'true', text: '→' }), inTo), liveNote));
 
   // ---------- chart ----------
   const card = chartCard({ level: 'h3', title: '', subtitle: '',
@@ -210,7 +184,6 @@ try { (function renderForkRanges() {
   const unitSeg = el('span');
   card.toolbar.append(el('span', { class: 'pill' }, metricSel, el('span', { html: ICON.chevron, 'aria-hidden': 'true', style: 'display:contents' })), unitSeg);
   const resp = responsive(card.plot);
-  const hidden = new Set();
 
   function buckets(a, b, unit) {
     const out = [];
@@ -226,7 +199,7 @@ try { (function renderForkRanges() {
   const unitFor = () => (state.unit !== 'auto' ? state.unit : state.b - state.a + 1 > 92 ? 'epoch' : 'day');
 
   function chartModel() {
-    const cfg = CATS[state.cat], venues = venuesOf(state.cat);
+    const cfg = CATS[state.cat], venuesAll = venuesOf(state.cat), venues = venuesAll.filter((p) => ticked.has(p.id));
     const chartable = cfg.cols.filter((m) => m.kind !== 'none');
     const key = state.metric[state.cat] && chartable.some((m) => m.key === state.metric[state.cat]) ? state.metric[state.cat] : cfg.chartDefault;
     const m = chartable.find((x) => x.key === key);
@@ -252,7 +225,7 @@ try { (function renderForkRanges() {
       if (rest.length) ser.push({ key: 'other', name: 'Other (' + rest.length + ')', color: colorVar(0), members: rest.map((p) => p.label),
         vals: per.map((r) => { const xs = rest.map((p) => m.v(r[p.id])).filter((x) => x != null); return xs.length ? xs.reduce((s, x) => s + x, 0) : null; }) });
     }
-    return { m, unit, bks, ser, chartable, key };
+    return { m, unit, bks, ser, chartable, key, venuesAll, venues };
   }
 
   function drawChart() {
@@ -264,12 +237,13 @@ try { (function renderForkRanges() {
     card.setTitle(catTitle + ': ' + m.label + (m.kind === 'rate' ? '' : ', by venue'));
     card.setSubtitle(fmtDay(state.a) + ' → ' + fmtDay(state.b) + ' · ' + (state.b - state.a + 1) + ' days · one ' + (model.unit === 'day' ? 'bar per day' : 'bar per epoch') +
       (m.kind === 'stock' ? ', value at the end of each bar' : m.kind === 'flow' ? ', summed over each bar' : m.key === 'borrowApr' ? ', every market of this type: debt-weighted borrow rate minus what borrowers get back' : ', every venue of this type: revenue over their average TVL, annualized'));
-    const vis = () => ser.filter((s) => !hidden.has(s.key));
+    const vis = () => ser;
     const isRate = m.kind === 'rate';
     const tot = (i) => vis().reduce((s, x) => s + (x.vals[i] || 0), 0);
 
     function draw(W) {
       const host = card.plot, H = host.clientHeight || 360, n = bks.length;
+      if (!model.venues.length) { host.replaceChildren(el('p', { class: 'vr-empty', text: 'No venue ticked: tick rows in the table below to chart them.' })); return; }
       let lo = 0, hi;
       const vals = isRate ? ser[0].vals.filter((v) => v != null) : [];
       if (isRate) { lo = Math.min(0, ...vals); hi = Math.max(0.0001, ...vals); }
@@ -350,14 +324,23 @@ try { (function renderForkRanges() {
     });
     if (isRate) card.side.replaceChildren(el('p', { class: 'cc-foot', text: 'One line for the whole type. Per venue: the table below.' }));
     else {
+      // legend = every venue of the type (ticked or not), clicking one ticks or unticks its table row
+      const all = model.venuesAll, named = all.filter((p) => slot[p.id] > 0), rest = all.filter((p) => !slot[p.id]);
+      const legend = named.map((p) => ({ key: p.id, name: p.label, color: colorOf(p) }));
+      if (rest.length) legend.push({ key: 'other', name: 'Other (' + rest.length + ')', color: colorVar(0), members: rest.map((p) => p.label) });
+      const retick = () => { drawChart(); if (table) table.render(); };
       const chartApi = {
-        isHidden: (k) => hidden.has(k),
-        toggle(k) { if (hidden.has(k)) hidden.delete(k); else if (hidden.size < ser.length - 1) hidden.add(k); resp.redraw(); card.refreshTable(); },
-        showAll() { hidden.clear(); resp.redraw(); card.refreshTable(); },
-        hiddenCount: () => hidden.size,
+        isHidden: (k) => (k === 'other' ? rest.every((p) => !ticked.has(p.id)) : !ticked.has(k)),
+        toggle(k) {
+          if (k === 'other') { const on = rest.some((p) => ticked.has(p.id)); rest.forEach((p) => (on ? ticked.delete(p.id) : ticked.add(p.id))); }
+          else if (ticked.has(k)) ticked.delete(k); else ticked.add(k);
+          retick();
+        },
+        showAll() { all.forEach((p) => ticked.add(p.id)); retick(); },
+        hiddenCount: () => all.filter((p) => !ticked.has(p.id)).length,
       };
-      const other = ser.find((s) => s.key === 'other');
-      mountSeriesLegend(card, chartApi, ser, other ? 'Other: ' + other.members.join(', ') + '.' : null);
+      const other = legend.find((x) => x.key === 'other');
+      mountSeriesLegend(card, chartApi, legend, other ? 'Other: ' + other.members.join(', ') + '.' : null);
       [...card.side.childNodes].forEach((n) => { if (n.nodeType === 3) n.remove(); }); // mountSeriesLegend appends "null" without a foot note
     }
     resp.set(draw);
@@ -365,12 +348,7 @@ try { (function renderForkRanges() {
   }
 
   // ---------- table ----------
-  const selected = new Set();
-  const listView = $('forkListView'), detailHost = $('forkDetail'), compareHost = $('forkCompareView');
-  const compareMetrics = POOL_METRICS.map((mm) => Object.assign({}, mm, { label: mm.compareLabel || mm.label }));
-  const compareBar = createCompareBar($('forkCompareBar'), 'venues', compareMetrics, showCompare, () => {
-    selected.clear(); if (table) table.render(); compareBar.update(0);
-  });
+  const listView = $('forkListView'), detailHost = $('forkDetail');
   let table = null;
   function cell(p, m, o) {
     const v = m.v(o);
@@ -396,14 +374,14 @@ try { (function renderForkRanges() {
     const host = el('div');
     $('forkTable').replaceChildren(el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })), host);
     table = createEntityTable({
-      host, selected, nameHeader: cat.nameHeader, colMin: cat.colMin,
+      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader, colMin: cat.colMin,
       columns: [{ key: 'coin', label: 'Coin', title: 'Fork stablecoin', sortValue: (p) => COIN_ORDER.indexOf(p.coin), cell: (p) => '<span class="tag">' + esc(p.coin) + '</span>' }]
         .concat(cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) }))),
       allItems: () => venues, visibleItems: () => venues, emptyText: 'No ' + cat.title.toLowerCase() + ' for this stablecoin.',
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,
       subOf: (p) => { const n = poolOpeningNote(p, LAST); return (CHAIN_NAME[p.chain] || p.chain) + ' · ' + p.dex + (p.auto ? ' · auto-added ' + fmtDateShort(Date.parse(p.auto.addedAt) / 1000) : '') + (n ? ' · ' + n.short : '') + (D.pools[p.id] ? '' : ' · no daily rows yet'); },
       defaultOrder: (list) => list.sort((x, y) => (!D.pools[x.id] - !D.pools[y.id]) || TVL_RANK[x.id] - TVL_RANK[y.id]),
-      linkOf: forkVenueLink, onOpen: openDetail, onSelect: () => compareBar.update(selected.size),
+      linkOf: forkVenueLink, onOpen: openDetail, onSelect: () => drawChart(),
     });
     $('forkTableNote').innerHTML = forkVenueListNote(state.cat);
   }
@@ -423,23 +401,14 @@ try { (function renderForkRanges() {
   }
 
   function update() {
-    if (state.preset) applyPreset();
-    presetBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(PRESETS[i].key === state.preset)));
-    inFrom.value = isoDay(state.a); inTo.value = isoDay(state.b);
-    inFrom.min = inTo.min = isoDay(allFirst()); inFrom.max = inTo.max = isoDay(allLast());
-    liveNote.textContent = 'Data to the fork refresh of ' + fmtDate(SNAP_TS);
     syncCounts();
-    hidden.clear();
     drawChart();
     drawTable();
-    if (!detailHost.hidden || !compareHost.hidden) return;
-    compareBar.update(selected.size);
   }
 
-  // ---------- detail (epoch by epoch) and compare, as before ----------
+  // ---------- detail (epoch by epoch), as before ----------
   const detail = createDetailPanel(detailHost, 'Back to venues', () => back());
-  const compare = createDetailPanel(compareHost, 'Back to venues', () => back());
-  function back() { detailHost.hidden = true; compareHost.hidden = true; listView.hidden = false; compareBar.update(selected.size); }
+  function back() { detailHost.hidden = true; listView.hidden = false; }
   function openDetail(id) {
     const p = byId[id];
     if (!p) return;
@@ -455,21 +424,14 @@ try { (function renderForkRanges() {
     const metrics = metricsFor(kindOf(p), false);
     const checked = new Set(['tvlUsd']);
     const redraw = (focusKey) => renderDetailChart(detail, metrics, checked, color, (key) => poolByEpochFor(p, key), redraw, focusKey);
-    showView(detailHost, [listView, compareHost]);
+    showView(detailHost, [listView]);
     redraw();
   }
-  function showCompare(metricKey) {
-    const mm = compareMetrics.find((x) => x.key === metricKey);
-    const ids = [...selected];
-    const withMetric = ids.filter((id) => metricApplies(mm, byId[id]));
-    const ser = withMetric.map((id, i) => ({ name: byId[id].label, color: colorVar((i % 7) + 1), byEpoch: poolByEpochFor(byId[id], metricKey) }));
-    compare.card.setTitle('Comparison by epoch: ' + mm.label);
-    compare.card.setSubtitle(withMetric.length < ids.length ? (ids.length - withMetric.length) + ' of the selected venues don\u2019t have this metric (it belongs to another type), so they get no line.' : '');
-    renderCompareLegend(compare.card, ser);
-    showView(compareHost, [listView, detailHost]);
-    showLines(compare.card, compare.resp, { lines: ser, opts: { yFormat: mm.fmt, axisFmt: axisFormatFor(mm.fmt), ariaLabel: mm.label + ' by venue' } });
-  }
 
-  applyPreset();
-  update();
+  // the shared range bar (../liquity-pil-voting/venues/range-bar.js) drives the dates
+  RangeBar.register('forks', {
+    bounds: () => [allFirst(), allLast()],
+    apply(a, b) { state.a = a; state.b = b; update(); },
+    note: () => 'Data to the fork refresh of ' + fmtDate(SNAP_TS),
+  });
 })(); } catch (err) { console.error('renderForkRanges failed:', err); }

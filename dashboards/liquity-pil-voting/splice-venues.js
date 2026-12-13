@@ -4,7 +4,9 @@
 //   PAGE (<!-- VENUES:PAGE:START/END -->) - closes the "PIL voting" page and opens #venues, just before the fork page
 //          region (whose leading </div> then closes #venues). The first run takes the old BOLD venues section out of
 //          the PIL voting page;
-//   JS   (// VENUES:JS:START/END)          - the page code; the first run replaces the old renderPools() block.
+//   JS   (// VENUES:JS:START/END)          - the page code; the first run replaces the old renderPools() block;
+//   BAR  (<!-- VENUES:BAR:START/END -->)  - the shared chart range bar (2026-12-13), sticky, right after the page tabs;
+//   RANGE (// VENUES:RANGE:START/END)      - its code (venues/range-bar.js), before the PIL voting charts that use it.
 // The tab and the page switcher live in ../fork-pools-dashboard/merge-into-pil.js (TABS / SCRIPT regions); the
 // daily data (DAILY_DATA) is embedded by splice-live-data.js.
 // Run: node splice-venues.js [path/to/dashboard.html]
@@ -45,6 +47,14 @@ const res = {
     const e = html.indexOf(endMark, s);
     if (e < 0) throw new Error("end of renderPools() not found");
     html = html.slice(0, s) + b + html.slice(e + endMark.length);
+  }, true),
+  BAR: region("BAR", '  <div class="range-bar" id="rangeBar" role="toolbar" aria-label="Chart range" hidden></div>', (b) => {
+    const k = once("<!-- FORK-VENUES:PAGEOPEN:START -->");
+    html = html.slice(0, k) + b + "\n\n  " + html.slice(k);
+  }),
+  RANGE: region("RANGE", read("range-bar.js"), (b) => {
+    const k = once("// PIL voting follows the shared chart range");
+    html = html.slice(0, k) + b + "\n\n" + html.slice(k);
   }, true),
 };
 fs.writeFileSync(target, html);

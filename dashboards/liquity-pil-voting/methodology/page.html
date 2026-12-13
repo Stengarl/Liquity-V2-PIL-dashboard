@@ -46,6 +46,7 @@
         <h3>What the PIL voting tab shows</h3>
         <p>Three blocks, top to bottom. First the epoch in progress: PIL accrued so far, each initiative's share of the votes and the time left to vote (1.5). Then the BOLD each initiative received, epoch by epoch.</p>
         <p>Last comes <b>Liquidity Initiatives</b>, every initiative that has ever received PIL votes, with the incentive flows above the table.</p>
+        <p>The <b>chart range</b> at the top of the screen picks the epochs: every epoch it touches, even partly. The BOLD chart shows those epochs. The flows and the table count the settled ones: amounts are summed, TVL is the last epoch's, vote share and APR are averages of the epochs.</p>
         <p><b>Bribes</b> are amounts deposited on an initiative's contract to get LQTY stakers to vote for it. This bribe market is native to Liquity and read onchain (1.4).</p>
         <ul class="m-how">
           <li><b>Click a row</b> to open its epoch-by-epoch detail.</li>
@@ -168,10 +169,10 @@
         <p class="m-kicker">Reading the tab</p>
         <h3>What the BOLD venues tab shows</h3>
         <p><span id="poolsCount">20</span> places to put BOLD to work: DEX pools, lending markets, vaults and Liquity's Stability Pools.</p>
-        <p>Pick a type, then a date range. The chart and the table both cover that range, day by day (2.3).</p>
+        <p>Pick a type, then a date range in the chart range bar at the top of the screen. It stays in view as you scroll, and the same range applies to every tab. The chart and the table both cover it, day by day (2.3).</p>
         <ul class="m-how">
           <li><b>Click a row</b> to open its epoch-by-epoch detail.</li>
-          <li><b>Tick several rows</b> to compare them side by side.</li>
+          <li><b>Untick a row</b> to take it off the chart. Every row starts ticked.</li>
           <li><b>Click a column header</b> to sort the table.</li>
         </ul>
         <p>The Friendly fork venues tab works the same way (2.6).</p>

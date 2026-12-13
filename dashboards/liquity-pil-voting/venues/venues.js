@@ -11,7 +11,6 @@ try { (function renderVenues() {
   const dayOf = (ts) => Math.floor((ts - START) / DAY) + 1;
   const epochOfDay = (d) => Math.floor((d - 1) / 7) + 1;
   const isoDay = (d) => new Date(dayStart(d) * 1000).toISOString().slice(0, 10);
-  const dayFromIso = (s) => { const t = Date.parse(s + 'T00:00:00Z'); return Number.isFinite(t) ? dayOf(t / 1000) : null; };
   const fmtDay = (d) => fmtDate(dayStart(d) + 43200);
   const SNAP_TS = D ? Math.floor(Date.parse(D.snapshotAt) / 1000) : 0;
   const byId = {};
@@ -189,8 +188,7 @@ try { (function renderVenues() {
 
   // ---------- state ----------
   const cats = POOL_CATEGORIES.filter((c) => POOLS_DATA.pools.some((p) => poolCategory(p) === c.key));
-  const state = { cat: cats.length ? cats[0].key : 'dex', preset: '1M', a: null, b: null, unit: 'auto', metric: {} };
-  const PRESETS = [{ key: '1W', days: 7 }, { key: '1M', days: 30 }, { key: '3M', days: 91 }, { key: '6M', days: 182 }, { key: '1Y', days: 365 }, { key: 'All', days: null }];
+  const state = { cat: cats.length ? cats[0].key : 'dex', a: null, b: null, unit: 'auto', metric: {} };
   const venuesOf = (cat) => POOLS_DATA.pools.filter((p) => poolCategory(p) === cat && D && D.pools[p.id])
     .sort((x, y) => (POOL_TVL_RANK[x.id] ?? 99) - (POOL_TVL_RANK[y.id] ?? 99));
   // Colors per type, by TVL rank (fixed, whatever the range): 7 named hues, the rest share "Other".
@@ -199,15 +197,11 @@ try { (function renderVenues() {
   const colorOf = (p) => colorVar(slot[p.id] ?? 0);
   const allLast = () => Math.max(...POOLS_DATA.pools.map((p) => lastDay(p.id) ?? -Infinity));
   const allFirst = () => Math.min(...POOLS_DATA.pools.map((p) => firstDay(p.id) ?? Infinity));
-  function applyPreset() {
-    if (!state.preset) return;
-    const last = allLast(), first = allFirst(), pr = PRESETS.find((x) => x.key === state.preset);
-    state.b = last;
-    state.a = pr.days ? Math.max(first, last - pr.days + 1) : first;
-  }
+  // Ticked rows are charted (2026-12-13): every venue starts ticked; unticking a row (or its legend entry) takes it off the chart.
+  const ticked = new Set((POOLS_DATA.pools).map((p) => p.id));
 
   // ---------- filters ----------
-  const catHost = $('venueCatPick'), rangeHost = $('venueRangePick');
+  const catHost = $('venueCatPick');
   if (!D) {
     $('venueChart').replaceChildren(el('p', { class: 'vr-empty', text: 'No daily data in this copy: run node fetch-daily.js, then splice-live-data.js.' }));
     return;
@@ -218,26 +212,6 @@ try { (function renderVenues() {
     return b;
   });
   catHost.replaceChildren(el('div', { class: 'vr-cats', role: 'group', 'aria-label': 'Venue type' }, catBtns));
-  const presetSeg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Range presets' });
-  const presetBtns = PRESETS.map((pr) => {
-    const b = el('button', { type: 'button', 'aria-pressed': String(pr.key === state.preset), text: pr.key, title: pr.days ? 'Last ' + pr.days + ' days' : 'Every day with data' });
-    b.addEventListener('click', () => { state.preset = pr.key; applyPreset(); update(); });
-    return b;
-  });
-  presetSeg.append(...presetBtns);
-  const inFrom = el('input', { type: 'date', 'aria-label': 'From (UTC day)' }), inTo = el('input', { type: 'date', 'aria-label': 'To (UTC day, included)' });
-  function onDates() {
-    const a = dayFromIso(inFrom.value), b = dayFromIso(inTo.value);
-    if (a == null || b == null) return;
-    state.preset = null;
-    state.a = Math.max(allFirst(), Math.min(a, b));
-    state.b = Math.min(allLast(), Math.max(a, b));
-    update();
-  }
-  inFrom.addEventListener('change', onDates); inTo.addEventListener('change', onDates);
-  const liveNote = el('span', { class: 'vr-live' });
-  rangeHost.replaceChildren(el('div', { class: 'vr-range' }, el('span', { class: 'vr-label', text: 'Chart range' }), presetSeg,
-    el('span', { class: 'vr-dates' }, inFrom, el('span', { 'aria-hidden': 'true', text: '→' }), inTo), liveNote));
 
   // ---------- chart ----------
   const card = chartCard({ level: 'h3', title: '', subtitle: '',
@@ -248,7 +222,6 @@ try { (function renderVenues() {
   const unitSeg = el('span');
   card.toolbar.append(el('span', { class: 'pill' }, metricSel, el('span', { html: ICON.chevron, 'aria-hidden': 'true', style: 'display:contents' })), unitSeg);
   const resp = responsive(card.plot);
-  const hidden = new Set();
 
   function buckets(a, b, unit) {
     const out = [];
@@ -264,7 +237,7 @@ try { (function renderVenues() {
   const unitFor = () => (state.unit !== 'auto' ? state.unit : state.b - state.a + 1 > 92 ? 'epoch' : 'day');
 
   function chartModel() {
-    const cfg = CATS[state.cat], venues = venuesOf(state.cat);
+    const cfg = CATS[state.cat], venuesAll = venuesOf(state.cat), venues = venuesAll.filter((p) => ticked.has(p.id));
     const chartable = cfg.cols.filter((m) => m.kind !== 'none');
     const key = state.metric[state.cat] && chartable.some((m) => m.key === state.metric[state.cat]) ? state.metric[state.cat] : cfg.chartDefault;
     const m = chartable.find((x) => x.key === key);
@@ -290,7 +263,7 @@ try { (function renderVenues() {
       if (rest.length) ser.push({ key: 'other', name: 'Other (' + rest.length + ')', color: colorVar(0), members: rest.map((p) => p.label),
         vals: per.map((r) => { const xs = rest.map((p) => m.v(r[p.id])).filter((x) => x != null); return xs.length ? xs.reduce((s, x) => s + x, 0) : null; }) });
     }
-    return { m, unit, bks, ser, chartable, key };
+    return { m, unit, bks, ser, chartable, key, venuesAll, venues };
   }
 
   function drawChart() {
@@ -302,12 +275,13 @@ try { (function renderVenues() {
     card.setTitle(catTitle + ': ' + m.label + (m.kind === 'rate' ? '' : ', by venue'));
     card.setSubtitle(fmtDay(state.a) + ' → ' + fmtDay(state.b) + ' · ' + (state.b - state.a + 1) + ' days · one ' + (model.unit === 'day' ? 'bar per day' : 'bar per epoch') +
       (m.kind === 'stock' ? ', value at the end of each bar' : m.kind === 'flow' ? ', summed over each bar' : m.key === 'borrowApr' ? ', every market of this type: debt-weighted borrow rate minus what borrowers get back' : ', every venue of this type: revenue over their average TVL, annualized'));
-    const vis = () => ser.filter((s) => !hidden.has(s.key));
+    const vis = () => ser;
     const isRate = m.kind === 'rate';
     const tot = (i) => vis().reduce((s, x) => s + (x.vals[i] || 0), 0);
 
     function draw(W) {
       const host = card.plot, H = host.clientHeight || 360, n = bks.length;
+      if (!model.venues.length) { host.replaceChildren(el('p', { class: 'vr-empty', text: 'No venue ticked: tick rows in the table below to chart them.' })); return; }
       let lo = 0, hi;
       const vals = isRate ? ser[0].vals.filter((v) => v != null) : [];
       if (isRate) { lo = Math.min(0, ...vals); hi = Math.max(0.0001, ...vals); }
@@ -388,14 +362,23 @@ try { (function renderVenues() {
     });
     if (isRate) card.side.replaceChildren(el('p', { class: 'cc-foot', text: 'One line for the whole type. Per venue: the table below.' }));
     else {
+      // legend = every venue of the type (ticked or not), clicking one ticks or unticks its table row
+      const all = model.venuesAll, named = all.filter((p) => slot[p.id] > 0), rest = all.filter((p) => !slot[p.id]);
+      const legend = named.map((p) => ({ key: p.id, name: p.label, color: colorOf(p) }));
+      if (rest.length) legend.push({ key: 'other', name: 'Other (' + rest.length + ')', color: colorVar(0), members: rest.map((p) => p.label) });
+      const retick = () => { drawChart(); if (table) table.render(); };
       const chartApi = {
-        isHidden: (k) => hidden.has(k),
-        toggle(k) { if (hidden.has(k)) hidden.delete(k); else if (hidden.size < ser.length - 1) hidden.add(k); resp.redraw(); card.refreshTable(); },
-        showAll() { hidden.clear(); resp.redraw(); card.refreshTable(); },
-        hiddenCount: () => hidden.size,
+        isHidden: (k) => (k === 'other' ? rest.every((p) => !ticked.has(p.id)) : !ticked.has(k)),
+        toggle(k) {
+          if (k === 'other') { const on = rest.some((p) => ticked.has(p.id)); rest.forEach((p) => (on ? ticked.delete(p.id) : ticked.add(p.id))); }
+          else if (ticked.has(k)) ticked.delete(k); else ticked.add(k);
+          retick();
+        },
+        showAll() { all.forEach((p) => ticked.add(p.id)); retick(); },
+        hiddenCount: () => all.filter((p) => !ticked.has(p.id)).length,
       };
-      const other = ser.find((s) => s.key === 'other');
-      mountSeriesLegend(card, chartApi, ser, other ? 'Other: ' + other.members.join(', ') + '.' : null);
+      const other = legend.find((x) => x.key === 'other');
+      mountSeriesLegend(card, chartApi, legend, other ? 'Other: ' + other.members.join(', ') + '.' : null);
       [...card.side.childNodes].forEach((n) => { if (n.nodeType === 3) n.remove(); }); // mountSeriesLegend appends "null" without a foot note
     }
     resp.set(draw);
@@ -403,12 +386,7 @@ try { (function renderVenues() {
   }
 
   // ---------- table ----------
-  const selected = new Set();
-  const listView = $('poolsListView'), detailHost = $('poolDetail'), compareHost = $('poolsCompareView');
-  const compareMetrics = POOL_METRICS.map((mm) => Object.assign({}, mm, { label: mm.compareLabel || mm.label }));
-  const compareBar = createCompareBar($('poolsCompareBar'), 'venues', compareMetrics, showCompare, () => {
-    selected.clear(); if (table) table.render(); compareBar.update(0);
-  });
+  const listView = $('poolsListView'), detailHost = $('poolDetail');
   let table = null;
   function cell(p, m, o) {
     const v = m.v(o);
@@ -444,13 +422,13 @@ try { (function renderVenues() {
     const host = el('div');
     $('poolsTable').replaceChildren(el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })), host);
     table = createEntityTable({
-      host, selected, nameHeader: cat.nameHeader, colMin: cat.colMin,
+      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader, colMin: cat.colMin,
       columns: cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) })),
       allItems: () => venues, visibleItems: () => venues,
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,
       subOf: (p) => { const n = poolOpeningNote(p); return p.chain + (p.auto ? ' · auto-added ' + fmtDateShort(Date.parse(p.auto.addedAt) / 1000) : '') + (n ? ' · ' + n.short : ''); },
       defaultOrder: (list) => list.sort((x, y) => (POOL_TVL_RANK[x.id] ?? 99) - (POOL_TVL_RANK[y.id] ?? 99)),
-      linkOf: venueLink, onOpen: openDetail, onSelect: () => compareBar.update(selected.size),
+      linkOf: venueLink, onOpen: openDetail, onSelect: () => drawChart(),
     });
     $('poolsTableNote').innerHTML = venueListNote(state.cat);
   }
@@ -476,23 +454,13 @@ try { (function renderVenues() {
   }
 
   function update() {
-    if (state.preset) applyPreset();
-    presetBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(PRESETS[i].key === state.preset)));
-    inFrom.value = isoDay(state.a); inTo.value = isoDay(state.b);
-    inFrom.min = inTo.min = isoDay(allFirst()); inFrom.max = inTo.max = isoDay(allLast());
-    liveNote.replaceChildren(live.ts ? el('span', null, 'Live to ', el('b', { text: new Date(live.ts * 1000).toISOString().slice(11, 16) + ' UTC' }), ' · refresh of ' + fmtDateShort(SNAP_TS))
-      : 'Data to the refresh of ' + fmtDate(SNAP_TS));
-    hidden.clear();
     drawChart();
     drawTable();
-    if (!detailHost.hidden || !compareHost.hidden) return;
-    compareBar.update(selected.size);
   }
 
-  // ---------- detail (epoch by epoch) and compare, as before ----------
+  // ---------- detail (epoch by epoch), as before ----------
   const detail = createDetailPanel(detailHost, 'Back to venues', () => back());
-  const compare = createDetailPanel(compareHost, 'Back to venues', () => back());
-  function back() { detailHost.hidden = true; compareHost.hidden = true; listView.hidden = false; compareBar.update(selected.size); }
+  function back() { detailHost.hidden = true; listView.hidden = false; }
   function openDetail(id) {
     const p = byId[id];
     if (!p) return;
@@ -510,19 +478,8 @@ try { (function renderVenues() {
     const metrics = metricsFor(poolCategory(p), false);
     const checked = new Set(['tvlUsd']);
     const redraw = (focusKey) => renderDetailChart(detail, metrics, checked, slotColor, (key) => poolByEpochFor(p, key), redraw, focusKey);
-    showView(detailHost, [listView, compareHost]);
+    showView(detailHost, [listView]);
     redraw();
-  }
-  function showCompare(metricKey) {
-    const mm = compareMetrics.find((x) => x.key === metricKey);
-    const ids = [...selected];
-    const withMetric = ids.filter((id) => metricApplies(mm, byId[id]));
-    const ser = withMetric.map((id, i) => ({ name: byId[id].label, color: colorVar((i % 7) + 1), byEpoch: poolByEpochFor(byId[id], metricKey) }));
-    compare.card.setTitle('Comparison by epoch: ' + mm.label);
-    compare.card.setSubtitle(withMetric.length < ids.length ? (ids.length - withMetric.length) + ' of the selected venues don\'t have this metric (it belongs to another type), so they get no line.' : '');
-    renderCompareLegend(compare.card, ser);
-    showView(compareHost, [listView, detailHost]);
-    showLines(compare.card, compare.resp, { lines: ser, opts: { yFormat: mm.fmt, axisFmt: axisFormatFor(mm.fmt), ariaLabel: mm.label + ' by venue' } });
   }
 
   // ---------- live readings from the live card ----------
@@ -542,9 +499,14 @@ try { (function renderVenues() {
       live.toTs[id] = v.toTs;
     });
     clearTimeout(liveTimer);
-    liveTimer = setTimeout(() => { if (detailHost.hidden && compareHost.hidden) update(); }, 300);
+    liveTimer = setTimeout(() => { if (detailHost.hidden) RangeBar.refresh('venues'); }, 300);
   });
 
-  applyPreset();
-  update();
+  // the shared range bar (range-bar.js) drives the dates
+  RangeBar.register('venues', {
+    bounds: () => [allFirst(), allLast()],
+    apply(a, b) { state.a = a; state.b = b; update(); },
+    note: () => (live.ts ? el('span', null, 'Live to ', el('b', { text: new Date(live.ts * 1000).toISOString().slice(11, 16) + ' UTC' }), ' · refresh of ' + fmtDateShort(SNAP_TS))
+      : 'Data to the refresh of ' + fmtDate(SNAP_TS)),
+  });
 })(); } catch (err) { console.error('renderVenues failed:', err); }

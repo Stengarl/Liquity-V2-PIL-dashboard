@@ -245,8 +245,10 @@ const json = JSON.stringify(FORK_DATA).replace(/<\/script/gi, "<\\/script").repl
 const section = SRC("section.html");
 const forkScript = "<script>\n'use strict';\nconst FORK_DATA = " + json + ";\n" + SRC("app.js").replace("/*FORK-RANGE*/", () => SRC("range.js")) + "</script>\n";
 const html = SRC("_style.txt").replace("<title>Liquity PIL Voting</title>", "<title>Fork Stablecoin Pools</title>") + "\n" +
-  SRC("body.html").replace("  <!-- FORK-SECTION -->", "  " + section.trim()) + "<script>\n'use strict';\n" +
-  SRC("_assert.txt") + "\n" + SRC("_colorVar.txt") + "\n" + SRC("_helpers.txt") + "\n" + SRC("_rank.txt") + "\n" + SRC("_table.txt") + "\nconst EPOCH_STARTS = {};\n</script>\n" + forkScript;
+  SRC("body.html").replace("  <!-- FORK-SECTION -->", "  <div class=\"range-bar\" id=\"rangeBar\" role=\"toolbar\" aria-label=\"Chart range\" hidden></div>\n  " + section.trim()) + "<script>\n'use strict';\n" +
+  SRC("_assert.txt") + "\n" + SRC("_colorVar.txt") + "\n" + SRC("_helpers.txt") + "\n" + SRC("_rank.txt") + "\n" + SRC("_table.txt") + "\n" +
+  fs.readFileSync(path.join(__dirname, "..", "liquity-pil-voting", "venues", "range-bar.js"), "utf8") + "\nconst EPOCH_STARTS = {};\n</script>\n" + forkScript +
+  "<script>RangeBar.setPage('forks');</script>\n"; // the shared chart range (range-bar.js), standalone: always the forks tab
 fs.writeFileSync(path.join(__dirname, "fork-pools.html"), html);
 fs.mkdirSync(path.join(__dirname, "dist"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "dist", "fork-section.html"), section);

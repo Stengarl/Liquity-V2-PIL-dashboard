@@ -6,7 +6,9 @@ function createEntityTable(cfg) {
   });
   const colMin = cfg.colMin || 78;
   const cols = '32px minmax(190px,1.7fr) repeat(' + cfg.columns.length + ',minmax(' + colMin + 'px,1fr))';
-  const head = el('div', { class: 'et-head', role: 'row', style: '--et-cols:' + cols }, el('span'));
+  // cfg.checkAll (2026-12-13): a tick-all box in the header; cfg.checkLabel(name): what a row's box does
+  const allBox = cfg.checkAll ? el('input', { type: 'checkbox', 'aria-label': 'Tick every row' }) : null;
+  const head = el('div', { class: 'et-head', role: 'row', style: '--et-cols:' + cols }, allBox ? el('label', { class: 'et-check', title: 'Tick or untick every row' }, allBox) : el('span'));
   const rowsHost = el('div', { class: 'et-rows', role: 'rowgroup' });
   const inner = el('div', { class: 'et-inner', style: '--et-min:' + (32 + 190 + cfg.columns.length * colMin + 120) + 'px;--et-cols:' + cols }, head, rowsHost);
   const root = el('div', { class: 'et' }, el('div', { class: 'et-scroll' }, inner));
@@ -51,7 +53,7 @@ function createEntityTable(cfg) {
     const id = cfg.idOf(it);
     const cells = cfg.columns.map((c) => '<div class="et-cell' + (c.rank ? rankClass(ranks[c.key], id) : '') + '" role="cell">' + c.cell(it) + '</div>').join('');
     return '<div class="et-row" role="row" data-id="' + esc(id) + '" style="--et-cols:' + cols + '">' +
-      '<label class="et-check"><input type="checkbox" data-id="' + esc(id) + '"' + (cfg.selected.has(id) ? ' checked' : '') + ' aria-label="Select ' + esc(cfg.nameOf(it)) + ' to compare"></label>' +
+      '<label class="et-check"><input type="checkbox" data-id="' + esc(id) + '"' + (cfg.selected.has(id) ? ' checked' : '') + ' aria-label="' + esc(cfg.checkLabel ? cfg.checkLabel(cfg.nameOf(it)) : 'Select ' + cfg.nameOf(it) + ' to compare') + '"></label>' +
       '<div class="et-name" role="cell"><span class="dot" style="--c:' + cfg.colorOf(it) + '"></span><button class="et-open" type="button"><div class="et-title">' + esc(cfg.nameOf(it)) + '</div><div class="et-sub">' + esc(cfg.subOf(it)) + '</div></button>' + extLinkHtml(it) + '</div>' +
       cells + '</div>';
   }
@@ -63,6 +65,12 @@ function createEntityTable(cfg) {
     });
     const list = ordered();
     rowsHost.innerHTML = list.length ? list.map(rowHtml).join('') : '<div class="et-empty">' + esc(cfg.emptyText || 'Nothing to display.') + '</div>';
+    syncAll();
+  }
+  function syncAll() {
+    if (!allBox) return;
+    const list = cfg.visibleItems(), on = list.filter((it) => cfg.selected.has(cfg.idOf(it))).length;
+    allBox.checked = list.length > 0 && on === list.length; allBox.indeterminate = on > 0 && on < list.length;
   }
   rowsHost.addEventListener('click', (e) => {
     if (e.target.closest('.et-check') || e.target.closest('.et-ext')) return;
@@ -73,7 +81,12 @@ function createEntityTable(cfg) {
     const box = e.target.closest('input[type="checkbox"]');
     if (!box) return;
     if (box.checked) cfg.selected.add(box.dataset.id); else cfg.selected.delete(box.dataset.id);
+    syncAll();
     cfg.onSelect();
+  });
+  if (allBox) allBox.addEventListener('change', () => {
+    cfg.visibleItems().forEach((it) => { if (allBox.checked) cfg.selected.add(cfg.idOf(it)); else cfg.selected.delete(cfg.idOf(it)); });
+    render(); cfg.onSelect();
   });
   render();
   cfg.host.replaceChildren(root);

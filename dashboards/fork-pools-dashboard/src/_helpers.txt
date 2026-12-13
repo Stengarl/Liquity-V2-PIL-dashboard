@@ -366,6 +366,7 @@ function mountSeriesLegend(card, chart, series, footNote) {
     mk('__all', 'All', 'var(--ink)', () => chart.showAll()),
     ...series.map((s) => mk(s.key, s.name, s.color, () => chart.toggle(s.key))),
     footNote ? el('p', { class: 'cc-foot', text: footNote }) : null);
+  sync(); // a series can start hidden (venue rows unticked in the table)
 }
 
 // ---------- line chart (detail + compare views), same frame as the bars ----------
