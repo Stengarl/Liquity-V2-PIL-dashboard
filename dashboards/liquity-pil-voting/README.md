@@ -1,139 +1,139 @@
-# Liquity PIL Voting — dashboard onchain
+# Liquity PIL Voting — onchain dashboard
 
-Tableau de bord "fait maison" sur l'utilisation du PIL voting (Protocol Incentivized
-Liquidity) de Liquity V2 et sur les pools de liquidité BOLD — alternative gratuite à Dune,
-sans clé API, sans service payant.
+A home-made dashboard on the use of Liquity V2's PIL voting (Protocol Incentivized
+Liquidity) and on the BOLD liquidity pools — a free alternative to Dune,
+no API key, no paid service.
 
-Artifact publié : https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X
+Published artifact: https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X
 
-Trois volets : **gouvernance PIL** (qui vote pour quoi), **venues BOLD** (DEX, lending, coffres, Stability Pools :
-TVL, volume, revenus, APR, côté emprunteur) et **Liquidity Initiatives** (vote, rewards, bribes par epoch), plus la page
-« Friendly fork venues » produite par `../fork-pools-dashboard`.
+Three parts: **PIL governance** (who votes for what), **BOLD venues** (DEX, lending, vaults, Stability Pools:
+TVL, volume, revenue, APR, borrow side) and **Liquidity Initiatives** (votes, rewards, bribes per epoch), plus the
+"Friendly fork venues" page produced by `../fork-pools-dashboard`.
 
-## Suivi en temps réel (depuis le 05/12/2026)
+## Live tracking (since 2026-12-05)
 
-La carte « Epoch N in progress » en tête de page lit la chaîne elle-même (`live-core.js`, un seul appel Multicall3) :
-votes de l'epoch en cours, PIL accumulé, TVL des venues BOLD ; et depuis le 07/12 (v73) volume, frais LP et APR
-frais de l'epoch en cours pour les 9 venues à swaps (`scanTrades` : logs Swap depuis le 1er bloc de l'epoch, incrémental).
-Depuis le 10/12 (v75), la carte n'affiche plus que les votes : TVL et volume/frais LP **par jour** partent vers la page BOLD venues (événement `pil-live`), qui prolonge ses plages de dates jusqu'au dernier bloc.
-- **Copie GitHub Pages** : lecture directe d'un RPC public toutes les 30 s, sans backend.
-- **Artifact claude.ai** : sa CSP bloque toute requête sortante, la carte lit donc `live.json`, publié à côté
-  d'`index.html` par la tâche planifiée Claude `pil-live-snapshot` (toutes les heures, app desktop ouverte :
-  `node live-snapshot.js` puis `publish_files` de `live.json` seul).
-- Après une modification de `live-core.js` : `node inline-live-core.js` (région `LIVE-CORE` de `dashboard.html`).
+The "Epoch N in progress" card at the top of the page reads the chain itself (`live-core.js`, a single Multicall3 call):
+votes of the current epoch, PIL accrued, TVL of the BOLD venues; and since 12-07 (v73) volume, LP fees and fee
+APR of the current epoch for the 9 swap venues (`scanTrades`: Swap logs since the epoch's first block, incremental).
+Since 12-10 (v75), the card only shows the votes: TVL and volume/LP fees **per day** go to the BOLD venues page (`pil-live` event), which extends its date ranges up to the latest block.
+- **GitHub Pages copy**: reads a public RPC directly every 30 s, no backend.
+- **claude.ai artifact**: its CSP blocks every outgoing request, so the card reads `live.json`, published next to
+  `index.html` by the Claude scheduled task `pil-live-snapshot` (hourly, desktop app open:
+  `node live-snapshot.js` then `publish_files` of `live.json` alone).
+- After changing `live-core.js`: `node inline-live-core.js` (`LIVE-CORE` region of `dashboard.html`).
 
-Le refresh complet ci-dessous reste manuel (le refresh horaire GitHub Actions a été retiré le 03/12). Ce dossier vit
-dans le dépôt `Stengarl/Liquity-V2-PIL-dashboard` (jonction depuis l'ancien chemin) : `git pull` avant de toucher
-aux données.
+The full refresh below stays manual (the hourly GitHub Actions refresh was removed on 12-03). This folder lives
+in the `Stengarl/Liquity-V2-PIL-dashboard` repo (junction from the old path): `git pull` before touching
+the data.
 
-## Page BOLD venues : plages de dates (depuis le 10/12/2026)
+## BOLD venues page: date ranges (since 2026-12-10)
 
-Chaque venue est aussi mesurée **jour par jour** (UTC) avec la même méthode que ses lignes d'epoch (`node fetch-daily.js`, 7 jours = l'epoch). Le choix du type (DEX / lending / vaults / SP) et de la plage (1W, 1M, 3M, 6M, 1Y, All ou deux dates) pilote le graphique (métrique au choix) et le tableau. Au-delà du dernier refresh, la carte live envoie TVL et volume/frais LP par jour (logs) à la page. Le premier `fetch-daily.js` lit chaque jour depuis mai 2025 (long) ; ensuite le cache RPC répond sauf pour les nouveaux jours.
+Each venue is also measured **day by day** (UTC) with the same method as its epoch rows (`node fetch-daily.js`, 7 days = the epoch). The choice of type (DEX / lending / vaults / SP) and of range (1W, 1M, 3M, 6M, 1Y, All or two dates) drives the chart (metric of your choice) and the table. Beyond the last refresh, the live card sends TVL and volume/LP fees per day (logs) to the page. The first `fetch-daily.js` reads every day since May 2025 (long); after that the RPC cache answers except for new days.
 
-## Liste des venues : découverte et retrait automatiques (depuis le 12/12/2026)
+## Venue list: automatic discovery and retirement (since 2026-12-12)
 
-Chaque `refresh.js` commence par `discover-venues.js` (~2,5 min, `--skip-discovery` pour s'en passer, `--dry` en
-direct pour un rapport sans rien écrire). Règles dans `lib-venue-status.js` :
-- **Ajout** : toute pool DEX (GeckoTerminal, par adresse de jeton : BOLD sur Ethereum / Optimism / Base / Arbitrum /
-  Sonic, ysyBOLD, les 5 stablecoins des forks) ou tout marché de prêt / coffre (DefiLlama yields) qui n'est pas déjà
-  au tableau et détient **≥ 20 000 $ (BOLD) / ≥ 10 000 $ (fork)**. Garde-fous contre les TVL fictives : solde du
-  jeton suivi dans la pool ≥ 10 % du seuil (lu on-chain), sinon (v4, Balancer : pas de solde propre) volume 30 j ≥ 5 %
-  de la TVL. Exclus : wrappers (Convex, Stake DAO, Beefy, Yearn…), Stability Pools, venues déjà couvertes (`KNOWN_LLAMA`).
-  Les venues trouvées vont dans `data/venue-registry.json` (source `auto`) ; `"status": "blocked"` à la main = exclue pour de bon.
-- **Mesure** : `fetch-pools-auto.js` (BOLD ; `--side=fork` pour les forks, lancé par leur `refresh-all.js`) — TVL et APY
-  journaliers DefiLlama, volume journalier GeckoTerminal, frais = volume × fee tier. Seules données non lues on-chain du dashboard.
-- **Retrait** : une venue (manuelle ou auto) dont la TVL journalière est restée sous le seuil les 14 derniers jours,
-  sans PIL reçu, sort des tableaux (`splice-live-data.js` / `build.js` des forks) et est listée sous le tableau ; elle
-  revient seule dès qu'elle repasse au-dessus. Ses données restent dans `data/` et elle reste mesurée. Une venue auto
-  sous le seuil 90 jours n'est plus mesurée (`dropped`).
-- Rapport : `data/venue-discovery-report.json`, `data/venue-status.json` (+ celui des forks) ; résumé dans le rapport de `refresh.js`.
+Every `refresh.js` starts with `discover-venues.js` (~2.5 min, `--skip-discovery` to skip it, `--dry` when run
+directly for a report that writes nothing). Rules in `lib-venue-status.js`:
+- **Added**: any DEX pool (GeckoTerminal, by token address: BOLD on Ethereum / Optimism / Base / Arbitrum /
+  Sonic, ysyBOLD, the 5 fork stablecoins) or any lending market / vault (DefiLlama yields) that is not already
+  in the table and holds **≥ $20,000 (BOLD) / ≥ $10,000 (fork)**. Guards against fake TVLs: balance of the
+  tracked token in the pool ≥ 10 % of the threshold (read onchain), otherwise (v4, Balancer: no balance of its own) 30-day volume ≥ 5 %
+  of TVL. Excluded: wrappers (Convex, Stake DAO, Beefy, Yearn…), Stability Pools, venues already covered (`KNOWN_LLAMA`).
+  Venues found go into `data/venue-registry.json` (source `auto`); `"status": "blocked"` set by hand = excluded for good.
+- **Measurement**: `fetch-pools-auto.js` (BOLD; `--side=fork` for the forks, run by their `refresh-all.js`) — daily DefiLlama
+  TVL and APY, daily GeckoTerminal volume, fees = volume × fee tier. The only data in the dashboard not read onchain.
+- **Retirement**: a venue (manual or auto) whose daily TVL stayed under the threshold for the last 14 days,
+  with no PIL received, leaves the tables (`splice-live-data.js` / the forks' `build.js`) and is listed under the table; it
+  comes back by itself as soon as it goes back above. Its data stays in `data/` and it is still measured. An auto venue
+  under the threshold for 90 days is no longer measured (`dropped`).
+- Report: `data/venue-discovery-report.json`, `data/venue-status.json` (+ the forks' one); summary in the `refresh.js` report.
 
-## Rafraîchir à la main : une seule commande
+## Refreshing by hand: a single command
 
 ```
 node refresh.js [--checked=kite,merkl] [--skip-forks] [--github]
 ```
 
-~15 min avec les forks (à lancer en arrière-plan). Sauvegarde dans `backups/<horodatage>/` (sans le cache `data/raw`
-des forks), logs dans `logs/<horodatage>/`, puis un rapport d'une vingtaine de lignes : étapes ok/échec, epoch
-réglée ou non, PIL, TVL des venues avant/après, APR qui ont bougé de plus de 2 pt sur une epoch déjà connue,
-taux des sites, projection Aero, contrôle Edge. Il reste à publier `dashboard.html` (et `--github` écrit
-`<dépôt>/_site/index.html`, la page GitHub Pages, sans commit ; `--strict` = échec aussi si une epoch a été perdue).
+~15 min with the forks (run it in the background). Backup in `backups/<timestamp>/` (without the forks' `data/raw`
+cache), logs in `logs/<timestamp>/`, then a report of about twenty lines: steps ok/failed, epoch
+settled or not, PIL, venue TVL before/after, APRs that moved by more than 2 pt on an already-known epoch,
+site rates, Aero projection, Edge check. What remains is publishing `dashboard.html` (and `--github` writes
+`<repo>/_site/index.html`, the GitHub Pages page, without committing; `--strict` = also fail if an epoch was lost).
 
-- **Taux des sites automatiques** : `fetch-site-rates.js` → `data/site-rates.json` (sBOLD `weekly_apr` de l'API
-  Liquity, Tangent = somme des `currentAPR` de `api.tangent.finance/aprs`, Pendle `aggregatedApy − underlyingApy`).
-  `apply-vault-site-rates.js` n'a plus de constantes à modifier.
-- **Footer généré depuis les données** : `splice-live-data.js` embarque `SITE_RATES` (`lib-site-rates.js`), que la
-  méthodologie lit. **Plus de patch de footer à chaque epoch.** Seules les vérifications manuelles (taux KITE de HAI,
-  campagnes Merkl) se datent avec `--checked=kite,merkl`.
-- `check-page.js` : contrôle Edge headless des deux pages (`../../shared/edge-check.js`).
-- **Cache RPC** (depuis le 11/11, `../../shared/rpc-cache.js`, détails dans `../../shared/README.md`) : toute réponse RPC
-  fixée sur un bloc passé est gardée dans `../.rpc-cache/`, un refresh ne redemande que les nouveaux blocs.
-  `RPC_CACHE=off` pour s'en passer. Le rapport donne le nombre d'appels envoyés / servis par le cache, et signale
-  toute epoch **perdue** depuis la passe précédente (un RPC qui renvoie `null` fait sauter une ligne en silence).
-- Adresses RPC : `../../shared/chains.js` (un seul endroit à changer si un RPC tombe).
+- **Automatic site rates**: `fetch-site-rates.js` → `data/site-rates.json` (sBOLD `weekly_apr` from the Liquity
+  API, Tangent = sum of the `currentAPR` of `api.tangent.finance/aprs`, Pendle `aggregatedApy − underlyingApy`).
+  `apply-vault-site-rates.js` no longer has constants to edit.
+- **Footer generated from the data**: `splice-live-data.js` embeds `SITE_RATES` (`lib-site-rates.js`), which the
+  methodology reads. **No more footer patch every epoch.** Only the manual checks (HAI's KITE rate,
+  Merkl campaigns) are dated, with `--checked=kite,merkl`.
+- `check-page.js`: headless Edge check of the two pages (`../../shared/edge-check.js`).
+- **RPC cache** (since 11-11, `../../shared/rpc-cache.js`, details in `../../shared/README.md`): every RPC response
+  pinned to a past block is kept in `../.rpc-cache/`, and a refresh only asks again for new blocks.
+  `RPC_CACHE=off` to do without it. The report gives the number of calls sent / served by the cache, and flags
+  any epoch **lost** since the previous run (an RPC that returns `null` silently drops a row).
+- RPC URLs: `../../shared/chains.js` (the only place to change if an RPC goes down).
 
-## Fichiers
+## Files
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `refresh.js` | toute la mise à jour en une commande (voir plus haut) |
-| `fetch-data.js` | volet 1, gouvernance (lit `Governance.initiativeStates` au dernier bloc de l'epoch) → `data/pil-voting-data.json` |
-| `fetch-pools-{curve,uniswap-v3,uniswap-v4,pendle,vaults,asymmetry,curve-optimism,inverse,liquity-sp,aero}.js` | volet 2, un lot par protocole → `data/pools-<lot>.json` ; tous s'arrêtent au `generatedAt` de la gouvernance, donc **après** `fetch-data.js` |
-| `fetch-liquidity-initiatives.js` | volet 3, bribes → `data/liquidity-initiatives.json` |
-| `fetch-site-rates.js` | taux sBOLD / Tangent / Pendle (API) → `data/site-rates.json` |
-| `fetch-crv-gauge-emissions.js`, `fetch-convex-crv-attributable.js` | CRV par epoch des gauges Curve ; CRV attribuable à Convex |
-| `fetch-borrow-rates.js` | côté emprunteur des 5 marchés de lending → `data/borrow-rates.json` |
-| `apply-vault-site-rates.js` | applique taux de sites + CRV aux epochs ≥ 70 (Curve, coffres, Pendle) |
-| `splice-live-data.js` + `lib-site-rates.js` | réinjecte DATA / POOLS_DATA / LI_DATA / SITE_RATES dans `dashboard.html`, calcule l'epoch réglée |
-| `lib-onchain.js` | RPC, recherche de bloc par timestamp, prix ysyBOLD, `pace()` |
-| `check-page.js` | contrôle Edge des trois pages (PIL, #forks, #methodology) |
-| `splice-venues.js` + `venues/` | page BOLD venues (onglet `#venues`, depuis le 10/12/2026) : régions `VENUES` de `dashboard.html`, à relancer après une modif de `venues/` |
-| `discover-venues.js` + `lib-venue-status.js` + `fetch-pools-auto.js` | liste des venues : découverte (GeckoTerminal + DefiLlama → `data/venue-registry.json`), mesure générique des venues auto, règle de retrait (voir plus haut) |
-| `fetch-daily.js` + `lib-period.js` | lignes **journalières** des venues (`--daily` sur chaque lot → `data/daily/`, puis `data/daily-venues.json` = DAILY_DATA) pour les plages de dates de la page BOLD venues ; lancé par `refresh.js` ; `--build-only` = ne fait que reconditionner |
-| `splice-methodology.js` + `methodology/` | page Méthodologie (onglet `#methodology`) : régions `METHOD` de `dashboard.html`, à relancer après une modif de `methodology/` |
-| `live-core.js`, `live-snapshot.js`, `inline-live-core.js` | carte Live : lecteur on-chain commun (page + Node), `live.json` pour l'artifact, injection dans `dashboard.html` |
-| `make-preview.js` | `_preview.html` = page enveloppée comme l'Artifact (c'est l'`index.html` du dépôt GitHub) |
-| `dashboard.html` | la page publiée ; ses régions `FORK-VENUES` viennent de `../fork-pools-dashboard/merge-into-pil.js` |
-| `backups/`, `logs/` | dernière sauvegarde et deux derniers journaux de `refresh.js` (le reste dans `../../_archive/`) |
+| `refresh.js` | the whole update in one command (see above) |
+| `fetch-data.js` | part 1, governance (reads `Governance.initiativeStates` at the epoch's last block) → `data/pil-voting-data.json` |
+| `fetch-pools-{curve,uniswap-v3,uniswap-v4,pendle,vaults,asymmetry,curve-optimism,inverse,liquity-sp,aero}.js` | part 2, one batch per protocol → `data/pools-<batch>.json`; all stop at the governance `generatedAt`, so run them **after** `fetch-data.js` |
+| `fetch-liquidity-initiatives.js` | part 3, bribes → `data/liquidity-initiatives.json` |
+| `fetch-site-rates.js` | sBOLD / Tangent / Pendle rates (API) → `data/site-rates.json` |
+| `fetch-crv-gauge-emissions.js`, `fetch-convex-crv-attributable.js` | CRV per epoch of the Curve gauges; CRV attributable to Convex |
+| `fetch-borrow-rates.js` | borrow side of the 5 lending markets → `data/borrow-rates.json` |
+| `apply-vault-site-rates.js` | applies site rates + CRV to epochs ≥ 70 (Curve, vaults, Pendle) |
+| `splice-live-data.js` + `lib-site-rates.js` | re-injects DATA / POOLS_DATA / LI_DATA / SITE_RATES into `dashboard.html`, computes the settled epoch |
+| `lib-onchain.js` | RPC, block search by timestamp, ysyBOLD price, `pace()` |
+| `check-page.js` | Edge check of the three pages (PIL, #forks, #methodology) |
+| `splice-venues.js` + `venues/` | BOLD venues page (`#venues` tab, since 2026-12-10): `VENUES` regions of `dashboard.html`, rerun after a change to `venues/` |
+| `discover-venues.js` + `lib-venue-status.js` + `fetch-pools-auto.js` | venue list: discovery (GeckoTerminal + DefiLlama → `data/venue-registry.json`), generic measurement of auto venues, retirement rule (see above) |
+| `fetch-daily.js` + `lib-period.js` | **daily** venue rows (`--daily` on each batch → `data/daily/`, then `data/daily-venues.json` = DAILY_DATA) for the date ranges of the BOLD venues page; run by `refresh.js`; `--build-only` = only repackages |
+| `splice-methodology.js` + `methodology/` | Methodology page (`#methodology` tab): `METHOD` regions of `dashboard.html`, rerun after a change to `methodology/` |
+| `live-core.js`, `live-snapshot.js`, `inline-live-core.js` | Live card: shared onchain reader (page + Node), `live.json` for the artifact, injection into `dashboard.html` |
+| `make-preview.js` | `_preview.html` = page wrapped like the Artifact (this is the GitHub repo's `index.html`) |
+| `dashboard.html` | the published page; its `FORK-VENUES` regions come from `../fork-pools-dashboard/merge-into-pil.js` |
+| `backups/`, `logs/` | latest backup and last two `refresh.js` logs (the rest in `../../_archive/`) |
 
-**Ne jamais régénérer la page depuis un template** : l'ancien `build.js` + `dashboard-template.html` (archivés)
-produisaient une version périmée. La page évolue par `splice-live-data.js` (données) et, pour le code, par des
-modifications ciblées de `dashboard.html`.
+**Never regenerate the page from a template**: the old `build.js` + `dashboard-template.html` (archived)
+produced an outdated version. The page evolves through `splice-live-data.js` (data) and, for the code, through
+targeted edits of `dashboard.html`.
 
-## Pièges à connaître
+## Pitfalls
 
-- **Epoch « réglée »** : le PIL d'une epoch n'est complet qu'une fois chaque initiative qualifiée réclamée ou réclamable ;
-  sinon `splice-live-data.js` laisse les cartes sur l'epoch précédente (`DATA.pendingClaimsEpoch`).
-- **Juste après le jeudi 00:00 UTC** : `fetch-data.js` lit l'allocation dans le contrat, pas besoin d'attendre l'API Liquity.
-- **Taux KITE de HAI** (Curve HAI/BOLD, Optimism) : constante en tête de `fetch-pools-curve-optimism.js` (50/jour), à
-  revérifier sur tally.xyz/gov/hai, puis `refresh.js --checked=kite`. Idem Merkl (`--checked=merkl`).
-- **Projection Aero** : moyenne sur 24 h (le cap d'émission bondit après chaque swap) ; relancer `fetch-pools-aero.js`
-  juste avant de publier pour une projection fraîche.
-- **Copie GitHub** (Stengarl/Liquity-V2-PIL-dashboard, dossier `../pil-voting-dashboard`) : `refresh.js --github` écrit
-  `index.html` ; commit + push seulement sur demande.
-- Historique complet des versions, des décisions et des sources par pool : `CHANGELOG.md`.
+- **"Settled" epoch**: an epoch's PIL is only complete once every qualified initiative has claimed or can claim;
+  otherwise `splice-live-data.js` leaves the cards on the previous epoch (`DATA.pendingClaimsEpoch`).
+- **Right after Thursday 00:00 UTC**: `fetch-data.js` reads the allocation from the contract, no need to wait for the Liquity API.
+- **HAI's KITE rate** (Curve HAI/BOLD, Optimism): constant at the top of `fetch-pools-curve-optimism.js` (50/day), to
+  recheck on tally.xyz/gov/hai, then `refresh.js --checked=kite`. Same for Merkl (`--checked=merkl`).
+- **Aero projection**: 24-hour average (the emission cap jumps after each swap); rerun `fetch-pools-aero.js`
+  just before publishing for a fresh projection.
+- **GitHub copy** (Stengarl/Liquity-V2-PIL-dashboard): `refresh.js --github` writes
+  `index.html`; commit + push only on request.
+- Full history of versions, decisions and per-pool sources: `CHANGELOG.md`.
 
-## Sources et méthode
+## Sources and method
 
-Détail par volet et par pool dans `METHODOLOGIE.md` ; historique des versions dans `CHANGELOG.md`.
+Details per part and per pool in `METHODOLOGY.md`; version history in `CHANGELOG.md`.
 
-## Limites connues
+## Known limitations
 
-- Le seuil de qualification PIL (2 %) est recalculé epoch par epoch sur le total réellement
-  comptabilisé cette epoch-là — approximation raisonnable de `calculateVotingThreshold`
-  côté contrat, pas une relecture bit-à-bit de son état historique exact.
-- Une seule initiative (`Test initiative (do not vote)`) n'a jamais reçu de vote — normal,
-  c'est son nom.
-- Volume des pools : hypothèse peg ~1$ pour les côtés non-USDC (BOLD, LUSD, avUSD, USDaf,
-  fxUSD) quand aucun côté USDC n'est disponible dans la paire. Raisonnable pour des
-  stablecoins mais pas exact si l'un d'eux dépegue significativement.
-- "Autres incitations" est dérivé (APY reward − PIL connu), pas observé directement comme
-  le reste — à traiter avec plus de prudence que les autres colonnes. Sur Curve BOLD/USDC en
-  particulier, ce résidu est à $0 sur la quasi-totalité des epochs (69/71) — probablement un
-  angle mort de l'API DefiLlama sur ce gauge précis plutôt qu'une absence réelle d'incitation,
-  d'où le "Revenus / 1$ PIL" masqué sur la ligne "Bribes BOLD/USDC" du volet 3 la plupart du
-  temps : mieux vaut ne rien afficher que diviser par un résidu qu'on sait peu fiable.
-- Volet 3 : les initiatives sans pool suivi au volet 2 (Gyroscope, SMARDEX, Ekubo, DeFi
-  Collective, Balancer Boosted) affichent "—" sur TVL/Vol/APR — non couvertes par la liste
-  initiale de 16 pools, pas un oubli de jointure.
+- The PIL qualification threshold (2 %) is recomputed epoch by epoch on the total actually
+  counted that epoch — a reasonable approximation of the contract's `calculateVotingThreshold`,
+  not a bit-for-bit replay of its exact historical state.
+- Only one initiative (`Test initiative (do not vote)`) has never received a vote — expected,
+  given its name.
+- Pool volume: ~$1 peg assumed for the non-USDC sides (BOLD, LUSD, avUSD, USDaf,
+  fxUSD) when no USDC side is available in the pair. Reasonable for
+  stablecoins but not exact if one of them depegs significantly.
+- "Other incentives" is derived (reward APY − known PIL), not observed directly like
+  the rest — treat it with more caution than the other columns. On Curve BOLD/USDC in
+  particular, this residual is $0 on almost every epoch (69/71) — probably a
+  blind spot of the DefiLlama API on that specific gauge rather than a real absence of incentives,
+  hence "Revenue / $1 PIL" being hidden on the "Bribes BOLD/USDC" row of part 3 most of the
+  time: better to show nothing than divide by a residual known to be unreliable.
+- Part 3: initiatives with no pool tracked in part 2 (Gyroscope, SMARDEX, Ekubo, DeFi
+  Collective, Balancer Boosted) show "—" for TVL/Vol/APR — not covered by the initial list
+  of 16 pools, not a missed join.

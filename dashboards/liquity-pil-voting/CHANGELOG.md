@@ -1,226 +1,226 @@
-# Liquity PIL Voting — historique (CHANGELOG)
+# Liquity PIL Voting — history (CHANGELOG)
 
-Notes de version et décisions de méthode, des plus anciennes aux plus récentes, sorties du README le 11/11/2026
-(le README ne garde que le mode d'emploi). Les commandes citées ici datent d'avant `refresh.js` : certains fichiers
-(`build.js`, `fetch-pools-velodrome.js`, `patches/`) sont maintenant dans `../../_archive/`.
+Release notes and method decisions, oldest first, moved out of the README on 2026-11-11
+(the README only keeps the how-to). The commands quoted here predate `refresh.js`: some files
+(`build.js`, `fetch-pools-velodrome.js`, `patches/`) are now in `../../_archive/`.
 
 
-> **⚠️ Pipeline actuel (depuis le 24/09) : `dashboard-template.html` + `build.js` sont en retard sur
-> l'artifact publié.** Une série de retouches (anglais, police custom, cartes triables, filtre
-> initiatives retirées, durcissement JS) a été faite directement sur l'Artifact et jamais reportée
-> dans le template. **Ne PAS lancer `node build.js` pour rafraîchir les données** — ça régénérerait
-> une version obsolète et écraserait tout ça. À la place : lancer les `fetch-*.js` habituels, puis
-> `node fetch-crv-gauge-emissions.js` (émissions CRV par epoch, lues on-chain), puis
-> `node apply-vault-site-rates.js` (corrige les 5 coffres + le CRV de Curve avec les taux actuels
-> des sites externes), puis `node splice-live-data.js` (réinjecte les données fraîches directement
-> dans `dashboard.html` sans toucher au reste, et calcule l'epoch « settled » — voir plus bas).
-> Détails complets dans la mémoire du projet (`project_liquity_pil_voting.md`, passes du 24, 29/09
-> et 01/10).
+> **⚠️ Current pipeline (since 09-24): `dashboard-template.html` + `build.js` lag behind the
+> published artifact.** A series of edits (English, custom font, sortable cards, removed-initiatives
+> filter, JS hardening) was made directly on the Artifact and never carried back
+> into the template. **Do NOT run `node build.js` to refresh the data** — it would regenerate
+> an obsolete version and overwrite all of that. Instead: run the usual `fetch-*.js`, then
+> `node fetch-crv-gauge-emissions.js` (CRV emissions per epoch, read onchain), then
+> `node apply-vault-site-rates.js` (corrects the 5 vaults + Curve's CRV with the current rates
+> of the external sites), then `node splice-live-data.js` (re-injects the fresh data directly
+> into `dashboard.html` without touching the rest, and computes the "settled" epoch — see below).
+> Full details in the project memory (`project_liquity_pil_voting.md`, passes of 09-24, 09-29
+> and 10-01).
 >
-> **Depuis le 05/10, 18 pools** : `fetch-pools-curve-optimism.js` (Curve HAI/BOLD sur Optimism → 
-> `data/pools-curve-optimism.json`) et `fetch-pools-asymmetry.js` (branche ysyBOLD d'USDaf →
-> `data/pools-asymmetry.json`). Les deux s'arrêtent au `generatedAt` de `data/pil-voting-data.json` :
-> les lancer **après** `fetch-data.js`. Rien à mettre à jour à la main pour USDaf (rendement ysyBOLD lu
-> onchain) ; pour HAI/BOLD, le taux KITE (50/jour, gouvernance HAI) est une constante en tête du script,
-> à revérifier sur tally.xyz/gov/hai si une nouvelle proposition passe. `splice-live-data.js` fusionne
-> tout `data/pools-*.json` tout seul.
+> **Since 10-05, 18 pools**: `fetch-pools-curve-optimism.js` (Curve HAI/BOLD on Optimism →
+> `data/pools-curve-optimism.json`) and `fetch-pools-asymmetry.js` (USDaf's ysyBOLD branch →
+> `data/pools-asymmetry.json`). Both stop at the `generatedAt` of `data/pil-voting-data.json`:
+> run them **after** `fetch-data.js`. Nothing to update by hand for USDaf (ysyBOLD yield read
+> onchain); for HAI/BOLD, the KITE rate (50/day, HAI governance) is a constant at the top of the script,
+> to recheck on tally.xyz/gov/hai if a new proposal passes. `splice-live-data.js` merges
+> every `data/pools-*.json` by itself.
 >
-> **Depuis le 13/10, 19 pools** : `fetch-pools-inverse.js` (marché FiRM ysyBOLD d'Inverse Finance,
-> `0xa956…f02d` → `data/pools-inverse.json`), lui aussi calé sur le `generatedAt` de
-> `data/pil-voting-data.json` → à lancer **après** `fetch-data.js`. TVL = ysyBOLD des escrows (transferts
-> ysyBOLD, vérifiés = `balanceOf`) × prix ysyBOLD ; « LP fees » = rendement ysyBOLD mesuré onchain, au
-> pas journalier ; « Other incentives » = BOLD des campagnes Merkl FIRM_DEBT (financées par Inverse, pas
-> du PIL), termes lus sur l'API Merkl, montants recalculés depuis la dette DOLA onchain (règle MAX_APR) et
-> recoupés avec les montants accumulés par Merkl quand ils couvrent le snapshot. Rien à mettre à jour à
-> la main ; une nouvelle campagne Merkl sur ce marché est prise automatiquement. Premier dépôt le
-> 13/10/2026 09:52 UTC ; première ligne remplie au rafraîchissement du 15/10 (epoch 75 : TVL 1,04 M$,
-> APR 7,1 % sur la TVL pondérée dans le temps). `node fetch-pools-inverse.js --live --out=<fichier>` ignore le
-> snapshot (contrôles seulement). Patch de page : `patches/inverse-firm-2026-10-13.js` (one-off).
+> **Since 10-13, 19 pools**: `fetch-pools-inverse.js` (Inverse Finance's FiRM ysyBOLD market,
+> `0xa956…f02d` → `data/pools-inverse.json`), also pinned to the `generatedAt` of
+> `data/pil-voting-data.json` → run it **after** `fetch-data.js`. TVL = ysyBOLD in the escrows (ysyBOLD
+> transfers, checked = `balanceOf`) × ysyBOLD price; "LP fees" = ysyBOLD yield measured onchain, in
+> daily steps; "Other incentives" = BOLD from the Merkl FIRM_DEBT campaigns (funded by Inverse, not
+> PIL), terms read from the Merkl API, amounts recomputed from the onchain DOLA debt (MAX_APR rule) and
+> cross-checked with the amounts accrued by Merkl when they cover the snapshot. Nothing to update by
+> hand; a new Merkl campaign on this market is picked up automatically. First deposit on
+> 2026-10-13 09:52 UTC; first filled row at the 10-15 refresh (epoch 75: TVL $1.04M,
+> APR 7.1 % on the time-weighted TVL). `node fetch-pools-inverse.js --live --out=<file>` ignores the
+> snapshot (checks only). Page patch: `patches/inverse-firm-2026-10-13.js` (one-off).
 >
-> **Depuis le 22/10 (v30) : trois tableaux (DEX / Lending / Vault) et côté emprunteur.** Nouveau lot
-> `fetch-borrow-rates.js` → `data/borrow-rates.json` (taux d'emprunt brut + dette par epoch des 5 marchés
-> de lending : Euler eBOLD-1 `interestRate()`, Tangent `irCheckpoints` de son IRCalculator, Flexmeow
-> `total_weighted_debt/total_debt`, Asymmetry ActivePool, Inverse = prix DBR DefiLlama), calé sur le snapshot →
-> à lancer **après** les lots pools ; `splice-live-data.js` l'exige (erreur s'il manque) et marque ces pools
-> `borrowSide`. `fetch-pools-inverse.js` range désormais le Merkl BOLD en `incentivesBorrowersUsd` (plus en
-> « Other incentives ») et ajoute `avgDebtUsd` ; l'APR prêteur n'inclut plus ce Merkl (ep. 76 : 7,1 % → 4,2 %).
-> La page calcule Borrow APR = taux brut − (PIL + incentives emprunteurs) × 52 / dette. Patch de page :
-> `patches/lending-tables-2026-10-22.js` (one-off). Sauvegardes : `dashboard.html.v29-before-lending-tables.bak`,
+> **Since 10-22 (v30): three tables (DEX / Lending / Vault) and the borrow side.** New batch
+> `fetch-borrow-rates.js` → `data/borrow-rates.json` (gross borrow rate + debt per epoch of the 5 lending
+> markets: Euler eBOLD-1 `interestRate()`, Tangent `irCheckpoints` from its IRCalculator, Flexmeow
+> `total_weighted_debt/total_debt`, Asymmetry ActivePool, Inverse = DefiLlama DBR price), pinned to the snapshot →
+> run it **after** the pool batches; `splice-live-data.js` requires it (error if missing) and flags these pools
+> `borrowSide`. `fetch-pools-inverse.js` now files the Merkl BOLD as `incentivesBorrowersUsd` (no longer as
+> "Other incentives") and adds `avgDebtUsd`; the lender APR no longer includes this Merkl (ep. 76: 7.1 % → 4.2 %).
+> The page computes Borrow APR = gross rate − (PIL + borrower incentives) × 52 / debt. Page patch:
+> `patches/lending-tables-2026-10-22.js` (one-off). Backups: `dashboard.html.v29-before-lending-tables.bak`,
 > `*.v29.bak`, `data-backup-2026-10-22/pools-inverse.before-borrow-side.json`.
 >
-> **Depuis le 22/10 (v32), 16 pools : Velodrome BOLD/USDC, Velodrome BOLD/LUSD et Aerodrome BOLD/USDC retirées** (Aero.xyz est
-> sorti, ces pools sont périmées ; les pools Aero.xyz seront ajoutées quand leur taille sera suffisante). `data/pools-velodrome.json`
-> déplacé dans `data-retired/pools-velodrome.2026-10-22.json` → **ne plus lancer `fetch-pools-velodrome.js`** (il recréerait le fichier et
-> `splice-live-data.js` remettrait les 3 pools). Patch de page : `patches/remove-velo-aero-2026-10-22.js` (one-off). Sauvegarde :
+> **Since 10-22 (v32), 16 pools: Velodrome BOLD/USDC, Velodrome BOLD/LUSD and Aerodrome BOLD/USDC removed** (Aero.xyz has
+> launched, these pools are outdated; the Aero.xyz pools will be added once they are big enough). `data/pools-velodrome.json`
+> moved to `data-retired/pools-velodrome.2026-10-22.json` → **no longer run `fetch-pools-velodrome.js`** (it would recreate the file and
+> `splice-live-data.js` would bring the 3 pools back). Page patch: `patches/remove-velo-aero-2026-10-22.js` (one-off). Backup:
 > `dashboard.html.v31-before-velo-removal.bak`.
 >
-> **v36 (29/10, même jour)** : graphique « Vote share evolution » retiré (le graphique BOLD par epoch a un mode %) ; Incentive flows
-> s'ouvre sur la dernière epoch réglée ; Borrow APR coloré par le texte seul ; **projection hebdomadaire live des xAERO** d'Aero BOLD/USDC
-> (`incentivesProjection` dans `fetch-pools-aero.js` : `projectedCumulativeRewardShare(gauge)` du voter sur la dernière heure avant le bloc
-> courant × 7 j, prix xAERO du jour, TVL du pool à ce bloc) affichée sous les valeurs mesurées (« ≈ … live »), hors tri/classement. Relancer
-> `fetch-pools-aero.js` juste avant de publier pour une projection fraîche. Patch : `patches/v36-layout-aero-projection-2026-10-29.js`.
-> **v37 (29/10)** : la projection moyenne désormais sur **24 h** (`PROJECTION_WINDOW_S` = 86 400). Le cap d'émission d'Aero
-> est recalculé toutes les ~10 min, bondit après chaque swap et retombe au plancher en quelques heures : la fenêtre d'1 h
-> était tombée sur un pic (490 xAERO/sem, contre 108 sur 24 h). Texte du dashboard adapté par
-> `patches/aero-projection-24h-2026-10-29.js`. Sauvegardes : `*.v36.bak`, `dashboard.html.v36-before-proj24h.bak`.
+> **v36 (10-29, same day)**: "Vote share evolution" chart removed (the BOLD-per-epoch chart has a % mode); Incentive flows
+> opens on the last settled epoch; Borrow APR colored by the text only; **live weekly projection of the xAERO** of Aero BOLD/USDC
+> (`incentivesProjection` in `fetch-pools-aero.js`: the voter's `projectedCumulativeRewardShare(gauge)` over the last hour before the current
+> block × 7 d, today's xAERO price, the pool's TVL at that block) shown under the measured values ("≈ … live"), outside sorting/ranking. Rerun
+> `fetch-pools-aero.js` just before publishing for a fresh projection. Patch: `patches/v36-layout-aero-projection-2026-10-29.js`.
+> **v37 (10-29)**: the projection now averages over **24 h** (`PROJECTION_WINDOW_S` = 86,400). Aero's emission cap
+> is recomputed every ~10 min, jumps after each swap and falls back to the floor within a few hours: the 1 h window
+> had landed on a spike (490 xAERO/week, against 108 over 24 h). Dashboard text adapted by
+> `patches/aero-projection-24h-2026-10-29.js`. Backups: `*.v36.bak`, `dashboard.html.v36-before-proj24h.bak`.
 >
-> **Depuis le 29/10 (v35) : Aero BOLD/USDC ajoutée, Euler Liquity Hub BOLD retirée, liens vers les apps.** Nouveau lot
-> `fetch-pools-aero.js` → `data/pools-aero.json` (pool CL Aero.xyz 0x82CC…5362 sur Ethereum, pas sur DefiLlama : TVL = soldes
-> BOLD+USDC du pool, APR sur TVL pondérée dans le temps ; LP fees = part non stakée, 100 % stakée → 0 ; incitations = xAERO
-> accumulés par les stakers, `earned()` fin − début + émissions claim/deferred, recoupé avec `projectedCumulativeRewardShare` du
-> voter), calé sur le snapshot → à lancer **après** `fetch-data.js`. Euler eBOLD-1 (~500 $ restants) retirée à la source :
-> `fetch-pools-vaults.js`, `fetch-borrow-rates.js` (son taux reste lu pour les emprunteurs esBOLD-1) et `apply-vault-site-rates.js`.
-> Liens : `VENUE_URL` dans la page (fournis par l'équipe ; Asymmetry et Inverse sans lien). Patch de page :
-> `patches/epoch77-aero-links-2026-10-29.js` (one-off, epoch 77 + footer). Sauvegardes : `data-backup-2026-10-29/`,
-> `dashboard.html.v34-before-epoch77.bak`, `*.v34.bak` ; logs `logs-2026-10-29/`.
+> **Since 10-29 (v35): Aero BOLD/USDC added, Euler Liquity Hub BOLD removed, links to the apps.** New batch
+> `fetch-pools-aero.js` → `data/pools-aero.json` (Aero.xyz CL pool 0x82CC…5362 on Ethereum, not on DefiLlama: TVL = the pool's BOLD+USDC
+> balances, APR on time-weighted TVL; LP fees = unstaked share, 100 % staked → 0; incentives = xAERO
+> accrued by the stakers, `earned()` end − start + claim/deferred emissions, cross-checked with the voter's
+> `projectedCumulativeRewardShare`), pinned to the snapshot → run it **after** `fetch-data.js`. Euler eBOLD-1 (~$500 left) removed at the source:
+> `fetch-pools-vaults.js`, `fetch-borrow-rates.js` (its rate is still read for the esBOLD-1 borrowers) and `apply-vault-site-rates.js`.
+> Links: `VENUE_URL` in the page (provided by the team; Asymmetry and Inverse without a link). Page patch:
+> `patches/epoch77-aero-links-2026-10-29.js` (one-off, epoch 77 + footer). Backups: `data-backup-2026-10-29/`,
+> `dashboard.html.v34-before-epoch77.bak`, `*.v34.bak`; logs `logs-2026-10-29/`.
 >
-> **Rafraîchissement du 15/10 (epoch 75, v28)** : `mainnet.base.org` répondait `-32011 request limit
-> reached` à tout appel → `fetch-pools-velodrome.js` lit désormais Base via la passerelle publique Tenderly
-> (`gateway.tenderly.co/public/base`, 1 000 blocs par `eth_getLogs`, concurrence 3, -32011 ajouté aux codes
-> réessayés). Euler esBOLD-1 n'affiche plus que son « Lending APY » (0,00 %) : le taux appliqué est
-> maintenant le rendement propre de sBOLD (`api.liquity.org` `sBOLD.weekly_apr`), voir
-> `apply-vault-site-rates.js`. Patch du footer : `patches/epoch75-footer-2026-10-15.js` (one-off).
-> Sauvegardes : `data-backup-2026-10-15/`, `dashboard.html.v27-before-epoch75.bak`, `*.v27.bak`.
+> **Refresh of 10-15 (epoch 75, v28)**: `mainnet.base.org` answered `-32011 request limit
+> reached` to every call → `fetch-pools-velodrome.js` now reads Base through the public Tenderly gateway
+> (`gateway.tenderly.co/public/base`, 1,000 blocks per `eth_getLogs`, concurrency 3, -32011 added to the
+> retried codes). Euler esBOLD-1 now only shows its "Lending APY" (0.00 %): the rate applied is
+> now sBOLD's own yield (`api.liquity.org` `sBOLD.weekly_apr`), see
+> `apply-vault-site-rates.js`. Footer patch: `patches/epoch75-footer-2026-10-15.js` (one-off).
+> Backups: `data-backup-2026-10-15/`, `dashboard.html.v27-before-epoch75.bak`, `*.v27.bak`.
 >
-> **Rafraîchissement du 22/10 (epoch 76, v29)** : pipeline inchangé, aucun RPC en panne. Taux : Euler eBOLD 0,70 %, sBOLD 4,62 %, Tangent « Current vAPR » 6,05 %, Pendle +0,11 pt, KITE 50/jour (aucune proposition HAI depuis le 14/10). Patch du footer : `patches/epoch76-footer-2026-10-22.js` (one-off). Sauvegardes : `data-backup-2026-10-22/`, `dashboard.html.v28-before-epoch76.bak`, `*.v28.bak` ; logs `logs-2026-10-22/`.
+> **Refresh of 10-22 (epoch 76, v29)**: pipeline unchanged, no RPC down. Rates: Euler eBOLD 0.70 %, sBOLD 4.62 %, Tangent "Current vAPR" 6.05 %, Pendle +0.11 pt, KITE 50/day (no HAI proposal since 10-14). Footer patch: `patches/epoch76-footer-2026-10-22.js` (one-off). Backups: `data-backup-2026-10-22/`, `dashboard.html.v28-before-epoch76.bak`, `*.v28.bak`; logs `logs-2026-10-22/`.
 >
-> **Epoch « settled » (depuis le 01/10)** : le PIL d'une epoch E n'apparaît on-chain qu'une fois
-> chaque initiative qualifiée passée par `claimForInitiative`, appel *manuel* fait pendant l'epoch
-> E+1 (heures à jours après la clôture). Tant que `claims < initiatives qualifiées`, l'epoch est
-> « pending » : `splice-live-data.js` écrit `DATA.latestSettledEpoch` (= E−1) et
-> `DATA.pendingClaimsEpoch` (= E), les cartes/rangs de la page lisent `SETTLED_EPOCH` au lieu de
-> `latestCompletedEpoch`, la barre E du graphique BOLD est estompée. Re-lancer le pipeline une fois
-> les claims arrivés bascule les cartes sur E sans rien changer d'autre. À mémoriser : **un
-> rafraîchissement fait juste après un jeudi 00:00 UTC ne fera pas avancer les cartes**.
+> **"Settled" epoch (since 10-01)**: an epoch E's PIL only appears onchain once
+> every qualified initiative has gone through `claimForInitiative`, a *manual* call made during epoch
+> E+1 (hours to days after the close). As long as `claims < qualified initiatives`, the epoch is
+> "pending": `splice-live-data.js` writes `DATA.latestSettledEpoch` (= E−1) and
+> `DATA.pendingClaimsEpoch` (= E), the page's cards/ranks read `SETTLED_EPOCH` instead of
+> `latestCompletedEpoch`, and bar E of the BOLD chart is faded. Rerunning the pipeline once
+> the claims are in switches the cards to E without changing anything else. To remember: **a
+> refresh made right after a Thursday 00:00 UTC will not move the cards forward**.
 >
-> **Rafraîchir juste après la bascule du jeudi 00:00 UTC (depuis le 08/10)** : l'API Liquity est
-> reconstruite toutes les heures (GitHub Action, ~:08-:30) et rate les derniers changements de vote
-> pendant ~1,5 h. `fetch-data.js` lit donc l'allocation directement dans le contrat
-> (`Governance.initiativeStates`) au dernier bloc de l'epoch qui vient de se terminer et au bloc
-> courant, et prend `latestCompletedEpoch` sur l'horloge. Validé : identique au wei au snapshot de votes
-> du contrat. Plus besoin d'attendre l'API.
+> **Refreshing right after the Thursday 00:00 UTC rollover (since 10-08)**: the Liquity API is
+> rebuilt every hour (GitHub Action, ~:08-:30) and misses the latest vote changes
+> for ~1.5 h. `fetch-data.js` therefore reads the allocation directly from the contract
+> (`Governance.initiativeStates`) at the last block of the epoch that just ended and at the current
+> block, and takes `latestCompletedEpoch` from the clock. Validated: identical to the wei to the contract's vote
+> snapshot. No more need to wait for the API.
 >
-> **Sources de taux « de site »** (à re-vérifier à chaque passe, constantes en tête de
-> `apply-vault-site-rates.js`) : Euler (`app.euler.finance/lend/<addr>?network=1`, Supply APY),
-> Tangent (`app.tangent.finance/<market>/deposit-borrow`, « Collateral vAPR »), Pendle
-> (`api-v2.pendle.finance`, `aggregatedApy − underlyingApy` plancher 0). Le CRV de Curve n'est plus un
-> taux de site : `fetch-crv-gauge-emissions.js`. **Flexmeow n'est plus un taux de site depuis le 06/10** :
-> TVL = collatéral ysyBOLD × prix ysyBOLD en BOLD, rendement = hausse de ce prix mesurée onchain
-> (`ysyBoldPriceAt` dans `lib-onchain.js`, même méthode que la branche USDaf). `fetch-pools-vaults.js`
-> s'arrête aussi au `generatedAt` de la gouvernance depuis le 06/10 → le lancer après `fetch-data.js`.
+> **"Site" rate sources** (to recheck on every pass, constants at the top of
+> `apply-vault-site-rates.js`): Euler (`app.euler.finance/lend/<addr>?network=1`, Supply APY),
+> Tangent (`app.tangent.finance/<market>/deposit-borrow`, "Collateral vAPR"), Pendle
+> (`api-v2.pendle.finance`, `aggregatedApy − underlyingApy` floored at 0). Curve's CRV is no longer a
+> site rate: `fetch-crv-gauge-emissions.js`. **Flexmeow is no longer a site rate since 10-06**:
+> TVL = ysyBOLD collateral × ysyBOLD price in BOLD, yield = rise of that price measured onchain
+> (`ysyBoldPriceAt` in `lib-onchain.js`, same method as the USDaf branch). `fetch-pools-vaults.js`
+> also stops at the governance `generatedAt` since 10-06 → run it after `fetch-data.js`.
 
-> **Depuis le 04/11 (v42), 4ᵉ tableau « Stability Pools » : les 3 SP de Liquity V2** (ETH `0x5721…f9bf`, wstETH `0x9502…e56b`,
-> rETH `0xd442…8695`). Lot `fetch-pools-liquity-sp.js` → `data/pools-liquity-sp.json` (`kind: "sp"`), calé sur le snapshot →
-> à lancer **après** `fetch-data.js` ; il réutilise `../fork-pools-dashboard/scripts/{lib,epochs,keccak}.js` (RPC, cache des blocs
-> d'epoch Ethereum) et cache ses mints dans `data/raw-sp-ethereum.json` (incrémental, ~41 k mints). TVL = `getTotalBoldDeposits()`
-> (BOLD à 1 $) ; rendement = BOLD **minté** vers la SP (`Transfer` depuis 0x0) + Δ `ActivePool.calcPendingSPYield()` sur l'epoch,
-> rangé en `feesUsd` ; gains de liquidation non comptés (`spCollBalance` dans le détail). Epoch 77 : 22,6 M$, 20,8 k$ de rendement,
-> 4,5–5,5 % APR. Page : `poolCategory` → 'sp', métriques PIL/Other/Total/Rev-per-PIL exclues (`only`), libellés `sp`, couleurs des
-> pools existantes inchangées (SP classées après pour les 7 couleurs), liens liquity.app/earn/<branche>. Patch :
-> `patches/liquity-sp-2026-11-04.js` (one-off, limité à la partie avant `const FORK_DATA = `). Sauvegarde : `dashboard.html.v41-before-liquity-sp.bak`.
-> Même jour : **liens « Open on … » pour chaque venue des forks** (voir le README de `../fork-pools-dashboard`).
+> **Since 11-04 (v42), 4th table "Stability Pools": Liquity V2's 3 SPs** (ETH `0x5721…f9bf`, wstETH `0x9502…e56b`,
+> rETH `0xd442…8695`). Batch `fetch-pools-liquity-sp.js` → `data/pools-liquity-sp.json` (`kind: "sp"`), pinned to the snapshot →
+> run it **after** `fetch-data.js`; it reuses `../fork-pools-dashboard/scripts/{lib,epochs,keccak}.js` (RPC, Ethereum epoch-block
+> cache) and caches its mints in `data/raw-sp-ethereum.json` (incremental, ~41k mints). TVL = `getTotalBoldDeposits()`
+> (BOLD at $1); yield = BOLD **minted** to the SP (`Transfer` from 0x0) + Δ `ActivePool.calcPendingSPYield()` over the epoch,
+> filed as `feesUsd`; liquidation gains not counted (`spCollBalance` in the detail). Epoch 77: $22.6M, $20.8k of yield,
+> 4.5–5.5 % APR. Page: `poolCategory` → 'sp', PIL/Other/Total/Rev-per-PIL metrics excluded (`only`), `sp` labels, colors of the
+> existing pools unchanged (SPs ranked after them for the 7 colors), links liquity.app/earn/<branch>. Patch:
+> `patches/liquity-sp-2026-11-04.js` (one-off, limited to the part before `const FORK_DATA = `). Backup: `dashboard.html.v41-before-liquity-sp.bak`.
+> Same day: **"Open on …" links for every fork venue** (see the README of `../fork-pools-dashboard`).
 
-> **Depuis le 26/10 (v33), section « Friendly fork venues »** sous les BOLD venues : pools des stablecoins des forks
-> (feUSD, CDP, BD, USDaf, JPYdf). Elle est produite par `../fork-pools-dashboard/` et injectée par
-> `node ../fork-pools-dashboard/merge-into-pil.js` dans trois zones balisées `<!-- FORK-VENUES:… -->` (voir le README
-> de ce dossier). `splice-live-data.js` n'y touche pas ; relancer le merge après chaque rafraîchissement des forks.
+> **Since 10-26 (v33), "Friendly fork venues" section** under the BOLD venues: pools of the fork stablecoins
+> (feUSD, CDP, BD, USDaf, JPYdf). It is produced by `../fork-pools-dashboard/` and injected by
+> `node ../fork-pools-dashboard/merge-into-pil.js` into three `<!-- FORK-VENUES:… -->` marked zones (see the README
+> of that folder). `splice-live-data.js` doesn't touch it; rerun the merge after every refresh of the forks.
 
-Trois volets, un seul dashboard :
-1. **Gouvernance PIL** — qui vote pour quoi (`fetch-data.js`)
-2. **Pools BOLD** — TVL/volume/fees/revenus par pool, construit protocole par protocole
-   (`fetch-pools-<protocole>.js`, un fichier par lot)
-3. **Liquidity Initiatives** — une carte par initiative, détail epoch par epoch (vote %, rewards,
-   bribes reçus/envoyés), en reprenant les stats du volet 2 (`fetch-liquidity-initiatives.js`)
+Three parts, one dashboard:
+1. **PIL governance** — who votes for what (`fetch-data.js`)
+2. **BOLD pools** — TVL/volume/fees/revenue per pool, built protocol by protocol
+   (`fetch-pools-<protocol>.js`, one file per batch)
+3. **Liquidity Initiatives** — one card per initiative, epoch-by-epoch detail (vote %, rewards,
+   bribes received/sent), reusing the stats of part 2 (`fetch-liquidity-initiatives.js`)
 
-Volets 2 et 3 se naviguent en lignes cliquables pleine largeur (une par pool / par initiative,
-TVL + APR ou Vote % + Rewards en aperçu, pas de graphique sur la ligne elle-même) plutôt qu'en
-tableau. Cliquer une ligne ouvre son détail : un seul graphique, avec une liste de métriques
-cochables juste au-dessus (une seule cochée = axe en unités réelles ; plusieurs = normalisées
-sur 0-100% de leur propre plage pour rester comparables malgré des unités différentes, la vraie
-valeur restant lisible au survol). Cocher plusieurs lignes fait apparaître un outil de
-comparaison équivalent, mais entre pools/initiatives sur une seule métrique au choix.
+Parts 2 and 3 are browsed as full-width clickable rows (one per pool / per initiative,
+TVL + APR or Vote % + Rewards as a preview, no chart on the row itself) rather than as a
+table. Clicking a row opens its detail: a single chart, with a list of checkable metrics
+just above it (one checked = axis in real units; several = normalized
+to 0-100% of their own range to stay comparable despite different units, the real
+value staying readable on hover). Checking several rows brings up an equivalent
+comparison tool, but across pools/initiatives on a single metric of your choice.
 
-La méthodologie complète (sources, formules, limites connues) est repliée par défaut en bas de
-page, dépliable via un simple `<details>`.
+The full methodology (sources, formulas, known limitations) is folded by default at the bottom of the
+page, expandable through a simple `<details>`.
 
 
-## Rafraîchir les données
+## Refreshing the data
 
 ```bash
-node fetch-data.js              # volet 1 : gouvernance -> data/pil-voting-data.json
-node fetch-pools-curve.js       # volet 2, lot Curve -> data/pools-curve.json
-node fetch-pools-velodrome.js   # volet 2, lot Velodrome/Aerodrome -> data/pools-velodrome.json
-node fetch-pools-uniswap-v3.js  # volet 2, lot Uniswap v3 -> data/pools-uniswap-v3.json
-node fetch-pools-uniswap-v4.js  # volet 2, lot Uniswap v4 -> data/pools-uniswap-v4.json
-node fetch-pools-pendle.js      # volet 2, lot Pendle -> data/pools-pendle.json
-node fetch-pools-vaults.js      # volet 2, lot coffres non-DEX -> data/pools-vaults.json
-node fetch-liquidity-initiatives.js  # volet 3 : bribes -> data/liquidity-initiatives.json
-node fetch-crv-gauge-emissions.js # CRV/semaine par epoch (GaugeController) -> data/crv-gauge-emissions.json
-node fetch-borrow-rates.js       # taux d'emprunt + dette des marchés de lending -> data/borrow-rates.json (après les lots pools)
-node apply-vault-site-rates.js   # taux de site + CRV par epoch -> patch data/pools-*.json en place
-node splice-live-data.js         # réinjecte les données dans dashboard.html (PAS build.js, voir ⚠️)
+node fetch-data.js              # part 1: governance -> data/pil-voting-data.json
+node fetch-pools-curve.js       # part 2, Curve batch -> data/pools-curve.json
+node fetch-pools-velodrome.js   # part 2, Velodrome/Aerodrome batch -> data/pools-velodrome.json
+node fetch-pools-uniswap-v3.js  # part 2, Uniswap v3 batch -> data/pools-uniswap-v3.json
+node fetch-pools-uniswap-v4.js  # part 2, Uniswap v4 batch -> data/pools-uniswap-v4.json
+node fetch-pools-pendle.js      # part 2, Pendle batch -> data/pools-pendle.json
+node fetch-pools-vaults.js      # part 2, non-DEX vaults batch -> data/pools-vaults.json
+node fetch-liquidity-initiatives.js  # part 3: bribes -> data/liquidity-initiatives.json
+node fetch-crv-gauge-emissions.js # CRV/week per epoch (GaugeController) -> data/crv-gauge-emissions.json
+node fetch-borrow-rates.js       # borrow rate + debt of the lending markets -> data/borrow-rates.json (after the pool batches)
+node apply-vault-site-rates.js   # site rates + CRV per epoch -> patches data/pools-*.json in place
+node splice-live-data.js         # re-injects the data into dashboard.html (NOT build.js, see ⚠️)
 ```
 
-(`node build.js` = ancien pipeline, **ne pas utiliser** tant que `dashboard-template.html` n'a pas
-été resynchronisé avec l'artifact.) Puis republier `dashboard.html` via l'outil Artifact (même
-URL, nouvelle version). `fetch-pools-velodrome.js` ne rescanne plus tout l'historique de Base depuis le
-08/10 (les RPC Base publics plafonnent `eth_getLogs` : 500 blocs sur mainnet.base.org, qui a ensuite
-bloqué nos appels le 15/10 ; 1 000 sur Tenderly, utilisé depuis) : il reprend les epochs déjà
-terminées dans le `data/pools-velodrome.json` précédent et ne scanne que la suite (~3 min pour une
-semaine). Ne pas supprimer ce fichier avant de le relancer, sinon il retombe sur un scan complet
-(~33 000 appels). Les autres lots durent quelques secondes à une minute et peuvent tourner en
-parallèle (fichiers de sortie distincts).
+(`node build.js` = old pipeline, **do not use** until `dashboard-template.html` has
+been resynced with the artifact.) Then republish `dashboard.html` through the Artifact tool (same
+URL, new version). `fetch-pools-velodrome.js` no longer rescans Base's whole history since
+10-08 (public Base RPCs cap `eth_getLogs`: 500 blocks on mainnet.base.org, which then
+blocked our calls on 10-15; 1,000 on Tenderly, used since): it takes the already
+finished epochs from the previous `data/pools-velodrome.json` and only scans what follows (~3 min for a
+week). Don't delete that file before rerunning it, or it falls back to a full scan
+(~33,000 calls). The other batches take a few seconds to a minute and can run in
+parallel (separate output files).
 
-## Fichiers
+## Files
 
-- `fetch-data.js` — volet 1 : collecte + calcul (formule de vote onchain
-  `votes(t) = LQTY*t - offset`, seuil 2 %, exclusion des initiatives désinscrites du
-  dénominateur)
-- `fetch-pools-curve.js` — volet 2, lot Curve : TVL + volume/fees onchain + jointure PIL
-- `fetch-pools-velodrome.js` — volet 2, lot Velodrome/Aerodrome : idem + ratio staké/gauge +
-  taux d'émission VELO/AERO réel
-- `fetch-pools-uniswap-v3.js` — volet 2, lot Uniswap v3 : idem + `feeProtocol` historique
-- `fetch-pools-uniswap-v4.js` — volet 2, lot Uniswap v4 : PoolManager singleton, poolId indexé,
-  PIL vérifié via `UNIV4_POOL_ID()`
-- `fetch-pools-pendle.js` — volet 2, lot Pendle : API propre de Pendle (pas de scan de logs)
-- `fetch-pools-vaults.js` — volet 2, lot coffres non-DEX (Euler×2, IPOR, Tangent, Flexmeow) :
-  TVL + revenu par lecture d'état historique, pas d'évènements ; jointure PIL vérifiée pour IPOR
-- `fetch-liquidity-initiatives.js` — volet 3 : scan `DepositBribe`/`DepositIntoVotium` sur les
-  initiatives qui les implémentent -> `data/liquidity-initiatives.json`
-- `lib-onchain.js` — helpers partagés par `fetch-pools-vaults.js` et
-  `fetch-liquidity-initiatives.js` (recherche de bloc par timestamp notamment) ; les scripts DEX
-  restent volontairement autonomes
-- `fetch-crv-gauge-emissions.js` — émissions CRV/semaine des gauges Curve suivies, par epoch ≥ 70
-  (`CRV.rate() × gauge_relative_weight × 7 j`, au bloc de chaque epoch) + prix CRV spot DefiLlama
-  -> `data/crv-gauge-emissions.json` (volontairement hors du motif `pools-*.json`). Remplace le
-  taux CRV plat recopié à la main : les poids de gauge changent chaque jeudi 00:00 UTC, pile sur
-  la frontière d'epoch (BOLD/USDC : 3 432 CRV ep. 70 → 2 091 ep. 73 → 2 790 ep. 74).
-- `apply-vault-site-rates.js` — lit ce fichier + les constantes de taux de site, patche
+- `fetch-data.js` — part 1: collection + computation (onchain vote formula
+  `votes(t) = LQTY*t - offset`, 2 % threshold, unregistered initiatives excluded from the
+  denominator)
+- `fetch-pools-curve.js` — part 2, Curve batch: TVL + onchain volume/fees + PIL join
+- `fetch-pools-velodrome.js` — part 2, Velodrome/Aerodrome batch: same + staked/gauge ratio +
+  real VELO/AERO emission rate
+- `fetch-pools-uniswap-v3.js` — part 2, Uniswap v3 batch: same + historical `feeProtocol`
+- `fetch-pools-uniswap-v4.js` — part 2, Uniswap v4 batch: singleton PoolManager, indexed poolId,
+  PIL checked via `UNIV4_POOL_ID()`
+- `fetch-pools-pendle.js` — part 2, Pendle batch: Pendle's own API (no log scan)
+- `fetch-pools-vaults.js` — part 2, non-DEX vaults batch (Euler×2, IPOR, Tangent, Flexmeow):
+  TVL + revenue from reading historical state, no events; PIL join checked for IPOR
+- `fetch-liquidity-initiatives.js` — part 3: scan of `DepositBribe`/`DepositIntoVotium` on the
+  initiatives that implement them -> `data/liquidity-initiatives.json`
+- `lib-onchain.js` — helpers shared by `fetch-pools-vaults.js` and
+  `fetch-liquidity-initiatives.js` (block search by timestamp in particular); the DEX scripts
+  deliberately stay self-contained
+- `fetch-crv-gauge-emissions.js` — CRV/week emissions of the tracked Curve gauges, per epoch ≥ 70
+  (`CRV.rate() × gauge_relative_weight × 7 d`, at each epoch's block) + DefiLlama spot CRV price
+  -> `data/crv-gauge-emissions.json` (deliberately outside the `pools-*.json` pattern). Replaces the
+  flat CRV rate copied by hand: gauge weights change every Thursday 00:00 UTC, right on
+  the epoch boundary (BOLD/USDC: 3,432 CRV ep. 70 → 2,091 ep. 73 → 2,790 ep. 74).
+- `apply-vault-site-rates.js` — reads that file + the site-rate constants, patches
   `data/pools-curve.json` / `pools-vaults.json` / `pools-pendle.json` (epochs ≥ 70)
-- `splice-live-data.js` — injecte les données dans le `dashboard.html` vivant + calcule
+- `splice-live-data.js` — injects the data into the live `dashboard.html` + computes
   `latestSettledEpoch` / `pendingClaimsEpoch`
-- `data-backup-2026-09-29/` — copie des `data/*.json` + `dashboard.html` d'avant la passe du 01/10
-  (supprimable)
-- `build.js` — fusionne `data/pil-voting-data.json` + tous les `data/pools-*.json` +
-  `data/liquidity-initiatives.json`, injecte dans `dashboard-template.html` -> `dashboard.html`
-- `dashboard-template.html` — template avec placeholders `__PIL_DATA_JSON__` /
+- `data-backup-2026-09-29/` — copy of the `data/*.json` + `dashboard.html` from before the 10-01 pass
+  (can be deleted)
+- `build.js` — merges `data/pil-voting-data.json` + every `data/pools-*.json` +
+  `data/liquidity-initiatives.json`, injects into `dashboard-template.html` -> `dashboard.html`
+- `dashboard-template.html` — template with placeholders `__PIL_DATA_JSON__` /
   `__POOLS_DATA_JSON__` / `__LI_DATA_JSON__`
-- `dashboard.html` — fichier généré, publié tel quel
+- `dashboard.html` — generated file, published as is
 - `data/pil-voting-data.json`, `data/pools-*.json`, `data/liquidity-initiatives.json` —
-  datasets bruts (réutilisables pour Excel/Sheets)
-- `.claude/launch.json` (à la racine `ARTIIIIIIIICLES/`) — sert `liquity-pil-voting/` en
-  local sur `:5173` pour prévisualiser avant de publier (`serve`)
+  raw datasets (reusable in Excel/Sheets)
+- `.claude/launch.json` (at the root of `ARTIIIIIIIICLES/`) — serves `liquity-pil-voting/`
+  locally on `:5173` to preview before publishing (`serve`)
 
 
-## 12/11/2026 — Vol/TVL des pools récents, période libre sur Incentive flows
+## 2026-11-12 — Vol/TVL of recent pools, free period on Incentive flows
 
-- **Vol/TVL** : un pool de moins de 30 jours (2 à 4 epochs, ex. Aero BOLD/USDC depuis l'epoch 77) n'avait pas de
-  ratio (il fallait 5 epochs). Son volume cumulé est maintenant ramené à 30 jours : total × (30/7) ÷ nb d'epochs
-  (Aero BOLD/USDC epoch 79 : 11,6×). Calcul dans la page (bloc « 30-day volume precompute »), hors zone de splice.
-- **Incentive flows** : 4e bouton « Custom… » → deux listes From / To (dates de début/fin de chaque epoch réglée)
-  + bouton « Single epoch ». Les dates sont arrondies à l'epoch entière (le PIL est payé par epoch hebdomadaire).
-  `buildFlowModel` accepte maintenant un intervalle `[e0, e1]`.
-- Sauvegarde avant modif : `dashboard.html.before-flows-period.bak`.
+- **Vol/TVL**: a pool younger than 30 days (2 to 4 epochs, e.g. Aero BOLD/USDC since epoch 77) had no
+  ratio (it needed 5 epochs). Its cumulative volume is now scaled to 30 days: total × (30/7) ÷ number of epochs
+  (Aero BOLD/USDC epoch 79: 11.6×). Computed in the page ("30-day volume precompute" block), outside the splice zone.
+- **Incentive flows**: 4th button "Custom…" → two From / To lists (start/end dates of each settled epoch)
+  + a "Single epoch" button. Dates are rounded to whole epochs (PIL is paid per weekly epoch).
+  `buildFlowModel` now accepts a range `[e0, e1]`.
+- Backup before the change: `dashboard.html.before-flows-period.bak`.
 
 ## v57 — 2026-11-16 · BOLD venues: "Epoch N so far" switch
 - The BOLD venues tables get an **Epoch 79 / Epoch 80 so far** switch, like Friendly fork venues: the epoch in progress shows volume, fees, interest, liquidations and incentives so far, APR annualized over the days elapsed, TVL at the snapshot (note under the switch).
@@ -281,12 +281,12 @@ parallèle (fichiers de sortie distincts).
 - Formulas follow the v75 venues page: APR = revenue over the range × 365 ÷ days ÷ average daily TVL (was × 52 ÷ end-of-epoch TVL). The worked example now sums the 7 daily rows of the last settled epoch. New figures: the 7 daily volumes of that epoch's busiest DEX pool against its epoch row (equal), a flow/stock/rate/ratio table, and the refresh-rows → live-readings timeline with the snapshot date.
 - `<meta name="claude:search">` added after the `<title>` of dashboard.html.
 
-## 12/12/2026 — liste des venues automatique
+## 2026-12-12 — automatic venue list
 
-Demande : « le dashboard doit chercher les nouvelles venues, les intégrer, et retirer les venues obsolètes de façon
-automatique » (venue intéressante = ≥ 20 000 $ de TVL pour Liquity, ≥ 10 000 $ pour un fork). Ajout de
-`discover-venues.js`, `fetch-pools-auto.js`, `lib-venue-status.js`, `data/venue-registry.json` ; méthodologie 2.7.
-Premier passage : 3 venues BOLD ajoutées (Uniswap v4 BOLD/USDC 0,001 % à hook, Beets v3 waSonUSDC/ONE/BOLD sur Sonic,
-Frankencoin ysyBOLD) ; écartées par les garde-fous : Balancer v3 BOLD/USDT/USDaf/USDC (282 k$ affichés, 0 volume),
-Bunni BOLD/USND (Arbitrum, 0 volume depuis août 2025), Uniswap v4 BOARDED/BD (mèmecoin). 12 venues de forks retirées
-(SP Base Dollar ×4, SP USDaf tBTC, HyperSwap ×3, Project X, HypurrFi, Aerodrome BD/USDC, Curve USDaf/scrvUSD), aucune BOLD.
+Request: "the dashboard should look for new venues, add them, and retire obsolete venues
+automatically" (an interesting venue = ≥ $20,000 of TVL for Liquity, ≥ $10,000 for a fork). Added
+`discover-venues.js`, `fetch-pools-auto.js`, `lib-venue-status.js`, `data/venue-registry.json`; methodology 2.7.
+First pass: 3 BOLD venues added (Uniswap v4 BOLD/USDC 0.001 % with a hook, Beets v3 waSonUSDC/ONE/BOLD on Sonic,
+Frankencoin ysyBOLD); rejected by the guards: Balancer v3 BOLD/USDT/USDaf/USDC ($282k shown, 0 volume),
+Bunni BOLD/USND (Arbitrum, 0 volume since August 2025), Uniswap v4 BOARDED/BD (memecoin). 12 fork venues retired
+(Base Dollar SP ×4, USDaf tBTC SP, HyperSwap ×3, Project X, HypurrFi, Aerodrome BD/USDC, Curve USDaf/scrvUSD), no BOLD ones.

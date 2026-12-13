@@ -1,66 +1,66 @@
-# Fork Stablecoin Pools — historique
+# Fork Stablecoin Pools — history
 
-Sorti du README le 11/11/2026 (les commandes d'avant `refresh-all.js` / `refresh.js` sont gardées pour mémoire).
+Moved out of the README on 2026-11-11 (the commands from before `refresh-all.js` / `refresh.js` are kept for the record).
 
-## 24/11/2026 — Uniswap v4 JPYdf/JPYC ajoutée (18 venues DEX/lending + 16 SP)
+## 2026-11-24 — Uniswap v4 JPYdf/JPYC added (18 DEX/lending venues + 16 SPs)
 
-Balayage des venues du 24/11 (GeckoTerminal, DefiLlama, Morpho, Euler, Merkl, Pendle, liquity.org/earn, branches onchain) : seule nouvelle venue retenue, **Uniswap v4 JPYdf/JPYC** 0,05 % (poolId `0x494f…2e27`, ouverte le 28/10, sans hook, frais protocole 125/125 pips). Pas de côté USD ni de pool DefiLlama → `fetch-univ4.js` la valorise au **prix JPYdf de l'epoch** (dernier prix de la pool JPYdf/USDC, qui doit rester en premier dans la config) et **reconstruit sa TVL depuis les positions** (`ModifyLiquidity` : plage de ticks × liquidité, convertie au dernier prix de l'epoch, frais non collectés exclus). Champ `tvlPositionsUsd` écrit pour les trois pools v4 en contrôle de DefiLlama : JPYdf/USDC ~500 k$ en positions contre 383–419 k$ chez DefiLlama (GeckoTerminal 495 k$), USDaf/USDT 88 k$ des deux côtés. Contrôles JPYdf/JPYC : TVL 47,1 k$ (GT 46,5 k$), volume epoch 80 82,3 k$ (somme OHLCV GT 82,0 k$). Ajout de JPYC (`0xe7c3…3c29`, 18 déc.) dans `TOKENS.ethereum`.
+Venue scan of 11-24 (GeckoTerminal, DefiLlama, Morpho, Euler, Merkl, Pendle, liquity.org/earn, onchain branches): the only new venue kept is **Uniswap v4 JPYdf/JPYC** 0.05 % (poolId `0x494f…2e27`, opened 10-28, no hook, protocol fee 125/125 pips). No USD side and no DefiLlama pool → `fetch-univ4.js` values it at the **epoch's JPYdf price** (last price of the JPYdf/USDC pool, which must stay first in the config) and **rebuilds its TVL from the positions** (`ModifyLiquidity`: tick range × liquidity, converted at the epoch's last price, uncollected fees excluded). A `tvlPositionsUsd` field is written for the three v4 pools as a check on DefiLlama: JPYdf/USDC ~$500k in positions against $383–419k at DefiLlama (GeckoTerminal $495k), USDaf/USDT $88k on both sides. JPYdf/JPYC checks: TVL $47.1k (GT $46.5k), epoch 80 volume $82.3k (sum of GT OHLCV $82.0k). JPYC (`0xe7c3…3c29`, 18 dec.) added to `TOKENS.ethereum`.
 
-# Fork Stablecoin Pools — tableau des pools des forks de Liquity V2
+# Fork Stablecoin Pools — table of the Liquity V2 fork pools
 
-Le tableau « BOLD pools » du PIL dashboard (`../liquity-pil-voting/`), appliqué aux stablecoins des forks de
-Liquity V2 : **feUSD** (Felix, HyperEVM), **CDP** (Ēnosys Loans, Flare), **BD** (Base Dollar, Base), **USDaf**
-(Asymmetry, Ethereum, ajouté le 22/10), **JPYdf** (JPY DeFi, Ethereum). Mêmes composants (tableau triable, détail par epoch, comparaison), mêmes epochs (gouvernance
-Liquity, jeudi 00:00 UTC), mais **sans les colonnes PIL** : aucun de ces forks ne l'a activé. Page en anglais,
-standalone pour l'instant (pensée pour être intégrée au PIL dashboard plus tard : même CSS, même police, mêmes
-fonctions, mêmes champs par epoch).
+The PIL dashboard's "BOLD pools" table (`../liquity-pil-voting/`), applied to the stablecoins of the Liquity V2
+forks: **feUSD** (Felix, HyperEVM), **CDP** (Ēnosys Loans, Flare), **BD** (Base Dollar, Base), **USDaf**
+(Asymmetry, Ethereum, added 10-22), **JPYdf** (JPY DeFi, Ethereum). Same components (sortable table, per-epoch detail, comparison), same epochs (Liquity
+governance, Thursday 00:00 UTC), but **without the PIL columns**: none of these forks has turned it on. Page in English,
+standalone for now (designed to be merged into the PIL dashboard later: same CSS, same font, same
+functions, same per-epoch fields).
 
-Artifact publié : https://claude.ai/artifact/JbCYqJgfo6RXVVJrfG4DQV (v1, 20/10/2026 ; v2, 22/10/2026 : USDaf ajouté, epoch 76 ;
-v3, 03/11/2026 : rafraîchissement, epochs jusqu'à 78 — dernière complète 77 ; fusionné dans le PIL dashboard v38 ;
-v4, 03/11/2026 : **Aero BD/USDC ajoutée** (17 venues), PIL dashboard v39 ;
-v5, 03/11/2026 : **16 Stability Pools des forks ajoutées** (33 venues, filtre « Venue type »), PIL dashboard v40 ;
-v6, 04/11/2026 : rendement des SP = minté **+ intérêts courus non encore mintés**, PIL dashboard v41 ;
-v7, 04/11/2026 : **un lien « Open on <app> » par venue** (icône sur la ligne + lien dans le détail, comme les BOLD venues), PIL dashboard v42 — l'artifact autonome n'a pas été republié).
+Published artifact: https://claude.ai/artifact/JbCYqJgfo6RXVVJrfG4DQV (v1, 2026-10-20; v2, 2026-10-22: USDaf added, epoch 76;
+v3, 2026-11-03: refresh, epochs up to 78 — last complete one 77; merged into PIL dashboard v38;
+v4, 2026-11-03: **Aero BD/USDC added** (17 venues), PIL dashboard v39;
+v5, 2026-11-03: **16 fork Stability Pools added** (33 venues, "Venue type" filter), PIL dashboard v40;
+v6, 2026-11-04: SP yield = minted **+ accrued interest not yet minted**, PIL dashboard v41;
+v7, 2026-11-04: **an "Open on <app>" link per venue** (icon on the row + link in the detail, like the BOLD venues), PIL dashboard v42 — the standalone artifact was not republished).
 
-Page : `fork-pools.html` (contenu de page, sans squelette : c'est ce qui est publié comme Artifact).
+Page: `fork-pools.html` (page content, no skeleton: this is what is published as an Artifact).
 
 
-## Rafraîchir
+## Refreshing
 
-Ordre (depuis ce dossier) :
+Order (from this folder):
 
-1. `node scripts/fetch-v3.js flare` (≈ 2 min ; cache `data/raw/swaps-flare.json`, incrémental)
-2. `node scripts/fetch-v3.js hyperevm` (premier passage ≈ 45-60 min : 1 000 blocs max par `eth_getLogs` ;
-   ensuite incrémental, segments sauvegardés au fil de l'eau dans `data/raw/swaps-hyperevm.json`)
-3. `node scripts/fetch-curve.js hyperevm` (lit le scan HyperEVM de l'étape 2) et `node scripts/fetch-curve.js ethereum` (scan propre, cache `data/raw/curve-ethereum.json`)
+1. `node scripts/fetch-v3.js flare` (≈ 2 min; cache `data/raw/swaps-flare.json`, incremental)
+2. `node scripts/fetch-v3.js hyperevm` (first run ≈ 45-60 min: at most 1,000 blocks per `eth_getLogs`;
+   incremental afterwards, segments saved as they go in `data/raw/swaps-hyperevm.json`)
+3. `node scripts/fetch-curve.js hyperevm` (reads the HyperEVM scan from step 2) and `node scripts/fetch-curve.js ethereum` (its own scan, cache `data/raw/curve-ethereum.json`)
 4. `node scripts/fetch-hypurrfi.js`, `node scripts/fetch-aerodrome.js`, `node scripts/fetch-univ4.js`
-5. `node scripts/fetch-sp.js` (Stability Pools des 5 forks ; ~15 min la première fois, puis seules les deux dernières epochs sont recalculées)
-6. `node scripts/fetch-enosys-incentives.js` (APS onchain + **relevé rFLR du jour**, ajouté à
-   `data/enosys-rflr-snapshots.json` : ne pas supprimer ce fichier, c'est le seul historique rFLR)
-7. `node build.js` → `fork-pools.html` ; `node scripts/make-preview.js` → `_preview.html` pour `npx serve`
-   (config `fork-pools` dans `.claude/launch.json`, port 5176)
+5. `node scripts/fetch-sp.js` (Stability Pools of the 5 forks; ~15 min the first time, then only the last two epochs are recomputed)
+6. `node scripts/fetch-enosys-incentives.js` (APS onchain + **today's rFLR reading**, appended to
+   `data/enosys-rflr-snapshots.json`: do not delete this file, it is the only rFLR history)
+7. `node build.js` → `fork-pools.html`; `node scripts/make-preview.js` → `_preview.html` for `npx serve`
+   (`fork-pools` config in `.claude/launch.json`, port 5176)
 
-Les étapes 1, 2 et 4 peuvent tourner en parallèle (RPC différents ; un cache de blocs d'epoch par chaîne).
+Steps 1, 2 and 4 can run in parallel (different RPCs; one epoch-block cache per chain).
 
 
-## Fusion dans le PIL dashboard (depuis le 26/10/2026)
+## Merge into the PIL dashboard (since 2026-10-26)
 
-Depuis le 27/10 (v34), le PIL dashboard (`../liquity-pil-voting/dashboard.html`, artifact
-https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X) a deux pages et deux onglets dans le header : « PIL voting » et
-« Friendly fork venues » (adresse `#forks`), chacune avec sa méthodologie. Rafraîchir :
+Since 10-27 (v34), the PIL dashboard (`../liquity-pil-voting/dashboard.html`, artifact
+https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X) has two pages and two tabs in the header: "PIL voting" and
+"Friendly fork venues" (address `#forks`), each with its own methodology. To refresh:
 
-1. `node scripts/refresh-all.js` (tous les collecteurs, chaînes en parallèle, logs dans `logs/<date>/`)
-2. `node build.js` → `fork-pools.html` (page autonome) + `dist/fork-section.html` + `dist/fork-script.html`
-3. `node merge-into-pil.js` → insère ou remplace les six zones balisées `<!-- FORK-VENUES:… -->` de `dashboard.html`
-   (CSS des onglets, onglets du header, ouverture/fermeture des deux pages, méthodologie `#forkFooter`, scripts). Le
-   contenu PIL entre ces zones n'est pas modifié (vérifié égal à la v32 une fois les zones retirées). Copie v32 d'origine :
+1. `node scripts/refresh-all.js` (all collectors, chains in parallel, logs in `logs/<date>/`)
+2. `node build.js` → `fork-pools.html` (standalone page) + `dist/fork-section.html` + `dist/fork-script.html`
+3. `node merge-into-pil.js` → inserts or replaces the six `<!-- FORK-VENUES:… -->` marked zones of `dashboard.html`
+   (tab CSS, header tabs, opening/closing of the two pages, `#forkFooter` methodology, scripts). The
+   PIL content between these zones is not changed (checked equal to v32 once the zones are removed). Original v32 copy:
    `dashboard.html.v32-before-forks.bak`.
-   Sauvegarde `dashboard.html.before-fork-merge.bak`.
+   Backup `dashboard.html.before-fork-merge.bak`.
 
-Le code de la section est dans un bloc `{ … }` (données `FORK_DATA`, identifiants `fork…`) et réutilise les composants
-partagés du PIL dashboard (identiques au 26/10) : aucun nom ne se télescope, et les marqueurs de `splice-live-data.js`
-(`const DATA = `, `POOLS_DATA`, `LI_DATA`, `function assert(`) restent uniques. Ordre conseillé lors d'un rafraîchissement
-commun : pipeline PIL habituel (splice + patches de footer), puis étapes 1-3 ci-dessus.
+The section's code sits in a `{ … }` block (data `FORK_DATA`, identifiers `fork…`) and reuses the PIL dashboard's
+shared components (identical as of 10-26): no names collide, and the `splice-live-data.js` markers
+(`const DATA = `, `POOLS_DATA`, `LI_DATA`, `function assert(`) stay unique. Recommended order for a joint
+refresh: the usual PIL pipeline (splice + footer patches), then steps 1-3 above.
 
 
 ## 2026-12-10 · Date ranges, as on the BOLD venues tab

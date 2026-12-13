@@ -1,4 +1,4 @@
-<title>Méthodologie du PIL dashboard</title>
+<title>PIL dashboard methodology</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -97,232 +97,231 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{margin-top:22px;font-size:12.5px;color:var(--ink-muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-
 <div class="wrap">
 <nav>
   <a class="brand" href="https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X"><i></i>PIL dashboard</a>
   <div class="links">
-    <a href="https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X">Gouvernance</a>
-    <a href="https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X">Venues BOLD</a>
-    <a href="#" aria-current="page">Méthodologie</a>
+    <a href="https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X">Governance</a>
+    <a href="https://claude.ai/artifact/4MM2zFrYq9jHNpuLc8bY7X">BOLD venues</a>
+    <a href="#" aria-current="page">Methodology</a>
   </div>
-  <span class="status">données au 24 nov. 2026 · epoch 80 réglée</span>
+  <span class="status">data as of Nov 24, 2026 · epoch 80 settled</span>
 </nav>
 
 <header class="intro">
-  <div class="eyebrow">Méthodologie</div>
-  <h1>Chaque chiffre est relu onchain, à un bloc précis.</h1>
+  <div class="eyebrow">Methodology</div>
+  <h1>Every figure is read back onchain, at a precise block.</h1>
   <div class="lead">
-    <p>Liquity V2 reverse 25 % des intérêts payés par les emprunteurs au <b>PIL</b> (Protocol Incentivized Liquidity) : chaque semaine, les détenteurs de LQTY votent pour des initiatives, et celles qui passent le seuil se partagent ce BOLD au pro rata des votes.</p>
-    <p>Le dashboard répond à trois questions : qui vote pour quoi, où va le BOLD, et ce que ce BOLD rapporte une fois arrivé dans une pool, un marché de prêt ou un coffre. Il se passe de Dune, de clé API et de service payant. Les montants viennent des contrats ; les API publiques servent aux noms, aux prix et aux historiques de TVL.</p>
+    <p>Liquity V2 pays 25 % of the interest paid by borrowers into <b>PIL</b> (Protocol Incentivized Liquidity): every week, LQTY holders vote for initiatives, and those that pass the threshold share this BOLD pro rata to their votes.</p>
+    <p>The dashboard answers three questions: who votes for what, where the BOLD goes, and what that BOLD earns once it reaches a pool, a lending market or a vault. It does without Dune, API keys or paid services. Amounts come from the contracts; public APIs are used for names, prices and TVL histories.</p>
   </div>
   <div class="tiles" role="list">
-    <div class="tile" role="listitem"><b>2 %</b><span>seuil de qualification, sur les votes comptés de l'epoch</span></div>
-    <div class="tile" role="listitem"><b>7 jours</b><span>par epoch, du jeudi 00:00 UTC au jeudi suivant</span></div>
-    <div class="tile" role="listitem"><b>17</b><span>venues BOLD suivies : DEX, prêt, coffre, Stability Pools</span></div>
-    <div class="tile" role="listitem"><b>1,31 M</b><span>BOLD de PIL distribués, epochs 1 à 80</span></div>
+    <div class="tile" role="listitem"><b>2 %</b><span>qualification threshold, on the epoch's counted votes</span></div>
+    <div class="tile" role="listitem"><b>7 days</b><span>per epoch, from Thursday 00:00 UTC to the next Thursday</span></div>
+    <div class="tile" role="listitem"><b>17</b><span>BOLD venues tracked: DEX, lending, vault, Stability Pools</span></div>
+    <div class="tile" role="listitem"><b>1.31M</b><span>BOLD of PIL distributed, epochs 1 to 80</span></div>
   </div>
   <nav class="toc" aria-label="Sections">
-    <a href="#epoch"><span>1</span>L'epoch</a><a href="#vote"><span>2</span>Le vote</a><a href="#pil"><span>3</span>Le BOLD distribué</a>
-    <a href="#venues"><span>4</span>Les venues</a><a href="#fees"><span>5</span>Les fees</a><a href="#apr"><span>6</span>Revenus et APR</a>
-    <a href="#incitations"><span>7</span>Autres incitations</a><a href="#initiatives"><span>8</span>Initiatives et bribes</a>
-    <a href="#pipeline"><span>9</span>Le pipeline</a><a href="#limites"><span>10</span>Pièges et limites</a><a href="#sources"><span>·</span>Sources</a>
+    <a href="#epoch"><span>1</span>The epoch</a><a href="#vote"><span>2</span>The vote</a><a href="#pil"><span>3</span>The BOLD distributed</a>
+    <a href="#venues"><span>4</span>The venues</a><a href="#fees"><span>5</span>The fees</a><a href="#apr"><span>6</span>Revenue and APR</a>
+    <a href="#incitations"><span>7</span>Other incentives</a><a href="#initiatives"><span>8</span>Initiatives and bribes</a>
+    <a href="#pipeline"><span>9</span>The pipeline</a><a href="#limites"><span>10</span>Pitfalls and limits</a><a href="#sources"><span>·</span>Sources</a>
   </nav>
 </header>
 
 <!-- 1 -->
 <section id="epoch">
-  <div class="kicker"><b>1</b> · L'epoch</div>
-  <h2>Une epoch n'est affichée que lorsque son PIL est connu au wei près</h2>
-  <p>Le contrat <code>Governance</code> découpe le temps en epochs de 7 jours. Les votes se figent au dernier bloc de l'epoch ; le montant de BOLD de chaque initiative est fixé à ce moment-là, mais il n'est versé que lorsque quelqu'un appelle <code>claimForInitiative</code>, pendant l'epoch suivante, quelques heures à quelques jours plus tard.</p>
+  <div class="kicker"><b>1</b> · The epoch</div>
+  <h2>An epoch is only shown once its PIL is known to the wei</h2>
+  <p>The <code>Governance</code> contract splits time into 7-day epochs. Votes freeze at the epoch's last block; each initiative's BOLD amount is set at that moment, but it is only paid out when someone calls <code>claimForInitiative</code>, during the next epoch, a few hours to a few days later.</p>
   <figure>
-    <div class="ft">Vie d'une epoch, vue par le dashboard</div>
-    <div class="fs">Jours depuis le jeudi 00:00 UTC</div>
+    <div class="ft">Life of an epoch, as the dashboard sees it</div>
+    <div class="fs">Days since Thursday 00:00 UTC</div>
     <div class="chart" id="c-epoch"></div>
-    <figcaption>Pendant le 7ᵉ jour, on ne peut plus que retirer ou opposer des votes (<code>EPOCH_VOTING_CUTOFF</code> = 6 jours). Le dashboard lit l'état au dernier bloc de l'epoch, puis la déclare réglée.</figcaption>
+    <figcaption>During the 7th day, votes can only be withdrawn or vetoed (<code>EPOCH_VOTING_CUTOFF</code> = 6 days). The dashboard reads the state at the epoch's last block, then declares it settled.</figcaption>
   </figure>
   <ol class="steps">
-    <li><span>①</span><div><b>Instantané.</b> Pour l'epoch qui vient de se fermer et pour l'epoch en cours, les allocations sont lues dans le contrat (<code>initiativeStates</code> au dernier bloc), pas dans l'API Liquity : celle-ci est reconstruite toutes les heures et rate les derniers changements jusqu'à ~1,5 h après chaque jeudi.</div></li>
-    <li><span>②</span><div><b>Montant réclamable.</b> Tant qu'une initiative n'a pas réclamé, son montant est lu par <code>getInitiativeState(initiative)</code>. Rejouée un bloc avant chacun des 162 claims passés, cette fonction redonne chaque montant exact.</div></li>
-    <li><span>③</span><div><b>Epoch réglée.</b> Une epoch est « réglée » quand chaque initiative qualifiée a réclamé ou a un montant réclamable. Sinon les cartes restent sur l'epoch précédente.</div></li>
+    <li><span>①</span><div><b>Snapshot.</b> For the epoch that just closed and for the current epoch, allocations are read from the contract (<code>initiativeStates</code> at the last block), not from the Liquity API: the API is rebuilt every hour and misses the latest changes until ~1.5 h after each Thursday.</div></li>
+    <li><span>②</span><div><b>Claimable amount.</b> As long as an initiative hasn't claimed, its amount is read with <code>getInitiativeState(initiative)</code>. Replayed one block before each of the 162 past claims, this function gives back every exact amount.</div></li>
+    <li><span>③</span><div><b>Settled epoch.</b> An epoch is "settled" when every qualified initiative has claimed or has a claimable amount. Otherwise the cards stay on the previous epoch.</div></li>
   </ol>
 </section>
 
 <!-- 2 -->
 <section id="vote">
-  <div class="kicker"><b>2</b> · Le vote</div>
-  <h2>Le pouvoir de vote grandit avec le temps, et le dashboard utilise la formule du contrat</h2>
-  <p>Un LQTY alloué depuis longtemps pèse plus qu'un LQTY arrivé hier. Le contrat stocke pour chaque allocation un <i>offset</i> qui encode son ancienneté ; le pouvoir de vote se calcule à la fin de chaque epoch :</p>
-  <div class="formula">votes(t) = LQTY_alloué × t − offset
-<span class="c">qualifiée  ⇔  votes(initiative) ≥ 2 % × Σ votes comptés de l'epoch</span></div>
-  <p>Une initiative retirée (<code>UnregisterInitiative</code>) sort du numérateur <i>et</i> du dénominateur à partir de son epoch de retrait, exactement comme le contrat le fait sur <code>countedVoteLQTY</code>. Le facteur de 2 % est lu dans la config de déploiement (<code>VOTING_THRESHOLD_FACTOR</code>).</p>
+  <div class="kicker"><b>2</b> · The vote</div>
+  <h2>Voting power grows with time, and the dashboard uses the contract's formula</h2>
+  <p>LQTY allocated long ago weighs more than LQTY that arrived yesterday. For each allocation the contract stores an <i>offset</i> that encodes its age; voting power is computed at the end of each epoch:</p>
+  <div class="formula">votes(t) = LQTY_allocated × t − offset
+<span class="c">qualified  ⇔  votes(initiative) ≥ 2 % × Σ counted votes of the epoch</span></div>
+  <p>A removed initiative (<code>UnregisterInitiative</code>) leaves the numerator <i>and</i> the denominator from its removal epoch on, exactly as the contract does on <code>countedVoteLQTY</code>. The 2 % factor is read from the deployment config (<code>VOTING_THRESHOLD_FACTOR</code>).</p>
   <figure>
-    <div class="ft">Part des votes, epoch 80</div>
-    <div class="fs">5 initiatives actives, toutes au-dessus du seuil</div>
+    <div class="ft">Vote share, epoch 80</div>
+    <div class="fs">5 active initiatives, all above the threshold</div>
     <div class="chart" id="c-vote"></div>
-    <figcaption>IPOR Carry Vault passe le seuil de justesse (2,04 %). Sous la ligne, une initiative ne reçoit rien et sa part n'est pas redistribuée aux autres : elle reste dans le protocole.</figcaption>
+    <figcaption>IPOR Carry Vault only just passes the threshold (2.04 %). Below the line, an initiative gets nothing and its share is not redistributed to the others: it stays in the protocol.</figcaption>
   </figure>
 </section>
 
 <!-- 3 -->
 <section id="pil">
-  <div class="kicker"><b>3</b> · Le BOLD distribué</div>
-  <h2>Les montants de PIL sont des événements décodés, jamais des estimations</h2>
-  <p>Chaque versement est un événement <code>ClaimForInitiative</code> émis par le contrat <code>Governance</code>. Le dashboard scanne les logs depuis le bloc de déploiement et décode le montant de BOLD. Le volume de PIL suit les intérêts payés par les emprunteurs, donc il varie d'une semaine à l'autre.</p>
+  <div class="kicker"><b>3</b> · The BOLD distributed</div>
+  <h2>PIL amounts are decoded events, never estimates</h2>
+  <p>Each payout is a <code>ClaimForInitiative</code> event emitted by the <code>Governance</code> contract. The dashboard scans the logs from the deployment block and decodes the BOLD amount. PIL volume follows the interest paid by borrowers, so it varies from week to week.</p>
   <figure>
-    <div class="ft">PIL versé par epoch, par initiative</div>
-    <div class="fs">BOLD, epochs 2 à 80 · survoler une barre pour le détail</div>
+    <div class="ft">PIL paid per epoch, per initiative</div>
+    <div class="fs">BOLD, epochs 2 to 80 · hover a bar for the detail</div>
     <div class="legend" id="lg-pil"></div>
     <div class="chart" id="c-pil"></div>
-    <figcaption>L'epoch 80 (12 → 19 nov.) sort de l'échelle : 114 601 BOLD, douze fois la moyenne récente, à cause d'un pic d'intérêts sur la branche wstETH la même semaine (325 k$ versés à sa Stability Pool). « Autres » regroupe DeFi Collective, Ekubo, SMARDEX, Balancer E-CLP, kpkUSDC et OLD Initiative, toutes retirées depuis.</figcaption>
+    <figcaption>Epoch 80 (Nov 12 → 19) goes off the scale: 114,601 BOLD, twelve times the recent average, because of an interest spike on the wstETH branch the same week ($325k paid to its Stability Pool). "Other" groups DeFi Collective, Ekubo, SMARDEX, Balancer E-CLP, kpkUSDC and OLD Initiative, all removed since.</figcaption>
   </figure>
 </section>
 
 <!-- 4 -->
 <section id="venues">
-  <div class="kicker"><b>4</b> · Les venues</div>
-  <h2>Quatre familles de venues, et une manière de mesurer le revenu propre à chacune</h2>
-  <p>Une pool DEX gagne des fees à chaque swap ; un coffre ou un marché de prêt n'a pas de swap à lire. Le dashboard range donc les 17 venues en quatre tableaux et mesure le revenu des déposants avec la méthode qui correspond au mécanisme.</p>
+  <div class="kicker"><b>4</b> · The venues</div>
+  <h2>Four families of venues, and a way to measure each one's own revenue</h2>
+  <p>A DEX pool earns fees on every swap; a vault or a lending market has no swap to read. The dashboard therefore sorts the 17 venues into four tables and measures depositors' revenue with the method that matches the mechanism.</p>
   <div class="cards">
-    <div class="card"><div class="lab">DEX · 9</div><h3>Fees lues swap par swap</h3><p>Événements <code>TokenExchange</code> / <code>Swap</code> décodés, convertis en $ par le côté USDC. TVL : historique quotidien DefiLlama, ou soldes de la pool au dernier bloc quand DefiLlama ne la connaît pas (Aero).</p></div>
-    <div class="card"><div class="lab">Prêt · 4</div><h3>Rendement du collatéral, coût de l'emprunteur à part</h3><p>Tangent, Flexmeow, Asymmetry, Inverse. Revenu prêteur = croissance du prix de ysyBOLD × TVL précédente. Le taux payé par l'emprunteur va dans la colonne Borrow APR.</p></div>
-    <div class="card"><div class="lab">Coffre · 1</div><h3>Croissance du prix de la part</h3><p>IPOR (ERC-4626) : <code>totalAssets / totalSupply</code> entre deux fins d'epoch, × TVL précédente, moins le PIL reçu. Le résidu peut être négatif (−7 734 $ à l'epoch 80).</p></div>
-    <div class="card"><div class="lab">Stability Pools · 3</div><h3>Intérêts mintés vers la pool</h3><p>BOLD minté vers la pool (<code>Transfer</code> depuis <code>0x0</code>) + variation de <code>calcPendingSPYield()</code>. Les gains de liquidation (5 % du BOLD absorbé) sont comptés à part.</p></div>
+    <div class="card"><div class="lab">DEX · 9</div><h3>Fees read swap by swap</h3><p><code>TokenExchange</code> / <code>Swap</code> events decoded, converted to $ via the USDC side. TVL: DefiLlama daily history, or the pool's balances at the last block when DefiLlama doesn't know it (Aero).</p></div>
+    <div class="card"><div class="lab">Lending · 4</div><h3>Collateral yield, borrower cost apart</h3><p>Tangent, Flexmeow, Asymmetry, Inverse. Lender revenue = growth of the ysyBOLD price × previous TVL. The rate paid by the borrower goes in the Borrow APR column.</p></div>
+    <div class="card"><div class="lab">Vault · 1</div><h3>Share-price growth</h3><p>IPOR (ERC-4626): <code>totalAssets / totalSupply</code> between two epoch ends, × previous TVL, minus the PIL received. The residual can be negative (−$7,734 in epoch 80).</p></div>
+    <div class="card"><div class="lab">Stability Pools · 3</div><h3>Interest minted to the pool</h3><p>BOLD minted to the pool (<code>Transfer</code> from <code>0x0</code>) + change in <code>calcPendingSPYield()</code>. Liquidation gains (5 % of the BOLD absorbed) are counted separately.</p></div>
   </div>
   <figure>
-    <div class="ft">TVL par venue, fin de l'epoch 79</div>
-    <div class="fs">Millions de $, groupées par tableau</div>
+    <div class="ft">TVL per venue, end of epoch 79</div>
+    <div class="fs">$ millions, grouped by table</div>
     <div class="chart" id="c-tvl"></div>
-    <figcaption>Pour les coffres et marchés de prêt, aucun événement n'est horodaté : l'état est lu à un bloc précis par epoch, trouvé par interpolation (bloc ≈ ancre + Δt / 12,06 s) puis 2 à 4 corrections, juste à la seconde près.</figcaption>
+    <figcaption>For vaults and lending markets, no event is timestamped: the state is read at a precise block per epoch, found by interpolation (block ≈ anchor + Δt / 12.06 s) then 2 to 4 corrections, accurate to the second.</figcaption>
   </figure>
 </section>
 
 <!-- 5 -->
 <section id="fees">
-  <div class="kicker"><b>5</b> · Les fees</div>
-  <h2>« 100 % des fees aux LPs » est faux partout, et jamais pour la même raison</h2>
-  <p>La colonne « LP fees » compte ce que les LPs touchent réellement, pas ce que paient les traders. Chaque règle de partage a été lue en direct dans le contrat avant d'écrire la colonne.</p>
+  <div class="kicker"><b>5</b> · The fees</div>
+  <h2>"100 % of fees to LPs" is wrong everywhere, and never for the same reason</h2>
+  <p>The "LP fees" column counts what LPs actually receive, not what traders pay. Each fee-split rule was read live from the contract before the column was written.</p>
   <figure>
-    <div class="ft">Qui touche les fees d'un swap</div>
-    <div class="fs">Part des fees payées par les traders, par protocole</div>
-    <div class="legend"><span><i style="background:var(--s1)"></i>LPs</span><span><i style="background:var(--s0)"></i>Protocole, veCRV ou voters</span></div>
+    <div class="ft">Who gets a swap's fees</div>
+    <div class="fs">Share of the fees paid by traders, per protocol</div>
+    <div class="legend"><span><i style="background:var(--s1)"></i>LPs</span><span><i style="background:var(--s0)"></i>Protocol, veCRV or voters</span></div>
     <div class="chart" id="c-fees"></div>
-    <figcaption>Uniswap v4 : le fee de swap a lui-même changé en cours de route (500 → 625 pips) ; chaque événement <code>Swap</code> v4 porte son taux, lu swap par swap. Aero : toute la liquidité est stakée dans la gauge pour toucher des xAERO, donc les fees vont aux voters et la colonne LP fees lit 0 $.</figcaption>
+    <figcaption>Uniswap v4: the swap fee itself changed along the way (500 → 625 pips); each v4 <code>Swap</code> event carries its rate, read swap by swap. Aero: all the liquidity is staked in the gauge to earn xAERO, so the fees go to the voters and the LP fees column reads $0.</figcaption>
   </figure>
   <div class="cards">
-    <div class="card"><div class="lab">Curve</div><h3><code>admin_fee</code> = 50 %</h3><p>Fixé dans <code>CurveStableSwapNG.vy</code>. Sur HAI/BOLD, le fee dynamique (<code>dynamic_fee(0,1)</code>) est lu à chaque epoch.</p></div>
-    <div class="card"><div class="lab">Uniswap v3</div><h3><code>feeProtocol</code> lu sur <code>slot0()</code></h3><p>25 % au protocole sur BOLD/USDC. L'historique <code>SetFeeProtocol</code> est suivi au cas où il change.</p></div>
+    <div class="card"><div class="lab">Curve</div><h3><code>admin_fee</code> = 50 %</h3><p>Set in <code>CurveStableSwapNG.vy</code>. On HAI/BOLD, the dynamic fee (<code>dynamic_fee(0,1)</code>) is read at each epoch.</p></div>
+    <div class="card"><div class="lab">Uniswap v3</div><h3><code>feeProtocol</code> read from <code>slot0()</code></h3><p>25 % to the protocol on BOLD/USDC. The <code>SetFeeProtocol</code> history is tracked in case it changes.</p></div>
   </div>
 </section>
 
 <!-- 6 -->
 <section id="apr">
-  <div class="kicker"><b>6</b> · Revenus et APR</div>
-  <h2>L'APR additionne trois revenus mesurés séparément, puis annualise une seule semaine</h2>
-  <div class="formula">revenus = LP fees + PIL + autres incitations
-APR      = revenus × 52 ÷ TVL
-revenus par 1 $ de PIL = revenus ÷ PIL</div>
-  <p><b>Exemple, Curve BOLD/USDC à l'epoch 79.</b> 911 $ de fees LP, 5 142 $ de PIL et 740 $ de CRV donnent 6 793 $ sur la semaine. Sur une TVL de 8,73 M$, cela fait <b>4,0 %</b> d'APR. Chaque dollar de PIL s'accompagne de <b>1,32 $</b> de revenus au total.</p>
+  <div class="kicker"><b>6</b> · Revenue and APR</div>
+  <h2>APR adds up three revenues measured separately, then annualizes a single week</h2>
+  <div class="formula">revenue = LP fees + PIL + other incentives
+APR     = revenue × 52 ÷ TVL
+revenue per $1 of PIL = revenue ÷ PIL</div>
+  <p><b>Example, Curve BOLD/USDC in epoch 79.</b> $911 of LP fees, $5,142 of PIL and $740 of CRV make $6,793 over the week. On a TVL of $8.73M, that is a <b>4.0 %</b> APR. Each dollar of PIL comes with <b>$1.32</b> of total revenue.</p>
   <figure>
-    <div class="ft">Décomposition, Curve BOLD/USDC, epoch 79</div>
-    <div class="fs">$ sur la semaine</div>
+    <div class="ft">Breakdown, Curve BOLD/USDC, epoch 79</div>
+    <div class="fs">$ over the week</div>
     <div class="chart" id="c-wf"></div>
   </figure>
-  <p><b>Côté emprunteur.</b> Pour les 4 marchés de prêt, le dashboard affiche aussi ce que coûte l'emprunt une fois les incitations déduites :</p>
-  <div class="formula">Borrow APR = taux brut − (PIL + incitations emprunteurs) × 52 ÷ dette</div>
-  <p>Quand une venue s'est remplie en cours d'epoch (Aero, Inverse), l'APR utilise la TVL pondérée dans le temps, échantillonnée jour par jour, pour ne pas diluer la première semaine.</p>
+  <p><b>Borrow side.</b> For the 4 lending markets, the dashboard also shows what borrowing costs once incentives are deducted:</p>
+  <div class="formula">Borrow APR = gross rate − (PIL + borrower incentives) × 52 ÷ debt</div>
+  <p>When a venue filled up during an epoch (Aero, Inverse), the APR uses the time-weighted TVL, sampled day by day, so as not to dilute the first week.</p>
 </section>
 
 <!-- 7 -->
 <section id="incitations">
-  <div class="kicker"><b>7</b> · Autres incitations</div>
-  <h2>Les incitations hors PIL n'ont pas toutes la même fiabilité, et le dashboard le dit</h2>
-  <p>CRV, xAERO, KITE, Merkl : chaque programme publie ses récompenses à sa façon. Le dashboard les classe du plus mesuré au plus dérivé.</p>
+  <div class="kicker"><b>7</b> · Other incentives</div>
+  <h2>Non-PIL incentives are not all equally reliable, and the dashboard says so</h2>
+  <p>CRV, xAERO, KITE, Merkl: each program publishes its rewards in its own way. The dashboard ranks them from the most measured to the most derived.</p>
   <figure>
-    <div class="ft">Niveau de confiance par source</div>
-    <div class="fs">Du plus direct (haut) au plus indirect (bas)</div>
+    <div class="ft">Confidence level per source</div>
+    <div class="fs">From the most direct (top) to the most indirect (bottom)</div>
     <div class="chart" id="c-conf"></div>
-    <figcaption>La projection live des xAERO (moyenne sur 24 h × 7 jours) s'affiche sous les valeurs mesurées. Elle n'entre ni dans le tri ni dans le classement : le plafond d'émission d'Aero bondit après chaque swap.</figcaption>
+    <figcaption>The live xAERO projection (24 h average × 7 days) is shown under the measured values. It is left out of sorting and ranking: Aero's emission cap jumps after every swap.</figcaption>
   </figure>
 </section>
 
 <!-- 8 -->
 <section id="initiatives">
-  <div class="kicker"><b>8</b> · Initiatives et bribes</div>
-  <h2>Une initiative peut recevoir des bribes, ou en envoyer</h2>
+  <div class="kicker"><b>8</b> · Initiatives and bribes</div>
+  <h2>An initiative can receive bribes, or send them</h2>
   <div class="cards">
-    <div class="card"><div class="lab">Bribes reçus</div><h3><code>DepositBribe</code></h3><p>Liquity fournit un marché de bribes natif (<code>BribeInitiative</code>). Sondé en direct sur les 12 initiatives : 7 l'implémentent. Montants convertis en $ avec l'historique de prix DefiLlama.</p></div>
-    <div class="card"><div class="lab">Bribes envoyés</div><h3><code>DepositIntoVotium</code></h3><p>« Bribes BOLD/USDC » transfère son BOLD vers Votium pour attirer les votes vlCVX sur la gauge Curve BOLD/USDC. Montant lu, pas supposé égal au PIL.</p></div>
-    <div class="card"><div class="lab">Merkl</div><h3>Rewards = PIL ÷ 0,97</h3><p>Uniswap v4 BOLD/USDC finance une campagne Merkl, qui garde 3 %. La pool est confirmée par <code>UNIV4_POOL_ID()</code> lu sur le contrat de l'initiative.</p></div>
-    <div class="card"><div class="lab">Jointure</div><h3>Par adresse, jamais par nom</h3><p>IPOR : <code>getRewardsClaimManagerAddress()</code> du coffre = <code>rewardsManager()</code> de l'initiative. Sans cette preuve, la venue n'est pas reliée.</p></div>
+    <div class="card"><div class="lab">Bribes received</div><h3><code>DepositBribe</code></h3><p>Liquity provides a native bribe market (<code>BribeInitiative</code>). Probed live on the 12 initiatives: 7 implement it. Amounts converted to $ with DefiLlama price history.</p></div>
+    <div class="card"><div class="lab">Bribes sent</div><h3><code>DepositIntoVotium</code></h3><p>"Bribes BOLD/USDC" sends its BOLD to Votium to attract vlCVX votes to the Curve BOLD/USDC gauge. Amount read, not assumed equal to the PIL.</p></div>
+    <div class="card"><div class="lab">Merkl</div><h3>Rewards = PIL ÷ 0.97</h3><p>Uniswap v4 BOLD/USDC funds a Merkl campaign, which keeps 3 %. The pool is confirmed by <code>UNIV4_POOL_ID()</code> read on the initiative's contract.</p></div>
+    <div class="card"><div class="lab">Join</div><h3>By address, never by name</h3><p>IPOR: the vault's <code>getRewardsClaimManagerAddress()</code> = the initiative's <code>rewardsManager()</code>. Without this proof, the venue is not linked.</p></div>
   </div>
 </section>
 
 <!-- 9 -->
 <section id="pipeline">
-  <div class="kicker"><b>9</b> · Le pipeline</div>
-  <h2>Une commande reconstruit tout, et s'arrête si une étape échoue</h2>
-  <p><code>node refresh.js</code> enchaîne une vingtaine de scripts en ~15 min (forks compris), et ~1,5 min quand le cache RPC est plein.</p>
+  <div class="kicker"><b>9</b> · The pipeline</div>
+  <h2>One command rebuilds everything, and stops if a step fails</h2>
+  <p><code>node refresh.js</code> chains about twenty scripts in ~15 min (forks included), and ~1.5 min when the RPC cache is full.</p>
   <figure>
-    <div class="ft">De la chaîne à la page</div>
-    <div class="fs">Étapes de <code>refresh.js</code>, dans l'ordre</div>
+    <div class="ft">From the chain to the page</div>
+    <div class="fs">Steps of <code>refresh.js</code>, in order</div>
     <div class="chart" id="c-pipe"></div>
   </figure>
   <ol class="steps">
-    <li><span>01</span><div><b>SAUVEGARDER.</b> Copie de <code>data/</code> et de la page dans <code>backups/&lt;horodatage&gt;/</code>.</div></li>
-    <li><span>02</span><div><b>GOUVERNANCE.</b> <code>fetch-data.js</code> lit les votes et les claims. Son <code>generatedAt</code> devient la borne commune de toutes les venues.</div></li>
-    <li><span>03</span><div><b>VENUES.</b> 10 lots par protocole, 4 en parallèle (le RPC public limite au-delà). Un lot en échec est relancé seul à la fin.</div></li>
-    <li><span>04</span><div><b>ENRICHIR.</b> Taux des sites (Tangent, Pendle), émissions CRV par epoch, côté emprunteur, puis application aux coffres.</div></li>
-    <li><span>05</span><div><b>INJECTER.</b> <code>splice-live-data.js</code> remplace les blocs de données dans la page sans toucher au code, et calcule l'epoch réglée.</div></li>
-    <li><span>06</span><div><b>CONTRÔLER.</b> Edge headless ouvre la page, puis un rapport d'une vingtaine de lignes sort avant toute publication.</div></li>
+    <li><span>01</span><div><b>BACK UP.</b> Copy of <code>data/</code> and of the page into <code>backups/&lt;timestamp&gt;/</code>.</div></li>
+    <li><span>02</span><div><b>GOVERNANCE.</b> <code>fetch-data.js</code> reads the votes and the claims. Its <code>generatedAt</code> becomes the common cut-off for every venue.</div></li>
+    <li><span>03</span><div><b>VENUES.</b> 10 batches per protocol, 4 in parallel (the public RPC throttles beyond that). A failed batch is rerun alone at the end.</div></li>
+    <li><span>04</span><div><b>ENRICH.</b> Site rates (Tangent, Pendle), CRV emissions per epoch, borrow side, then applied to the vaults.</div></li>
+    <li><span>05</span><div><b>INJECT.</b> <code>splice-live-data.js</code> replaces the data blocks in the page without touching the code, and computes the settled epoch.</div></li>
+    <li><span>06</span><div><b>CHECK.</b> Headless Edge opens the page, then a report of about twenty lines comes out before anything is published.</div></li>
   </ol>
   <div class="check">
     <div class="ic">✓</div>
     <div>
-      <p><b>Contrôle de complétude.</b> Le rapport compare chaque venue avant et après : epoch qui a disparu (un RPC qui renvoie <code>null</code> fait sauter une ligne sans erreur, vu le 11/11 sur Euler), APR qui a bougé de plus de 2 points sur une epoch déjà connue, venue sans ligne pour l'epoch réglée.</p>
-      <p>Le cache RPC garde toute réponse fixée sur un bloc passé : un refresh ne redemande que les nouveaux blocs.</p>
+      <p><b>Completeness check.</b> The report compares each venue before and after: an epoch that disappeared (an RPC returning <code>null</code> drops a row without an error, seen on 11-11 on Euler), an APR that moved by more than 2 points on an already-known epoch, a venue with no row for the settled epoch.</p>
+      <p>The RPC cache keeps every response pinned to a past block: a refresh only asks again for new blocks.</p>
     </div>
   </div>
 </section>
 
 <!-- 10 -->
 <section id="limites">
-  <div class="kicker"><b>10</b> · Pièges et limites</div>
-  <h2>Les erreurs dangereuses sont celles qui ne lèvent pas d'exception</h2>
+  <div class="kicker"><b>10</b> · Pitfalls and limits</div>
+  <h2>The dangerous errors are the ones that raise no exception</h2>
   <div class="tbl"><table>
-    <thead><tr><th>Piège</th><th>Ce qui se passe</th><th>Parade</th></tr></thead>
+    <thead><tr><th>Pitfall</th><th>What happens</th><th>Fix</th></tr></thead>
     <tbody>
-      <tr><td>Plage <code>eth_getLogs</code> trop large</td><td>Le RPC public renvoie un tableau vide, sans erreur. Curve BOLD/USDC affichait 0 swap.</td><td>Découpage en tranches de 500 k blocs</td></tr>
-      <tr><td><code>int128</code> ABI-encodé</td><td>Lire seulement le bit 127 donne des montants 2¹²⁸ fois trop grands (volume v4 à 10⁷³ $).</td><td>Lire le mot entier en <code>int256</code></td></tr>
-      <tr><td>Décimales ERC-4626</td><td><code>decimals()</code> = 20 pour les parts d'IPOR, mais <code>totalAssets()</code> est en 18 : TVL sous-évaluée ×100.</td><td>Contrôle par <code>convertToAssets()</code></td></tr>
-      <tr><td>Pente de blocs unique</td><td>Une seule pente sur 60 jours dérive de ~2,5 h : trop pour un échantillon hebdomadaire.</td><td>Interpolation + 2 à 4 corrections</td></tr>
-      <tr><td>Double comptage PIL</td><td>Sur Curve, le reward « BOLD » de la gauge <i>est</i> le PIL.</td><td>« Autres incitations » = CRV seul</td></tr>
+      <tr><td><code>eth_getLogs</code> range too wide</td><td>The public RPC returns an empty array, with no error. Curve BOLD/USDC showed 0 swaps.</td><td>Split into 500k-block chunks</td></tr>
+      <tr><td>ABI-encoded <code>int128</code></td><td>Reading only bit 127 gives amounts 2¹²⁸ times too large (v4 volume of $10⁷³).</td><td>Read the whole word as <code>int256</code></td></tr>
+      <tr><td>ERC-4626 decimals</td><td><code>decimals()</code> = 20 for IPOR's shares, but <code>totalAssets()</code> is in 18: TVL understated ×100.</td><td>Check with <code>convertToAssets()</code></td></tr>
+      <tr><td>Single block slope</td><td>A single slope over 60 days drifts by ~2.5 h: too much for a weekly sample.</td><td>Interpolation + 2 to 4 corrections</td></tr>
+      <tr><td>PIL double counting</td><td>On Curve, the gauge's "BOLD" reward <i>is</i> the PIL.</td><td>"Other incentives" = CRV only</td></tr>
     </tbody>
   </table></div>
-  <p><b>Limites connues.</b> Le seuil de 2 % est recalculé sur le total compté de chaque epoch, une approximation fidèle de <code>calculateVotingThreshold</code>, pas une relecture bit à bit de son état historique. Le volume suppose un peg à ~1 $ quand la paire n'a pas de côté USDC. Le CRV est valorisé à un prix spot unique. Un APR hebdomadaire annualisé décrit le passé, il ne prédit rien.</p>
+  <p><b>Known limits.</b> The 2 % threshold is recomputed on each epoch's counted total, a faithful approximation of <code>calculateVotingThreshold</code>, not a bit-for-bit replay of its historical state. Volume assumes a ~$1 peg when the pair has no USDC side. CRV is valued at a single spot price. An annualized weekly APR describes the past; it predicts nothing.</p>
 </section>
 
 <section id="sources">
   <div class="kicker"><b>·</b> Sources</div>
-  <h2>Toutes gratuites, sans clé</h2>
+  <h2>All free, no key</h2>
   <div class="tbl"><table>
-    <thead><tr><th>Donnée</th><th>Source</th></tr></thead>
+    <thead><tr><th>Data</th><th>Source</th></tr></thead>
     <tbody>
-      <tr><td>Votes, claims, retraits</td><td><code>Governance</code> <span class="mono">0x807D…EeE1</span>, logs + lectures d'état ; RPC public Tenderly</td></tr>
-      <tr><td>Noms et historique d'allocation</td><td><code>api.liquity.org/v2/governance/*</code>, <code>known-initiatives</code></td></tr>
-      <tr><td>Constantes (seuil, durée d'epoch)</td><td><code>liquity/bold/contracts/addresses/1.json</code> (GitHub)</td></tr>
-      <tr><td>TVL quotidienne, prix</td><td><code>yields.llama.fi</code>, <code>coins.llama.fi</code> (DefiLlama)</td></tr>
-      <tr><td>Volume, fees, coffres, Stability Pools</td><td>Contrats de chaque venue (Ethereum, Optimism), lus bloc par bloc</td></tr>
-      <tr><td>Émissions CRV</td><td>GaugeController : <code>CRV.rate()</code> × <code>gauge_relative_weight</code></td></tr>
-      <tr><td>xAERO</td><td>Gauge Aero (<code>earned</code>) et voter (<code>projectedCumulativeRewardShare</code>)</td></tr>
-      <tr><td>Merkl, Tangent, Pendle</td><td>API publiques de chaque protocole</td></tr>
-      <tr><td>KITE (HAI)</td><td>Proposition Tally exécutée le 18/02/2026, revérifiée à la main</td></tr>
+      <tr><td>Votes, claims, removals</td><td><code>Governance</code> <span class="mono">0x807D…EeE1</span>, logs + state reads; Tenderly public RPC</td></tr>
+      <tr><td>Names and allocation history</td><td><code>api.liquity.org/v2/governance/*</code>, <code>known-initiatives</code></td></tr>
+      <tr><td>Constants (threshold, epoch length)</td><td><code>liquity/bold/contracts/addresses/1.json</code> (GitHub)</td></tr>
+      <tr><td>Daily TVL, prices</td><td><code>yields.llama.fi</code>, <code>coins.llama.fi</code> (DefiLlama)</td></tr>
+      <tr><td>Volume, fees, vaults, Stability Pools</td><td>Each venue's contracts (Ethereum, Optimism), read block by block</td></tr>
+      <tr><td>CRV emissions</td><td>GaugeController: <code>CRV.rate()</code> × <code>gauge_relative_weight</code></td></tr>
+      <tr><td>xAERO</td><td>Aero gauge (<code>earned</code>) and voter (<code>projectedCumulativeRewardShare</code>)</td></tr>
+      <tr><td>Merkl, Tangent, Pendle</td><td>Each protocol's public APIs</td></tr>
+      <tr><td>KITE (HAI)</td><td>Tally proposal executed on 2026-02-18, rechecked by hand</td></tr>
     </tbody>
   </table></div>
 </section>
 
-<div class="disclaimer">Projet indépendant, sans lien avec Liquity AG. Les chiffres sont fournis à titre d'information : ce ne sont ni des conseils financiers ni des prévisions de rendement.</div>
-<footer>PIL dashboard · méthodologie au 25 novembre 2026 · données de l'epoch 80</footer>
+<div class="disclaimer">Independent project, not affiliated with Liquity AG. The figures are provided for information only: they are neither financial advice nor yield forecasts.</div>
+<footer>PIL dashboard · methodology as of November 25, 2026 · epoch 80 data</footer>
 </div>
 
 <script>
@@ -331,7 +330,7 @@ const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const txt = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; };
-const fmt = (n) => Math.round(n).toLocaleString('fr-FR');
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const W = (id) => Math.max(300, document.getElementById(id).clientWidth);
 function svgIn(id, h) { const c = document.getElementById(id); c.innerHTML = ''; const w = W(id); return [el('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img' }, c), w]; }
 
@@ -344,22 +343,22 @@ const hideTip = () => { tip.hidden = true; };
 function drawEpoch() {
   const [s, w] = svgIn('c-epoch', 150); const L = 14, R = w - 14, d = (R - L) / 8.6;
   const X = (day) => L + day * d;
-  for (let i = 0; i <= 8; i++) { el('line', { x1: X(i), x2: X(i), y1: 30, y2: 92, class: 'grid' }, s); txt(s, X(i), 110, i === 0 ? 'jeu. 00:00' : i === 7 ? 'jeu. 00:00' : 'J' + i, { 'text-anchor': 'middle', class: 'muted num' }); }
+  for (let i = 0; i <= 8; i++) { el('line', { x1: X(i), x2: X(i), y1: 30, y2: 92, class: 'grid' }, s); txt(s, X(i), 110, i === 0 ? 'Thu 00:00' : i === 7 ? 'Thu 00:00' : 'D' + i, { 'text-anchor': 'middle', class: 'muted num' }); }
   el('rect', { x: X(0), y: 44, width: X(6) - X(0) - 2, height: 22, rx: 4, fill: css('--s1') }, s);
   el('rect', { x: X(6), y: 44, width: X(7) - X(6), height: 22, rx: 4, fill: css('--s1'), 'fill-opacity': .35 }, s);
   el('rect', { x: X(7) + 2, y: 44, width: X(8.6) - X(7) - 2, height: 22, rx: 4, fill: css('--s0'), 'fill-opacity': .45 }, s);
-  txt(s, X(3), 59, 'vote et réallocation', { 'text-anchor': 'middle', fill: '#fff', style: 'fill:#fff;font-weight:600' });
-  txt(s, X(6.5), 59, 'retrait', { 'text-anchor': 'middle', class: 'ink' });
+  txt(s, X(3), 59, 'voting and reallocation', { 'text-anchor': 'middle', fill: '#fff', style: 'fill:#fff;font-weight:600' });
+  txt(s, X(6.5), 59, 'withdraw only', { 'text-anchor': 'middle', class: 'ink' });
   txt(s, X(7.8), 59, 'claims', { 'text-anchor': 'middle', class: 'ink' });
   const mark = (day, label, y) => { el('line', { x1: X(day), x2: X(day), y1: 36, y2: 74, stroke: css('--ink'), 'stroke-width': 2 }, s); el('circle', { cx: X(day), cy: 36, r: 4, fill: css('--ink') }, s); txt(s, X(day), y, label, { 'text-anchor': 'middle', class: 'ink', style: 'font-weight:600' }); };
-  mark(6, 'cutoff', 24); mark(7, 'instantané', 24);
-  txt(s, X(8.6), 132, 'epoch réglée → affichée', { 'text-anchor': 'end', class: 'ink', style: 'font-weight:600' });
+  mark(6, 'cutoff', 24); mark(7, 'snapshot', 24);
+  txt(s, X(8.6), 132, 'epoch settled → shown', { 'text-anchor': 'end', class: 'ink', style: 'font-weight:600' });
   el('path', { d: `M${X(7)} 128 H${X(8.6) - 150}`, stroke: css('--ink-muted'), 'stroke-dasharray': '3 3' }, s);
   txt(s, X(0), 132, 'epoch N', { class: 'muted' });
 }
 
 // ---------- 2 · vote share ----------
-const SERIES = [['BOLD/USDC (Curve)', '--s1'], ['Uniswap v4 BOLD/USDC', '--s2'], ['BOLD/LUSD (Curve)', '--s3'], ['Bribes BOLD/USDC (Convex)', '--s4'], ['IPOR Carry Vault', '--s5'], ['Autres (retirées)', '--s0']];
+const SERIES = [['BOLD/USDC (Curve)', '--s1'], ['Uniswap v4 BOLD/USDC', '--s2'], ['BOLD/LUSD (Curve)', '--s3'], ['Bribes BOLD/USDC (Convex)', '--s4'], ['IPOR Carry Vault', '--s5'], ['Other (removed)', '--s0']];
 const VOTES = [[0, .54495], [1, .299338], [2, .073813], [3, .061526], [4, .02037]];
 function drawVote() {
   const rowH = 30, top = 24, labW = Math.min(190, W('c-vote') * .42), h = top + VOTES.length * rowH + 28;
@@ -369,15 +368,15 @@ function drawVote() {
     const y = top + i * rowH;
     txt(s, x0 - 10, y + 17, SERIES[k][0], { 'text-anchor': 'end', class: 'ink' });
     const r = el('rect', { x: x0, y: y + 5, width: Math.max(2, X(v) - x0), height: 18, rx: 3, fill: css(SERIES[k][1]) }, s);
-    txt(s, X(v) + 6, y + 18, (v * 100).toFixed(1).replace('.', ',') + ' %', { class: 'ink num' });
-    r.addEventListener('mousemove', (e) => showTip(e, `<div class="h">${SERIES[k][0]}</div><div class="r"><span>Part des votes</span><b>${(v * 100).toFixed(2).replace('.', ',')} %</b></div>`)); r.addEventListener('mouseleave', hideTip);
+    txt(s, X(v) + 6, y + 18, (v * 100).toFixed(1) + ' %', { class: 'ink num' });
+    r.addEventListener('mousemove', (e) => showTip(e, `<div class="h">${SERIES[k][0]}</div><div class="r"><span>Vote share</span><b>${(v * 100).toFixed(2)} %</b></div>`)); r.addEventListener('mouseleave', hideTip);
   });
   el('line', { x1: X(.02), x2: X(.02), y1: 0, y2: h - 22, stroke: css('--bad'), 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, s);
-  txt(s, X(.02) + 4, 10, 'seuil 2 %', { style: `fill:${css('--bad')};font-weight:600;font-size:11px` });
+  txt(s, X(.02) + 4, 10, '2 % threshold', { style: `fill:${css('--bad')};font-weight:600;font-size:11px` });
 }
 
 // ---------- 3 · PIL stacked ----------
-// [epoch, Curve BOLD/USDC, Uni v4, BOLD/LUSD, Bribes Convex, IPOR, Autres, qualifying]
+// [epoch, Curve BOLD/USDC, Uni v4, BOLD/LUSD, Bribes Convex, IPOR, Other, qualifying]
 const PIL = [[2,40659,0,6148,0,0,8844,3],[3,31131,0,5187,0,0,9144,3],[4,27866,0,4639,0,0,8322,3],[5,25109,0,3799,0,0,8927,4],[6,21174,0,3398,0,0,9486,5],[7,17300,0,2915,0,0,9033,5],[8,14664,0,2647,0,0,7570,5],[9,13674,0,2494,0,0,9520,6],[10,11407,0,2001,0,0,5232,6],[11,12705,0,2247,0,0,11433,6],[12,10383,0,1837,0,0,9054,6],[13,8979,0,1529,0,0,7875,6],[14,9626,0,1627,0,0,8302,6],[15,8200,0,1372,0,0,7007,6],[16,8276,0,1399,0,0,7196,6],[17,9370,0,1585,0,0,8338,6],[18,8672,0,1443,0,0,7661,6],[19,7060,0,1120,0,0,6473,6],[20,7116,0,1119,0,0,4517,6],[21,9638,0,1424,0,0,5827,6],[22,6438,275,929,0,0,5424,7],[23,6749,293,978,0,0,3923,7],[24,7844,344,1138,0,0,6712,7],[25,7954,349,1155,0,0,4634,7],[26,8368,366,1208,0,0,7099,7],[27,6338,279,915,0,0,3679,7],[28,7388,323,1053,0,0,5992,7],[29,6676,294,952,0,0,3783,7],[30,6457,285,894,0,0,5205,7],[31,6789,301,935,0,0,3829,7],[32,8057,360,1113,0,0,4435,7],[33,9451,2518,1332,0,0,3549,6],[34,7844,2418,1087,0,0,3004,6],[35,6425,1572,890,0,0,2364,6],[36,6289,1549,870,0,0,3605,6],[37,5507,1321,761,0,0,3156,6],[38,5465,1399,756,0,0,3048,6],[39,6945,1922,941,0,0,3756,6],[40,9283,2763,1268,0,0,3255,6],[41,6011,1797,820,0,0,2537,6],[42,5016,1521,684,0,0,2130,6],[43,4602,1407,630,0,0,1983,6],[44,4770,1464,653,0,0,1991,6],[45,4010,1248,551,0,0,1696,6],[46,3964,1238,544,0,0,1694,6],[47,3916,2628,580,0,0,562,6],[48,4646,3147,691,0,0,666,6],[49,5411,3476,810,0,0,349,5],[50,11916,6592,1784,0,0,770,5],[51,4689,2807,678,0,0,0,4],[52,4250,2268,617,0,0,302,4],[53,4140,2195,595,0,0,293,4],[54,3813,2037,548,0,0,270,4],[55,3609,1898,534,0,0,0,4],[56,4028,2154,597,0,0,0,3],[57,4054,2165,606,0,0,0,3],[58,6774,3507,934,0,1182,0,4],[59,9917,5004,1364,0,1923,0,4],[60,7405,3782,1023,0,1451,0,4],[61,10161,5171,1420,512,1785,0,5],[62,8410,4315,1175,428,1495,0,5],[63,5645,2919,781,290,1016,0,5],[64,6678,3478,924,347,1224,0,5],[65,5612,2943,777,294,1033,0,5],[66,5683,3001,786,293,1023,0,5],[67,7130,3784,988,372,1282,0,5],[68,12322,6569,1708,635,2211,0,5],[69,5417,2906,750,281,969,0,5],[70,4721,2548,654,247,841,0,5],[71,5120,2686,707,263,883,0,5],[72,5255,2772,726,635,614,0,5],[73,7070,3963,977,868,592,0,5],[74,5115,2904,706,630,349,0,5],[75,5204,2833,718,582,353,0,5],[76,5263,2834,714,584,266,0,5],[77,5422,2933,735,604,201,0,5],[78,6368,3462,864,712,237,0,5],[79,5142,2813,697,579,193,0,5],[80,62452,34304,8459,7051,2335,0,5]];
 document.getElementById('lg-pil').innerHTML = SERIES.map(([n, c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join('');
 function drawPil() {
@@ -390,21 +389,21 @@ function drawPil() {
     if ((r[0] - 2) % 13 === 0 || r[0] === 80) txt(s, x + wd / 2, B + 16, r[0], { 'text-anchor': 'middle', class: 'muted num' });
     const hit = el('rect', { x: L + i * bw, y: T - 10, width: bw, height: B - T + 10, fill: 'transparent' }, s);
     const tot = r.slice(1, 7).reduce((a, b) => a + b, 0);
-    hit.addEventListener('mousemove', (e) => { g.setAttribute('opacity', .8); showTip(e, `<div class="h">Epoch ${r[0]} · ${fmt(tot)} BOLD</div>` + SERIES.map(([n, c], k) => r[k + 1] ? `<div class="r"><span><i style="background:var(${c})"></i>${n}</span><span>${fmt(r[k + 1])}</span></div>` : '').join('') + `<div class="r" style="color:var(--ink-muted)"><span>Initiatives qualifiées</span><span>${r[7]}</span></div>`); });
+    hit.addEventListener('mousemove', (e) => { g.setAttribute('opacity', .8); showTip(e, `<div class="h">Epoch ${r[0]} · ${fmt(tot)} BOLD</div>` + SERIES.map(([n, c], k) => r[k + 1] ? `<div class="r"><span><i style="background:var(${c})"></i>${n}</span><span>${fmt(r[k + 1])}</span></div>` : '').join('') + `<div class="r" style="color:var(--ink-muted)"><span>Qualifying initiatives</span><span>${r[7]}</span></div>`); });
     hit.addEventListener('mouseleave', () => { g.removeAttribute('opacity'); hideTip(); });
   });
   // epoch 80 overflow marker
   const x80 = L + (PIL.length - 1) * bw + bw / 2;
   el('path', { d: `M${x80 - 6} ${T + 6} l4 -4 l4 4 l4 -4`, stroke: css('--surface'), 'stroke-width': 3, fill: 'none' }, s);
-  txt(s, x80 - 4, T - 6, '114 601 ↑', { 'text-anchor': 'end', class: 'ink num', style: 'font-weight:600' });
+  txt(s, x80 - 4, T - 6, '114,601 ↑', { 'text-anchor': 'end', class: 'ink num', style: 'font-weight:600' });
   txt(s, L, h - 2, 'epoch', { class: 'muted' });
 }
 
 // ---------- 4 · TVL by venue ----------
 const TVL = [
   ['DEX', [['Curve BOLD/USDC', 8.73], ['Uniswap v4 BOLD/USDC', 3.81], ['Uniswap v3 BOLD/USDC', 1.41], ['Uniswap v4 BOLD/ETH', .71], ['Curve BOLD/LUSD', .64], ['Aero BOLD/USDC', .59], ['Curve BOLD/avUSD', .14], ['Curve HAI/BOLD (Optimism)', .063], ['Curve fxUSD/USDC/USDaf/BOLD', .030]]],
-  ['Prêt', [['Inverse FiRM ysyBOLD', 1.58], ['Tangent Curve BOLD/USDC', .36], ['Flexmeow ysyBOLD/USDC', .29], ['Asymmetry ysyBOLD/USDaf', .17]]],
-  ['Coffre', [['IPOR Liquity ETH Carry', 12.24]]],
+  ['Lending', [['Inverse FiRM ysyBOLD', 1.58], ['Tangent Curve BOLD/USDC', .36], ['Flexmeow ysyBOLD/USDC', .29], ['Asymmetry ysyBOLD/USDaf', .17]]],
+  ['Vault', [['IPOR Liquity ETH Carry', 12.24]]],
   ['Stability Pools', [['SP WETH', 10.49], ['SP wstETH', 6.76], ['SP rETH', 4.62]]]];
 function drawTvl() {
   const rows = []; TVL.forEach(([g, vs]) => { rows.push({ g }); vs.forEach((v) => rows.push({ n: v[0], v: v[1], grp: g })); });
@@ -415,13 +414,13 @@ function drawTvl() {
     if (r.g) { txt(s, 0, y + 16, r.g.toUpperCase(), { style: `fill:${css('--accent')};font:500 10.5px JetBrains Mono,monospace;letter-spacing:.08em` }); return; }
     txt(s, x0 - 8, y + 15, r.n, { 'text-anchor': 'end', class: 'ink', style: 'font-size:11.5px' });
     const b = el('rect', { x: x0, y: y + 4, width: Math.max(2, X(r.v) - x0), height: 14, rx: 3, fill: css('--s1') }, s);
-    txt(s, X(r.v) + 5, y + 15, r.v >= 1 ? r.v.toFixed(2).replace('.', ',') : r.v.toFixed(2).replace('.', ','), { class: 'muted num' });
-    b.addEventListener('mousemove', (e) => showTip(e, `<div class="h">${r.n}</div><div class="r"><span>${r.grp}</span><b>${(r.v).toFixed(2).replace('.', ',')} M$</b></div>`)); b.addEventListener('mouseleave', hideTip);
+    txt(s, X(r.v) + 5, y + 15, r.v >= 1 ? r.v.toFixed(2) : r.v.toFixed(2), { class: 'muted num' });
+    b.addEventListener('mousemove', (e) => showTip(e, `<div class="h">${r.n}</div><div class="r"><span>${r.grp}</span><b>$${(r.v).toFixed(2)}M</b></div>`)); b.addEventListener('mouseleave', hideTip);
   });
 }
 
 // ---------- 5 · fee split ----------
-const FEES = [['Curve', .50, 'veCRV 50 %'], ['Uniswap v3 BOLD/USDC', .75, 'protocole 25 %'], ['Uniswap v4 BOLD/USDC', .80, 'protocole 20 %'], ['Aero BOLD/USDC (stakée)', 0, 'voters 100 %']];
+const FEES = [['Curve', .50, 'veCRV 50 %'], ['Uniswap v3 BOLD/USDC', .75, 'protocol 25 %'], ['Uniswap v4 BOLD/USDC', .80, 'protocol 20 %'], ['Aero BOLD/USDC (staked)', 0, 'voters 100 %']];
 function drawFees() {
   const rowH = 34, h = FEES.length * rowH + 4, [s, w] = svgIn('c-fees', h), labW = Math.min(180, w * .38), x0 = labW, x1 = w - 4, X = (v) => x0 + v * (x1 - x0);
   FEES.forEach(([n, lp, other], i) => {
@@ -441,21 +440,21 @@ function drawWf() {
   const n = 4, slot = (R - L) / n, bw = Math.min(70, slot * .55); let acc = 0;
   steps.forEach(([lab, v, c], i) => {
     const cx = L + slot * (i + .5); el('rect', { x: cx - bw / 2, y: Y(acc + v), width: bw, height: Y(acc) - Y(acc + v), rx: 3, fill: css(c) }, s);
-    txt(s, cx, Y(acc + v) - 6, '+' + fmt(v) + ' $', { 'text-anchor': 'middle', class: 'ink num', style: 'font-weight:600' }); txt(s, cx, B + 16, lab, { 'text-anchor': 'middle' });
+    txt(s, cx, Y(acc + v) - 6, '+$' + fmt(v), { 'text-anchor': 'middle', class: 'ink num', style: 'font-weight:600' }); txt(s, cx, B + 16, lab, { 'text-anchor': 'middle' });
     acc += v; el('line', { x1: cx + bw / 2, x2: cx + slot - bw / 2, y1: Y(acc), y2: Y(acc), stroke: css('--ink-muted'), 'stroke-dasharray': '3 3' }, s);
   });
   const cx = L + slot * 3.5; el('rect', { x: cx - bw / 2, y: Y(total), width: bw, height: B - Y(total), rx: 3, fill: css('--ink') }, s);
-  txt(s, cx, Y(total) - 6, fmt(total) + ' $', { 'text-anchor': 'middle', class: 'ink num', style: 'font-weight:700' }); txt(s, cx, B + 16, 'Revenus', { 'text-anchor': 'middle', class: 'ink', style: 'font-weight:600' });
-  txt(s, R, T - 8, '× 52 ÷ 8,73 M$ = 4,0 % APR', { 'text-anchor': 'end', class: 'ink num', style: 'font-weight:600' });
+  txt(s, cx, Y(total) - 6, '$' + fmt(total), { 'text-anchor': 'middle', class: 'ink num', style: 'font-weight:700' }); txt(s, cx, B + 16, 'Revenue', { 'text-anchor': 'middle', class: 'ink', style: 'font-weight:600' });
+  txt(s, R, T - 8, '× 52 ÷ $8.73M = 4.0 % APR', { 'text-anchor': 'end', class: 'ink num', style: 'font-weight:600' });
 }
 
 // ---------- 7 · confidence ladder ----------
 const CONF = [
-  ['Mesuré onchain', 'Aero BOLD/USDC', 'xAERO gagnés staker par staker (earned fin − début + claims)', 'g'],
-  ['Lu au contrat', 'Curve BOLD/USDC, BOLD/avUSD', 'CRV.rate() × gauge_relative_weight × 7 j, au bloc de l\'epoch', 'g'],
-  ['Reconstruit', 'Inverse FiRM', 'Termes Merkl (API) appliqués à la dette DOLA onchain, règle MAX_APR', 'a'],
-  ['Constante de gouvernance', 'Curve HAI/BOLD', '50 KITE/jour (Tally), revérifié à la main', 'w'],
-  ['Résidu DefiLlama', 'fxUSD/USDC/USDaf/BOLD', 'APY reward − PIL connu ; pas encore revérifié', 'b']];
+  ['Measured onchain', 'Aero BOLD/USDC', 'xAERO earned staker by staker (earned end − start + claims)', 'g'],
+  ['Read from the contract', 'Curve BOLD/USDC, BOLD/avUSD', 'CRV.rate() × gauge_relative_weight × 7 d, at the epoch\'s block', 'g'],
+  ['Rebuilt', 'Inverse FiRM', 'Merkl terms (API) applied to the onchain DOLA debt, MAX_APR rule', 'a'],
+  ['Governance constant', 'Curve HAI/BOLD', '50 KITE/day (Tally), rechecked by hand', 'w'],
+  ['DefiLlama residual', 'fxUSD/USDC/USDaf/BOLD', 'reward APY − known PIL; not rechecked yet', 'b']];
 function drawConf() {
   const rowH = 54, h = CONF.length * rowH + 4, [s, w] = svgIn('c-conf', h), barMax = Math.min(110, w * .2);
   CONF.forEach(([lvl, who, how, k], i) => {
@@ -471,21 +470,21 @@ function drawConf() {
 // ---------- 9 · pipeline ----------
 function drawPipe() {
   const narrow = W('c-pipe') < 560;
-  const nodes = [['Sauvegarde', 'backups/'], ['Gouvernance', 'fetch-data.js'], ['10 lots venues', '4 en parallèle'], ['Enrichir', 'CRV, taux, emprunt'], ['Injecter', 'splice-live-data'], ['Contrôler', 'Edge + rapport']];
+  const nodes = [['Back up', 'backups/'], ['Governance', 'fetch-data.js'], ['10 venue batches', '4 in parallel'], ['Enrich', 'CRV, rates, borrow'], ['Inject', 'splice-live-data'], ['Check', 'Edge + report']];
   if (narrow) {
     const rowH = 46, h = nodes.length * rowH + 50, [s, w] = svgIn('c-pipe', h);
     nodes.forEach(([a, b], i) => { const y = i * rowH; el('rect', { x: 0, y, width: w * .62, height: 36, rx: 6, fill: css('--surface-2'), stroke: css('--border-strong') }, s); txt(s, 12, y + 15, a, { class: 'ink', style: 'font-weight:600' }); txt(s, 12, y + 29, b, { class: 'muted', style: 'font-size:11px' }); if (i) el('path', { d: `M24 ${y - 10} V${y}`, stroke: css('--ink-muted') }, s); });
     const y2 = 2 * rowH; el('rect', { x: w * .66, y: 0, width: w * .34, height: 4 * rowH + 36, rx: 6, fill: css('--accent-wash'), stroke: css('--accent'), 'stroke-dasharray': '4 3' }, s);
-    txt(s, w * .66 + 8, 18, 'Forks', { class: 'ink', style: 'font-weight:600' }); txt(s, w * .66 + 8, 33, 'en parallèle', { class: 'muted', style: 'font-size:11px' }); txt(s, w * .66 + 8, 4 * rowH + 28, 'fusion →', { class: 'muted', style: 'font-size:11px' });
-    txt(s, 0, h - 14, 'RPC → .rpc-cache/ (blocs passés gardés)', { class: 'muted', style: 'font-size:11px' }); void y2; return;
+    txt(s, w * .66 + 8, 18, 'Forks', { class: 'ink', style: 'font-weight:600' }); txt(s, w * .66 + 8, 33, 'in parallel', { class: 'muted', style: 'font-size:11px' }); txt(s, w * .66 + 8, 4 * rowH + 28, 'merge →', { class: 'muted', style: 'font-size:11px' });
+    txt(s, 0, h - 14, 'RPC → .rpc-cache/ (past blocks kept)', { class: 'muted', style: 'font-size:11px' }); void y2; return;
   }
   const h = 170, [s, w] = svgIn('c-pipe', h), n = nodes.length, gap = 12, bw = (w - gap * (n - 1)) / n;
   nodes.forEach(([a, b], i) => { const x = i * (bw + gap); el('rect', { x, y: 20, width: bw, height: 48, rx: 6, fill: i === 2 ? css('--accent-wash') : css('--surface-2'), stroke: i === 2 ? css('--accent') : css('--border-strong') }, s); txt(s, x + 10, 40, a, { class: 'ink', style: 'font-weight:600' }); txt(s, x + 10, 57, b, { class: 'muted', style: 'font-size:11px' }); if (i) el('path', { d: `M${x - gap + 1} 44 h${gap - 4} m-4 -4 l4 4 l-4 4`, stroke: css('--ink-muted'), fill: 'none' }, s); txt(s, x, 12, String(i + 1).padStart(2, '0'), { class: 'muted mono', style: 'font-size:10.5px' }); });
   const x0 = bw + gap, x1 = 4 * (bw + gap) + bw * .5;
   el('rect', { x: x0, y: 96, width: x1 - x0, height: 30, rx: 6, fill: 'none', stroke: css('--accent'), 'stroke-dasharray': '4 3' }, s);
-  txt(s, x0 + 10, 115, 'Friendly fork venues : refresh en parallèle, fusionné après l\'injection', { class: 'ink', style: 'font-size:11.5px' });
+  txt(s, x0 + 10, 115, 'Friendly fork venues: refreshed in parallel, merged after the injection', { class: 'ink', style: 'font-size:11.5px' });
   el('path', { d: `M${x1} 111 h8 V68`, stroke: css('--accent'), fill: 'none' }, s);
-  txt(s, 0, 156, 'Chaque appel RPC fixé sur un bloc passé est servi par .rpc-cache/ au refresh suivant.', { class: 'muted', style: 'font-size:11.5px' });
+  txt(s, 0, 156, 'Every RPC call pinned to a past block is served by .rpc-cache/ on the next refresh.', { class: 'muted', style: 'font-size:11.5px' });
 }
 
 const all = () => { drawEpoch(); drawVote(); drawPil(); drawTvl(); drawFees(); drawWf(); drawConf(); drawPipe(); };
