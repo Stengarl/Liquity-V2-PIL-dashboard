@@ -12,6 +12,7 @@
   .m-stat b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .m-stat span { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
   .m-lead b { color: var(--ink); font-weight: 600; }
+  .m-lead + .m-lead { margin-top: 12px; }
   /* two parts: cards in the hero (with their section buttons), then one block per part with its own header band */
   .m-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; }
   .m-part-card { padding: 16px 18px; border: 1px solid var(--border); border-top: 3px solid var(--m-pil); border-radius: 14px; background: var(--surface); }
@@ -45,8 +46,16 @@
   .m-sec { margin-top: 52px; scroll-margin-top: 16px; }
   .m-kicker { font-size: 13px; color: var(--accent); font-weight: 600; margin: 0 0 4px; }
   .m-sec h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; text-wrap: balance; }
-  .m-sec p { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); max-width: 72ch; margin: 0 0 10px; }
+  .m-sec p { font-size: 14.5px; line-height: 1.7; color: var(--ink-2); max-width: 68ch; margin: 0 0 16px; }
   .m-sec p b { color: var(--ink); font-weight: 600; }
+  /* "Reading the tab" blocks (2026-12-13): the intros that used to sit on each tab, plus the table controls */
+  .m-how { list-style: none; margin: 4px 0 18px; padding: 0; display: grid; gap: 8px; max-width: 68ch; }
+  .m-how li { padding: 10px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+  .m-how li b { color: var(--ink); font-weight: 600; }
+  /* each tab's header: title, then a quiet link to its "Reading the tab" block on the Methodology page */
+  .section-head:has(.howto) { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+  .howto { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .howto:hover { text-decoration: underline; text-underline-offset: 3px; }
   .m-sec code, .m-fx code { font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
   .m-fig { margin: 18px 0 6px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
   .m-cap { font-size: 12.5px; color: var(--ink-muted); margin: 12px 0 0; line-height: 1.5; }

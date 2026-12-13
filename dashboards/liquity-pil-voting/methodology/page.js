@@ -50,6 +50,14 @@
         return '<button type="button" data-go="' + s.id + '"><span>' + esc(m ? m[1] : '') + '</span>' + esc(m ? m[2] : k) + '</button>';
       }).join('');
     });
+    // "How to read this tab" links on each tab: open Methodology at that tab's block
+    document.addEventListener('click', (ev) => {
+      const h = ev.target.closest('button[data-method]');
+      if (!h || !$m('tabMethod')) return;
+      $m('tabMethod').click();
+      const t = $m(h.dataset.method);
+      if (t) t.scrollIntoView({ block: 'start' });
+    });
     $m('section-methodology').addEventListener('click', (ev) => {
       const go = ev.target.closest('button[data-go]');
       if (go) { document.getElementById(go.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }

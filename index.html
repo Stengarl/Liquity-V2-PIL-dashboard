@@ -424,6 +424,7 @@
   .m-stat b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .m-stat span { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
   .m-lead b { color: var(--ink); font-weight: 600; }
+  .m-lead + .m-lead { margin-top: 12px; }
   /* two parts: cards in the hero (with their section buttons), then one block per part with its own header band */
   .m-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; }
   .m-part-card { padding: 16px 18px; border: 1px solid var(--border); border-top: 3px solid var(--m-pil); border-radius: 14px; background: var(--surface); }
@@ -457,8 +458,16 @@
   .m-sec { margin-top: 52px; scroll-margin-top: 16px; }
   .m-kicker { font-size: 13px; color: var(--accent); font-weight: 600; margin: 0 0 4px; }
   .m-sec h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; text-wrap: balance; }
-  .m-sec p { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); max-width: 72ch; margin: 0 0 10px; }
+  .m-sec p { font-size: 14.5px; line-height: 1.7; color: var(--ink-2); max-width: 68ch; margin: 0 0 16px; }
   .m-sec p b { color: var(--ink); font-weight: 600; }
+  /* "Reading the tab" blocks (2026-12-13): the intros that used to sit on each tab, plus the table controls */
+  .m-how { list-style: none; margin: 4px 0 18px; padding: 0; display: grid; gap: 8px; max-width: 68ch; }
+  .m-how li { padding: 10px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+  .m-how li b { color: var(--ink); font-weight: 600; }
+  /* each tab's header: title, then a quiet link to its "Reading the tab" block on the Methodology page */
+  .section-head:has(.howto) { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+  .howto { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .howto:hover { text-decoration: underline; text-underline-offset: 3px; }
   .m-sec code, .m-fx code { font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
   .m-fig { margin: 18px 0 6px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
   .m-cap { font-size: 12.5px; color: var(--ink-muted); margin: 12px 0 0; line-height: 1.5; }
@@ -678,12 +687,7 @@
   <section class="page-section" id="section-liquidity-initiatives">
     <div class="section-head">
       <h2 class="section-title">Liquidity Initiatives</h2>
-      <p class="section-note">
-        Every initiative that has ever received PIL votes. <b>Bribes</b> are amounts deposited directly
-        on the initiative's contract to incentivize LQTY stakers to vote for it: a bribe market
-        native to the Liquity protocol, read onchain.
-        Click a row for its epoch-by-epoch detail, tick several rows to compare, and click a column header to sort.
-      </p>
+      <button type="button" class="howto" data-method="m-use-pil">How to read this tab →</button>
     </div>
 
     <div id="flowCard"></div>
@@ -709,11 +713,7 @@
   <section class="page-section" id="section-pools">
     <div class="section-head">
       <h2 class="section-title">BOLD venues</h2>
-      <p class="section-note">
-        <span id="poolsCount">17</span> places to put BOLD to work: DEX pools, lending markets, vaults and Liquity's Stability Pools.
-        Pick a type and a date range: the chart and the table both cover that range, day by day.
-        Click a row for its epoch-by-epoch detail, tick several rows to compare them, click a column header to sort.
-      </p>
+      <button type="button" class="howto" data-method="m-use-venues">How to read this tab →</button>
     </div>
 
     <div class="vr-filters">
@@ -739,11 +739,7 @@
   <section class="page-section" id="section-forks">
     <div class="section-head">
       <h2 class="section-title">Friendly fork venues</h2>
-      <p class="section-note">
-        <span id="forkCount">16</span> venues (liquidity pools, lending markets and Stability Pools) for the stablecoins of five friendly forks of Liquity V2:
-        <b>feUSD</b> (Felix, HyperEVM), <b>CDP</b> (Ēnosys Loans, Flare), <b>BD</b> (Base Dollar, Base), <b>USDaf</b> (Asymmetry, Ethereum) and <b>JPYdf</b> (JPY DeFi, Ethereum).
-        As on the BOLD venues tab: pick a type, a stablecoin and a date range; the chart and the table both cover that range, day by day. None of these forks runs PIL, so revenue is LP fees, interest or liquidation premiums plus the incentives each venue pays. Click a row for its epoch-by-epoch detail, tick several rows to compare them, click a column header to sort.
-      </p>
+      <button type="button" class="howto" data-method="m-forks">How to read this tab →</button>
     </div>
 
     <div class="vr-filters">
@@ -769,7 +765,8 @@
   <section class="page-section m-page" id="section-methodology">
     <div class="m-hero">
       <h2 class="m-title">How every figure on this dashboard is measured</h2>
-      <p class="m-lead">Two parts, one per page of the dashboard. <b>PIL voting</b> explains where the PIL pot comes from, how votes split it and when it is paid. <b>BOLD venues</b> explains how each venue's TVL, revenue and APR are measured, day by day. Everything is read onchain: votes and PIL from Liquity's Governance contract, venue revenue from each pool's or vault's own events and state, prices from DefiLlama. App front-ends are only a cross-check, never a source.</p>
+      <p class="m-lead">Two parts, one per page of the dashboard. <b>PIL voting</b> explains where the PIL pot comes from, how votes split it and when it is paid. <b>BOLD venues</b> explains how each venue's TVL, revenue and APR are measured, day by day.</p>
+      <p class="m-lead">Everything is read onchain: votes and PIL from Liquity's Governance contract, venue revenue from each pool's or vault's own events and state, prices from DefiLlama. App front-ends are only a cross-check, never a source.</p>
       <div class="m-parts">
         <div class="m-part-card" data-part="pil">
           <p class="m-part-num">Part 1</p>
@@ -807,6 +804,19 @@
         <div><dt>Voting power</dt><dd>LQTY allocated × time staked: older stakes weigh more.</dd></div>
       </dl>
 
+      <div class="m-sec" id="m-use-pil">
+        <p class="m-kicker">Reading the tab</p>
+        <h3>What the PIL voting tab shows</h3>
+        <p>Three blocks, top to bottom. First the epoch in progress: PIL accrued so far, each initiative's share of the votes and the time left to vote (1.5). Then the BOLD each initiative received, epoch by epoch.</p>
+        <p>Last comes <b>Liquidity Initiatives</b>, every initiative that has ever received PIL votes, with the incentive flows above the table.</p>
+        <p><b>Bribes</b> are amounts deposited on an initiative's contract to get LQTY stakers to vote for it. This bribe market is native to Liquity and read onchain (1.4).</p>
+        <ul class="m-how">
+          <li><b>Click a row</b> to open its epoch-by-epoch detail.</li>
+          <li><b>Tick several rows</b> to compare them side by side.</li>
+          <li><b>Click a column header</b> to sort the table.</li>
+        </ul>
+      </div>
+
       <div class="m-sec" id="m-source">
         <p class="m-kicker">1.1 · Where PIL comes from</p>
         <h3>A quarter of all borrower interest is voted out every week</h3>
@@ -826,7 +836,9 @@
       <div class="m-sec" id="m-votes">
         <p class="m-kicker">1.2 · Votes</p>
         <h3>Initiatives need 2&nbsp;% of the votes, then get a pro-rata share</h3>
-        <p>Voting power grows the longer LQTY stays staked. The dashboard uses the contract's own formula, <code>votes = LQTY allocated × time − offset</code>, read at the end of each epoch. Each initiative gets the pot in proportion to its votes. One under <b>2&nbsp;%</b> of the counted votes receives nothing: its share stays in Governance and rolls into the next epoch's pot. Allocations for the epoch that just closed are read straight from the contract, not from Liquity's API, which lags for up to ~1.5 h after the boundary.</p>
+        <p>Voting power grows the longer LQTY stays staked. The dashboard uses the contract's own formula, <code>votes = LQTY allocated × time − offset</code>, read at the end of each epoch.</p>
+        <p>Each initiative gets the pot in proportion to its votes. One under <b>2&nbsp;%</b> of the counted votes receives nothing: its share stays in Governance and rolls into the next epoch's pot.</p>
+        <p>Allocations for the epoch that just closed are read straight from the contract, not from Liquity's API, which lags for up to ~1.5 h after the boundary.</p>
         <div class="m-fx"><b>PIL</b><sub>i</sub> = pot × votes<sub>i</sub> ÷ all counted votes, if votes<sub>i</sub> ≥ 2&nbsp;% (else 0)</div>
         <div class="m-fig" id="mVotesFig"></div>
       </div>
@@ -834,7 +846,8 @@
       <div class="m-sec" id="m-timing">
         <p class="m-kicker">1.3 · Timing</p>
         <h3>PIL is voted in one epoch and paid in the next</h3>
-        <p>The amount an initiative earns is fixed onchain the moment epoch N ends. It is paid out during epoch N+1, when someone calls <code>claimForInitiative</code>, hours to days later. Until then it is read from <code>getInitiativeState</code> and shown as <b>claimable</b>. The PIL voting tab books PIL in epoch N, the week it was voted. The BOLD venues tab books it in N+1, the week LPs actually receive it (see 2.3).</p>
+        <p>The amount an initiative earns is fixed onchain the moment epoch N ends. It is paid out during epoch N+1, when someone calls <code>claimForInitiative</code>, hours to days later. Until then it is read from <code>getInitiativeState</code> and shown as <b>claimable</b>.</p>
+        <p>The PIL voting tab books PIL in epoch N, the week it was voted. The BOLD venues tab books it in N+1, the week LPs actually receive it (see 2.3).</p>
         <div class="m-fig">
           <div class="m-tl">
             <div class="m-ep">
@@ -859,7 +872,8 @@
       <div class="m-sec" id="m-initiatives">
         <p class="m-kicker">1.4 · Initiatives and bribes</p>
         <h3>Bribes, and the one initiative that pays them out</h3>
-        <p>Anyone can deposit a <b>bribe</b> on an initiative built on Liquity's <code>BribeInitiative</code>. LQTY stakers who voted for it claim the bribe in proportion to their votes. Deposits are read from <code>DepositBribe</code> events. <b>Bribes BOLD/USDC</b> works the other way round: it forwards its PIL to Votium as bribes for Convex votes on the Curve BOLD/USDC gauge. Its return is the CRV attributable to Convex's votes, drawn dashed in the incentive flows.</p>
+        <p>Anyone can deposit a <b>bribe</b> on an initiative built on Liquity's <code>BribeInitiative</code>. LQTY stakers who voted for it claim the bribe in proportion to their votes. Deposits are read from <code>DepositBribe</code> events.</p>
+        <p><b>Bribes BOLD/USDC</b> works the other way round: it forwards its PIL to Votium as bribes for Convex votes on the Curve BOLD/USDC gauge. Its return is the CRV attributable to Convex's votes, drawn dashed in the incentive flows.</p>
         <div class="m-fig">
           <div class="m-chain" style="--n:3">
             <div class="m-node"><b>Briber</b><span>Deposits BOLD or a token on an initiative</span></div>
@@ -879,7 +893,8 @@
       <div class="m-sec" id="m-live">
         <p class="m-kicker">1.5 · The live epoch card</p>
         <h3>The epoch in progress, read in one call at one block</h3>
-        <p>The "Epoch in progress" card reads each initiative's votes and the PIL accrued so far with a single Multicall3 call, so every figure comes from the same block. The PIL accrued so far is the BOLD held by Governance minus what the last epoch still owes. Vote shares are projected to the epoch's end with the contract's own denominator, so they add up to 100&nbsp;%.</p>
+        <p>The "Epoch in progress" card reads each initiative's votes and the PIL accrued so far with a single Multicall3 call, so every figure comes from the same block.</p>
+        <p>The PIL accrued so far is the BOLD held by Governance minus what the last epoch still owes. Vote shares are projected to the epoch's end with the contract's own denominator, so they add up to 100&nbsp;%.</p>
         <div class="m-fig">
           <div class="m-chain" style="--n:3">
             <div class="m-node"><b>Ethereum</b><span>Governance: allocations, global state, BOLD balance</span></div>
@@ -912,10 +927,29 @@
         <div><dt>APR</dt><dd>Revenue over the range, annualized, over the range's average TVL. Past yield, not a forecast.</dd></div>
       </dl>
 
+      <div class="m-sec" id="m-use-venues">
+        <p class="m-kicker">Reading the tab</p>
+        <h3>What the BOLD venues tab shows</h3>
+        <p><span id="poolsCount">20</span> places to put BOLD to work: DEX pools, lending markets, vaults and Liquity's Stability Pools.</p>
+        <p>Pick a type, then a date range. The chart and the table both cover that range, day by day (2.3).</p>
+        <ul class="m-how">
+          <li><b>Click a row</b> to open its epoch-by-epoch detail.</li>
+          <li><b>Tick several rows</b> to compare them side by side.</li>
+          <li><b>Click a column header</b> to sort the table.</li>
+        </ul>
+        <p>The Friendly fork venues tab works the same way (2.6).</p>
+      </div>
+
       <div class="m-sec" id="m-revenue">
         <p class="m-kicker">2.1 · DEX pools: revenue and APR</p>
         <h3>Revenue is what LPs keep, plus PIL, plus other incentives</h3>
-        <p>For each venue and day, the dashboard adds three things. <b>LP fees</b> are the trading fees that liquidity providers keep, not the total fees traders pay. <b>PIL</b> is joined to the venue only when an initiative's contract points at it; the address is read onchain, never matched by name. <b>Other incentives</b> are CRV, xAERO, Merkl campaigns and similar rewards, at DefiLlama prices. Volume comes from each pool's swap events.</p>
+        <p>For each venue and day, the dashboard adds three things.</p>
+        <ul class="m-how">
+          <li><b>LP fees</b> are the trading fees that liquidity providers keep, not the total fees traders pay.</li>
+          <li><b>PIL</b> is joined to the venue only when an initiative's contract points at it. The address is read onchain, never matched by name.</li>
+          <li><b>Other incentives</b> are CRV, xAERO, Merkl campaigns and similar rewards, at DefiLlama prices.</li>
+        </ul>
+        <p>Volume comes from each pool's swap events.</p>
         <div class="m-fx"><b>APR</b> = revenue over the range × 365 ÷ days ÷ average daily TVL &nbsp;·&nbsp; <b>Revenue / $1 PIL</b> = revenue ÷ PIL</div>
         <div class="m-fig">
           <div class="m-two">
@@ -938,7 +972,9 @@
       <div class="m-sec" id="m-state">
         <p class="m-kicker">2.2 · Lending markets, vaults, Stability Pools</p>
         <h3>Revenue read from state at each day's last block</h3>
-        <p><b>Vaults and yield-bearing collateral</b> (IPOR, and the ysyBOLD held by Flexmeow, Asymmetry and Inverse FiRM) earn what their share price grows over the day. Any PIL a vault receives is shown separately, so the rest can be negative. In <b>lending markets</b>, PIL and incentives paid to borrowers count in total revenue but not in the lender APR; <b>Borrow APR</b> is the debt-weighted rate borrowers pay minus what is paid back to them. <b>Stability Pools</b> earn interest (BOLD minted to the pool, plus the change in yield accrued but not yet minted) and liquidation gains (collateral received × oracle price − BOLD burned, 5&nbsp;% of the debt on every liquidation); their APR counts interest only.</p>
+        <p><b>Vaults and yield-bearing collateral</b> (IPOR, and the ysyBOLD held by Flexmeow, Asymmetry and Inverse FiRM) earn what their share price grows over the day. Any PIL a vault receives is shown separately, so the rest can be negative.</p>
+        <p>In <b>lending markets</b>, PIL and incentives paid to borrowers count in total revenue but not in the lender APR. <b>Borrow APR</b> is the debt-weighted rate borrowers pay minus what is paid back to them.</p>
+        <p><b>Stability Pools</b> earn interest (BOLD minted to the pool, plus the change in yield accrued but not yet minted) and liquidation gains (collateral received × oracle price − BOLD burned, 5&nbsp;% of the debt on every liquidation); their APR counts interest only.</p>
         <div class="m-fig">
           <div class="m-sp">
             <svg viewBox="0 0 360 170" role="img" aria-label="Share price rising from p0 at the start of the day to p1 at the end">
@@ -964,7 +1000,10 @@
       <div class="m-sec" id="m-daily">
         <p class="m-kicker">2.3 · Daily rows and date ranges</p>
         <h3>Any range is a sum of days</h3>
-        <p>Each venue is measured once per UTC day with the same reads as its epoch row, so seven days of volume, LP fees and PIL add up to their epoch. Revenue read from a share price compounds day by day, so it can differ by a few percent from the weekly reading. Over the range you pick, <b>flows</b> are summed, <b>stocks</b> take the value of the last day, and <b>rates</b> divide the summed revenue by the average TVL. PIL arrives the epoch after its vote (1.3) and is spread evenly over that epoch's seven days. The chart's <b>Bar width</b> groups days into one bar per day or one per epoch; it changes the bars, not the totals.</p>
+        <p>Each venue is measured once per UTC day with the same reads as its epoch row, so seven days of volume, LP fees and PIL add up to their epoch. Revenue read from a share price compounds day by day, so it can differ by a few percent from the weekly reading.</p>
+        <p>Over the range you pick, <b>flows</b> are summed, <b>stocks</b> take the value of the last day, and <b>rates</b> divide the summed revenue by the average TVL.</p>
+        <p>PIL arrives the epoch after its vote (1.3) and is spread evenly over that epoch's seven days.</p>
+        <p>The chart's <b>Bar width</b> groups days into one bar per day or one per epoch; it changes the bars, not the totals.</p>
         <div class="m-fig">
           <div class="m-two">
             <div id="mDailyFig"></div>
@@ -984,7 +1023,9 @@
       <div class="m-sec" id="m-venues-live">
         <p class="m-kicker">2.4 · After the last refresh</p>
         <h3>Days past the refresh come from live readings</h3>
-        <p>A refresh measures every venue up to its snapshot. Ranges that run past it are completed with the live epoch card's readings, up to the latest block: <b>TVL now</b> for the venues it reads, and <b>volume and LP fees</b> per day for the swap venues, added up from their swap logs since the epoch's first block. PIL and other incentives of those days keep the refresh's own daily pace for the same epoch. Venues the live card cannot read stop at the snapshot.</p>
+        <p>A refresh measures every venue up to its snapshot. Ranges that run past it are completed with the live epoch card's readings, up to the latest block.</p>
+        <p>Those readings are <b>TVL now</b> for the venues it reads, and <b>volume and LP fees</b> per day for the swap venues, added up from their swap logs since the epoch's first block.</p>
+        <p>PIL and other incentives of those days keep the refresh's own daily pace for the same epoch. Venues the live card cannot read stop at the snapshot.</p>
         <div class="m-fig">
           <div class="m-live" id="mLiveFig">
             <div class="m-live-a"><b>Refresh rows</b><span>Every venue, every metric, one row per day</span></div>
@@ -997,22 +1038,33 @@
       <div class="m-sec" id="m-apr-now">
         <p class="m-kicker">2.5 · APR now</p>
         <h3>"APR now" is today's rate and ignores the chart range</h3>
-        <p>The APR column covers the chart range. <b>APR now</b> is what a deposit earns today: revenue of the last 24 hours over TVL now, annualized. For the swap venues the live card reads, fees are the 24 hours to the latest block. For the others, fees are the last full UTC day before the refresh. PIL and other incentives are paid at a flat rate per epoch, so this epoch's daily amount is used. Stability Pools count interest only, as in their APR. Aerodrome shows the better of staked and unstaked. Vaults have no APR now: their share price moves in steps, and one day annualized means little. A large gap between the two columns means the venue changed recently, often a new epoch with more or less PIL.</p>
+        <p>The APR column covers the chart range. <b>APR now</b> is what a deposit earns today: revenue of the last 24 hours over TVL now, annualized.</p>
+        <p>For the swap venues the live card reads, fees are the 24 hours to the latest block. For the others, fees are the last full UTC day before the refresh. PIL and other incentives are paid at a flat rate per epoch, so this epoch's daily amount is used.</p>
+        <p>Stability Pools count interest only, as in their APR. Aerodrome shows the better of staked and unstaked. Vaults have no APR now: their share price moves in steps, and one day annualized means little.</p>
+        <p>A large gap between the two columns means the venue changed recently, often a new epoch with more or less PIL.</p>
       </div>
 
       <div class="m-sec" id="m-forks">
         <p class="m-kicker">2.6 · Friendly fork venues</p>
         <h3>Fork stablecoins, same rules</h3>
-        <p id="mForkText">Venues for the stablecoins of five Liquity V2 forks are measured with the same rules, on their own chains, per epoch. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus each venue's own incentives. The venue list follows the rules of 2.7, with a $10,000 line instead of $20,000.</p>
+        <p id="mForkText">The Friendly fork venues tab covers <span id="forkCount">22</span> venues for the stablecoins of five Liquity V2 forks: liquidity pools, lending markets and Stability Pools.</p>
         <div class="m-chips" id="mForkChips"></div>
+        <p style="margin-top:18px">They are measured with the same rules as BOLD venues, on their own chains. None of these forks runs PIL voting, so revenue is LP fees, lending interest or liquidation gains, plus the incentives each venue pays.</p>
+        <p>The tab reads like BOLD venues, with one more filter: pick a type, a stablecoin and a date range. Rows, ticks and column headers work the same way.</p>
+        <p>The venue list follows the rules of 2.7, with a $10,000 line instead of $20,000.</p>
       </div>
 
       <div class="m-sec" id="m-venue-list">
         <p class="m-kicker">2.7 · Venue list</p>
         <h3>Venues join and leave the tables on their own</h3>
-        <p>Each refresh looks for new venues. GeckoTerminal lists every DEX pool holding BOLD (on Ethereum, Optimism, Base, Arbitrum and Sonic), ysyBOLD or one of the five fork stablecoins. DefiLlama lists the lending markets and vaults built on them. A venue not yet on the dashboard is added once it holds at least <b>$20,000</b> (BOLD) or <b>$10,000</b> (fork stablecoin). Two checks keep out TVL that is not really there. The coin's own balance in the pool must reach a tenth of the line. A pool that keeps no balance of its own (Uniswap v4, Balancer) must have traded at least 5&nbsp;% of its TVL over the last 30 days; empty Balancer pools that GeckoTerminal shows at $280k fail this. Wrappers of a venue already counted (Convex, Stake DAO, Beefy, Yearn's yBOLD) are not added, nor Stability Pools, which have their own readers.</p>
-        <p>A venue found this way gets no hand-written reader. It is measured from DefiLlama's daily TVL and APY and GeckoTerminal's daily volume: LP fees are the volume times the pool's fee tier, other incentives are the reward APY times the TVL, and a lending market's borrow rate and debt come from DefiLlama too. Protocol fee cuts are not known, so LP fees are the whole fee. These are the only figures on the dashboard not read onchain; such venues are marked <i>auto-added</i> in the tables.</p>
-        <p>A venue leaves the tables when its TVL stayed under the line on each of the last 14 days, unless it received PIL over those days. It is still measured and its history stays in the data, so it comes back the first day it is above the line again. Retired venues are listed under each table. <span id="mVenueListNow"></span></p>
+        <p>Each refresh looks for new venues. GeckoTerminal lists every DEX pool holding BOLD (on Ethereum, Optimism, Base, Arbitrum and Sonic), ysyBOLD or one of the five fork stablecoins. DefiLlama lists the lending markets and vaults built on them.</p>
+        <p>A venue not yet on the dashboard is added once it holds at least <b>$20,000</b> (BOLD) or <b>$10,000</b> (fork stablecoin).</p>
+        <p>Two checks keep out TVL that is not really there. The coin's own balance in the pool must reach a tenth of the line. A pool that keeps no balance of its own (Uniswap v4, Balancer) must have traded at least 5&nbsp;% of its TVL over the last 30 days; empty Balancer pools that GeckoTerminal shows at $280k fail this.</p>
+        <p>Wrappers of a venue already counted (Convex, Stake DAO, Beefy, Yearn's yBOLD) are not added, nor Stability Pools, which have their own readers.</p>
+        <p>A venue found this way gets no hand-written reader. It is measured from DefiLlama's daily TVL and APY and GeckoTerminal's daily volume: LP fees are the volume times the pool's fee tier, other incentives are the reward APY times the TVL, and a lending market's borrow rate and debt come from DefiLlama too.</p>
+        <p>Protocol fee cuts are not known, so LP fees are the whole fee. These are the only figures on the dashboard not read onchain; such venues are marked <i>auto-added</i> in the tables.</p>
+        <p>A venue leaves the tables when its TVL stayed under the line on each of the last 14 days, unless it received PIL over those days. It is still measured and its history stays in the data, so it comes back the first day it is above the line again.</p>
+        <p>Retired venues are listed under each table. <span id="mVenueListNow"></span></p>
       </div>
 
       <div class="m-sec" id="m-pipeline">
@@ -10551,7 +10603,7 @@ try { (function renderVenues() {
     const parts = [];
     if (out.length) parts.push('<b>Not shown</b>, TVL under ' + line + ' for ' + R.days + ' days: ' + out.map((x) => esc(x.label) + ' (since ' + fmtDateShort(Date.parse(x.since) / 1000) + ')').join(', ') + '.');
     if (auto.length) parts.push('<b>Auto-added</b>: ' + auto.map((p) => esc(p.label)).join(', ') + ', measured from DefiLlama and GeckoTerminal.');
-    parts.push('Each refresh adds any new venue holding ' + line + ' or more and retires a venue after ' + R.days + ' days under ' + line + ' (unless it gets PIL); it comes back once above the line (Methodology 2.7).');
+    if (parts.length) parts.push('How venues join and leave: Methodology 2.7.');
     return parts.join(' ');
   }
 
@@ -11031,6 +11083,14 @@ try { (function renderFooter() {
         const k = s.querySelector('.m-kicker').textContent, m = k.match(/^([\d.]+) · (.*)$/);
         return '<button type="button" data-go="' + s.id + '"><span>' + esc(m ? m[1] : '') + '</span>' + esc(m ? m[2] : k) + '</button>';
       }).join('');
+    });
+    // "How to read this tab" links on each tab: open Methodology at that tab's block
+    document.addEventListener('click', (ev) => {
+      const h = ev.target.closest('button[data-method]');
+      if (!h || !$m('tabMethod')) return;
+      $m('tabMethod').click();
+      const t = $m(h.dataset.method);
+      if (t) t.scrollIntoView({ block: 'start' });
     });
     $m('section-methodology').addEventListener('click', (ev) => {
       const go = ev.target.closest('button[data-go]');
@@ -11673,7 +11733,7 @@ try { (function renderForkRanges() {
     const parts = [];
     if (out.length) parts.push('<b>Not shown</b>, TVL under ' + line + ' for ' + R.days + ' days: ' + out.map((x) => esc(x.label) + ' (since ' + fmtDateShort(Date.parse(x.since) / 1000) + ')').join(', ') + '.');
     if (auto.length) parts.push('<b>Auto-added</b>: ' + auto.map((p) => esc(p.label)).join(', ') + ', measured from DefiLlama and GeckoTerminal.');
-    parts.push('Each refresh adds any new venue holding ' + line + ' or more and retires a venue after ' + R.days + ' days under ' + line + '; it comes back once above the line (Methodology 2.7).');
+    if (parts.length) parts.push('How venues join and leave: Methodology 2.7.');
     return parts.join(' ');
   }
 

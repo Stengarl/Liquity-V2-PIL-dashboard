@@ -418,7 +418,7 @@ try { (function renderForkRanges() {
     const parts = [];
     if (out.length) parts.push('<b>Not shown</b>, TVL under ' + line + ' for ' + R.days + ' days: ' + out.map((x) => esc(x.label) + ' (since ' + fmtDateShort(Date.parse(x.since) / 1000) + ')').join(', ') + '.');
     if (auto.length) parts.push('<b>Auto-added</b>: ' + auto.map((p) => esc(p.label)).join(', ') + ', measured from DefiLlama and GeckoTerminal.');
-    parts.push('Each refresh adds any new venue holding ' + line + ' or more and retires a venue after ' + R.days + ' days under ' + line + '; it comes back once above the line (Methodology 2.7).');
+    if (parts.length) parts.push('How venues join and leave: Methodology 2.7.');
     return parts.join(' ');
   }
 
