@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-12T13:09:58.846Z",
- "snapshotAt": "2026-12-12T13:07:21.303Z",
- "snapshotBlock": 26614348,
+ "generatedAt": "2026-12-15T10:20:27.698Z",
+ "snapshotAt": "2026-12-15T10:17:40.954Z",
+ "snapshotBlock": 26635051,
  "pools": [
   {
    "id": "liquity-sp-weth",
@@ -1742,21 +1742,21 @@
      "startsAt": 1796860800,
      "endsAt": 1797465600,
      "inProgress": true,
-     "tvlUsd": 3507085,
-     "deposits": 3507085.13,
-     "feesUsd": 1092.41,
-     "mintedBold": 1082.86,
-     "pendingDelta": 9.55,
-     "spCollBalance": 451.8681,
+     "tvlUsd": 3335543,
+     "deposits": 3335542.86,
+     "feesUsd": 2412.45,
+     "mintedBold": 2419.91,
+     "pendingDelta": -7.46,
+     "spCollBalance": 441.9734,
      "pilUsd": 0,
      "otherIncentivesUsd": 0,
      "liqRevenueUsd": 0,
      "liqDebtOffset": 0,
      "liqCollSent": 0,
      "liqCount": 0,
-     "totalRevenueUsd": 1092.41,
+     "totalRevenueUsd": 2412.45,
      "revenuePerDollarPil": null,
-     "estApr": 0.0162
+     "estApr": 0.0376
     }
    ]
   },
@@ -3499,11 +3499,11 @@
      "startsAt": 1796860800,
      "endsAt": 1797465600,
      "inProgress": true,
-     "tvlUsd": 6312498,
-     "deposits": 6312497.61,
-     "feesUsd": 3462.65,
-     "mintedBold": 3291.79,
-     "pendingDelta": 170.85,
+     "tvlUsd": 6739414,
+     "deposits": 6739413.65,
+     "feesUsd": 7054.81,
+     "mintedBold": 7094.6,
+     "pendingDelta": -39.79,
      "spCollBalance": 36.0797,
      "pilUsd": 0,
      "otherIncentivesUsd": 0,
@@ -3511,9 +3511,9 @@
      "liqDebtOffset": 0,
      "liqCollSent": 0,
      "liqCount": 0,
-     "totalRevenueUsd": 3462.65,
+     "totalRevenueUsd": 7054.81,
      "revenuePerDollarPil": null,
-     "estApr": 0.0285
+     "estApr": 0.0544
     }
    ]
   },
@@ -5256,21 +5256,21 @@
      "startsAt": 1796860800,
      "endsAt": 1797465600,
      "inProgress": true,
-     "tvlUsd": 1704590,
-     "deposits": 1704589.92,
-     "feesUsd": 1227.1,
-     "mintedBold": 1155.09,
-     "pendingDelta": 72.01,
-     "spCollBalance": 4.4726,
+     "tvlUsd": 1705098,
+     "deposits": 1705097.62,
+     "feesUsd": 2506.18,
+     "mintedBold": 2567.66,
+     "pendingDelta": -61.48,
+     "spCollBalance": 4.4202,
      "pilUsd": 0,
      "otherIncentivesUsd": 0,
      "liqRevenueUsd": 0,
      "liqDebtOffset": 0,
      "liqCollSent": 0,
      "liqCount": 0,
-     "totalRevenueUsd": 1227.1,
+     "totalRevenueUsd": 2506.18,
      "revenuePerDollarPil": null,
-     "estApr": 0.0374
+     "estApr": 0.0764
     }
    ]
   }

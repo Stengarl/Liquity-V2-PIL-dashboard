@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:07:21.303Z",
+  "generatedAt": "2026-12-15T10:17:40.954Z",
   "chain": "ethereum",
   "governanceAddress": "0x807def5e7d057df05c796f4bc75c3fe82bd6eee1",
   "dataSources": [
@@ -27,7 +27,7 @@
     "number": 84,
     "startsAt": 1796860800,
     "endsAt": 1797465600,
-    "secondsWithinEpoch": 220041,
+    "secondsWithinEpoch": 469060,
     "isVotingPhase": true
   },
   "latestCompletedEpoch": 83,
@@ -1034,8 +1034,8 @@
         },
         {
           "epoch": 84,
-          "voteLQTY": 17199784.57909828,
-          "voteShare": 0.543359,
+          "voteLQTY": 17733392.21695314,
+          "voteShare": 0.541692,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -1820,8 +1820,8 @@
         },
         {
           "epoch": 84,
-          "voteLQTY": 12523170.913982185,
-          "voteShare": 0.30292,
+          "voteLQTY": 13056778.551837046,
+          "voteShare": 0.309413,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -2831,7 +2831,7 @@
         {
           "epoch": 84,
           "voteLQTY": 2437783.8013909897,
-          "voteShare": 0.074578,
+          "voteShare": 0.0722,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -3141,7 +3141,7 @@
         {
           "epoch": 84,
           "voteLQTY": 2369640.6713533667,
-          "voteShare": 0.060926,
+          "voteShare": 0.059041,
           "passedThreshold": true,
           "boldClaimed": 0,
           "boldPending": 0
@@ -3467,7 +3467,7 @@
         {
           "epoch": 84,
           "voteLQTY": 709905.8471138298,
-          "voteShare": 0.018215,
+          "voteShare": 0.017651,
           "passedThreshold": false,
           "boldClaimed": 0,
           "boldPending": 0
@@ -6966,9 +6966,9 @@
       "inProgress": true,
       "activeInitiatives": 5,
       "qualifyingInitiatives": 4,
-      "top1Share": 0.543359,
-      "top3Share": 0.920857,
-      "hhi": 3966,
+      "top1Share": 0.541692,
+      "top3Share": 0.923305,
+      "hhi": 3982,
       "totalBoldClaimed": 0,
       "totalBoldPending": 0
     }

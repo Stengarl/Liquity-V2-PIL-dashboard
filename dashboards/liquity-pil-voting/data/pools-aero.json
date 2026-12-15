@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:07:21.000Z",
+  "generatedAt": "2026-12-15T10:17:40.000Z",
   "pools": [
     {
       "id": "aero-bold-usdc",
@@ -12,14 +12,14 @@
       "pilInitiative": null,
       "isDex": true,
       "incentivesProjection": {
-        "measuredAt": "2026-12-12T13:10:11.000Z",
+        "measuredAt": "2026-12-15T10:21:23.000Z",
         "windowSeconds": 86400,
-        "block": 26614363,
-        "xaeroPerWeek": 60.6,
-        "xaeroPriceUsd": 0.3399316505,
-        "usdPerWeek": 21,
-        "tvlUsd": 219639,
-        "aprOnTvl": 0.0049
+        "block": 26635070,
+        "xaeroPerWeek": 60.5,
+        "xaeroPriceUsd": 0.319755554,
+        "usdPerWeek": 19,
+        "tvlUsd": 160456,
+        "aprOnTvl": 0.0063
       },
       "firstDepositAt": "2026-10-21T14:44:23.000Z",
       "epochRows": [
@@ -107,15 +107,15 @@
           "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 1155.47,
+          "otherIncentivesUsd": 1155.42,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 2143.4989,
+              "amount": 2143.4067,
               "priceUsd": 0.539055918
             }
           ],
-          "totalRevenueUsd": 1155.47,
+          "totalRevenueUsd": 1155.42,
           "revenuePerDollarPil": null,
           "estApr": 0.1245
         },
@@ -139,15 +139,15 @@
           "stakedSharePct": 65.58,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2014.89,
+          "otherIncentivesUsd": 2014.96,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 4649.2416,
+              "amount": 4649.4124,
               "priceUsd": 0.43337932
             }
           ],
-          "totalRevenueUsd": 3201.26,
+          "totalRevenueUsd": 3201.33,
           "revenuePerDollarPil": null,
           "estApr": 0.1566
         },
@@ -171,15 +171,15 @@
           "stakedSharePct": 57.32,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 1030.97,
+          "otherIncentivesUsd": 1030.94,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 2573.8957,
+              "amount": 2573.8171,
               "priceUsd": 0.40054868750000006
             }
           ],
-          "totalRevenueUsd": 1651.16,
+          "totalRevenueUsd": 1651.13,
           "revenuePerDollarPil": null,
           "estApr": 0.1099
         },
@@ -207,7 +207,7 @@
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 1613.5035,
+              "amount": 1613.5047,
               "priceUsd": 0.38093850600000007
             }
           ],
@@ -252,32 +252,32 @@
           "startsAt": 1796860800,
           "endsAt": 1797465600,
           "inProgress": true,
-          "tvlUsd": 219639,
-          "avgTvlUsd": 79570,
+          "tvlUsd": 160454,
+          "avgTvlUsd": 139670,
           "balances": {
-            "BOLD": 64.25,
-            "USDC": 219601.08
+            "BOLD": 5.95,
+            "USDC": 160482.09
           },
-          "volumeUsd": 47198.17,
-          "swapCount": 31,
-          "volumeToTvlMonthly": 0.921,
+          "volumeUsd": 47530.03,
+          "swapCount": 36,
+          "volumeToTvlMonthly": 1.2695,
           "feesUsd": 0,
-          "totalSwapFeesUsd": 16.54,
-          "votersFeesUsd": 16.54,
+          "totalSwapFeesUsd": 16.66,
+          "votersFeesUsd": 16.66,
           "stakedSharePct": 100,
           "feePips": 350,
           "pilUsd": 0,
-          "otherIncentivesUsd": 26.8,
+          "otherIncentivesUsd": 33.22,
           "incentives": [
             {
               "token": "xAERO",
-              "amount": 78.6713,
-              "priceUsd": 0.340627896
+              "amount": 103.5713,
+              "priceUsd": 0.32075153749999996
             }
           ],
-          "totalRevenueUsd": 26.8,
+          "totalRevenueUsd": 33.22,
           "revenuePerDollarPil": null,
-          "estApr": 0.0175
+          "estApr": 0.0124
         }
       ]
     }

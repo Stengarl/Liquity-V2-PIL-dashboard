@@ -310,3 +310,13 @@ Bunni BOLD/USND (Arbitrum, 0 volume since August 2025), Uniswap v4 BOARDED/BD (m
   bottom margin; empty guard rules now sit after each marker.
 - Links: Inverse Finance ysyBOLD/DOLA → firm.inverse.finance/markets/ysyBOLD, Asymmetry ysyBOLD/USDaf →
   usdaf.asymmetry.finance/borrow/ysybold.
+
+## 2026-12-15 — Yearn ysyBOLD vault, Inverse rate reduction ended
+
+- **Yearn ysyBOLD** (Staked yBOLD, Yearn's auto-compounder of the Liquity V2 Stability Pool yield) joins the Vaults
+  table (`yearn-ysybold`, fetch-pools-vaults.js): TVL = ysyBOLD `totalSupply()` × its price in BOLD
+  (ysyBOLD → yBOLD → BOLD), revenue = the price growth × the previous TVL, APR = price growth annualized. Live TVL in
+  live-core.js. Its TVL overlaps the Stability Pool rows and the ysyBOLD collateral of Flexmeow, Asymmetry and Inverse
+  (said in the methodology). Link: yearn.fi.
+- **Inverse FiRM:** the only Merkl campaign paying BOLD to DOLA borrowers ended on 2026-12-12 00:01 UTC; the page now
+  says the rate reduction has ended and borrowers pay the full DBR rate (past epochs keep their incentives).

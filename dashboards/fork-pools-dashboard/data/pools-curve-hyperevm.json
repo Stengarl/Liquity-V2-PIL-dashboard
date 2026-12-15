@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-10T08:27:33.000Z",
- "headBlock": 53511365,
+ "generatedAt": "2026-12-15T10:20:54.000Z",
+ "headBlock": 53957425,
  "pools": [
   {
    "id": "curve-feusd-usde",
@@ -1481,17 +1481,17 @@
      "startsAt": 1796860800,
      "endsAt": 1797465600,
      "inProgress": true,
-     "tvlUsd": 17302,
+     "tvlUsd": 17301,
      "balances": [
-      8908.07,
-      8403.35
+      8790.51,
+      8512.45
      ],
      "feeRate": 0.000101,
-     "volumeUsd": 1020.54,
-     "swapCount": 11,
-     "totalSwapFeesUsd": 0.1,
-     "protocolFeesUsd": 0.05,
-     "feesUsd": 0.05,
+     "volumeUsd": 35553.18,
+     "swapCount": 303,
+     "totalSwapFeesUsd": 3.58,
+     "protocolFeesUsd": 1.79,
+     "feesUsd": 1.79,
      "incentives": []
     }
    ]

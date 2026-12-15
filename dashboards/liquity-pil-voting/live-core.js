@@ -28,7 +28,7 @@
     epoch: '0x900cf0cf', globalState: '0xe76c01e4', initiativeStates: '0x524fcc80', getInitiativeState: '0x972e6d66',
     balanceOf: '0x70a08231', balances: '0x4903b0d1', spDeposits: '0xf71c6940', totalAssets: '0x01e1d114',
     totalCollateral: '0x4ac8eb5f', collateralBalance: '0x10d6f857', getCollBalance: '0x0367b302',
-    convertToAssets: '0x07a2d13a', latestRoundData: '0xfeaf968c',
+    convertToAssets: '0x07a2d13a', latestRoundData: '0xfeaf968c', totalSupply: '0x18160ddd',
   };
   const STATUS = ['NONEXISTENT', 'WARM_UP', 'SKIP', 'CLAIMABLE', 'CLAIMED', 'UNREGISTERABLE', 'DISABLED'];
 
@@ -62,7 +62,7 @@
   const ASYM_ACTIVE = '0xb87e1e1c4cc2decada13025a8dc8a94bdb77fb63';
   const ASYM_DEFAULT = '0x27f539ec3fa3e548e10d4ac883534eba891bb212';
   const LIVE_VENUES = CURVE.map((c) => c.id).concat(PAIR_BOLD_USDC.map((p) => p.id), SP.map((s) => s.id),
-    ['ipor-liquity-eth-carry', 'tangent-curve-bold-usdc', 'flexmeow-ysybold-usdc', 'asymmetry-ysybold-usdaf']);
+    ['ipor-liquity-eth-carry', 'tangent-curve-bold-usdc', 'flexmeow-ysybold-usdc', 'asymmetry-ysybold-usdaf', 'yearn-ysybold']);
 
   // aggregate3((address target, bool allowFailure, bytes callData)[]) -> (bool success, bytes returnData)[]
   function encodeAggregate3(calls) {
@@ -127,6 +127,7 @@
     add('asymD', ASYM_DEFAULT, SEL.getCollBalance);
     add('ysy', YSYBOLD, SEL.convertToAssets + uint(E18));
     add('ybold', YBOLD, SEL.convertToAssets + uint(E18));
+    add('ysySupply', YSYBOLD, SEL.totalSupply);
     const data = encodeAggregate3(calls);
 
     let raw = null, used = null, lastErr = null;
@@ -187,6 +188,7 @@
     if (w('tangent') != null) tvl['tangent-curve-bold-usdc'] = toNum(w('tangent'), 18);
     if (w('flexmeow') != null && ysyPrice) tvl['flexmeow-ysybold-usdc'] = toNum(w('flexmeow'), 18) * ysyPrice;
     if (w('asymA') != null && ysyPrice) tvl['asymmetry-ysybold-usdaf'] = (toNum(w('asymA'), 18) + toNum(w('asymD') || 0n, 18)) * ysyPrice;
+    if (w('ysySupply') != null && ysyPrice) tvl['yearn-ysybold'] = toNum(w('ysySupply'), 18) * ysyPrice;
     Object.keys(tvl).forEach((k) => { tvl[k] = Math.round(tvl[k]); });
 
     return {

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T13:19:09.713Z",
-  "snapshotAt": "2026-12-12T13:07:21.000Z",
+  "generatedAt": "2026-12-15T10:27:29.164Z",
+  "snapshotAt": "2026-12-15T10:17:40.000Z",
   "pools": {
     "tangent-curve-bold-usdc": {
       "byEpoch": {
@@ -825,8 +825,20 @@
           "debtUsd": 600446
         },
         "584": {
-          "borrowRate": 0.041985,
-          "debtUsd": 600446
+          "borrowRate": 0.047706,
+          "debtUsd": 600563
+        },
+        "585": {
+          "borrowRate": 0.054078,
+          "debtUsd": 600644
+        },
+        "586": {
+          "borrowRate": 0.053931,
+          "debtUsd": 600752
+        },
+        "587": {
+          "borrowRate": 0.053132,
+          "debtUsd": 600752
         }
       }
     },
@@ -1315,6 +1327,18 @@
         "584": {
           "borrowRate": 0.019725,
           "debtUsd": 185609
+        },
+        "585": {
+          "borrowRate": 0.019757,
+          "debtUsd": 185609
+        },
+        "586": {
+          "borrowRate": 0.019834,
+          "debtUsd": 185625
+        },
+        "587": {
+          "borrowRate": 0.019909,
+          "debtUsd": 185637
         }
       }
     },
@@ -3353,8 +3377,20 @@
           "debtUsd": 106279
         },
         "584": {
-          "borrowRate": 0.007138,
-          "debtUsd": 99787
+          "borrowRate": 0.007144,
+          "debtUsd": 99216
+        },
+        "585": {
+          "borrowRate": 0.007129,
+          "debtUsd": 97941
+        },
+        "586": {
+          "borrowRate": 0.007133,
+          "debtUsd": 95475
+        },
+        "587": {
+          "borrowRate": 0.00713,
+          "debtUsd": 94945
         }
       }
     },
@@ -3601,8 +3637,20 @@
           "dbrPricePoints": 6
         },
         "584": {
-          "borrowRate": 0.039079,
-          "dbrPricePoints": 4
+          "borrowRate": 0.03894,
+          "dbrPricePoints": 6
+        },
+        "585": {
+          "borrowRate": 0.038422,
+          "dbrPricePoints": 6
+        },
+        "586": {
+          "borrowRate": 0.038212,
+          "dbrPricePoints": 6
+        },
+        "587": {
+          "borrowRate": 0.037855,
+          "dbrPricePoints": 3
         }
       }
     }

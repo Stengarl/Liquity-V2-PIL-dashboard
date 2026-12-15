@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T13:07:21.000Z",
+ "generatedAt": "2026-12-15T10:17:40.000Z",
  "pools": [
   {
    "id": "auto-uniswap-v4-bold-usdc-0-001",
@@ -145,7 +145,7 @@
      "epoch": 84,
      "startsAt": 1796860800,
      "endsAt": 1797465600,
-     "tvlUsd": 231911,
+     "tvlUsd": 231910,
      "volumeUsd": 0,
      "swapCount": null,
      "volumeToTvlMonthly": 0,
@@ -1183,7 +1183,7 @@
      "epoch": 84,
      "startsAt": 1796860800,
      "endsAt": 1797465600,
-     "tvlUsd": 31495,
+     "tvlUsd": 31508,
      "volumeUsd": 0,
      "swapCount": null,
      "volumeToTvlMonthly": 0,
@@ -1471,14 +1471,14 @@
      "epoch": 84,
      "startsAt": 1796860800,
      "endsAt": 1797465600,
-     "tvlUsd": 44756,
+     "tvlUsd": 44845,
      "feesUsd": 0,
      "pilUsd": 0,
      "otherIncentivesUsd": 0,
      "totalRevenueUsd": 0,
      "revenuePerDollarPil": null,
      "estApr": 0,
-     "debtUsd": 33978,
+     "debtUsd": 33779,
      "borrowRate": 0.0175,
      "pilBorrowersUsd": 0,
      "incentivesBorrowersUsd": 0

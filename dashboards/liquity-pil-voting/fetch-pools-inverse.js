@@ -35,7 +35,8 @@
 //   the onchain debt with Merkl's rule: a MAX_APR campaign pays min(target APR x debt, budget / duration)
 //   per second, a plain campaign pays budget / duration while anyone borrows. DOLA and BOLD both at $1.
 //   Cross-checked against Merkl's own accrued totals (/v4/rewards?campaignId=) when they are available.
-//   These incentives are why FiRM shows negative borrow rates on this market: DBR cost minus a 5 % BOLD APR.
+//   These incentives are why FiRM showed negative borrow rates on this market: DBR cost minus a 5 % BOLD APR.
+//   The only campaign ended on 2026-12-12 00:01 UTC (no rate reduction since; rows after it get $0).
 // - Lender APR (`estApr`) = the depositors' side only (ysyBOLD yield + PIL) / time-weighted TVL, annualized
 //   over 52 epochs - so a partial first epoch (the market existed for only part of it) is not diluted by the
 //   days before it opened. The Merkl BOLD is the borrowers' and is netted off the borrow rate on the page

@@ -1,4 +1,4 @@
-// BOLD non-DEX vaults - Euler (x2), IPOR, Tangent, Flexmeow (batch 4)
+// BOLD non-DEX vaults - Euler (x2), IPOR, Tangent, Flexmeow (batch 4), Yearn ysyBOLD (2026-12-15)
 //
 // No volume / vol-TVL here per explicit instruction: these aren't DEXes, there's nothing to
 // measure as "trading volume". TVL + revenue only.
@@ -280,6 +280,40 @@ async function main() {
     for (const r of rows.slice(-4)) console.log(`  epoch ${r.epoch}: ${r.collateralYsyBold} ysyBOLD @ ${r.ysyBoldPriceBold} = $${r.tvlUsd}, fees $${r.feesUsd}, APR ${r.estApr != null ? (r.estApr * 100).toFixed(2) + "%" : "n/a"}`);
     console.log(`  ${rows.length} epochs with data`);
     output.pools.push({ id: "flexmeow-ysybold-usdc", label: "Flexmeow ysyBOLD/USDC", chain: "Ethereum", address: addr, pilInitiative: null, epochRows: rows, isDex: false });
+  }
+
+  // ---------- Yearn ysyBOLD (Staked yBOLD auto-compounder, added 2026-12-15) ----------
+  // ysyBOLD (0x2334...91cD) is the ERC-4626 vault where yBOLD is staked; Yearn streams the yield of yBOLD's
+  // Stability Pool strategy to it, so its price in BOLD (ysyBOLD -> yBOLD -> BOLD, lib-onchain ysyBoldPriceAt)
+  // is the whole yield. TVL = ysyBOLD totalSupply x that price, BOLD at $1; revenue = price growth x the previous
+  // TVL, APR = price growth annualized (same reading as the Flexmeow/Asymmetry/Inverse rows, whose collateral is
+  // ysyBOLD - so the ysyBOLD those three hold is also inside this TVL, and its BOLD sits in the Stability Pools).
+  {
+    const addr = "0x23346B04a7f55b8760E5860AA5A77383D63491cD";
+    console.log(`\n=== Yearn ysyBOLD ===`);
+    const rows = [];
+    let prev = null;
+    for (let e = 1; e <= currentEpoch; e++) {
+      const blockTag = "0x" + epochBlock[e].block.toString(16);
+      const [supply, price] = await Promise.all([safeCall(addr, SELECTORS.totalSupply, blockTag), ysyBoldPriceAt(blockTag)]);
+      if (supply == null || supply === 0n || price == null) { prev = null; continue; }
+      const tvlUsd = (Number(supply) / 1e18) * price;
+      const revenueUsd = prev ? (price / prev.price - 1) * prev.tvlUsd : null;
+      rows.push({
+        epoch: e, startsAt: epochStartTs(e), endsAt: epochEndTs(e),
+        tvlUsd: Math.round(tvlUsd),
+        ysyBoldPriceBold: Math.round(price * 1e6) / 1e6,
+        feesUsd: revenueUsd != null ? Math.round(revenueUsd * 100) / 100 : null,
+        pilUsd: 0, otherIncentivesUsd: 0,
+        totalRevenueUsd: revenueUsd != null ? Math.round(revenueUsd * 100) / 100 : null,
+        revenuePerDollarPil: null,
+        estApr: prev ? Math.round(((price / prev.price - 1) * PERIOD.PER_YEAR) * 10000) / 10000 : null,
+      });
+      prev = { price, tvlUsd };
+    }
+    for (const r of rows.slice(-4)) console.log(`  epoch ${r.epoch}: ${r.ysyBoldPriceBold} BOLD/ysyBOLD, TVL $${r.tvlUsd}, fees $${r.feesUsd}, APR ${r.estApr != null ? (r.estApr * 100).toFixed(2) + "%" : "n/a"}`);
+    console.log(`  ${rows.length} epochs with data`);
+    output.pools.push({ id: "yearn-ysybold", label: "Yearn ysyBOLD", chain: "Ethereum", address: addr, pilInitiative: null, epochRows: rows, isDex: false });
   }
 
   fs.mkdirSync("data", { recursive: true });

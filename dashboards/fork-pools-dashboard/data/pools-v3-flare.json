@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-10T08:26:48.000Z",
- "headBlock": 76515156,
+ "generatedAt": "2026-12-15T10:20:10.000Z",
+ "headBlock": 76896367,
  "pools": [
   {
    "id": "enosys-cdp-usdt0",
@@ -922,17 +922,17 @@
      "startsAt": 1796860800,
      "endsAt": 1797465600,
      "inProgress": true,
-     "tvlUsd": 464471,
+     "tvlUsd": 510438,
      "balances": [
-      428650.14,
-      38190.5
+      444727.18,
+      67594.04
      ],
      "feeProtocol": 85,
-     "volumeUsd": 7962.51,
-     "swapCount": 131,
-     "totalSwapFeesUsd": 3.98,
-     "protocolFeesUsd": 0.8,
-     "feesUsd": 3.19
+     "volumeUsd": 244610.62,
+     "swapCount": 1494,
+     "totalSwapFeesUsd": 122.31,
+     "protocolFeesUsd": 24.46,
+     "feesUsd": 97.84
     }
    ]
   },
@@ -1584,17 +1584,17 @@
      "startsAt": 1796860800,
      "endsAt": 1797465600,
      "inProgress": true,
-     "tvlUsd": 27513,
+     "tvlUsd": 33927,
      "balances": [
-      12228.42,
-      19067.83
+      10220.58,
+      32081.54
      ],
      "feeProtocol": 85,
-     "volumeUsd": 4896.03,
-     "swapCount": 80,
-     "totalSwapFeesUsd": 14.69,
-     "protocolFeesUsd": 2.94,
-     "feesUsd": 11.75
+     "volumeUsd": 151743.72,
+     "swapCount": 790,
+     "totalSwapFeesUsd": 455.23,
+     "protocolFeesUsd": 91.05,
+     "feesUsd": 364.18
     }
    ]
   },
@@ -2246,17 +2246,17 @@
      "startsAt": 1796860800,
      "endsAt": 1797465600,
      "inProgress": true,
-     "tvlUsd": 25483,
+     "tvlUsd": 24804,
      "balances": [
-      4448402.89,
-      7481.1
+      5115249.13,
+      4565.7
      ],
      "feeProtocol": 85,
-     "volumeUsd": 2927.88,
-     "swapCount": 53,
-     "totalSwapFeesUsd": 8.78,
-     "protocolFeesUsd": 1.76,
-     "feesUsd": 7.03
+     "volumeUsd": 102680,
+     "swapCount": 822,
+     "totalSwapFeesUsd": 308.04,
+     "protocolFeesUsd": 61.61,
+     "feesUsd": 246.43
     }
    ]
   }
