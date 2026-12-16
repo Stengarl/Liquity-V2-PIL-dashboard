@@ -344,3 +344,7 @@ the last daily rate, minus the last full day's borrower PIL and incentives) and 
 fill these columns and the Strategies tab reads the same functions, so each leg can be checked against the table.
 Lending drops the PIL lenders / PIL borrowers columns (no lending market gets PIL); an Inc. borrowers figure whose
 incentive has stopped is tagged "ended" (Inverse FiRM, $0 since 2026-12-12). Methodology 2.5 and 3.1 updated.
+
+Same day, PIL voting range (user): on the PIL voting tab the first range preset is **Epoch N-1** (N = the epoch of
+today from the clock: "Epoch 83" during epoch 84, its 7 days) in place of 1W; BOLD venues and fork venues keep 1W.
+range-bar.js lets a tab replace a preset (`presets: { '1W': () => ({ label, title, a, b }) }`), set in pilRange().

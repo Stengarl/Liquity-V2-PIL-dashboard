@@ -1,6 +1,6 @@
 // ---------- shared chart range (2026-12-13) ----------
 // One range bar for PIL voting, BOLD venues and Friendly fork venues, sticky at the top of the screen. A preset
-// (1W ... All) is read against each tab's own last day: the latest PIL epoch, the BOLD venues refresh plus live
+// (1W ... All; PIL voting shows "Epoch N-1" in place of 1W) is read against each tab's own last day: the latest PIL epoch, the BOLD venues refresh plus live
 // readings, the fork refresh. Two picked dates mean the same days on every tab, clamped to that tab's data. Days are
 // UTC days counted from the start of epoch 1 (day 1), as in DAILY_DATA.
 // A tab joins with RangeBar.register(key, { bounds() -> [firstDay, lastDay], apply(a, b), note(a, b) -> text|node });
@@ -37,9 +37,14 @@ const RangeBar = (function () {
   if (host) host.replaceChildren(el('span', { class: 'vr-label', text: 'Chart range' }), seg,
     el('span', { class: 'vr-dates' }, inFrom, el('span', { 'aria-hidden': 'true', text: '→' }), inTo), note);
 
+  // A tab can replace a preset with its own (2026-12-16: PIL voting shows "Epoch N-1" in place of 1W):
+  // pg.presets = { '1W': () => ({ label, title, a, b }) }; other tabs keep the plain preset.
+  const own = (pg, key) => (pg && pg.presets && pg.presets[key] ? pg.presets[key]() : null);
   function resolve(pg) {
     const bd = pg.bounds(), first = bd[0], last = bd[1];
     if (state.preset) {
+      const o = own(pg, state.preset);
+      if (o) { const b = Math.max(first, Math.min(last, o.b)); return { a: Math.min(b, Math.max(first, o.a)), b }; }
       const pr = PRESETS.find((x) => x.key === state.preset);
       return { a: pr.days ? Math.max(first, last - pr.days + 1) : first, b: last };
     }
@@ -52,8 +57,13 @@ const RangeBar = (function () {
     try { pg.apply(pg.range.a, pg.range.b); } catch (err) { console.error('range ' + key + ' failed:', err); }
   }
   function sync() {
-    btns.forEach((b, i) => b.setAttribute('aria-pressed', String(PRESETS[i].key === state.preset)));
     const pg = pages[active];
+    btns.forEach((b, i) => {
+      const pr = PRESETS[i], o = own(pg, pr.key);
+      b.textContent = o ? o.label : pr.key;
+      b.title = o ? o.title : pr.days ? 'Last ' + pr.days + ' days' : 'Every day with data';
+      b.setAttribute('aria-pressed', String(pr.key === state.preset));
+    });
     if (host) host.hidden = !pg;
     if (!pg) return;
     const bd = pg.bounds();
