@@ -1,12 +1,13 @@
 // Turns the PIL dashboard (../liquity-pil-voting/dashboard.html) into pages with header tabs:
 //   "PIL voting" (live card, BOLD distributed, Liquidity Initiatives: left as they are), "BOLD venues" (#venues, the
-//   PIL dashboard's own page, spliced by ../liquity-pil-voting/splice-venues.js),
+//   PIL dashboard's own page, spliced by ../liquity-pil-voting/splice-venues.js), "BOLD Strategies" (#strategies, the
+//   PIL dashboard's own page, spliced by ../liquity-pil-voting/splice-strategies.js),
 //   "Friendly fork venues" (this project's section, address #forks) and "Methodology" (#methodology, the
 //   PIL dashboard's own page, spliced by ../liquity-pil-voting/splice-methodology.js; both technical notes sit in it).
 // Run after build.js; running it again replaces its own regions, nothing else in the file is touched.
 // Marked regions (<!-- FORK-VENUES:<NAME>:START/END -->):
 //   CSS      - tab styles, before the first </style>;
-//   TABS     - the four tabs, at the start of the topbar (the theme button stays on the right);
+//   TABS     - the five tabs, at the start of the topbar (the theme button stays on the right);
 //   PAGEOPEN - opens the "PIL voting" page container, before the first PIL section;
 //   SECTION  - closes it, then the "Friendly fork venues" page (hidden unless #forks), before <footer>;
 //   FOOTER   - the fork technical notes, after the PIL notes' own <div id="footer"> (on the Methodology page);
@@ -62,16 +63,17 @@ const CSS = `  /* page tabs (PIL voting / Friendly fork venues) */
 const TABS = `    <nav class="page-tabs" role="tablist" aria-label="Pages">
       <button class="page-tab" type="button" role="tab" id="tabPil" data-page="pil" aria-controls="pagePil" aria-selected="true">PIL voting</button>
       <button class="page-tab" type="button" role="tab" id="tabVenues" data-page="venues" aria-controls="pageVenues" aria-selected="false">BOLD venues</button>
+      <button class="page-tab" type="button" role="tab" id="tabStrategies" data-page="strategies" aria-controls="pageStrategies" aria-selected="false">BOLD Strategies</button>
       <button class="page-tab" type="button" role="tab" id="tabForks" data-page="forks" aria-controls="pageForks" aria-selected="false">Friendly fork venues</button>
       <button class="page-tab" type="button" role="tab" id="tabMethod" data-page="method" aria-controls="pageMethod" aria-selected="false">Methodology</button>
     </nav>`;
 const SWITCHER = `<script>
 'use strict';
-// Page tabs: "PIL voting" (default), "BOLD venues" (#venues), "Friendly fork venues" (#forks) and "Methodology" (#methodology).
+// Page tabs: "PIL voting" (default), "BOLD venues" (#venues), "BOLD Strategies" (#strategies, 2026-12-16), "Friendly fork venues" (#forks) and "Methodology" (#methodology).
 try { (function pageTabs() {
   const tabs = [...document.querySelectorAll('.page-tab')];
-  const pages = { pil: document.getElementById('pagePil'), venues: document.getElementById('pageVenues'), forks: document.getElementById('pageForks'), method: document.getElementById('pageMethod') };
-  const hashOf = { pil: '', venues: '#venues', forks: '#forks', method: '#methodology' };
+  const pages = { pil: document.getElementById('pagePil'), venues: document.getElementById('pageVenues'), strategies: document.getElementById('pageStrategies'), forks: document.getElementById('pageForks'), method: document.getElementById('pageMethod') };
+  const hashOf = { pil: '', venues: '#venues', strategies: '#strategies', forks: '#forks', method: '#methodology' };
   const keyFromHash = () => Object.keys(hashOf).find((k) => hashOf[k] && hashOf[k] === location.hash) || 'pil';
   function show(key, fromClick) {
     tabs.forEach((t) => { const on = t.dataset.page === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });

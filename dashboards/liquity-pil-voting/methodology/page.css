@@ -14,7 +14,11 @@
   .m-lead b { color: var(--ink); font-weight: 600; }
   .m-lead + .m-lead { margin-top: 12px; }
   /* two parts: cards in the hero (with their section buttons), then one block per part with its own header band */
-  .m-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; }
+  .m-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; }
+  .m-part-card[data-part="strategies"], .m-part-head.st { --m-part: var(--m-inc); }
+  .m-part-card[data-part="strategies"] { border-top-color: var(--m-inc); }
+  .m-part-card[data-part="strategies"] .m-part-num { color: var(--m-inc); }
+  #m-part-strategies { --m-part-k: var(--m-inc); }
   .m-part-card { padding: 16px 18px; border: 1px solid var(--border); border-top: 3px solid var(--m-pil); border-radius: 14px; background: var(--surface); }
   .m-part-card[data-part="venues"], .m-part-head.v { --m-part: var(--m-fee); }
   .m-part-card[data-part="venues"] { border-top-color: var(--m-fee); }

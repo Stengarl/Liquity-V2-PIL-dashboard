@@ -42,7 +42,7 @@ function siteRatesForPage(govData) {
 
   return {
     date,
-    rates: { sbold: sb, tangent: tg, pendle: pe, crvPriceUsd: P },
+    rates: { sbold: sb, tangent: tg, pendle: pe, crvPriceUsd: P, lst: sr.lst ? sr.lst[sr.lst.length - 1] : null },
     checks: sr.checks,
     html: {
       date,

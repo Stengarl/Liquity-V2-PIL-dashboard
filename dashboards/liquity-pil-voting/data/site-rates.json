@@ -134,6 +134,11 @@
       "date": "2026-12-15",
       "apr": 0.09459239591779753,
       "label": "Current vAPR"
+    },
+    {
+      "date": "2026-12-16",
+      "apr": 0.11953485508626911,
+      "label": "Current vAPR"
     }
   ],
   "pendle": [
@@ -193,5 +198,12 @@
     "_doc": "Manual checks quoted in the footer; refresh.js --checked=kite,merkl sets them to today.",
     "kite": "2026-11-05",
     "merkl": "2026-11-05"
-  }
+  },
+  "lst": [
+    {
+      "date": "2026-12-16",
+      "steth": 0.024037799999999998,
+      "reth": 0.021746599999999998
+    }
+  ]
 }

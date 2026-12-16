@@ -19,7 +19,7 @@ try { (function renderVenues() {
 
   // ---------- live overlay (filled by the live card) ----------
   // live.tvl[id] = TVL at live.ts; live.days[id][day] = [volume, lpFees] for the swap venues, read from the logs.
-  const live = { ts: null, tvl: {}, days: {}, toTs: {} };
+  const live = { ts: null, tvl: {}, days: {}, toTs: {}, borrow: {} };
   const series = (id, k) => (D && D.pools[id] ? D.pools[id][k] : null);
   function raw(id, k, d) {
     const s = D && D.pools[id];
@@ -118,8 +118,20 @@ try { (function renderVenues() {
   // Revenue of the last 24 h over TVL now, annualized. Fees (LP fees, lender revenues, SP interest): the 24 h to the
   // latest live log reading for the swap venues, else the last full UTC day before the refresh (the refresh day itself
   // is cut part-way). PIL and other incentives are paid at a flat rate per epoch: the current epoch's amount per day.
-  // Not for vaults: their share price moves in steps, so one day annualized means nothing.
+  // Vaults (2026-12-16): their share price moves in steps, so one day annualized means nothing; their depositor APR now
+  // is the last 7 days (agg over lastDay-6 .. lastDay), over TVL now. The BOLD Strategies tab reads these same figures.
+  function vaultNow(p) {
+    const l = lastDay(p.id);
+    if (l == null) return null;
+    const o = agg(p, l - 6, l);
+    if (o.apr == null || !(o.avgTvl > 0)) return null;
+    const tvl = live.ts && live.tvl[p.id] != null ? live.tvl[p.id] : o.tvlEnd;
+    const ann = o.days > 0 ? 365 / o.days / o.avgTvl : 0;
+    return { vault: true, apr: o.apr, tvl, avgTvl: o.avgTvl, days: o.days, a: l - 6, b: l, live: false, basis: 'last 7 days',
+      fee: o.fees * ann, pil: o.pil * ann, oth: o.oth * ann };
+  }
   function aprNow(p) {
+    if (poolCategory(p) === 'vault') return vaultNow(p);
     const id = p.id, snapDay = dayOf(SNAP_TS), sp = isSp(p);
     const liveEnd = live.toTs[id] > SNAP_TS ? live.toTs[id] : null;
     let dEnd, from, to, flow;
@@ -139,7 +151,7 @@ try { (function renderVenues() {
     const fees = flow('fees');
     if (!(tvl > 0) || fees == null) return null;
     const ann = 365 / tvl;
-    const o = { tvl, from, to, live: !!liveEnd, fee: fees * ann, pil: sp ? 0 : (perDay('pil') || 0) * ann, oth: sp ? 0 : (perDay('oth') || 0) * ann };
+    const o = { tvl, from, to, live: !!liveEnd, basis: liveEnd ? 'last 24 h, live' : 'last full day', fee: fees * ann, pil: sp ? 0 : (perDay('pil') || 0) * ann, oth: sp ? 0 : (perDay('oth') || 0) * ann };
     o.apr = o.fee + o.pil + o.oth;
     if (series(id, 'stk')) { // Aero: an LP stakes (xAERO) or not (swap fees), never both - as in the range APR
       const stk = (get(id, 'stk', dEnd) ?? raw(id, 'stk', snapDay - 1)) || 0;
@@ -151,6 +163,26 @@ try { (function renderVenues() {
       if (best.length) { o.apr = Math.max(...best); o.mode = o.apr === o.unstaked ? 'unstaked' : 'staked'; }
     }
     return o;
+  }
+
+  // ---------- Borrow APR now (2026-12-16), lending markets ----------
+  // The rate borrowers pay now: live where the live card reads it (Flexmeow's debt-weighted average, snap.borrow), else
+  // the refresh's last daily rate (FiRM's DBR price, ...), minus what borrowers got back in PIL or incentives on the last
+  // full day only (an incentive that just ended, like FiRM's Merkl rebate on 12-12, must not linger in a 7-day average).
+  function lastDaily(id, k) {
+    const l = lastRawDay(id);
+    for (let d = l; d != null && d > l - 14; d--) { const v = raw(id, k, d); if (v != null) return v; }
+    return null;
+  }
+  function borrowNow(p) {
+    if (!p) return null;
+    const lv = live.borrow[p.id] || {}, hasLive = lv.rate != null;
+    const rate = hasLive ? lv.rate : lastDaily(p.id, 'rate');
+    if (rate == null) return null;
+    const l = lastDay(p.id);
+    const back = l != null ? (agg(p, l - 1, l - 1).backApr || 0) : 0;
+    return { rate, eff: rate - back, back, backDay: l != null ? l - 1 : null, live: hasLive,
+      debt: lv.debt != null ? lv.debt : lastDaily(p.id, 'debt'), avail: lv.available != null ? lv.available : null };
   }
 
   // ---------- metrics: table columns and chart choices, per venue type ----------
@@ -171,16 +203,19 @@ try { (function renderVenues() {
     apr: { label: 'APR', short: 'APR', kind: 'rate', fmt: (v) => fmtPctD(v, 1), v: (o) => o.apr },
     now: { label: 'APR now (last 24 h of fees + this epoch\'s PIL and incentives, over TVL now; ignores the chart range)', short: 'APR now', kind: 'none', fmt: (v) => fmtPctD(v, 1), v: (o) => (o.now ? o.now.apr : null) },
     borrowApr: { label: 'Borrow APR (rate minus borrower PIL and incentives)', short: 'Borrow APR', kind: 'rate', fmt: (v) => fmtPctD(v, 2), v: (o) => o.borrowApr, heat: true },
+    bnow: { label: 'Borrow APR now (rate borrowers pay now, live where read, minus the last full day\'s borrower PIL and incentives; ignores the chart range)', short: 'Borrow APR now', kind: 'none', fmt: (v) => fmtPctD(v, 2), v: (o) => (o.bnow ? o.bnow.eff : null), heat: true },
   };
   const metric = (key, over) => Object.assign({ key }, M[key], over || {});
   const CATS = {
     dex: { cols: ['tvl', 'vol', 'volTvl', 'fees', 'pil', 'oth', 'total', 'revPerPil', 'apr', 'now'].map((k) => metric(k)), chartDefault: 'vol' },
-    lending: { cols: [metric('tvl'), metric('debt'), metric('fees', { label: 'Lender revenues', short: 'Lender rev.' }), metric('pil', { label: 'PIL for lenders', short: 'PIL lenders' }),
-      metric('oth', { label: 'Incentives for lenders', short: 'Inc. lenders' }), metric('pilB'), metric('incB'), metric('total'), metric('revPerPil'),
+    // no PIL columns (2026-12-16, user): no lending market gets PIL; total revenue still counts it if one ever does
+    lending: { cols: [metric('tvl'), metric('debt'), metric('fees', { label: 'Lender revenues', short: 'Lender rev.' }),
+      metric('oth', { label: 'Incentives for lenders', short: 'Inc. lenders' }), metric('incB'), metric('total'), metric('revPerPil'),
       metric('apr', { label: 'Lender APR', short: 'Lender APR' }),
-      metric('now', { label: 'Lender APR now (last 24 h of lender revenues + this epoch\'s PIL and incentives, over TVL now; ignores the chart range)', short: 'Lender APR now' }), metric('borrowApr')], chartDefault: 'tvl' },
-    vault: { cols: [metric('tvl'), metric('fees', { label: 'Lender revenues', short: 'Lender rev.' }), metric('pil', { label: 'PIL for lenders', short: 'PIL lenders' }),
-      metric('oth', { label: 'Incentives for lenders', short: 'Inc. lenders' }), metric('total'), metric('revPerPil'), metric('apr', { label: 'Lender APR', short: 'Lender APR' })], chartDefault: 'tvl' },
+      metric('now', { label: 'Lender APR now (last 24 h of lender revenues + this epoch\'s PIL and incentives, over TVL now; ignores the chart range)', short: 'Lender APR now' }), metric('borrowApr'), metric('bnow')], chartDefault: 'tvl' },
+    vault: { cols: [metric('tvl'), metric('fees', { label: 'Depositor revenues', short: 'Depositor rev.' }), metric('pil', { label: 'PIL for depositors', short: 'PIL depositors' }),
+      metric('oth', { label: 'Incentives for depositors', short: 'Inc. depositors' }), metric('total'), metric('revPerPil'), metric('apr', { label: 'Depositor APR', short: 'Depositor APR' }),
+      metric('now', { label: 'Depositor APR now (last 7 days of depositor revenues, PIL and incentives over their average TVL: a vault\'s share price moves in steps; ignores the chart range)', short: 'Depositor APR now' })], chartDefault: 'tvl' },
     sp: { cols: [metric('tvl'), metric('fees', { label: 'Interest revenues (borrower interest)', short: 'Interest rev.' }), metric('liq'),
       metric('total'), metric('apr', { label: 'APR (interest only)', short: 'APR' }),
       metric('now', { label: 'APR now (last 24 h of interest over TVL now, liquidations left out; ignores the chart range)' })], chartDefault: 'tvl' },
@@ -396,6 +431,19 @@ try { (function renderVenues() {
       const tip = span + 'average borrow rate ' + fmtPctD(o.avgRate, 2) + (o.backApr > 0 ? ' minus ' + fmtPctD(o.backApr, 2) + ' paid back to borrowers (PIL + incentives)' : ', no PIL or incentive for borrowers');
       return '<span class="heat" style="' + heatStyle(v) + '" title="' + esc(tip) + '">' + m.fmt(v) + '</span>';
     }
+    if (m.key === 'bnow') {
+      const n = o.bnow;
+      const tip = 'Today\'s rate, not tied to the chart range. ' + fmtPctD(n.rate, 2) + (n.live ? ' read live from the chain' : ' from the refresh\'s last daily reading') +
+        (n.back > 0 ? ' minus ' + fmtPctD(n.back, 2) + ' paid back to borrowers on ' + fmtDay(n.backDay) + ' (PIL + incentives)' : ', no PIL or incentive for borrowers on the last full day') +
+        (n.debt != null ? '. Debt: ' + money(n.debt) : '') + (n.avail != null ? ', left to lend: ' + money(n.avail) : '') + '.';
+      return '<span class="heat" style="' + heatStyle(v) + '" title="' + esc(tip) + '">' + m.fmt(v) + '</span>';
+    }
+    if (m.key === 'now' && o.now.vault) {
+      const n = o.now;
+      const tip = 'Not tied to the chart range: the last 7 days (' + fmtDay(n.a) + ' → ' + fmtDay(n.b) + '), since a vault\'s share price moves in steps. ' +
+        fmtPctD(n.fee, 2) + ' from depositor revenues + ' + fmtPctD(n.pil, 2) + ' from PIL + ' + fmtPctD(n.oth, 2) + ' from other incentives, over the average TVL of ' + money(n.avgTvl) + '. TVL now: ' + money(n.tvl) + '.';
+      return '<span title="' + esc(tip) + '">' + m.fmt(v) + '</span>';
+    }
     if (m.key === 'now') {
       const n = o.now, t = (ts) => new Date(ts * 1000).toISOString().slice(11, 16) + ' UTC';
       const when = n.live ? 'the 24 h to ' + fmtDateShort(n.to) + ' ' + t(n.to) + ', live' : fmtDay(dayOf(n.from)) + ', the last full day before the refresh';
@@ -411,6 +459,14 @@ try { (function renderVenues() {
         (o.aprStaked != null ? fmtPctD(o.aprStaked, 1) : 'n/a') + ' (xAERO on the staked liquidity; its swap fees go to the voters). The column shows the better one.';
       return '<span title="' + esc(tip) + '">' + m.fmt(v) + '<span class="proj">' + o.aprMode + '</span></span>';
     }
+    if (m.key === 'incB' && v > 0) { // a borrower incentive that has ended (Inverse FiRM's Merkl rebate, 12-12)
+      const ld = lastRawDay(p.id), on = (d) => (raw(p.id, m.key, d) || 0) >= 1;
+      if (ld != null && !on(ld) && !on(ld - 1)) {
+        let d = ld; while (d > ld - 400 && !on(d)) d--;
+        const tip = span + money(v) + ', all paid on or before ' + fmtDay(d) + '. Nothing since: this incentive has ended.';
+        return '<span title="' + esc(tip) + '">' + m.fmt(v) + '<span class="proj">ended</span></span>';
+      }
+    }
     if (m.key === 'fees' && v < 0) return '<span title="' + esc(span + 'the vault\'s share price fell over the range, net of the PIL it received: depositors lost ' + money(-v) + '.') + '">' + m.fmt(v) + '</span>';
     if (m.key === 'tvl' && o.avgTvl != null) return '<span title="' + esc('At the end of the range. Average over the range: ' + money(o.avgTvl)) + '">' + m.fmt(v) + '</span>';
     return m.fmt(v);
@@ -418,7 +474,7 @@ try { (function renderVenues() {
   function drawTable() {
     const cfg = CATS[state.cat], cat = POOL_CATEGORIES.find((c) => c.key === state.cat);
     const venues = venuesOf(state.cat), aggs = {};
-    venues.forEach((p) => { aggs[p.id] = agg(p, state.a, state.b); aggs[p.id].now = state.cat === 'vault' ? null : aprNow(p); });
+    venues.forEach((p) => { aggs[p.id] = agg(p, state.a, state.b); aggs[p.id].now = aprNow(p); aggs[p.id].bnow = state.cat === 'lending' ? borrowNow(p) : null; });
     const host = el('div');
     $('poolsTable').replaceChildren(el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })), host);
     table = createEntityTable({
@@ -490,6 +546,7 @@ try { (function renderVenues() {
     live.ts = s.blockTs || s.fetchedAt;
     live.tvl = {};
     Object.keys(s.tvl || {}).forEach((id) => { if (s.tvl[id] != null && D.pools[id]) live.tvl[id] = s.tvl[id]; });
+    live.borrow = s.borrow || {};
     live.days = {}; live.toTs = {};
     if (t && t.venues) Object.keys(t.venues).forEach((id) => {
       const v = t.venues[id];
@@ -501,6 +558,9 @@ try { (function renderVenues() {
     clearTimeout(liveTimer);
     liveTimer = setTimeout(() => { if (detailHost.hidden) RangeBar.refresh('venues'); }, 300);
   });
+
+  // The BOLD Strategies tab (2026-12-16) reads venue rates through this; it listens to 'pil-live' too, after this page.
+  window.VenuesApi = { aprNow, borrowNow, lastDaily, agg, raw, byId, dayOf, lastDay, lastRawDay, isSp, snapTs: SNAP_TS, liveTs: () => live.ts, liveTvl: (id) => live.tvl[id] };
 
   // the shared range bar (range-bar.js) drives the dates
   RangeBar.register('venues', {

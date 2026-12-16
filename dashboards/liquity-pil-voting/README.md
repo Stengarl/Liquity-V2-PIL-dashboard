@@ -30,6 +30,16 @@ the data.
 
 Each venue is also measured **day by day** (UTC) with the same method as its epoch rows (`node fetch-daily.js`, 7 days = the epoch). The choice of type (DEX / lending / vaults / SP) and of range (1W, 1M, 3M, 6M, 1Y, All or two dates) drives the chart (metric of your choice) and the table. Beyond the last refresh, the live card sends TVL and volume/LP fees per day (logs) to the page. The first `fetch-daily.js` reads every day since May 2025 (long); after that the RPC cache answers except for new days.
 
+## BOLD Strategies tab (since 2026-12-16)
+
+`#strategies`: three strategies (Straight deposit, Inverse Fixed Rate on FiRM, Flexmeow USDC), ranked by net APR for
+the amount entered (sticky amount bar), each with an SVG flow diagram and its legs. Deposit legs use the venues'
+"APR now" (`VenuesApi`, exposed by `venues/venues.js`; vaults: last 7 days). `live-core.js` reads the Flexmeow
+average rate, Flexmeow's idle USDC (its lender vault) and the DOLA in FiRM's ysyBOLD market (`snap.borrow`, the
+lenders' caps); FiRM's DBR rate is the last daily row. Leverage loops when the BOLD goes back into ysyBOLD. Market
+constants (max LTV, swap-cost estimates) sit in `strategies/strategies.js`. Methodology Part 3.
+After a change to `strategies/`: `node splice-strategies.js`.
+
 ## Venue list: automatic discovery and retirement (since 2026-12-12)
 
 Every `refresh.js` starts with `discover-venues.js` (~2.5 min, `--skip-discovery` to skip it, `--dry` when run
@@ -88,6 +98,7 @@ site rates, Aero projection, Edge check. What remains is publishing `dashboard.h
 | `splice-live-data.js` + `lib-site-rates.js` | re-injects DATA / POOLS_DATA / LI_DATA / SITE_RATES into `dashboard.html`, computes the settled epoch |
 | `lib-onchain.js` | RPC, block search by timestamp, ysyBOLD price, `pace()` |
 | `check-page.js` | Edge check of the three pages (PIL, #forks, #methodology) |
+| `splice-strategies.js` + `strategies/` | BOLD Strategies page (`#strategies` tab, since 2026-12-16): `STRATEGIES` regions of `dashboard.html`, rerun after a change to `strategies/` |
 | `splice-venues.js` + `venues/` | BOLD venues page (`#venues` tab, since 2026-12-10): `VENUES` regions of `dashboard.html`, rerun after a change to `venues/` |
 | `discover-venues.js` + `lib-venue-status.js` + `fetch-pools-auto.js` | venue list: discovery (GeckoTerminal + DefiLlama → `data/venue-registry.json`), generic measurement of auto venues, retirement rule (see above) |
 | `fetch-daily.js` + `lib-period.js` | **daily** venue rows (`--daily` on each batch → `data/daily/`, then `data/daily-venues.json` = DAILY_DATA) for the date ranges of the BOLD venues page; run by `refresh.js`; `--build-only` = only repackages |

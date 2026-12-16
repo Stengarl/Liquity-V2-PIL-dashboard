@@ -4,6 +4,8 @@
 //   Tangent : api.tangent.finance/aprs -> market BOLD/USDC, sum of currentAPR (APY + CRV + BOLD, in %) = the
 //             "Current vAPR" / "Collateral vAPR" shown in the app's market header (5.42 % = 0.61 + 1.13 + 3.68 on 2026-11-11).
 //   Pendle  : api-v2.pendle.finance/core/v1/1/markets/<sBOLD market> -> aggregatedApy, underlyingApy, swapFeeApy.
+//   LST     : yields.llama.fi/chart/<pool> -> latest apy of Lido stETH and Rocket Pool rETH (since 2026-12-16: the
+//             staking leg of the BOLD Strategies tab's ETH Carry; wstETH earns the stETH rate).
 // Overrides: --tangent=6.36 (percent, if the API disappears). --checked=kite,merkl stamps those manual checks with today.
 // Usage: node fetch-site-rates.js [--tangent=6.36] [--checked=kite,merkl]
 
@@ -52,6 +54,17 @@ function upsert(list, entry) {
   upsert(sr.tangent, { date, apr: tangent, label: prev.tangent ? prev.tangent.label : "Current vAPR" });
 
 
+  // LST staking yields (BOLD Strategies, 2026-12-16)
+  const LST_POOLS = { steth: "747c1d2a-c668-4682-b9f9-296708a3dd90", reth: "d4b3c522-6127-4b89-bedf-83641cdcd2eb" };
+  const lst = { date };
+  for (const [k, id] of Object.entries(LST_POOLS)) {
+    const pts = (await getJson(`https://yields.llama.fi/chart/${id}`)).data || [];
+    const apy = pts.length ? Number(pts[pts.length - 1].apy) / 100 : NaN;
+    if (!(apy >= 0 && apy < 0.2)) throw new Error(`${k} staking APY looks wrong: ${apy}`);
+    lst[k] = apy;
+  }
+  sr.lst = sr.lst || [];
+  upsert(sr.lst, lst);
   for (const k of (arg("checked") || "").split(",").filter(Boolean)) {
     if (!(k in sr.checks)) throw new Error(`--checked: unknown check "${k}" (known: ${Object.keys(sr.checks).filter((c) => c !== "_doc").join(", ")})`);
     sr.checks[k] = date;
@@ -61,5 +74,6 @@ function upsert(list, entry) {
   const pct = (x) => (x * 100).toFixed(2) + " %";
   const was = (p, now) => (p ? `(was ${p} on ${now})` : "");
   console.log(`site rates ${date}:`);
+  console.log(`  stETH ${pct(lst.steth)}, rETH ${pct(lst.reth)} (staking)`);
   console.log(`  Tangent ${pct(tangent)} ${was(prev.tangent && pct(prev.tangent.apr), prev.tangent && prev.tangent.date)}${arg("tangent") ? " [manual]" : ""}`);
 })().catch((e) => { console.error(e.message); process.exit(1); });

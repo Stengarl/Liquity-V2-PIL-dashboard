@@ -320,3 +320,27 @@ Bunni BOLD/USND (Arbitrum, 0 volume since August 2025), Uniswap v4 BOARDED/BD (m
   (said in the methodology). Link: yearn.fi.
 - **Inverse FiRM:** the only Merkl campaign paying BOLD to DOLA borrowers ended on 2026-12-12 00:01 UTC; the page now
   says the rate reduction has ended and borrowers pay the full DBR rate (past epochs keep their incentives).
+
+## 2026-12-16 — BOLD Strategies tab
+
+New `#strategies` tab between BOLD venues and Friendly fork venues, after the 10-14 "BOLD Strategies" artifact
+(ex Liquity Charts), but priced live: Straight deposit, ETH Carry (branch and rate auto-picked from the live
+redemption routing: floor 0.5 % only when a branch's SP covers its debt), ysyBOLD Lever (Asymmetry, Flexmeow, Inverse
+FiRM, Frankencoin; looping when the BOLD goes back into ysyBOLD) and Tangent Lever. live-core.js now also reads each
+branch's ActivePool (aggRecordedDebt, aggWeightedDebtSum + batch fees), Asymmetry's ActivePool and Flexmeow's
+total_weighted_debt / total_debt. fetch-site-rates.js adds the stETH and rETH staking APY (DefiLlama). Methodology
+Part 3 (Reading the tab, 3.1 Rates, 3.2 Your size, 3.3 Left out). Not modelled: lenders' available liquidity
+(Flexmeow idle USDC, FiRM DOLA, Frankencoin clone limit), quoted swap costs.
+
+Same day, v2 (user): kept Straight deposit, replaced ETH Carry / ysyBOLD Lever / Tangent Lever with **Inverse Fixed
+Rate** (FiRM, DOLA at the DBR price) and **Flexmeow USDC** (rate: average now or the 0.1 % minimum); live-core.js also
+reads DOLA.balanceOf(FiRM ysyBOLD market) and USDC.balanceOf(Flexmeow lender 0xf499…a03c) as lending caps; "Best now"
+falls back from the loop to a venue when the cap binds (Flexmeow had $6.8k idle USDC). Borrower incentives netted on
+the last full day only. Amount bar sticky. Branch / Asymmetry reads stay in live-core.js (unused by the page).
+
+Same day, rates at time t on BOLD venues (user): lending markets get **Borrow APR now** (live rate where read, else
+the last daily rate, minus the last full day's borrower PIL and incentives) and vaults get **Depositor APR now** (last
+7 days, over their average TVL); vault columns say "depositor" instead of "lender". `VenuesApi.aprNow` / `borrowNow`
+fill these columns and the Strategies tab reads the same functions, so each leg can be checked against the table.
+Lending drops the PIL lenders / PIL borrowers columns (no lending market gets PIL); an Inc. borrowers figure whose
+incentive has stopped is tagged "ended" (Inverse FiRM, $0 since 2026-12-12). Methodology 2.5 and 3.1 updated.

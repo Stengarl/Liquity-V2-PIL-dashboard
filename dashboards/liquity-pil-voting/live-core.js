@@ -29,6 +29,10 @@
     balanceOf: '0x70a08231', balances: '0x4903b0d1', spDeposits: '0xf71c6940', totalAssets: '0x01e1d114',
     totalCollateral: '0x4ac8eb5f', collateralBalance: '0x10d6f857', getCollBalance: '0x0367b302',
     convertToAssets: '0x07a2d13a', latestRoundData: '0xfeaf968c', totalSupply: '0x18160ddd',
+    // Liquity V2 ActivePool (branches and the Asymmetry fork) and Flexmeow's trove manager: borrow side, for the
+    // BOLD Strategies tab (2026-12-16)
+    aggRecordedDebt: '0x8d5c1d4c', aggWeightedDebtSum: '0x42635a95', aggWeightedBatchManagementFeeSum: '0x10a985c1',
+    totalWeightedDebt: '0xfac7aae5', totalDebt: '0x31dc3ca8',
   };
   const STATUS = ['NONEXISTENT', 'WARM_UP', 'SKIP', 'CLAIMABLE', 'CLAIMED', 'UNREGISTERABLE', 'DISABLED'];
 
@@ -52,14 +56,16 @@
     { id: 'aero-bold-usdc', address: '0x82ccbb91c69e75037bb972f28cc01e704e325362' },
   ];
   const SP = [
-    { id: 'liquity-sp-weth', address: '0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf' },
-    { id: 'liquity-sp-wsteth', address: '0x9502b7c397e9aa22fe9db7ef7daf21cd2aebe56b' },
-    { id: 'liquity-sp-reth', address: '0xd442e41019b7f5c4dd78f50dc03726c446148695' },
+    { id: 'liquity-sp-weth', coll: 'WETH', address: '0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf', activePool: '0xeb5a8c825582965f1d84606e078620a84ab16afe' },
+    { id: 'liquity-sp-wsteth', coll: 'wstETH', address: '0x9502b7c397e9aa22fe9db7ef7daf21cd2aebe56b', activePool: '0x531a8f99c70d6a56a7cee02d6b4281650d7919a0' },
+    { id: 'liquity-sp-reth', coll: 'rETH', address: '0xd442e41019b7f5c4dd78f50dc03726c446148695', activePool: '0x9074d72cc82dad1e13e454755aa8f144c479532f' },
   ];
   const IPOR = '0xb9e806e8f2d94c015ffefa90cd24ecce18f1663c';
   const TANGENT = '0xc9c80e8481c2b6f979afc155bc3f979cfad19c56';
   const FLEXMEOW = '0xadf4e0226d59aac20272023c04b4dcf5ade7fc6e';
   const ASYM_ACTIVE = '0xb87e1e1c4cc2decada13025a8dc8a94bdb77fb63';
+  const FIRM_YSYBOLD = '0xa95605313eb4544f784e699de93e9232dbfcf02d', DOLA = '0x865377367054516e17014ccded1e7d814edc9ce4';
+  const FLEX_LENDER = '0xf4996ca4190a1a3e7cf19abe2f6eb712abd4a03c'; // Flexmeow trove manager's lender() (ERC-4626, USDC)
   const ASYM_DEFAULT = '0x27f539ec3fa3e548e10d4ac883534eba891bb212';
   const LIVE_VENUES = CURVE.map((c) => c.id).concat(PAIR_BOLD_USDC.map((p) => p.id), SP.map((s) => s.id),
     ['ipor-liquity-eth-carry', 'tangent-curve-bold-usdc', 'flexmeow-ysybold-usdc', 'asymmetry-ysybold-usdaf', 'yearn-ysybold']);
@@ -128,6 +134,19 @@
     add('ysy', YSYBOLD, SEL.convertToAssets + uint(E18));
     add('ybold', YBOLD, SEL.convertToAssets + uint(E18));
     add('ysySupply', YSYBOLD, SEL.totalSupply);
+    // borrow side (BOLD Strategies): each branch's debt and debt-weighted average rate (+ batch fees), same for
+    // Asymmetry's ysyBOLD branch; Flexmeow's debt-weighted average rate
+    const activePools = SP.map((s) => [s.coll, s.activePool]).concat([['asymmetry', ASYM_ACTIVE]]);
+    activePools.forEach(([k, a]) => {
+      add('ap:' + k + ':debt', a, SEL.aggRecordedDebt);
+      add('ap:' + k + ':w', a, SEL.aggWeightedDebtSum);
+      add('ap:' + k + ':f', a, SEL.aggWeightedBatchManagementFeeSum);
+    });
+    // what each lender can still lend: DOLA sitting in the FiRM ysyBOLD market, USDC idle in Flexmeow's lender vault
+    add('firmDola', DOLA, SEL.balanceOf + pad(FIRM_YSYBOLD));
+    add('flexIdle', USDC, SEL.balanceOf + pad(FLEX_LENDER));
+    add('flexW', FLEXMEOW, SEL.totalWeightedDebt);
+    add('flexD', FLEXMEOW, SEL.totalDebt);
     const data = encodeAggregate3(calls);
 
     let raw = null, used = null, lastErr = null;
@@ -191,12 +210,28 @@
     if (w('ysySupply') != null && ysyPrice) tvl['yearn-ysybold'] = toNum(w('ysySupply'), 18) * ysyPrice;
     Object.keys(tvl).forEach((k) => { tvl[k] = Math.round(tvl[k]); });
 
+    // borrow side: rate = (weighted debt + weighted batch fees) / debt, a fraction (0.042 = 4.2 %)
+    const apRate = (k) => {
+      const d = w('ap:' + k + ':debt'), x = w('ap:' + k + ':w');
+      if (d == null || x == null || d === 0n) return null;
+      return { debt: Math.round(toNum(d, 18)), rate: Number((x + (w('ap:' + k + ':f') || 0n)) * 1000000n / d) / 1e6 / 1e18 };
+    };
+    const branches = {};
+    SP.forEach((s) => { const r = apRate(s.coll); if (r) branches[s.coll] = Object.assign(r, { sp: tvl[s.id] != null ? tvl[s.id] : null }); });
+    const borrow = {};
+    const asym = apRate('asymmetry');
+    if (asym) borrow['asymmetry-ysybold-usdaf'] = asym;
+    const fw = w('flexW'), fd = w('flexD');
+    if (fw != null && fd != null && fd > 0n) borrow['flexmeow-ysybold-usdc'] = { debt: Math.round(toNum(fd, 6)), rate: Number(fw * 1000000n / fd) / 1e6 / 1e6 }; // one_pct() = 10,000
+    if (borrow['flexmeow-ysybold-usdc'] && w('flexIdle') != null) borrow['flexmeow-ysybold-usdc'].available = Math.round(toNum(w('flexIdle'), 6));
+    if (w('firmDola') != null) borrow['inverse-firm-ysybold'] = { available: Math.round(toNum(w('firmDola'), 18)) };
+
     return {
       v: 1, rpc: used.replace(/^https?:\/\//, '').split('/')[0], block, blockTs, fetchedAt: Math.floor(Date.now() / 1000),
       epoch, epochStart, epochEnd, votingEnds: epochStart + VOTING_CUTOFF, threshold: THRESHOLD,
       pil: { accrued: Math.round(accrued * 100) / 100, govBold: toNum(govBold, 18), outstandingLastEpoch: toNum(outstanding, 18) },
       totalVotingLqty: toNum(w('global', 0) || 0n, 18),
-      initiatives, tvl, ethUsd, ysyBoldPrice: ysyPrice,
+      initiatives, tvl, ethUsd, ysyBoldPrice: ysyPrice, branches, borrow,
     };
   }
 

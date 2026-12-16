@@ -2,7 +2,7 @@
   <section class="page-section m-page" id="section-methodology">
     <div class="m-hero">
       <h2 class="m-title">How every figure on this dashboard is measured</h2>
-      <p class="m-lead">Two parts, one per page of the dashboard. <b>PIL voting</b> explains where the PIL pot comes from, how votes split it and when it is paid. <b>BOLD venues</b> explains how each venue's TVL, revenue and APR are measured, day by day.</p>
+      <p class="m-lead">Three parts, one per page of the dashboard. <b>PIL voting</b> explains where the PIL pot comes from, how votes split it and when it is paid. <b>BOLD venues</b> explains how each venue's TVL, revenue and APR are measured, day by day. <b>BOLD Strategies</b> explains how those rates are chained into strategies, priced at the latest reading.</p>
       <p class="m-lead">Everything is read onchain: votes and PIL from Liquity's Governance contract, venue revenue from each pool's or vault's own events and state, prices from DefiLlama. App front-ends are only a cross-check, never a source.</p>
       <div class="m-parts">
         <div class="m-part-card" data-part="pil">
@@ -16,6 +16,12 @@
           <h3>BOLD venues</h3>
           <p>Revenue and APR per venue type, daily rows and date ranges, live readings, fork venues.</p>
           <nav class="m-toc" data-toc="m-part-venues" aria-label="BOLD venues sections"></nav>
+        </div>
+        <div class="m-part-card" data-part="strategies">
+          <p class="m-part-num">Part 3</p>
+          <h3>BOLD Strategies</h3>
+          <p>Where each leg's rate comes from, your own size, costs and what is left out.</p>
+          <nav class="m-toc" data-toc="m-part-strategies" aria-label="BOLD Strategies sections"></nav>
         </div>
       </div>
     </div>
@@ -250,7 +256,7 @@
               <div class="m-kinds">
                 <div class="m-kind"><b>Flow</b><span>Volume, LP fees, PIL, other incentives, liquidation gains, total revenue</span><em>summed over the days</em></div>
                 <div class="m-kind"><b>Stock</b><span>TVL, borrowed</span><em>value at the end of the last day</em></div>
-                <div class="m-kind"><b>Rate</b><span>APR, lender APR, borrow APR</span><em>revenue × 365 ÷ days ÷ average TVL</em></div>
+                <div class="m-kind"><b>Rate</b><span>APR, lender APR, depositor APR, borrow APR</span><em>revenue × 365 ÷ days ÷ average TVL</em></div>
                 <div class="m-kind"><b>Ratio</b><span>Vol/TVL, revenue / $1 PIL</span><em>flow over average TVL, or over PIL</em></div>
               </div>
             </div>
@@ -278,7 +284,10 @@
         <h3>"APR now" is today's rate and ignores the chart range</h3>
         <p>The APR column covers the chart range. <b>APR now</b> is what a deposit earns today: revenue of the last 24 hours over TVL now, annualized.</p>
         <p>For the swap venues the live card reads, fees are the 24 hours to the latest block. For the others, fees are the last full UTC day before the refresh. PIL and other incentives are paid at a flat rate per epoch, so this epoch's daily amount is used.</p>
-        <p>Stability Pools count interest only, as in their APR. Aerodrome shows the better of staked and unstaked. Vaults have no APR now: their share price moves in steps, and one day annualized means little.</p>
+        <p>Stability Pools count interest only, as in their APR. Aerodrome shows the better of staked and unstaked.</p>
+        <p><b>Vaults</b> show a <b>Depositor APR now</b> over the last 7 days instead: their share price moves in steps, and one day annualized means little. It is depositor revenues, PIL and incentives of those 7 days over their average TVL.</p>
+        <p><b>Lending markets</b> also show a <b>Borrow APR now</b>: the rate borrowers pay now, read live where the live card reads it (Flexmeow's debt-weighted average), else the last daily reading (FiRM's DBR price). Borrower PIL and incentives of the last full day are taken off, so an incentive that just ended does not linger.</p>
+        <p>The BOLD Strategies tab (Part 3) reads these same three columns, so each leg's rate can be checked against this table.</p>
         <p>A large gap between the two columns means the venue changed recently, often a new epoch with more or less PIL.</p>
       </div>
 
@@ -317,6 +326,62 @@
           </div>
         </div>
         <div class="m-callout"><b>Checks that hold today:</b> seven daily volumes and PIL amounts add up to their epoch row; DEX volume is within 3&nbsp;% of DefiLlama (BOLD) and 0.2&nbsp;% of GeckoTerminal (forks); the live trading scan matched the refresh exactly on the epochs it was tested on.</div>
+      </div>
+    </div>
+
+    <!-- ===================== Part 3: BOLD Strategies ===================== -->
+    <div class="m-part" id="m-part-strategies">
+      <header class="m-part-head st">
+        <div>
+          <p class="m-part-num">Part 3</p>
+          <h2>BOLD Strategies</h2>
+          <p>Covers the <b>BOLD Strategies</b> tab: ways to put BOLD to work, with or without borrowing against ysyBOLD, each leg priced with the rates this dashboard reads and recomputed at every live reading.</p>
+        </div>
+        <button type="button" class="m-open" data-tab="tabStrategies">Open BOLD Strategies →</button>
+      </header>
+
+      <dl class="m-terms">
+        <div><dt>Strategy</dt><dd>A chain of steps from your BOLD to where the money ends up: deposit, borrow, swap, deposit again.</dd></div>
+        <div><dt>Leg</dt><dd>One step that earns or costs a rate, sized per $1 of your capital. A 60&nbsp;% LTV borrow is a ×0.60 leg.</dd></div>
+        <div><dt>Net APR</dt><dd>The sum of every leg's size times its rate. Before gas, and with no compounding.</dd></div>
+        <div><dt>Best now</dt><dd>The venue, branch or market that gives the highest net APR at the latest reading. It can change on its own.</dd></div>
+      </dl>
+
+      <div class="m-sec" id="m-use-strategies">
+        <p class="m-kicker">Reading the tab</p>
+        <h3>What the BOLD Strategies tab shows</h3>
+        <p>Three strategies, ranked at the top by their net APR for the amount you enter. The amount bar stays at the top of the screen as you scroll. Each card draws the path the money takes, then lists its legs with their rate and source.</p>
+        <ul class="m-how">
+          <li><b>Straight deposit</b>: BOLD into the venue paying the most, no debt. Today that is usually ysyBOLD.</li>
+          <li><b>Inverse Fixed Rate</b>: ysyBOLD as collateral on Inverse Finance's FiRM, borrow DOLA at a fixed rate, swap it to BOLD, deposit it or loop it back into ysyBOLD.</li>
+          <li><b>Flexmeow USDC</b>: ysyBOLD in a Flexmeow Trove, borrow USDC at the rate you set, swap it to BOLD, deposit it or loop it back.</li>
+        </ul>
+        <p>Every menu starts on <i>Best now</i>. Pick a venue to pin it. A green dot on a step or a source marks a rate read live. When the best pick switches, the card says what it was.</p>
+      </div>
+
+      <div class="m-sec" id="m-strat-rates">
+        <p class="m-kicker">3.1 · Rates</p>
+        <h3>Each leg uses a rate this dashboard already reads</h3>
+        <p><b>Deposits</b> use the venue's APR now (2.5): fees of the last 24 hours plus this epoch's PIL and incentives, over TVL now. Vaults, ysyBOLD included, use their Depositor APR now, over the last 7 days. Borrow legs use the market's Borrow APR now. These are the figures of the BOLD venues table.</p>
+        <p><b>Flexmeow</b>: the debt-weighted average of the rates borrowers set (<code>total_weighted_debt / total_debt</code> of its trove manager) is read live, in the live card's single call. You can also price the 0.1&nbsp;% minimum.</p>
+        <p><b>Inverse FiRM</b>: the rate is the DBR price, from the refresh's last daily row (2.3). Borrower incentives of the last full day are netted off; the Merkl rebate on this market ended on 12 December.</p>
+        <p>With a loop, every turn posts the new ysyBOLD as collateral: exposure is 1 ÷ (1 − LTV) and debt is that minus one, per $1 of your capital.</p>
+      </div>
+
+      <div class="m-sec" id="m-strat-size">
+        <p class="m-kicker">3.2 · Your size</p>
+        <h3>Your own deposit dilutes what you earn, and lenders have limits</h3>
+        <p>A venue's PIL, fees and interest are a flow shared by everyone in it. Adding $X to a venue holding TVL gives a rate of APR × TVL ÷ (TVL + X). ysyBOLD dilutes over all Stability Pool deposits, where its yield comes from.</p>
+        <p>What each lender can still lend is read live: the DOLA sitting in FiRM's ysyBOLD market, and the USDC left idle in Flexmeow's lender vault. A position that needs more is not feasible; <i>Best now</i> then deposits the BOLD in a venue instead of looping.</p>
+        <p>Flexmeow needs 500 USDC of debt at least. Sliders stop five points under each market's maximum LTV (85&nbsp;% on FiRM, 1 ÷ 110&nbsp;% on Flexmeow).</p>
+      </div>
+
+      <div class="m-sec" id="m-strat-left-out">
+        <p class="m-kicker">3.3 · Left out</p>
+        <h3>What the net APR does not count</h3>
+        <p>Swap costs between the borrowed coin and BOLD are fixed estimates for a retail size (0.03&nbsp;% for USDC, 0.08&nbsp;% for DOLA, each way, paid in and out), not quotes. Gas, Stability Pool liquidation gains, impermanent loss in DEX pools and the rise of the DBR price with a large purchase are not counted.</p>
+        <p>Pools whose other side is ETH or a floating coin (Uniswap v4 BOLD/ETH, Curve HAI/BOLD) and the IPOR ETH vault are not deposit options. Venues on other chains are off unless you tick the box.</p>
+        <p>A rate measured now is not a promise: APR now moves with each day's fees and each epoch's PIL, and borrow rates move with the market. Not financial advice.</p>
       </div>
     </div>
 
