@@ -5,7 +5,8 @@
 // on GitHub at build time:
 //   - api.liquity.org/v2/governance/*  (Liquity's own static JSON API, GitHub Pages, CORS-open)
 //   - api.liquity.org/v2/known-initiatives/ethereum.json  (human labels)
-//   - eth_getLogs against the Governance contract via a free public RPC (register/unregister/claim history)
+//   - eth_getLogs against the Governance contract via free public RPCs (register/unregister/claim history),
+//     kept in data/governance-logs.json so each run only scans the new blocks
 //
 // Run: node fetch-data.js
 // Output: data/pil-voting-data.json
@@ -14,7 +15,8 @@ const GOVERNANCE_ADDRESS = "0x807def5e7d057df05c796f4bc75c3fe82bd6eee1";
 const GOVERNANCE_DEPLOY_BLOCK = 22496547; // from liquity/bold subgraph/networks.json
 const RPC_URLS = [
   require("../../shared/chains").RPC.ethereum[0],
-  "https://eth.drpc.org", // fallback; caps ranges but ok if chunked
+  ...require("../../shared/chains").RPC.ethereum.slice(1),
+  "https://eth.drpc.org", // archive eth_call fallback (its free plan has no eth_getLogs over 100 blocks)
 ];
 
 // Deploy-time constants, verified against liquity/bold contracts/addresses/1.json ("governance.constants")
@@ -152,42 +154,91 @@ async function fetchInitiativeStates(roster, blockTag) {
   return out;
 }
 
-async function getGovernanceLogs() {
-  console.log("Fetching Governance contract logs (Register/Unregister/Claim) from deploy block to head...");
-  const latestHex = await rpcCall("eth_blockNumber", []);
-  const latestBlock = parseInt(latestHex, 16);
-  console.log(`  head block: ${latestBlock}, deploy block: ${GOVERNANCE_DEPLOY_BLOCK}`);
+// Governance logs are kept in data/governance-logs.json (raw logs + the last block scanned), so a run only scans
+// the blocks since the previous one. Since 2026-12-17 no free public Ethereum RPC returns the full history in
+// one eth_getLogs call any more (Tenderly public: 1,500 blocks max without a key; Cloudflare: 800; dRPC free: 100;
+// publicnode/ankr: key required), so the old single-shot call failed and the weekly epoch refresh with it.
+const GOV_LOGS_FILE = require("path").join(__dirname, "data", "governance-logs.json");
+// Endpoints that serve eth_getLogs over a range, with their max range. RPC_ETHEREUM (a private key) goes first.
+const LOG_ENDPOINTS = [
+  ...(process.env.RPC_ETHEREUM ? [{ url: process.env.RPC_ETHEREUM.trim(), span: 10000 }] : []),
+  { url: "https://gateway.tenderly.co/public/mainnet", span: 1500 },
+];
+// Not Cloudflare (800-block cap): on 2026-12-17 a scan mixing it with Tenderly came out short (claims of
+// epochs 21 and 54 missing), so only endpoints checked against the published history go here.
+const LOG_CHUNK = Math.min(...LOG_ENDPOINTS.map((e) => e.span));
+const LOG_PACE_MS = 300; // Tenderly public answers -32005 to bursts
+const SAFE_LAG = 12; // re-scan the last blocks next time (reorg margin)
 
-  try {
-    const logs = await rpcCall("eth_getLogs", [{
+async function getLogsOnce(endpoint, fromBlock, toBlock) {
+  const res = await fetch(endpoint.url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getLogs", params: [{
       address: GOVERNANCE_ADDRESS,
-      fromBlock: "0x" + GOVERNANCE_DEPLOY_BLOCK.toString(16),
-      toBlock: "latest",
+      fromBlock: "0x" + fromBlock.toString(16),
+      toBlock: "0x" + toBlock.toString(16),
       topics: [[TOPICS.REGISTER, TOPICS.UNREGISTER, TOPICS.CLAIM]],
-    }]);
-    console.log(`  got ${logs.length} logs in a single call`);
-    return logs;
-  } catch (err) {
-    console.warn("  single-shot getLogs failed, falling back to chunked scan (800 blocks/call)...");
-    return await chunkedGetLogs(GOVERNANCE_DEPLOY_BLOCK, latestBlock);
-  }
+    }] }),
+  });
+  const text = await res.text();
+  let json;
+  try { json = JSON.parse(text); } catch { throw new Error(`${endpoint.url}: HTTP ${res.status} ${text.slice(0, 80)}`); }
+  if (json.error) throw new Error(`${endpoint.url}: ${JSON.stringify(json.error)}`);
+  if (!Array.isArray(json.result)) throw new Error(`${endpoint.url}: no result`);
+  return json.result;
 }
 
-async function chunkedGetLogs(fromBlock, toBlock) {
-  const CHUNK = 800;
-  const allLogs = [];
-  for (let start = fromBlock; start <= toBlock; start += CHUNK) {
-    const end = Math.min(start + CHUNK - 1, toBlock);
-    const logs = await rpcCall("eth_getLogs", [{
-      address: GOVERNANCE_ADDRESS,
-      fromBlock: "0x" + start.toString(16),
-      toBlock: "0x" + end.toString(16),
-      topics: [[TOPICS.REGISTER, TOPICS.UNREGISTER, TOPICS.CLAIM]],
-    }]);
-    if (logs.length) allLogs.push(...logs);
-    if ((start / CHUNK) % 200 === 0) console.log(`    scanned up to block ${end} (${allLogs.length} logs so far)`);
+// One chunk, rotating endpoints and backing off on rate limits; throws only after ~5 min of failures.
+async function getLogsChunk(fromBlock, toBlock, state) {
+  let lastErr;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const ep = LOG_ENDPOINTS[(state.next + attempt) % LOG_ENDPOINTS.length];
+    try {
+      const logs = await getLogsOnce(ep, fromBlock, toBlock);
+      state.next = (state.next + attempt + 1) % LOG_ENDPOINTS.length; // spread the load
+      return logs;
+    } catch (err) {
+      lastErr = err;
+      await new Promise((r) => setTimeout(r, Math.min(10000, 500 * (attempt + 1))));
+    }
   }
-  return allLogs;
+  throw new Error(`eth_getLogs ${fromBlock}-${toBlock} failed on every endpoint: ${lastErr && lastErr.message}`);
+}
+
+async function getGovernanceLogs() {
+  const latestBlock = parseInt(await rpcCall("eth_blockNumber", []), 16);
+  let cache = { address: GOVERNANCE_ADDRESS, scannedTo: GOVERNANCE_DEPLOY_BLOCK - 1, logs: [] };
+  try {
+    const c = JSON.parse(require("fs").readFileSync(GOV_LOGS_FILE, "utf8"));
+    if (c.address === GOVERNANCE_ADDRESS && Array.isArray(c.logs)) cache = c;
+  } catch { /* first run: full scan from the deploy block */ }
+  const from = Math.max(GOVERNANCE_DEPLOY_BLOCK, cache.scannedTo - SAFE_LAG + 1);
+  const to = latestBlock;
+  console.log(`Governance logs: ${cache.logs.length} cached up to block ${cache.scannedTo}, scanning ${from}-${to} (${to - from + 1} blocks)...`);
+  const fresh = [];
+  const state = { next: 0 };
+  const t0 = Date.now();
+  for (let start = from, n = 0; start <= to; start += LOG_CHUNK, n++) {
+    const end = Math.min(start + LOG_CHUNK - 1, to);
+    fresh.push(...await getLogsChunk(start, end, state));
+    await new Promise((r) => setTimeout(r, LOG_PACE_MS));
+    if (n % 250 === 249) console.log(`    scanned up to block ${end} (${fresh.length} new logs, ${Math.round((Date.now() - t0) / 1000)} s)`);
+  }
+  // Merge: drop cached logs inside the re-scanned range, keep only the fields decodeLogs needs.
+  const slim = (l) => ({ blockNumber: l.blockNumber, transactionHash: l.transactionHash, logIndex: l.logIndex,
+    blockTimestamp: l.blockTimestamp || null, topics: l.topics, data: l.data });
+  const logs = cache.logs.filter((l) => parseInt(l.blockNumber, 16) < from).concat(fresh.map(slim));
+  logs.sort((x, y) => parseInt(x.blockNumber, 16) - parseInt(y.blockNumber, 16) || parseInt(x.logIndex, 16) - parseInt(y.logIndex, 16));
+  // Some endpoints (Cloudflare) leave out blockTimestamp: fill it from the block header (few logs per week).
+  for (const l of logs) {
+    if (l.blockTimestamp) continue;
+    const blk = await rpcCall("eth_getBlockByNumber", [l.blockNumber, false]);
+    l.blockTimestamp = blk.timestamp;
+  }
+  require("fs").writeFileSync(GOV_LOGS_FILE, JSON.stringify({ address: GOVERNANCE_ADDRESS, scannedTo: to, logs }, null, 0) + "\n");
+  console.log(`  ${fresh.length} new logs, ${logs.length} in all (${Math.round((Date.now() - t0) / 1000)} s)`);
+  return logs;
 }
 
 function decodeLogs(rawLogs) {

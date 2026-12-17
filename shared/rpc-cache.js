@@ -122,7 +122,84 @@ function install() {
     return res;
   }
 
+  // ---------- eth_getLogs range splitter ----------
+  // Since 2026-12-17 Tenderly's public gateways cap eth_getLogs without an access key (Ethereum and Base 1,500
+  // blocks, Optimism 9,000) and answer "Block range too large: maximum N blocks". Fetchers ask for much wider
+  // ranges, so a single eth_getLogs (not a batch) over a capped URL is cut here into ranges the URL accepts; every
+  // piece goes through the cache below, paced, with backoff on rate limits, and the logs come back merged.
+  // The cap of a URL is learnt from its first refusal; the known ones are seeded to save that round trip.
+  const maxSpanOfUrl = new Map([
+    ["https://gateway.tenderly.co/public/mainnet", 1500],
+    ["https://gateway.tenderly.co/public/base", 1500],
+    ["https://gateway.tenderly.co/public/optimism", 9000],
+  ]);
+  const SPAN_RE = /maximum (\d+) blocks/i;
+  const RATE_RE = /rate limit|-32005|429|too many/i;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const rpcResponse = (id, payload) => new Response(JSON.stringify({ jsonrpc: "2.0", id, ...payload }), { status: 200, headers: { "content-type": "application/json" } });
+
+  async function splitGetLogs(url, req, span) {
+    const f = req.params[0];
+    const resolve = async (b) => (b === "latest" || b === "safe" || b === "finalized" || b == null ? parseInt(await raw(url, "eth_blockNumber"), 16) : b === "earliest" ? 0 : hexBlock(b));
+    const from = await resolve(f.fromBlock), to = await resolve(f.toBlock);
+    if (from == null || to == null) return null;
+    const logs = [];
+    for (let s = from; s <= to; s += span) {
+      const e = Math.min(s + span - 1, to);
+      const sub = { jsonrpc: "2.0", id: 1, method: "eth_getLogs", params: [{ ...f, fromBlock: "0x" + s.toString(16), toBlock: "0x" + e.toString(16) }] };
+      let j, lastErr;
+      for (let attempt = 0; attempt < 30; attempt++) {
+        try {
+          const r = await cachedFetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub) });
+          const text = await r.text();
+          j = JSON.parse(text);
+          if (j.error) throw new Error(JSON.stringify(j.error));
+          if (!Array.isArray(j.result)) throw new Error("no result");
+          break;
+        } catch (err) {
+          j = null; lastErr = err;
+          if (!RATE_RE.test(String(err.message)) && !/Unexpected token|JSON/.test(String(err.message))) return rpcResponse(req.id, { error: { code: -32000, message: `split eth_getLogs ${s}-${e}: ${err.message}` } });
+          await sleep(Math.min(15000, 1000 * (attempt + 1)));
+        }
+      }
+      if (!j) return rpcResponse(req.id, { error: { code: -32005, message: `split eth_getLogs ${s}-${e} still rate-limited: ${lastErr && lastErr.message}` } });
+      logs.push(...j.result);
+      if (!globalThis.__rpcCacheLastHit) await sleep(250);
+    }
+    return rpcResponse(req.id, { result: logs });
+  }
+
   globalThis.fetch = async function (input, init) {
+    let body, url;
+    try {
+      url = typeof input === "string" ? input : input && input.url;
+      if (init && typeof init.body === "string" && (init.method || "GET").toUpperCase() === "POST") body = JSON.parse(init.body);
+    } catch { body = null; }
+    if (!body || Array.isArray(body) || body.method !== "eth_getLogs" || !Array.isArray(body.params) || !body.params[0] || body.params[0].blockHash)
+      return cachedFetch(input, init);
+    const span = maxSpanOfUrl.get(url);
+    if (span) {
+      const f = body.params[0];
+      const from = hexBlock(f.fromBlock), to = hexBlock(f.toBlock);
+      if (from == null || to == null || to - from + 1 > span) {
+        try { const r = await splitGetLogs(url, body, span); if (r) return r; } catch {}
+      }
+      return cachedFetch(input, init);
+    }
+    const res = await cachedFetch(input, init);
+    try {
+      const j = await res.clone().json();
+      const m = j && j.error && SPAN_RE.exec(JSON.stringify(j.error));
+      if (m) {
+        maxSpanOfUrl.set(url, Number(m[1]));
+        const r = await splitGetLogs(url, body, Number(m[1]));
+        if (r) return r;
+      }
+    } catch {}
+    return res;
+  };
+
+  async function cachedFetch(input, init) {
     let body, url;
     try {
       url = typeof input === "string" ? input : input && input.url;
