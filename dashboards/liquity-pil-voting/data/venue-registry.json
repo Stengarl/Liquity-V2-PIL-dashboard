@@ -1,6 +1,6 @@
 {
  "note": "Venues found by discover-venues.js (source auto). Edit `status` to \"blocked\" to keep a venue out for good.",
- "updatedAt": "2026-12-15T10:20:12.607Z",
+ "updatedAt": "2026-12-17T13:10:50.981Z",
  "venues": {
   "auto-uniswap-v4-bold-usdc-0-001": {
    "key": "gt:eth_0x025793319b41fb1fb7505ed01271d82b28b07f6c4291eca8139a9e766b34d2ac",
@@ -28,7 +28,7 @@
    },
    "foundTvl": 221469,
    "tvlNow": 198,
-   "lastSeen": "2026-12-15",
+   "lastSeen": "2026-12-17",
    "tvlSnapshots": [
     {
      "d": "2026-12-12",
@@ -36,6 +36,10 @@
     },
     {
      "d": "2026-12-15",
+     "tvl": 198
+    },
+    {
+     "d": "2026-12-17",
      "tvl": 198
     }
    ]
@@ -67,7 +71,7 @@
    },
    "foundTvl": 30697,
    "tvlNow": 30697,
-   "lastSeen": "2026-12-15",
+   "lastSeen": "2026-12-17",
    "tvlSnapshots": [
     {
      "d": "2026-12-12",
@@ -75,6 +79,10 @@
     },
     {
      "d": "2026-12-15",
+     "tvl": 30697
+    },
+    {
+     "d": "2026-12-17",
      "tvl": 30697
     }
    ]
@@ -96,8 +104,8 @@
    "llama": "71930e73-8840-52c4-8941-88a910b9e0d1",
    "url": "https://defillama.com/yields/pool/71930e73-8840-52c4-8941-88a910b9e0d1",
    "foundTvl": 44756,
-   "tvlNow": 44815,
-   "lastSeen": "2026-12-15",
+   "tvlNow": 44958,
+   "lastSeen": "2026-12-17",
    "tvlSnapshots": [
     {
      "d": "2026-12-12",
@@ -106,6 +114,10 @@
     {
      "d": "2026-12-15",
      "tvl": 44815
+    },
+    {
+     "d": "2026-12-17",
+     "tvl": 44958
     }
    ]
   }

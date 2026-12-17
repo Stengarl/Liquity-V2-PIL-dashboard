@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T10:21:52.181Z",
+  "generatedAt": "2026-12-17T16:01:32.090Z",
   "pools": [
     {
       "id": "uniswap-v3-bold-usdc",
@@ -9787,18 +9787,52 @@
           "epoch": 587,
           "startsAt": 1797292800,
           "endsAt": 1797379200,
-          "tvlUsd": 1424504,
-          "volumeUsd": 40197.17,
-          "swapCount": 21,
-          "volumeToTvlMonthly": 0.8466,
-          "feesUsd": 15.07,
-          "totalSwapFeesUsd": 20.1,
-          "protocolFeesUsd": 5.02,
+          "tvlUsd": 1424596,
+          "volumeUsd": 91829.53,
+          "swapCount": 45,
+          "volumeToTvlMonthly": 1.9338,
+          "feesUsd": 34.44,
+          "totalSwapFeesUsd": 45.91,
+          "protocolFeesUsd": 11.48,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 15.07,
+          "totalRevenueUsd": 34.44,
           "revenuePerDollarPil": null,
-          "estApr": 0.0039
+          "estApr": 0.0088
+        },
+        {
+          "epoch": 588,
+          "startsAt": 1797379200,
+          "endsAt": 1797465600,
+          "tvlUsd": 1425015,
+          "volumeUsd": 160143.35,
+          "swapCount": 43,
+          "volumeToTvlMonthly": 3.3714,
+          "feesUsd": 60.05,
+          "totalSwapFeesUsd": 80.07,
+          "protocolFeesUsd": 20.02,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 60.05,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0154
+        },
+        {
+          "epoch": 589,
+          "startsAt": 1797465600,
+          "endsAt": 1797552000,
+          "tvlUsd": 1424793,
+          "volumeUsd": 84939.1,
+          "swapCount": 38,
+          "volumeToTvlMonthly": 1.7885,
+          "feesUsd": 31.85,
+          "totalSwapFeesUsd": 42.47,
+          "protocolFeesUsd": 10.62,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 31.85,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0082
         }
       ]
     }

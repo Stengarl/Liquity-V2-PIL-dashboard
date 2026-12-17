@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T10:20:20.784Z",
-  "snapshotAt": "2026-12-15T10:17:40.954Z",
+  "generatedAt": "2026-12-17T13:26:54.054Z",
+  "snapshotAt": "2026-12-17T13:07:57.275Z",
   "pools": [
     {
       "id": "curve-hai-bold",
@@ -1635,21 +1635,41 @@
           "epoch": 84,
           "startsAt": 1796860800,
           "endsAt": 1797465600,
-          "tvlUsd": 11383,
-          "volumeUsd": 7746.39,
-          "swapCount": 1537,
-          "volumeToTvlMonthly": 2.9165,
-          "dynamicFeeRate": 0.0006521,
-          "feesUsd": 2.53,
-          "totalSwapFeesUsd": 5.05,
-          "adminFeesUsd": 2.53,
+          "tvlUsd": 11448,
+          "volumeUsd": 10148.9,
+          "swapCount": 2274,
+          "volumeToTvlMonthly": 3.7994,
+          "dynamicFeeRate": 0.00064864,
+          "feesUsd": 3.29,
+          "totalSwapFeesUsd": 6.58,
+          "adminFeesUsd": 3.29,
           "pilUsd": 0,
           "kitePerWeek": 350,
-          "kitePriceUsd": 0.4418,
-          "otherIncentivesUsd": 119.94,
-          "totalRevenueUsd": 122.47,
+          "kitePriceUsd": 0.442,
+          "otherIncentivesUsd": 154.72,
+          "totalRevenueUsd": 158.01,
           "revenuePerDollarPil": null,
-          "estApr": 0.5595
+          "estApr": 0.7177
+        },
+        {
+          "epoch": 85,
+          "startsAt": 1797465600,
+          "endsAt": 1798070400,
+          "tvlUsd": 11437,
+          "volumeUsd": 123.37,
+          "swapCount": 184,
+          "volumeToTvlMonthly": 0.0462,
+          "dynamicFeeRate": 0.00042844,
+          "feesUsd": 0.03,
+          "totalSwapFeesUsd": 0.05,
+          "adminFeesUsd": 0.03,
+          "pilUsd": 0,
+          "kitePerWeek": 350,
+          "kitePriceUsd": 0.4605,
+          "otherIncentivesUsd": 12.6,
+          "totalRevenueUsd": 12.63,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0574
         }
       ]
     }

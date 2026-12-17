@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-15T11:09:05.000Z",
- "headBlock": 53960365,
+ "generatedAt": "2026-12-17T13:24:48.000Z",
+ "headBlock": 54144323,
  "pools": [
   {
    "id": "curve-feusd-usde",
@@ -10228,18 +10228,54 @@
      "epoch": 587,
      "startsAt": 1797292800,
      "endsAt": 1797379200,
-     "inProgress": true,
-     "tvlUsd": 17301,
+     "inProgress": false,
+     "tvlUsd": 17299,
      "balances": [
-      8548.88,
-      8754.09
+      8046.58,
+      9256.56
      ],
      "feeRate": 0.0001,
-     "volumeUsd": 5540.99,
-     "swapCount": 20,
-     "totalSwapFeesUsd": 0.55,
-     "protocolFeesUsd": 0.28,
-     "feesUsd": 0.28,
+     "volumeUsd": 6487.07,
+     "swapCount": 44,
+     "totalSwapFeesUsd": 0.65,
+     "protocolFeesUsd": 0.33,
+     "feesUsd": 0.33,
+     "incentives": []
+    },
+    {
+     "epoch": 588,
+     "startsAt": 1797379200,
+     "endsAt": 1797465600,
+     "inProgress": false,
+     "tvlUsd": 17227,
+     "balances": [
+      8358.21,
+      8870.63
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 3280.79,
+     "swapCount": 45,
+     "totalSwapFeesUsd": 0.33,
+     "protocolFeesUsd": 0.16,
+     "feesUsd": 0.16,
+     "incentives": []
+    },
+    {
+     "epoch": 589,
+     "startsAt": 1797465600,
+     "endsAt": 1797552000,
+     "inProgress": true,
+     "tvlUsd": 17230,
+     "balances": [
+      8012.95,
+      9216.04
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 626.41,
+     "swapCount": 44,
+     "totalSwapFeesUsd": 0.06,
+     "protocolFeesUsd": 0.03,
+     "feesUsd": 0.03,
      "incentives": []
     }
    ]

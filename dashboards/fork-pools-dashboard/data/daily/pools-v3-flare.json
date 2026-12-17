@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-15T10:46:43.000Z",
- "headBlock": 76897715,
+ "generatedAt": "2026-12-17T13:24:32.000Z",
+ "headBlock": 77061106,
  "pools": [
   {
    "id": "enosys-cdp-usdt0",
@@ -6310,18 +6310,52 @@
      "epoch": 587,
      "startsAt": 1797292800,
      "endsAt": 1797379200,
-     "inProgress": true,
-     "tvlUsd": 510438,
+     "inProgress": false,
+     "tvlUsd": 510427,
      "balances": [
-      444727.18,
-      67594.04
+      452903.33,
+      59433.31
      ],
      "feeProtocol": 85,
-     "volumeUsd": 21120.9,
-     "swapCount": 105,
-     "totalSwapFeesUsd": 10.56,
-     "protocolFeesUsd": 2.11,
-     "feesUsd": 8.45
+     "volumeUsd": 61324.07,
+     "swapCount": 419,
+     "totalSwapFeesUsd": 30.66,
+     "protocolFeesUsd": 6.13,
+     "feesUsd": 24.53
+    },
+    {
+     "epoch": 588,
+     "startsAt": 1797379200,
+     "endsAt": 1797465600,
+     "inProgress": false,
+     "tvlUsd": 509479,
+     "balances": [
+      419815.35,
+      92246.07
+     ],
+     "feeProtocol": 85,
+     "volumeUsd": 84206.98,
+     "swapCount": 450,
+     "totalSwapFeesUsd": 42.1,
+     "protocolFeesUsd": 8.42,
+     "feesUsd": 33.68
+    },
+    {
+     "epoch": 589,
+     "startsAt": 1797465600,
+     "endsAt": 1797552000,
+     "inProgress": true,
+     "tvlUsd": 509533,
+     "balances": [
+      420796.61,
+      91273.82
+     ],
+     "feeProtocol": 85,
+     "volumeUsd": 22846.87,
+     "swapCount": 151,
+     "totalSwapFeesUsd": 11.42,
+     "protocolFeesUsd": 2.28,
+     "feesUsd": 9.14
     }
    ]
   },
@@ -10814,18 +10848,52 @@
      "epoch": 587,
      "startsAt": 1797292800,
      "endsAt": 1797379200,
-     "inProgress": true,
-     "tvlUsd": 33927,
+     "inProgress": false,
+     "tvlUsd": 34244,
      "balances": [
-      10220.58,
-      32081.54
+      9022.56,
+      34122.39
      ],
      "feeProtocol": 85,
-     "volumeUsd": 11799.43,
-     "swapCount": 70,
-     "totalSwapFeesUsd": 35.4,
-     "protocolFeesUsd": 7.08,
-     "feesUsd": 28.32
+     "volumeUsd": 49032.24,
+     "swapCount": 253,
+     "totalSwapFeesUsd": 147.1,
+     "protocolFeesUsd": 29.42,
+     "feesUsd": 117.68
+    },
+    {
+     "epoch": 588,
+     "startsAt": 1797379200,
+     "endsAt": 1797465600,
+     "inProgress": false,
+     "tvlUsd": 34183,
+     "balances": [
+      12371.9,
+      29774.85
+     ],
+     "feeProtocol": 85,
+     "volumeUsd": 51572.28,
+     "swapCount": 288,
+     "totalSwapFeesUsd": 154.72,
+     "protocolFeesUsd": 30.94,
+     "feesUsd": 123.77
+    },
+    {
+     "epoch": 589,
+     "startsAt": 1797465600,
+     "endsAt": 1797552000,
+     "inProgress": true,
+     "tvlUsd": 35729,
+     "balances": [
+      16112.59,
+      26062.32
+     ],
+     "feeProtocol": 85,
+     "volumeUsd": 17447.08,
+     "swapCount": 91,
+     "totalSwapFeesUsd": 52.34,
+     "protocolFeesUsd": 10.47,
+     "feesUsd": 41.87
     }
    ]
   },
@@ -15318,18 +15386,52 @@
      "epoch": 587,
      "startsAt": 1797292800,
      "endsAt": 1797379200,
-     "inProgress": true,
-     "tvlUsd": 24804,
+     "inProgress": false,
+     "tvlUsd": 24046,
      "balances": [
-      5115249.13,
-      4565.7
+      4971487.45,
+      4376.03
      ],
      "feeProtocol": 85,
-     "volumeUsd": 6047.95,
-     "swapCount": 54,
-     "totalSwapFeesUsd": 18.14,
-     "protocolFeesUsd": 3.63,
-     "feesUsd": 14.52
+     "volumeUsd": 32682.88,
+     "swapCount": 249,
+     "totalSwapFeesUsd": 98.05,
+     "protocolFeesUsd": 19.61,
+     "feesUsd": 78.44
+    },
+    {
+     "epoch": 588,
+     "startsAt": 1797379200,
+     "endsAt": 1797465600,
+     "inProgress": false,
+     "tvlUsd": 25461,
+     "balances": [
+      5423346.01,
+      3921.75
+     ],
+     "feeProtocol": 85,
+     "volumeUsd": 34188.41,
+     "swapCount": 244,
+     "totalSwapFeesUsd": 102.57,
+     "protocolFeesUsd": 20.51,
+     "feesUsd": 82.05
+    },
+    {
+     "epoch": 589,
+     "startsAt": 1797465600,
+     "endsAt": 1797552000,
+     "inProgress": true,
+     "tvlUsd": 24284,
+     "balances": [
+      4910475.65,
+      4287.68
+     ],
+     "feeProtocol": 85,
+     "volumeUsd": 11185.21,
+     "swapCount": 96,
+     "totalSwapFeesUsd": 33.56,
+     "protocolFeesUsd": 6.71,
+     "feesUsd": 26.84
     }
    ]
   }

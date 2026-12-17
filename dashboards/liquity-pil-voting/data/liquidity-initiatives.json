@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T10:20:37.997Z",
+  "generatedAt": "2026-12-17T13:38:09.372Z",
   "initiatives": {
     "0xba415afa8fcd65196764b5e08cb4dbf90bee33b4": {
       "name": "BOLD/USDC (Curve)",
@@ -57,7 +57,8 @@
         "81": 7051.03,
         "82": 6200.96,
         "83": 749.36,
-        "84": 380.91
+        "84": 380.91,
+        "85": 309.23
       }
     },
     "0xa58fbe38aab33b9fadef1b5aaff4d7bc27c43ad4": {
