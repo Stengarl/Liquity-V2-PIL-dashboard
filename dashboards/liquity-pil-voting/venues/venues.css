@@ -16,7 +16,7 @@
   .vr-cats button[aria-pressed="true"], .range-bar .seg button[aria-pressed="true"], .vr-catrow .seg button[aria-pressed="true"] { background: var(--surface); border-color: var(--accent); color: var(--accent); }
   .vr-cats .cnt { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 99px; color: var(--ink-muted); }
   .vr-cats button[aria-pressed="true"] .cnt { background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent); }
-  .vr-label { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+  .vr-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
   .vr-dates { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-muted); }
   .vr-dates input {
     height: 40px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
@@ -46,4 +46,7 @@
     .range-bar .vr-live, .range-bar .vr-label { display: none; }
     .range-bar .vr-dates input { padding: 0 8px; font-size: 13px; }
   }
+  /* 2026-12-17: when the bar wraps on a narrow or short screen (phones, 200% zoom on a laptop) it would hold a quarter
+     of the screen while scrolling tables: it scrolls with the page there */
+  @media (max-width: 700px), (max-height: 560px) { .range-bar { position: static; } }
   .compare-bar[hidden] { display: none; } /* was always shown ("0 venues selected"): display:flex beat the hidden attribute */

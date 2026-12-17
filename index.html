@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Liquity PIL Voting</title>
 <meta name="claude:search" content="Dashboard of Liquity V2 Protocol Incentivized Liquidity (PIL): weekly LQTY votes on initiatives, the BOLD paid to each, and a live card for the epoch in progress. Tabs for BOLD venues (DEX pools, lending markets, vaults, Stability Pools) with date-range charts of TVL, volume, revenue and APR, BOLD Strategies (a straight deposit and ysyBOLD loops on Inverse FiRM and Flexmeow, ranked by net APR at the latest reading, with flow diagrams), friendly fork venues, and a three-part methodology. Dark data-dashboard look with stacked bar charts and sortable tables.">
 <style>
@@ -184,7 +184,7 @@
   }
 
   .info { position: relative; display: inline-flex; }
-  .info-btn { display: inline-flex; padding: 0; background: none; border: 0; color: var(--ink-muted); cursor: help; border-radius: 50%; }
+  .info-btn { display: inline-flex; padding: 4.5px; margin: -4.5px; background: none; border: 0; color: var(--ink-muted); cursor: help; border-radius: 50%; } /* 24 px target round a 15 px glyph */
   .info-btn:hover, .info-btn:focus-visible { color: var(--ink); }
   .info-btn svg { width: 15px; height: 15px; display: block; }
   .info-pop {
@@ -194,6 +194,9 @@
     opacity: 0; visibility: hidden; transition: opacity .1s ease; pointer-events: none;
   }
   .info:hover .info-pop, .info:focus-within .info-pop { opacity: 1; visibility: visible; }
+  /* phones (2026-12-17): anchored to the icon, the note ran past the right edge and widened the page; it opens as a
+     strip along the bottom of the screen instead */
+  @media (max-width: 560px) { .info-pop { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; } }
   .info-pop code { font-size: 11.5px; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
 
   /* toolbar controls */
@@ -267,12 +270,11 @@
   table.data td { color: var(--ink-2); }
 
   /* ---------- sankey ---------- */
-  .sk-link { transition: opacity .12s ease; cursor: pointer; }
-  .sk-node { cursor: pointer; }
+  .sk-link { transition: opacity .12s ease; }
   .sk-label { font: 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   .sk-val { fill: var(--ink-muted); }
   .sk-label.retired { fill: var(--ink-muted); }
-  .sk-colhead { font: 11px var(--sans); fill: var(--ink-muted); letter-spacing: .06em; text-transform: uppercase; }
+  .sk-colhead { font: 12px var(--sans); fill: var(--ink-muted); }
 
   /* ---------- entity tables (pools / initiatives) ---------- */
   .et { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
@@ -313,6 +315,9 @@
   .et-cell { font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
   .et-cell.rank-gold { color: var(--rank-gold); font-weight: 600; }
   .et-cell.rank-green { color: var(--good-text); font-weight: 600; }
+  .et-cell:has(.sr-only) { position: relative; } /* keeps the hidden rank text inside its scrolling table */
+  .et-cell .rank-no { display: block; font-size: 10.5px; font-weight: 600; line-height: 1.2; margin-top: 1px; user-select: none; } /* under the value: beside it, it clipped wide figures */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .et-cell .na { color: var(--ink-muted); }
   .et-cell .proj { display: block; font-size: 11px; line-height: 1.3; color: var(--ink-muted); font-weight: 400; }
   .et-cell .tag { display: inline-block; font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); }
@@ -352,7 +357,7 @@
   footer details[open] summary::before { transform: rotate(90deg); }
   footer details summary:hover { color: var(--ink); }
   footer details .footer-body { padding-top: 14px; }
-  footer h3 { font-size: 12px; color: var(--ink-2); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .05em; }
+  footer h3 { font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin: 0 0 8px; }
   footer ul { margin: 0 0 16px; padding-left: 18px; }
   footer code { background: var(--surface); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 11px; overflow-wrap: anywhere; word-break: break-word; }
   footer .rank-gold { color: var(--rank-gold); }
@@ -635,7 +640,7 @@
   .vr-cats button[aria-pressed="true"], .range-bar .seg button[aria-pressed="true"], .vr-catrow .seg button[aria-pressed="true"] { background: var(--surface); border-color: var(--accent); color: var(--accent); }
   .vr-cats .cnt { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 99px; color: var(--ink-muted); }
   .vr-cats button[aria-pressed="true"] .cnt { background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent); }
-  .vr-label { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+  .vr-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
   .vr-dates { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-muted); }
   .vr-dates input {
     height: 40px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
@@ -665,6 +670,9 @@
     .range-bar .vr-live, .range-bar .vr-label { display: none; }
     .range-bar .vr-dates input { padding: 0 8px; font-size: 13px; }
   }
+  /* 2026-12-17: when the bar wraps on a narrow or short screen (phones, 200% zoom on a laptop) it would hold a quarter
+     of the screen while scrolling tables: it scrolls with the page there */
+  @media (max-width: 700px), (max-height: 560px) { .range-bar { position: static; } }
   .compare-bar[hidden] { display: none; } /* was always shown ("0 venues selected"): display:flex beat the hidden attribute */
 <!-- VENUES:CSS:END -->
 <!-- STRATEGIES:CSS:START -->
@@ -749,8 +757,12 @@
   /* fork date ranges (2026-12-10): type picker + stablecoin filter on one row; the rest is the BOLD venues CSS (VENUES:CSS) */
   .vr-catrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
   #forkChart .cc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-  .topbar { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .page-tabs { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 3px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
+  .topbar { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: nowrap; }
+  #themeToggle { flex: none; }
+  .page-tabs { display: inline-flex; min-width: 0; max-width: 100%; overflow-x: auto; gap: 3px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
+  /* narrow screens (2026-12-17): the tabs shrink and scroll beside the theme button instead of pushing it to its own
+     row, and their right edge fades while more tabs lie beyond it */
+  @media (max-width: 700px) { .page-tabs { padding-right: 28px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
   .page-tab {
     height: 32px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; background: none; cursor: pointer;
     color: var(--ink-muted); font-size: 13.5px; white-space: nowrap; transition: background .12s ease, color .12s ease;
@@ -762,6 +774,8 @@
 </style>
 <div class="wrap">
   <div class="topbar">
+    <h1 class="sr-only">Liquity V2 PIL dashboard</h1>
+    <script>if (!document.documentElement.lang) document.documentElement.lang = 'en'; /* the Artifact wrapper sets none */</script>
     <!-- FORK-VENUES:TABS:START -->
     <nav class="page-tabs" role="tablist" aria-label="Pages">
       <button class="page-tab" type="button" role="tab" id="tabPil" data-page="pil" aria-controls="pagePil" aria-selected="true">PIL voting</button>
@@ -792,7 +806,7 @@
   <section class="page-section" id="section-liquidity-initiatives">
     <div class="section-head">
       <h2 class="section-title">Liquidity Initiatives</h2>
-      <button type="button" class="howto" data-method="m-use-pil">How to read this tab →</button>
+      <button type="button" class="howto" data-method="m-use-pil">How to read this tab</button>
     </div>
 
     <div id="flowCard"></div>
@@ -818,7 +832,7 @@
   <section class="page-section" id="section-pools">
     <div class="section-head">
       <h2 class="section-title">BOLD venues</h2>
-      <button type="button" class="howto" data-method="m-use-venues">How to read this tab →</button>
+      <button type="button" class="howto" data-method="m-use-venues">How to read this tab</button>
     </div>
 
     <div class="vr-filters">
@@ -841,7 +855,7 @@
   <section class="page-section" id="section-forks">
     <div class="section-head">
       <h2 class="section-title">Friendly fork venues</h2>
-      <button type="button" class="howto" data-method="m-forks">How to read this tab →</button>
+      <button type="button" class="howto" data-method="m-forks">How to read this tab</button>
     </div>
 
     <div class="vr-filters">
@@ -864,7 +878,7 @@
   <section class="page-section" id="section-strategies">
     <div class="section-head">
       <h2 class="section-title">BOLD Strategies</h2>
-      <button type="button" class="howto" data-method="m-use-strategies">How to read this tab →</button>
+      <button type="button" class="howto" data-method="m-use-strategies">How to read this tab</button>
     </div>
 
     <div class="st-top">
@@ -918,7 +932,7 @@
           <h2>PIL voting</h2>
           <p>Covers the <b>PIL voting</b> tab: the live epoch card, PIL per epoch, initiatives and incentive flows. Everything here is counted per epoch, never per day.</p>
         </div>
-        <button type="button" class="m-open" data-tab="tabPil">Open PIL voting →</button>
+        <button type="button" class="m-open" data-tab="tabPil">Open PIL voting</button>
       </header>
       <div class="m-stats" id="mStatsPil"></div>
 
@@ -1042,7 +1056,7 @@
           <h2>BOLD venues</h2>
           <p>Covers the <b>BOLD venues</b> tab (and, with the same rules, <b>Friendly fork venues</b>): TVL, volume, revenue and APR of every place BOLD is put to work, one value per venue per day.</p>
         </div>
-        <button type="button" class="m-open" data-tab="tabVenues">Open BOLD venues →</button>
+        <button type="button" class="m-open" data-tab="tabVenues">Open BOLD venues</button>
       </header>
       <div class="m-stats" id="mStatsVenues"></div>
 
@@ -1221,7 +1235,7 @@
           <h2>BOLD Strategies</h2>
           <p>Covers the <b>BOLD Strategies</b> tab: ways to put BOLD to work, with or without borrowing against ysyBOLD, each leg priced with the rates this dashboard reads and recomputed at every live reading.</p>
         </div>
-        <button type="button" class="m-open" data-tab="tabStrategies">Open BOLD Strategies →</button>
+        <button type="button" class="m-open" data-tab="tabStrategies">Open BOLD Strategies</button>
       </header>
 
       <dl class="m-terms">
@@ -9176,7 +9190,7 @@ function esc(s) { return (s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&l
 // Compact figures for axes and key figures: 1.2K, 3.4M. `unit` is prepended ("$").
 function compactNum(v, unit) {
   const a = Math.abs(v), sign = v < 0 ? '-' : '', u = unit || '';
-  const trim = (x) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)).replace(/\.?0+$/, '');
+  const trim = (x) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
   if (a >= 1e9) return sign + u + trim(a / 1e9) + 'B';
   if (a >= 1e6) return sign + u + trim(a / 1e6) + 'M';
   if (a >= 1e3) return sign + u + trim(a / 1e3) + 'K';
@@ -9996,6 +10010,12 @@ function rankClass(ranks, id) {
   if (r >= 1 && r <= 4) return ' rank-green';
   return '';
 }
+// The rank in figures too (2026-12-17): colour alone does not reach screen readers or colour-blind readers.
+function rankMark(ranks, id) {
+  const r = ranks[id];
+  if (r == null || r > 4) return '';
+  return '<span class="rank-no" aria-hidden="true" title="Rank ' + (r + 1) + ' in this column">' + ['1st', '2nd', '3rd', '4th', '5th'][r] + '</span><span class="sr-only">, rank ' + (r + 1) + '</span>';
+}
 
 
 
@@ -10392,9 +10412,10 @@ try { (function renderFlows() {
     card.setSubtitle('PIL BOLD by initiative, and the pool each one funds (' + (e0 <= e1 ? spanText(e0, e1) : 'the chart range has no settled epoch yet') + ')');
     renderSide();
     card.tableProvider = () => ({
-      head: ['From', 'To', 'Amount'],
+      head: ['From', 'To', 'Amount', 'Share of From'],
       rows: model.links.slice().sort((a, b) => b.value - a.value).map((l) => [model.nodes[l.s].label, model.nodes[l.t].label,
-        l.kind === 'crv' ? money(l.value) + ' of CRV (' + fmtInt(l.crv) + ' CRV, each epoch at its own price)' : fmtInt(l.value) + ' BOLD']),
+        l.kind === 'crv' ? money(l.value) + ' of CRV (' + fmtInt(l.crv) + ' CRV, each epoch at its own price)' : fmtInt(l.value) + ' BOLD',
+        l.kind === 'crv' || !(model.nodes[l.s].value > 0) ? '—' : fmtPctD(l.value / model.nodes[l.s].value, 1)]),
     });
     if (!model.links.length) { resp.set(() => card.plot.replaceChildren(el('p', { class: 'et-empty', text: 'No PIL paid in this range.' }))); }
     else resp.set((W) => drawSankey(card.plot, W, model));
@@ -10459,7 +10480,7 @@ function createEntityTable(cfg) {
   }
   function rowHtml(it) {
     const id = cfg.idOf(it);
-    const cells = cfg.columns.map((c) => '<div class="et-cell' + (c.rank ? rankClass(ranks[c.key], id) : '') + '" role="cell">' + c.cell(it) + '</div>').join('');
+    const cells = cfg.columns.map((c) => '<div class="et-cell' + (c.rank ? rankClass(ranks[c.key], id) : '') + '" role="cell">' + c.cell(it) + (c.rank ? rankMark(ranks[c.key], id) : '') + '</div>').join('');
     return '<div class="et-row" role="row" data-id="' + esc(id) + '" style="--et-cols:' + cols + '">' +
       '<label class="et-check"><input type="checkbox" data-id="' + esc(id) + '"' + (cfg.selected.has(id) ? ' checked' : '') + ' aria-label="' + esc(cfg.checkLabel ? cfg.checkLabel(cfg.nameOf(it)) : 'Select ' + cfg.nameOf(it) + ' to compare') + '"></label>' +
       '<div class="et-name" role="cell"><span class="dot" style="--c:' + cfg.colorOf(it) + '"></span><button class="et-open" type="button"><div class="et-title">' + esc(cfg.nameOf(it)) + '</div><div class="et-sub">' + esc(cfg.subOf(it)) + '</div></button>' + extLinkHtml(it) + '</div>' +
@@ -10556,6 +10577,8 @@ function explorerLink(base, addr) {
 
 // VENUES:JS:START
 // ---------- BOLD venues page (2026-12-10): one venue type at a time, over any date range ----------
+// Chain names as shown: some fetchers store "ethereum", others "Ethereum" (2026-12-17)
+function chainLabel(c) { return String(c || '').replace(/^./, (x) => x.toUpperCase()); }
 // DAILY_DATA (fetch-daily.js) holds one value per venue per UTC day, measured exactly like the epoch rows (7 days =
 // 1 epoch). The type picker (DEX pools / lending markets / vaults / Stability Pools) and the date range scope both the
 // chart and the table below them. The days after the refresh come from the live card (renderLive, 'pil-live' event):
@@ -11039,7 +11062,7 @@ try { (function renderVenues() {
       columns: cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) })),
       allItems: () => venues, visibleItems: () => venues,
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,
-      subOf: (p) => { const n = poolOpeningNote(p); return p.chain + (p.auto ? ' · auto-added ' + fmtDateShort(Date.parse(p.auto.addedAt) / 1000) : '') + (n ? ' · ' + n.short : ''); },
+      subOf: (p) => { const n = poolOpeningNote(p); return chainLabel(p.chain) + (p.auto ? ' · auto-added ' + fmtDateShort(Date.parse(p.auto.addedAt) / 1000) : '') + (n ? ' · ' + n.short : ''); },
       defaultOrder: (list) => list.sort((x, y) => (POOL_TVL_RANK[x.id] ?? 99) - (POOL_TVL_RANK[y.id] ?? 99)),
       linkOf: venueLink, onOpen: openDetail, onSelect: () => drawChart(),
     });
@@ -11083,7 +11106,7 @@ try { (function renderVenues() {
     const base = { Base: 'https://basescan.org', Optimism: 'https://optimistic.etherscan.io', Arbitrum: 'https://arbiscan.io', Sonic: 'https://sonicscan.org' }[p.chain] || 'https://etherscan.io';
     detail.card.setTitle(p.label + ', epoch by epoch', slotColor);
     const venue = venueLink(p);
-    detail.card.setSubtitle([p.chain + (explorerAddr ? ' · ' : ''), explorerAddr ? explorerLink(base, explorerAddr) : null,
+    detail.card.setSubtitle([chainLabel(p.chain) + (explorerAddr ? ' · ' : ''), explorerAddr ? explorerLink(base, explorerAddr) : null,
       p.auto ? el('span', { class: 'warn-note', style: 'margin-left:10px', text: 'Auto-added ' + fmtDate(Date.parse(p.auto.addedAt) / 1000) + ': measured from ' + p.auto.source + ' (Methodology 2.7)' }) : null,
       venue ? el('a', { class: 'venue-link', href: venue.url, target: '_blank', rel: 'noopener' }, 'Open on ' + venue.app, el('span', { html: ICON.ext, style: 'display:contents' })) : null,
       projectionOf(p) ? el('div', { class: 'proj-note', text: projectionText(p) }) : null,
@@ -11876,10 +11899,10 @@ try { (function renderFooter() {
       '<li><b>Curve CRV emissions, per epoch</b> (as of ' + SITE_RATES.html.crvDate + '): read straight from the GaugeController — <code>CRV.rate()</code> × <code>gauge_relative_weight(gauge)</code> × 7 days, at each epoch\'s own block — priced at one spot CRV price (' + SITE_RATES.html.crvPrice + ', DefiLlama, ' + SITE_RATES.html.crvDate + '). Curve resets gauge weights every Thursday 00:00 UTC, exactly where Liquity epochs roll over, and they do move: BOLD/USDC read ' + SITE_RATES.html.crvUsdcList + '; BOLD/avUSD over the same epochs ' + SITE_RATES.html.crvAvusdList + '. Cross-checked against the Curve UI readings of the previous refresh (2,090 / 2,070 CRV).</li>' +
       '<li>Coverage: ' + POOLS_DATA.pools.length + ' / ' + POOL_MASTER_LIST.length + ' pools: (Curve, Uniswap v3, Uniswap v4, Pendle, Euler, IPOR, Tangent, Flexmeow), plus two added on 2026-10-05 after a scan of BOLD venues (GeckoTerminal, DefiLlama, the Curve/Pendle/Morpho/Merkl APIs, liquity.org/earn): <b>Curve HAI/BOLD</b> on Optimism (note: most of its TVL is HAI — about $7k of BOLD out of $52k on 2026-10-05) and <b>Asymmetry ysyBOLD/USDaf</b>; then <b>Inverse Finance ysyBOLD/DOLA</b> (FiRM lending market) on 2026-10-13. Left out: vaults that wrap a pool already listed (Convex, Stake DAO, Yearn and Beefy vaults on the Curve pools — they would count the same TVL twice), yBOLD and sBOLD themselves (Stability Pool yield, not a liquidity venue), and venues with no trading or dust TVL. <b>Removed on 2026-10-22</b>: Velodrome BOLD/USDC, Velodrome BOLD/LUSD and Aerodrome BOLD/USDC — Aero.xyz has launched, so these pools are outdated. <b>Added on 2026-10-29</b>: <b>Aero BOLD/USDC</b> on Ethereum, the first Aero.xyz BOLD pool of meaningful size (the Aero BOLD pools on Optimism and Base held under $300 that day). <b>Removed on 2026-10-29</b>: Euler Liquity Hub BOLD (eBOLD-1), down to about $500 of supply. <b>Removed on 2026-11-19</b>: <b>Euler Liquity Hub sBOLD</b> (esBOLD-1) and <b>Pendle sBOLD</b> — sBOLD was drained on 2026-11-18 at 12:32 UTC (Ethereum block 26441965: its BOLD holdings fell from about $3.4M to $15k and its share price to 0). Each venue\'s name in the tables is followed by a link to its page in its own app.</li>' +
       '<li><b>Date ranges</b> (BOLD venues page, since 2026-12-10): every venue is also measured day by day (UTC), with the same method as its epoch rows, so 7 days add up to the epoch. The range picked (1W, 1M, 3M, 6M, 1Y, All or two dates) scopes the chart and the table: volume, fees, interest, liquidations, PIL and incentives summed over the range; TVL and borrowed at its end; APR = revenue over the range\'s average TVL, annualized over 365 days; Vol/TVL = volume over that average TVL. PIL is paid out over the epoch after the vote, so each day carries 1/7 of it. Days after the last refresh come from the live reading of the chain (TVL now; volume and LP fees of the swap venues from their logs).</li>' +
-      '<li><b>Four tables</b>: three since 2026-10-22, because volume only means something for a DEX and only a lending market has borrowers, plus the <b>Stability Pools</b> since 2026-11-04 (TVL, interest revenues, liquidation revenues — two columns since 2026-11-05 —, APR). <b>DEX pools</b>: 9 metrics (TVL, volume, vol/TVL, LP fees, PIL, other incentives, total revenue, revenue/$1 PIL, APR). <b>Lending markets</b>: 11 (TVL, borrowed, lender revenues, PIL for lenders, incentives for lenders, PIL for borrowers, incentives for borrowers, total revenue — both sides —, revenue/$1 PIL, lender APR, borrow APR). <b>Vaults</b>: the 7 that apply with no borrower. All over the <b>date range picked</b> (see "Date ranges"), color-coded per metric — 1st place in <span class="rank-gold" style="font-weight:600">gold</span>, 2nd-5th in <span class="rank-green" style="font-weight:600">green</span>, computed column by column within each table (the Borrow APR is shaded instead, see below); "n/a"/"—"/$0 excluded from the ranking (otherwise most $0-PIL pools would land in the "top 5" by accident). Clicking the row opens its epoch-by-epoch detail: a single chart, the same metrics checkable right next to it (one checked = axis in real units; several = each metric normalized to 0-100% of its own range, with the real value still readable on hover). Checking several rows brings up an equivalent comparison tool, but across pools on a single chosen metric.</li>' +
+      '<li><b>Four tables</b>: three since 2026-10-22, because volume only means something for a DEX and only a lending market has borrowers, plus the <b>Stability Pools</b> since 2026-11-04 (TVL, interest revenues, liquidation revenues — two columns since 2026-11-05 —, APR). <b>DEX pools</b>: 9 metrics (TVL, volume, vol/TVL, LP fees, PIL, other incentives, total revenue, revenue/$1 PIL, APR). <b>Lending markets</b>: 11 (TVL, borrowed, lender revenues, PIL for lenders, incentives for lenders, PIL for borrowers, incentives for borrowers, total revenue — both sides —, revenue/$1 PIL, lender APR, borrow APR). <b>Vaults</b>: the 7 that apply with no borrower. All over the <b>date range picked</b> (see "Date ranges"), color-coded per metric — 1st place in <span class="rank-gold" style="font-weight:600">gold</span>, 2nd-5th in <span class="rank-green" style="font-weight:600">green</span>, each with its rank written small under it (1st to 5th), computed column by column within each table (the Borrow APR is shaded instead, see below); "n/a"/"—"/$0 excluded from the ranking (otherwise most $0-PIL pools would land in the "top 5" by accident). Clicking the row opens its epoch-by-epoch detail: a single chart, the same metrics checkable right next to it (one checked = axis in real units; several = each metric normalized to 0-100% of its own range, with the real value still readable on hover). Checking several rows brings up an equivalent comparison tool, but across pools on a single chosen metric.</li>' +
       '<li>Every column header is a sort control: click once for descending (the name column: A to Z), again for the opposite direction, a third time to go back to the default order. Sortable by name or by any metric column (last settled epoch\'s value; rows without a value always sink to the bottom regardless of direction). Purely a display order — it doesn\'t touch the gold/green ranking, which always stays computed across all the rows of that table.</li>' +
       '<li><b>Borrow side</b> (Lending markets table, since 2026-10-22). <b>Borrow APR</b> = the gross rate borrowers pay minus the PIL and incentives paid to borrowers, per dollar borrowed, annualized over 52 epochs (the hover splits the two) — negative when the incentives more than pay the rate. Its text shades from the usual colour at 0 to <span style="color:var(--heat-pos);font-weight:600">red</span> as it rises and to <span style="color:var(--heat-neg);font-weight:600">blue</span> below zero (full colour at ±6&nbsp;%). Gross rates are read per epoch by <code>fetch-borrow-rates.js</code> (average of the readings at the epoch\'s start and end blocks), the way each app shows them: <b>Tangent</b> the market\'s rate checkpoint in its IRCalculator (<code>irCheckpoints</code>), as an APY; <b>Flexmeow</b> <code>total_weighted_debt() / total_debt()</code>, the debt-weighted average of the rates borrowers set themselves; <b>Asymmetry</b> the ActivePool\'s debt-weighted average rate plus batch-manager fees (<code>aggWeightedDebtSum</code> + <code>aggWeightedBatchManagementFeeSum</code>, ÷ <code>aggRecordedDebt</code>); <b>Inverse Finance</b> the DBR price (1 DBR = the right to borrow 1 DOLA for a year), DefiLlama 4-hourly prices averaged over the epoch. <b>Borrowed</b> = Tangent debt shares × debt index, the others as in their bullets above (Inverse: time-weighted over the epoch for the APR). No PIL goes to borrowers anywhere yet, so "PIL for borrowers" reads $0; of the ' + nLending + ' markets only Inverse Finance pays borrower incentives (Merkl, checked ' + SITE_RATES.html.merklChecked + ': no campaign on Tangent, Flexmeow or Asymmetry).</li>' +
-      '<li><b>Uniswap v4 BOLD/ETH</b> (⚠️ in its detail header): PIL is paid out episodically on this pool (not guaranteed every epoch), no other incentive identified, shallow TVL — its APR is an epoch-by-epoch snapshot, not a stable yield to extrapolate.</li>' +
+      '<li><b>Uniswap v4 BOLD/ETH</b> (warning note in its detail header): PIL is paid out episodically on this pool (not guaranteed every epoch), no other incentive identified, shallow TVL — its APR is an epoch-by-epoch snapshot, not a stable yield to extrapolate.</li>' +
       '</ul>'
     ) : '') +
     (LI_DATA.initiatives && Object.keys(LI_DATA.initiatives).length ? (
@@ -12065,25 +12088,28 @@ try { (function pageTabs() {
   const pages = { pil: document.getElementById('pagePil'), venues: document.getElementById('pageVenues'), strategies: document.getElementById('pageStrategies'), forks: document.getElementById('pageForks'), method: document.getElementById('pageMethod') };
   const hashOf = { pil: '', venues: '#venues', strategies: '#strategies', forks: '#forks', method: '#methodology' };
   const keyFromHash = () => Object.keys(hashOf).find((k) => hashOf[k] && hashOf[k] === location.hash) || 'pil';
+  // fromClick: 'push' (a tab clicked: Back returns to the previous tab, 2026-12-17), 'replace' (arrow keys), false (hash/back)
   function show(key, fromClick) {
     tabs.forEach((t) => { const on = t.dataset.page === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; });
     if (typeof RangeBar !== 'undefined') RangeBar.setPage(key); // the shared chart range shows on the tabs that use it
     if (fromClick) {
       const hash = hashOf[key];
-      try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { if (hash) location.hash = hash.slice(1); }
+      const url = location.pathname + location.search + hash;
+      try { if (fromClick === 'push' && location.hash !== hash) history.pushState(null, '', url); else history.replaceState(null, '', url); } catch (e) { if (hash) location.hash = hash.slice(1); }
       window.scrollTo(0, 0);
     }
   }
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(t.dataset.page, true));
+    t.addEventListener('click', () => show(t.dataset.page, 'push'));
     t.addEventListener('keydown', (ev) => {
       if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
       const next = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus(); show(next.dataset.page, true);
+      next.focus(); show(next.dataset.page, 'replace');
     });
   });
   window.addEventListener('hashchange', () => show(keyFromHash(), false));
+  window.addEventListener('popstate', () => show(keyFromHash(), false));
   show(keyFromHash(), false);
 })(); } catch (err) { console.error('page tabs failed:', err); }
 </script>

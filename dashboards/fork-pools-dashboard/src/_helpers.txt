@@ -19,7 +19,7 @@ function esc(s) { return (s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&l
 // Compact figures for axes and key figures: 1.2K, 3.4M. `unit` is prepended ("$").
 function compactNum(v, unit) {
   const a = Math.abs(v), sign = v < 0 ? '-' : '', u = unit || '';
-  const trim = (x) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)).replace(/\.?0+$/, '');
+  const trim = (x) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
   if (a >= 1e9) return sign + u + trim(a / 1e9) + 'B';
   if (a >= 1e6) return sign + u + trim(a / 1e6) + 'M';
   if (a >= 1e3) return sign + u + trim(a / 1e3) + 'K';

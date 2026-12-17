@@ -51,8 +51,12 @@ const CSS = `  /* page tabs (PIL voting / Friendly fork venues) */
   /* fork date ranges (2026-12-10): type picker + stablecoin filter on one row; the rest is the BOLD venues CSS (VENUES:CSS) */
   .vr-catrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
   #forkChart .cc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-  .topbar { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .page-tabs { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 3px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
+  .topbar { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: nowrap; }
+  #themeToggle { flex: none; }
+  .page-tabs { display: inline-flex; min-width: 0; max-width: 100%; overflow-x: auto; gap: 3px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
+  /* narrow screens (2026-12-17): the tabs shrink and scroll beside the theme button instead of pushing it to its own
+     row, and their right edge fades while more tabs lie beyond it */
+  @media (max-width: 700px) { .page-tabs { padding-right: 28px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
   .page-tab {
     height: 32px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; background: none; cursor: pointer;
     color: var(--ink-muted); font-size: 13.5px; white-space: nowrap; transition: background .12s ease, color .12s ease;
@@ -75,25 +79,28 @@ try { (function pageTabs() {
   const pages = { pil: document.getElementById('pagePil'), venues: document.getElementById('pageVenues'), strategies: document.getElementById('pageStrategies'), forks: document.getElementById('pageForks'), method: document.getElementById('pageMethod') };
   const hashOf = { pil: '', venues: '#venues', strategies: '#strategies', forks: '#forks', method: '#methodology' };
   const keyFromHash = () => Object.keys(hashOf).find((k) => hashOf[k] && hashOf[k] === location.hash) || 'pil';
+  // fromClick: 'push' (a tab clicked: Back returns to the previous tab, 2026-12-17), 'replace' (arrow keys), false (hash/back)
   function show(key, fromClick) {
     tabs.forEach((t) => { const on = t.dataset.page === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; });
     if (typeof RangeBar !== 'undefined') RangeBar.setPage(key); // the shared chart range shows on the tabs that use it
     if (fromClick) {
       const hash = hashOf[key];
-      try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { if (hash) location.hash = hash.slice(1); }
+      const url = location.pathname + location.search + hash;
+      try { if (fromClick === 'push' && location.hash !== hash) history.pushState(null, '', url); else history.replaceState(null, '', url); } catch (e) { if (hash) location.hash = hash.slice(1); }
       window.scrollTo(0, 0);
     }
   }
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(t.dataset.page, true));
+    t.addEventListener('click', () => show(t.dataset.page, 'push'));
     t.addEventListener('keydown', (ev) => {
       if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
       const next = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus(); show(next.dataset.page, true);
+      next.focus(); show(next.dataset.page, 'replace');
     });
   });
   window.addEventListener('hashchange', () => show(keyFromHash(), false));
+  window.addEventListener('popstate', () => show(keyFromHash(), false));
   show(keyFromHash(), false);
 })(); } catch (err) { console.error('page tabs failed:', err); }
 </script>`;

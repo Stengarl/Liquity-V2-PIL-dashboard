@@ -1,4 +1,6 @@
 // ---------- BOLD venues page (2026-12-10): one venue type at a time, over any date range ----------
+// Chain names as shown: some fetchers store "ethereum", others "Ethereum" (2026-12-17)
+function chainLabel(c) { return String(c || '').replace(/^./, (x) => x.toUpperCase()); }
 // DAILY_DATA (fetch-daily.js) holds one value per venue per UTC day, measured exactly like the epoch rows (7 days =
 // 1 epoch). The type picker (DEX pools / lending markets / vaults / Stability Pools) and the date range scope both the
 // chart and the table below them. The days after the refresh come from the live card (renderLive, 'pil-live' event):
@@ -482,7 +484,7 @@ try { (function renderVenues() {
       columns: cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) })),
       allItems: () => venues, visibleItems: () => venues,
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,
-      subOf: (p) => { const n = poolOpeningNote(p); return p.chain + (p.auto ? ' · auto-added ' + fmtDateShort(Date.parse(p.auto.addedAt) / 1000) : '') + (n ? ' · ' + n.short : ''); },
+      subOf: (p) => { const n = poolOpeningNote(p); return chainLabel(p.chain) + (p.auto ? ' · auto-added ' + fmtDateShort(Date.parse(p.auto.addedAt) / 1000) : '') + (n ? ' · ' + n.short : ''); },
       defaultOrder: (list) => list.sort((x, y) => (POOL_TVL_RANK[x.id] ?? 99) - (POOL_TVL_RANK[y.id] ?? 99)),
       linkOf: venueLink, onOpen: openDetail, onSelect: () => drawChart(),
     });
@@ -526,7 +528,7 @@ try { (function renderVenues() {
     const base = { Base: 'https://basescan.org', Optimism: 'https://optimistic.etherscan.io', Arbitrum: 'https://arbiscan.io', Sonic: 'https://sonicscan.org' }[p.chain] || 'https://etherscan.io';
     detail.card.setTitle(p.label + ', epoch by epoch', slotColor);
     const venue = venueLink(p);
-    detail.card.setSubtitle([p.chain + (explorerAddr ? ' · ' : ''), explorerAddr ? explorerLink(base, explorerAddr) : null,
+    detail.card.setSubtitle([chainLabel(p.chain) + (explorerAddr ? ' · ' : ''), explorerAddr ? explorerLink(base, explorerAddr) : null,
       p.auto ? el('span', { class: 'warn-note', style: 'margin-left:10px', text: 'Auto-added ' + fmtDate(Date.parse(p.auto.addedAt) / 1000) + ': measured from ' + p.auto.source + ' (Methodology 2.7)' }) : null,
       venue ? el('a', { class: 'venue-link', href: venue.url, target: '_blank', rel: 'noopener' }, 'Open on ' + venue.app, el('span', { html: ICON.ext, style: 'display:contents' })) : null,
       projectionOf(p) ? el('div', { class: 'proj-note', text: projectionText(p) }) : null,
