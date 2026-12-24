@@ -735,16 +735,16 @@
   .st-ctrls select { min-height: 32px; max-width: min(320px, 100%); padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font: inherit; }
   .st-ctrls input[type="range"] { width: 150px; accent-color: var(--accent); }
   .st-ctrls output { min-width: 3.5em; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
-  .st-flow { margin: 14px 0 0; overflow-x: auto; }
+  .st-flow { margin: 18px 0 0; overflow-x: auto; }
   .st-flow svg { display: block; max-width: 100%; height: auto; }
   .st-flow .nd rect { fill: var(--surface-2); stroke: var(--border-strong); }
   .st-flow .nd.start rect { stroke: var(--accent); fill: var(--accent-wash); }
-  .st-flow .nd .t { font-size: 14px; font-weight: 600; fill: var(--ink); }
-  .st-flow .nd .s { font-size: 11px; fill: var(--ink-muted); }
-  .st-flow .nd .r { font-size: 12px; font-weight: 600; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .st-flow .nd .t { font-weight: 600; fill: var(--ink); }
+  .st-flow .nd .s { fill: var(--ink-muted); }
+  .st-flow .nd .r { font-weight: 600; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
   .st-flow .nd .r.gain { fill: var(--good-text); } .st-flow .nd .r.cost { fill: var(--heat-pos); }
   .st-flow .ed { stroke: var(--ink-muted); stroke-width: 1.5; fill: none; }
-  .st-flow .ed-l { font-size: 11px; fill: var(--ink-muted); }
+  .st-flow .ed-l { fill: var(--ink-muted); }
   .st-flow .lv circle { fill: var(--good-text); }
   .st-legs { width: 100%; border-collapse: collapse; margin: 14px 0 0; font-size: 13px; }
   .st-legs th { text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-muted); padding: 4px 8px; border-bottom: 1px solid var(--border); }
@@ -11825,7 +11825,8 @@ try { (function renderStrategies() {
       out = el('output', { text: s.param.fmt(s.param.def) });
       slider.addEventListener('input', () => { state.ltv[s.id] = Number(slider.value); out.textContent = s.param.fmt(slider.value); update(); });
     }
-    ui[s.id] = { card, result, ctrls, flow, legs, why, notes, slider, out, selects: {} };
+    const u = ui[s.id] = { card, result, ctrls, flow, legs, why, notes, slider, out, selects: {} };
+    new ResizeObserver(() => { if (flow.clientWidth !== u.flowW) paintFlow(u); }).observe(flow);
     // controls are built once (the slider must not move in the DOM while it is dragged); update() only refreshes options
     s.choices(state.amount, (s.param ? s.param.def : 0) / 100).forEach((c) => {
       const sel = el('select', { 'aria-label': c.label });
@@ -11862,9 +11863,16 @@ try { (function renderStrategies() {
     (kids || []).forEach((c) => c && n.append(c.nodeType ? c : document.createTextNode(String(c))));
     return n;
   };
-  function drawFlow(nodes, loop) {
-    const W = 150, H = 70, G = 44, P = 6, n = nodes.length, LH = loop ? 46 : 0;
+  // Drawn at the card's own width, so the boxes and arrows fill it and the text keeps its size. Too narrow for
+  // the large boxes (phones): the compact drawing, scaled down to fit.
+  function drawFlow(nodes, loop, width) {
+    const n = nodes.length, P = 2, GAP = 0.3; // gap between two boxes, as a share of a box
+    const wide = (width - P * 2) / (n + (n - 1) * GAP), big = wide >= 185;
+    const Z = big ? { H: 104, x: 18, t: 32, s: 55, r: 84, ft: 18, fs: 13.5, fr: 16, fl: 13.5, LH: 62, rx: 12, dot: 4.5 }
+      : { H: 70, x: 12, t: 22, s: 39, r: 58, ft: 14, fs: 11, fr: 12, fl: 11, LH: 46, rx: 10, dot: 3.5 };
+    const W = Math.max(150, wide), G = W * GAP, H = Z.H, LH = loop ? Z.LH : 0;
     const total = P * 2 + n * W + (n - 1) * G;
+    const cut = (s, font) => { const max = Math.floor((W - Z.x * 2) / (font * 0.52)); return s.length > max ? s.slice(0, max - 1) + '…' : s; };
     const svg = sv('svg', { viewBox: '0 0 ' + total + ' ' + (H + P * 2 + LH), width: total, role: 'img', 'aria-label': nodes.map((x) => x.t).join(' → ') });
     const mid = 'st-arr-' + Math.random().toString(36).slice(2, 8);
     svg.append(sv('defs', {}, [sv('marker', { id: mid, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, [sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: 'currentColor', class: 'ed-h' })])]));
@@ -11872,19 +11880,26 @@ try { (function renderStrategies() {
       const xx = P + i * (W + G);
       if (i > 0) svg.append(sv('line', { class: 'ed', x1: xx - G + 2, y1: P + H / 2, x2: xx - 3, y2: P + H / 2, 'marker-end': 'url(#' + mid + ')', style: 'color:var(--ink-muted)' }));
       const g = sv('g', { class: 'nd' + (x.cls === 'start' ? ' start' : '') });
-      g.append(sv('rect', { x: xx, y: P, width: W, height: H, rx: 10 }));
-      g.append(sv('text', { class: 't', x: xx + 12, y: P + 22 }, [x.t.length > 18 ? x.t.slice(0, 17) + '…' : x.t]));
-      g.append(sv('text', { class: 's', x: xx + 12, y: P + 39 }, [(x.s || '').length > 24 ? x.s.slice(0, 23) + '…' : (x.s || '')]));
-      if (x.r) g.append(sv('text', { class: 'r ' + (x.cls || ''), x: xx + 12, y: P + 58 }, [x.r]));
-      if (x.live) g.append(sv('g', { class: 'lv' }, [sv('circle', { cx: xx + W - 12, cy: P + 12, r: 3.5 }), sv('title', {}, ['live rate'])]));
+      g.append(sv('rect', { x: xx, y: P, width: W, height: H, rx: Z.rx }));
+      g.append(sv('text', { class: 't', x: xx + Z.x, y: P + Z.t, style: 'font-size:' + Z.ft + 'px' }, [cut(x.t, Z.ft)]));
+      g.append(sv('text', { class: 's', x: xx + Z.x, y: P + Z.s, style: 'font-size:' + Z.fs + 'px' }, [cut(x.s || '', Z.fs)]));
+      if (x.r) g.append(sv('text', { class: 'r ' + (x.cls || ''), x: xx + Z.x, y: P + Z.r, style: 'font-size:' + Z.fr + 'px' }, [x.r]));
+      if (x.live) g.append(sv('g', { class: 'lv' }, [sv('circle', { cx: xx + W - Z.x, cy: P + Z.x, r: Z.dot }), sv('title', {}, ['live rate'])]));
       svg.append(g);
     });
     if (loop) {
       const xa = P + loop.from * (W + G) + W / 2, xb = P + loop.to * (W + G) + W / 2, y0 = P + H, y1 = P + H + LH - 14;
       svg.append(sv('path', { class: 'ed', d: 'M' + xa + ',' + (y0 + 2) + ' C' + xa + ',' + y1 + ' ' + xb + ',' + y1 + ' ' + xb + ',' + (y0 + 4), 'marker-end': 'url(#' + mid + ')', style: 'color:var(--ink-muted)' }));
-      svg.append(sv('text', { class: 'ed-l', x: (xa + xb) / 2, y: P + H + LH - 2, 'text-anchor': 'middle' }, [loop.label]));
+      svg.append(sv('text', { class: 'ed-l', x: (xa + xb) / 2, y: P + H + LH - 3, 'text-anchor': 'middle', style: 'font-size:' + Z.fl + 'px' }, [loop.label]));
     }
     return svg;
+  }
+  // a hidden tab has no width: the observer draws the flow when the tab opens, and again when the width changes
+  function paintFlow(u) {
+    const w = u.flow.clientWidth;
+    u.flowW = w;
+    if (!w) return;
+    u.flow.replaceChildren(u.route && u.route.nodes && u.route.nodes.length ? drawFlow(u.route.nodes, u.route.loop, w) : '');
   }
 
   // gas is often under 0.005%: more digits rather than a zero
@@ -11945,7 +11960,7 @@ try { (function renderStrategies() {
         el('div', { class: 'sub', text: r.ok ? 'per year on your ' + s.base + ' · ≈ ' + money(r.net * E) + ' on ' + money(E) : '' }),
         r.ok && mv != null && Math.abs(mv) >= 0.00005 ? el('div', { class: 'mv', text: pts(mv) + (f0.live ? ' since ' + new Date(f0.at * 1000).toISOString().slice(11, 16) + ' UTC' : ' vs the rates of the last refresh') }) : '',
         pickChanged ? el('div', { class: 'mv', text: 'New best pick (was ' + pickChanged + ')' }) : '');
-      u.flow.replaceChildren(r.nodes && r.nodes.length ? drawFlow(r.nodes, r.loop) : '');
+      u.route = r; paintFlow(u);
       u.why.hidden = r.ok; u.why.textContent = r.ok ? '' : r.why;
       u.legs.replaceChildren(r.legs.length ? legsTable(r) : '');
       u.notes.replaceChildren(...[r.liq ? '<b>Liquidation:</b> ' + esc(r.liq) : null].concat(r.notes || []).filter(Boolean).map((h) => el('li', { html: h })));

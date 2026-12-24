@@ -389,3 +389,7 @@ Ethereum (`bold` in live-core.js / live.json).
   (`readStrategies` → `gas`, in gwei). "Best now" picks the venue that pays the most after gas.
 - Cards and summary tiles go from the lowest risk to the highest, then by net APR; the "#1" rank numbers are gone.
 - Phones: tighter rows and a one-line subtitle, since the wrapped names had made the tables up to 53 % taller.
+
+## 2026-12-24 — BOLD Strategies: larger flow diagrams
+
+- The route of each strategy is drawn at the full width of its card, with larger boxes and text (`drawFlow`), and redrawn when the width changes. Phones keep the compact drawing.

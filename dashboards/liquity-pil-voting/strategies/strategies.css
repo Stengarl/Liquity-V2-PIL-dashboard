@@ -40,16 +40,16 @@
   .st-ctrls select { min-height: 32px; max-width: min(320px, 100%); padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font: inherit; }
   .st-ctrls input[type="range"] { width: 150px; accent-color: var(--accent); }
   .st-ctrls output { min-width: 3.5em; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
-  .st-flow { margin: 14px 0 0; overflow-x: auto; }
+  .st-flow { margin: 18px 0 0; overflow-x: auto; }
   .st-flow svg { display: block; max-width: 100%; height: auto; }
   .st-flow .nd rect { fill: var(--surface-2); stroke: var(--border-strong); }
   .st-flow .nd.start rect { stroke: var(--accent); fill: var(--accent-wash); }
-  .st-flow .nd .t { font-size: 14px; font-weight: 600; fill: var(--ink); }
-  .st-flow .nd .s { font-size: 11px; fill: var(--ink-muted); }
-  .st-flow .nd .r { font-size: 12px; font-weight: 600; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .st-flow .nd .t { font-weight: 600; fill: var(--ink); }
+  .st-flow .nd .s { fill: var(--ink-muted); }
+  .st-flow .nd .r { font-weight: 600; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
   .st-flow .nd .r.gain { fill: var(--good-text); } .st-flow .nd .r.cost { fill: var(--heat-pos); }
   .st-flow .ed { stroke: var(--ink-muted); stroke-width: 1.5; fill: none; }
-  .st-flow .ed-l { font-size: 11px; fill: var(--ink-muted); }
+  .st-flow .ed-l { fill: var(--ink-muted); }
   .st-flow .lv circle { fill: var(--good-text); }
   .st-legs { width: 100%; border-collapse: collapse; margin: 14px 0 0; font-size: 13px; }
   .st-legs th { text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-muted); padding: 4px 8px; border-bottom: 1px solid var(--border); }
