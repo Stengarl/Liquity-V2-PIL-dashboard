@@ -74,6 +74,9 @@ const RangeBar = (function () {
   }
   function applyAll() { Object.keys(pages).forEach(applyPage); sync(); }
 
+  // its height, for the table headers that stick right under it (.et-headwrap)
+  if (host && typeof ResizeObserver !== 'undefined') new ResizeObserver(() => document.documentElement.style.setProperty('--range-h', host.offsetHeight + 'px')).observe(host);
+
   // a thin rule under the bar once it sticks
   if (host && typeof IntersectionObserver !== 'undefined') {
     const probe = el('div', { class: 'range-probe', 'aria-hidden': 'true' });

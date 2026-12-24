@@ -276,15 +276,29 @@
   .sk-colhead { font: 12px var(--sans); fill: var(--ink-muted); }
 
   /* ---------- entity tables (pools / initiatives) ---------- */
-  .et { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  /* Reworked 2026-12-24: the header is its own strip, stuck under the range bar and scrolled sideways with the rows; the
+     name column stays in view; figures are right-aligned; names wrap instead of being cut; only the first place is marked. */
+  .et { --et-name: 210px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; overflow: clip; } /* clip: unlike hidden, it lets the header stick to the window */
+  .et-headwrap { position: sticky; top: calc(var(--range-h, 0px) - 1px); z-index: 5; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--border); }
   .et-scroll { overflow-x: auto; }
-  .et-inner { min-width: var(--et-min, 960px); }
+  .et-inner { min-width: calc(var(--et-name) + var(--et-rest, 750px)); }
+  @media (max-width: 700px), (max-height: 560px) { .et-headwrap { top: 0; } } /* the range bar scrolls away there */
+  @media (max-width: 560px) { .et { --et-name: 146px; } }
+  /* a sideways swipe settles on whole columns: a figure cut by the name column ("$4,376,248" -> ",376,248") misleads */
+  .et-scroll { scroll-snap-type: x mandatory; scroll-padding-left: calc(var(--et-name) + 8px); }
+  .et-row:first-child > .et-check, .et-row:first-child > .et-cell { scroll-snap-align: start; }
   .et-head, .et-row { display: grid; grid-template-columns: var(--et-cols); align-items: center; column-gap: 8px; padding: 0 14px 0 8px; }
-  .et-head { position: relative; border-bottom: 1px solid var(--border); background: var(--surface); min-height: 44px; }
+  .et-head { align-items: end; background: var(--surface); min-height: 44px; padding-block: 6px 4px; }
+  .et-head > * { min-width: 0; text-align: right; }
+  .et-head > .et-left, .et-head > .et-namehead { text-align: left; }
+  .et-namehead, .et-name { position: sticky; left: 0; z-index: 1; align-self: stretch; background: inherit; margin-left: -8px; padding-inline: 8px 4px; }
+  .et-namehead { display: flex; align-items: flex-end; }
+  .et.scrolled .et-namehead, .et.scrolled .et-name { box-shadow: 1px 0 0 var(--border-strong); }
   .et-th {
     display: inline-flex; align-items: center; gap: 4px; padding: 6px 4px; margin: 0 -4px; border: 0; background: none; cursor: pointer;
-    color: var(--ink-muted); font-size: 12px; line-height: 1.2; text-align: left; border-radius: 6px; white-space: nowrap;
+    color: var(--ink-muted); font-size: 12px; line-height: 1.2; text-align: inherit; border-radius: 6px; max-width: calc(100% + 8px);
   }
+  .et-head > :not(.et-left):not(.et-namehead) > .et-th { flex-direction: row-reverse; align-items: flex-end; } /* sort icon on the left, the label lines up with its figures */
   .et-th:hover { color: var(--ink); background: var(--surface-2); }
   .et-th[data-active="true"] { color: var(--ink); }
   .et-th .sort-ico { display: inline-flex; flex-direction: column; flex: none; color: var(--ink-muted); opacity: .55; }
@@ -292,7 +306,7 @@
   .et-th .sort-ico path { fill: currentColor; opacity: .45; }
   .et-th[data-active="true"] .sort-ico { opacity: 1; color: var(--accent); }
   .et-th[aria-sort="ascending"] .sort-ico .up, .et-th[aria-sort="descending"] .sort-ico .dn { opacity: 1; }
-  .et-row { min-height: 54px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .1s ease; }
+  .et-row { background: var(--surface); min-height: 54px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .1s ease; }
   .et-row:last-child { border-bottom: 0; }
   .et-row:hover { background: var(--surface-2); }
   .et-check { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; cursor: pointer; }
@@ -300,20 +314,20 @@
   .et-name { display: flex; align-items: center; gap: 10px; min-width: 0; padding-block: 8px; }
   .et-name .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; background: var(--c, var(--s0)); }
   .et-open { display: block; min-width: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
-  .et-title { font-weight: 600; font-size: 14px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  /* venue link: bottom-right of the name cell, on the subtitle line, so the title keeps the full column width */
-  .et-name:has(.et-ext) { position: relative; }
-  .et-name:has(.et-ext) .et-sub { padding-right: 24px; }
-  .et-ext { position: absolute; right: 2px; bottom: 6px; display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 5px; color: var(--ink-muted); }
+  .et-title { font-weight: 600; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+  /* venue link: right after the name; on phones, bottom-right of the cell on the subtitle line, so the name keeps the width */
+  @media (max-width: 560px) { .et-name:has(.et-ext) .et-sub { padding-right: 20px; } .et-name .et-ext { position: absolute; right: 2px; bottom: 6px; } }
+  .et-ext { flex: none; margin-left: -4px; display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 5px; color: var(--ink-muted); }
   .et-ext svg { width: 13px; height: 13px; }
   .et-ext:hover, .et-ext:focus-visible { color: var(--accent); background: var(--accent-wash); }
   .proj-note { margin-top: 6px; font-size: 12.5px; color: var(--ink-muted); }
   .venue-link { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; }
   .venue-link svg { width: 13px; height: 13px; }
-  .et-sub { font-size: 12px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .et-cell { font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .et-sub { font-size: 12px; line-height: 1.35; color: var(--ink-muted); }
+  .et-cell { font-size: 13px; color: var(--ink); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
   .et-cell.rank-gold { color: var(--rank-gold); font-weight: 600; }
-  .et-cell.rank-green { color: var(--good-text); font-weight: 600; }
+  .et-cell.et-left { text-align: left; }
+  .et-cell.zero { color: var(--ink-muted); }
   .et-cell:has(.sr-only) { position: relative; } /* keeps the hidden rank text inside its scrolling table */
   .et-cell .rank-no { display: block; font-size: 10.5px; font-weight: 600; line-height: 1.2; margin-top: 1px; user-select: none; } /* under the value: beside it, it clipped wide figures */
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -325,8 +339,6 @@
   .pools-subhead { margin-bottom: 4px; }
   #poolsTable > .pools-subhead:first-child { margin-top: 6px; }
   .pools-note { margin: 0 0 12px; }
-  #poolsTable .et-head { align-items: end; }
-  #poolsTable .et-th { white-space: normal; align-items: flex-end; }
 
   .btn {
     display: inline-flex; align-items: center; gap: 7px; font-size: 13px; padding: 7px 14px; border-radius: 9px; cursor: pointer;
@@ -360,7 +372,6 @@
   footer ul { margin: 0 0 16px; padding-left: 18px; }
   footer code { background: var(--surface); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 11px; overflow-wrap: anywhere; word-break: break-word; }
   footer .rank-gold { color: var(--rank-gold); }
-  footer .rank-green { color: var(--good-text); }
 
   /* ---------- live card: the epoch in progress, read from the chain (GitHub Pages) or live.json (artifact) ---------- */
   .live-card .cc-title-row { gap: 10px; }
@@ -9939,6 +9950,9 @@ const RangeBar = (function () {
   }
   function applyAll() { Object.keys(pages).forEach(applyPage); sync(); }
 
+  // its height, for the table headers that stick right under it (.et-headwrap)
+  if (host && typeof ResizeObserver !== 'undefined') new ResizeObserver(() => document.documentElement.style.setProperty('--range-h', host.offsetHeight + 'px')).observe(host);
+
   // a thin rule under the bar once it sticks
   if (host && typeof IntersectionObserver !== 'undefined') {
     const probe = el('div', { class: 'range-probe', 'aria-hidden': 'true' });
@@ -10156,13 +10170,13 @@ try {
 // `borrowSide` by splice-live-data.js from fetch-borrow-rates.js) or vaults (deposits only, no borrower).
 function poolCategory(p) { return p.isDex !== false ? 'dex' : p.kind === 'sp' ? 'sp' : p.borrowSide ? 'lending' : 'vault'; }
 const POOL_CATEGORIES = [
-  { key: 'dex', title: 'DEX pools', nameHeader: 'Pool', colMin: 74,
+  { key: 'dex', title: 'DEX pools', nameHeader: 'Pool',
     note: 'Swap pools: LPs earn trading fees, plus PIL and other incentives.' },
-  { key: 'lending', title: 'Lending markets', nameHeader: 'Market', colMin: 68,
+  { key: 'lending', title: 'Lending markets', nameHeader: 'Market',
     note: 'Markets where someone borrows. <b>Lender side</b>: what the BOLD-side deposit earns (BOLD lent, or the ysyBOLD / Curve LP posted as collateral). <b>Borrower side</b>: the rate borrowers pay minus the PIL and incentives they get back. The Borrow APR turns red as borrowing gets dearer, and blue when incentives more than pay the rate.' },
-  { key: 'vault', title: 'Vaults', nameHeader: 'Vault', colMin: 84,
+  { key: 'vault', title: 'Vaults', nameHeader: 'Vault',
     note: 'Deposit-only products: nobody borrows from them, so they have no borrower side.' },
-  { key: 'sp', title: 'Stability Pools', nameHeader: 'Stability Pool', colMin: 96,
+  { key: 'sp', title: 'Stability Pools', nameHeader: 'Stability Pool',
     note: 'Liquity V2\'s own Stability Pools, one per collateral branch. BOLD deposited there earns two revenues, shown apart: <b>interest revenues</b>, 75&nbsp;% of the branch\'s borrower interest, and <b>liquidation revenues</b>, the premium on the collateral of liquidated troves, received at a discount to the BOLD it replaces (5&nbsp;% in Liquity V2; lumpy, only in the epochs with liquidations). The APR counts interest only. No PIL goes to them. sBOLD, a wrapper over these three pools (listed through Pendle and Euler), was drained on 2026-11-18 and has been removed.' },
 ];
 // `only`: the tables that show a metric (default: all three). `lend`: [label, shortLabel] in the lending and
@@ -10200,26 +10214,20 @@ function heatStyle(v) {
   return 'color:color-mix(in oklab, ' + c + ' ' + Math.round(t * 100) + '%, var(--ink))';
 }
 
-// Top-1 by a metric -> gold text, #2-5 -> green text; values <=0/null are excluded from the
-// ranking entirely (most pools show $0 PIL - highlighting one of them "top 5" for having $0
-// would be noise). `items` carries {id, value} pairs already resolved for ONE metric.
+// The first place of a column -> gold text + "1st" (2026-12-24: places 2 to 5, once green, coloured most of the table).
+// Values <=0/null are excluded from the ranking entirely (most pools show $0 PIL). `items` carries {id, value} pairs already resolved for ONE metric.
 function rankMap(items) {
   const scored = items.filter((it) => it.value != null && it.value > 0).sort((a, b) => b.value - a.value);
   const ranks = {};
-  scored.forEach((it, idx) => { ranks[it.id] = idx; });
+  scored.forEach((it, idx) => { ranks[it.id] = idx && it.value === scored[idx - 1].value ? ranks[scored[idx - 1].id] : idx; }); // equal values share a place
   return ranks;
 }
 function rankClass(ranks, id) {
-  const r = ranks[id];
-  if (r === 0) return ' rank-gold';
-  if (r >= 1 && r <= 4) return ' rank-green';
-  return '';
+  return ranks[id] === 0 ? ' rank-gold' : '';
 }
 // The rank in figures too (2026-12-17): colour alone does not reach screen readers or colour-blind readers.
 function rankMark(ranks, id) {
-  const r = ranks[id];
-  if (r == null || r > 4) return '';
-  return '<span class="rank-no" aria-hidden="true" title="Rank ' + (r + 1) + ' in this column">' + ['1st', '2nd', '3rd', '4th', '5th'][r] + '</span><span class="sr-only">, rank ' + (r + 1) + '</span>';
+  return ranks[id] === 0 ? '<span class="rank-no" aria-hidden="true" title="Highest value in this column">1st</span><span class="sr-only">, highest in this column</span>' : '';
 }
 
 
@@ -10633,7 +10641,7 @@ try { (function renderFlows() {
 })(); } catch (err) { console.error('renderFlows failed:', err); }
 
 // ---------- entity tables (pools / initiatives): header = sort controls ----------
-// cfg: { host, columns:[{key,label,title,rank?,sortValue(item),cell(item, rankClass)}], allItems(), visibleItems(),
+// cfg: { host, columns:[{key,label,title,rank?,left? (text, left-aligned),sortValue(item),cell(item)}], allItems(), visibleItems(),
 //        idOf, nameOf, subOf, colorOf, defaultOrder(list), nameHeader, selected:Set, onOpen(id), onSelect(), emptyText }
 function createEntityTable(cfg) {
   const state = { key: null, dir: 'desc' };
@@ -10641,23 +10649,37 @@ function createEntityTable(cfg) {
   cfg.columns.filter((c) => c.rank).forEach((c) => {
     ranks[c.key] = rankMap(cfg.allItems().map((it) => ({ id: cfg.idOf(it), value: c.sortValue(it) })));
   });
-  const colMin = cfg.colMin || 78;
-  const cols = '32px minmax(190px,1.7fr) repeat(' + cfg.columns.length + ',minmax(' + colMin + 'px,1fr))';
   // cfg.checkAll (2026-12-13): a tick-all box in the header; cfg.checkLabel(name): what a row's box does
   const allBox = cfg.checkAll ? el('input', { type: 'checkbox', 'aria-label': 'Tick every row' }) : null;
-  const head = el('div', { class: 'et-head', role: 'row', style: '--et-cols:' + cols }, allBox ? el('label', { class: 'et-check', title: 'Tick or untick every row' }, allBox) : el('span'));
+  const head = el('div', { class: 'et-head', role: 'row' }, allBox ? el('label', { class: 'et-check', title: 'Tick or untick every row' }, allBox) : el('span'));
   const rowsHost = el('div', { class: 'et-rows', role: 'rowgroup' });
-  const inner = el('div', { class: 'et-inner', style: '--et-min:' + (32 + 190 + cfg.columns.length * colMin + 120) + 'px;--et-cols:' + cols }, head, rowsHost);
-  const root = el('div', { class: 'et' }, el('div', { class: 'et-scroll' }, inner));
+  const headWrap = el('div', { class: 'et-headwrap' }, el('div', { class: 'et-inner' }, head));
+  const scroller = el('div', { class: 'et-scroll' }, el('div', { class: 'et-inner' }, rowsHost));
+  const root = el('div', { class: 'et' }, headWrap, scroller);
+  // The header follows the rows sideways, one way only: a two-way link let a late header event pull the rows back
+  // during a swipe. The keyboard reaching a header out of view moves the rows to it.
+  let put = 0; // where the rows last put the header: anywhere else, something moved the header itself
+  const follow = () => { headWrap.scrollLeft = scroller.scrollLeft; put = headWrap.scrollLeft; root.classList.toggle('scrolled', scroller.scrollLeft > 2); };
+  scroller.addEventListener('scroll', follow, { passive: true });
+  headWrap.addEventListener('scroll', () => { if (Math.abs(headWrap.scrollLeft - put) > 1) { scroller.scrollLeft = headWrap.scrollLeft; follow(); } }, { passive: true });
+  // Column widths follow the longest figure or header word, so the room left goes to the names. Estimated from the
+  // text (13 px figures ≈ 6.8 px a character): a hidden tab has no size to measure.
+  const plain = (html) => html.replace(/<span class="proj">[^]*?<\/span>/g, '').replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/g, 'x').trim();
+  const isZero = (html) => /^[−-]?\$?0(\.0+)?[%×x]?$/.test(plain(html));
+  const widths = cfg.columns.map((c) => Math.ceil(Math.max(50,
+    ...c.label.split(' ').map((w, i, all) => w.length * 6.6 + (i === all.length - 1 ? 17 : 2)),
+    ...cfg.allItems().map((it) => plain(c.cell(it)).length * 6.8 + (c.rank === undefined ? 20 : 4)))));
+  root.style.setProperty('--et-cols', '32px minmax(var(--et-name),300fr) ' + widths.map((w) => 'minmax(' + w + 'px,' + w + 'fr)').join(' '));
+  root.style.setProperty('--et-rest', (32 + 22 + 8 * (widths.length + 1) + widths.reduce((a, b) => a + b, 0)) + 'px');
   const headBtns = {};
-  const addHead = (key, label, title) => {
+  const addHead = (key, label, title, cls) => {
     const b = el('button', { class: 'et-th', type: 'button', 'data-key': key, title: (title || label) + ' — click to sort', 'aria-sort': 'none', 'data-active': 'false' }, el('span', { text: label }), el('span', { class: 'sort-ico', html: ICON.sort }));
     b.addEventListener('click', () => cycle(key));
     headBtns[key] = b;
-    head.append(el('div', { role: 'columnheader' }, b));
+    head.append(el('div', { role: 'columnheader', class: cls || null }, b));
   };
-  addHead('name', cfg.nameHeader, cfg.nameHeader);
-  cfg.columns.forEach((c) => addHead(c.key, c.label, c.title));
+  addHead('name', cfg.nameHeader, cfg.nameHeader, 'et-namehead');
+  cfg.columns.forEach((c) => addHead(c.key, c.label, c.title, c.left ? 'et-left' : ''));
 
   // ascending/descending/off: numbers start descending (biggest first), the name starts A-Z
   function cycle(key) {
@@ -10688,10 +10710,13 @@ function createEntityTable(cfg) {
   }
   function rowHtml(it) {
     const id = cfg.idOf(it);
-    const cells = cfg.columns.map((c) => '<div class="et-cell' + (c.rank ? rankClass(ranks[c.key], id) : '') + '" role="cell">' + c.cell(it) + (c.rank ? rankMark(ranks[c.key], id) : '') + '</div>').join('');
-    return '<div class="et-row" role="row" data-id="' + esc(id) + '" style="--et-cols:' + cols + '">' +
+    const cells = cfg.columns.map((c) => {
+      const html = c.cell(it), zero = isZero(html), mark = c.rank && !zero; // a value that rounds to 0 is no first place
+      return '<div class="et-cell' + (c.left ? ' et-left' : '') + (zero ? ' zero' : '') + (mark ? rankClass(ranks[c.key], id) : '') + '" role="cell">' + html + (mark ? rankMark(ranks[c.key], id) : '') + '</div>';
+    }).join('');
+    return '<div class="et-row" role="row" data-id="' + esc(id) + '">' +
       '<label class="et-check"><input type="checkbox" data-id="' + esc(id) + '"' + (cfg.selected.has(id) ? ' checked' : '') + ' aria-label="' + esc(cfg.checkLabel ? cfg.checkLabel(cfg.nameOf(it)) : 'Select ' + cfg.nameOf(it) + ' to compare') + '"></label>' +
-      '<div class="et-name" role="cell"><span class="dot" style="--c:' + cfg.colorOf(it) + '"></span><button class="et-open" type="button"><div class="et-title">' + esc(cfg.nameOf(it)) + '</div><div class="et-sub">' + esc(cfg.subOf(it)) + '</div></button>' + extLinkHtml(it) + '</div>' +
+      '<div class="et-name" role="cell"><span class="dot" style="--c:' + cfg.colorOf(it) + '"></span><button class="et-open" type="button"><div class="et-title">' + esc(cfg.nameOf(it)).replace(/\//g, '/<wbr>') + '</div><div class="et-sub">' + esc(cfg.subOf(it)) + '</div></button>' + extLinkHtml(it) + '</div>' +
       cells + '</div>';
   }
   function render() {
@@ -11301,7 +11326,7 @@ try { (function renderVenues() {
     const host = el('div');
     $('poolsTable').replaceChildren(el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })), host);
     table = createEntityTable({
-      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader, colMin: cat.colMin,
+      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader,
       columns: cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) })),
       allItems: () => venues, visibleItems: () => venues,
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,
@@ -12152,7 +12177,7 @@ try { (function renderInitiatives() {
   });
   let table = null, reshow = null;
   const buildTable = () => { table = createEntityTable({
-    host: $('liTable'), columns, selected, nameHeader: 'Initiative', colMin: 82,
+    host: $('liTable'), columns, selected, nameHeader: 'Initiative',
     allItems: () => INITIATIVE_VIEWS, visibleItems: () => INITIATIVE_VIEWS.filter((v) => showRetired || !isIniRetired(v.ini)),
     idOf: (v) => v.ini.address, nameOf: (v) => v.ini.name || short(v.ini.address),
     subOf: (v) => (v.ini.group || '—') + (isIniRetired(v.ini) ? ' · retired' : ''), colorOf: (v) => iniColor(v.ini.address),
@@ -12301,7 +12326,7 @@ try { (function renderFooter() {
       '<li><b>Curve CRV emissions, per epoch</b> (as of ' + SITE_RATES.html.crvDate + '): read straight from the GaugeController — <code>CRV.rate()</code> × <code>gauge_relative_weight(gauge)</code> × 7 days, at each epoch\'s own block — priced at one spot CRV price (' + SITE_RATES.html.crvPrice + ', DefiLlama, ' + SITE_RATES.html.crvDate + '). Curve resets gauge weights every Thursday 00:00 UTC, exactly where Liquity epochs roll over, and they do move: BOLD/USDC read ' + SITE_RATES.html.crvUsdcList + '; BOLD/avUSD over the same epochs ' + SITE_RATES.html.crvAvusdList + '. Cross-checked against the Curve UI readings of the previous refresh (2,090 / 2,070 CRV).</li>' +
       '<li>Coverage: ' + POOLS_DATA.pools.length + ' / ' + POOL_MASTER_LIST.length + ' pools: (Curve, Uniswap v3, Uniswap v4, Pendle, Euler, IPOR, Tangent, Flexmeow), plus two added on 2026-10-05 after a scan of BOLD venues (GeckoTerminal, DefiLlama, the Curve/Pendle/Morpho/Merkl APIs, liquity.org/earn): <b>Curve HAI/BOLD</b> on Optimism (note: most of its TVL is HAI — about $7k of BOLD out of $52k on 2026-10-05) and <b>Asymmetry ysyBOLD/USDaf</b>; then <b>Inverse Finance ysyBOLD/DOLA</b> (FiRM lending market) on 2026-10-13. Left out: vaults that wrap a pool already listed (Convex, Stake DAO, Yearn and Beefy vaults on the Curve pools — they would count the same TVL twice), yBOLD and sBOLD themselves (Stability Pool yield, not a liquidity venue), and venues with no trading or dust TVL. <b>Removed on 2026-10-22</b>: Velodrome BOLD/USDC, Velodrome BOLD/LUSD and Aerodrome BOLD/USDC — Aero.xyz has launched, so these pools are outdated. <b>Added on 2026-10-29</b>: <b>Aero BOLD/USDC</b> on Ethereum, the first Aero.xyz BOLD pool of meaningful size (the Aero BOLD pools on Optimism and Base held under $300 that day). <b>Removed on 2026-10-29</b>: Euler Liquity Hub BOLD (eBOLD-1), down to about $500 of supply. <b>Removed on 2026-11-19</b>: <b>Euler Liquity Hub sBOLD</b> (esBOLD-1) and <b>Pendle sBOLD</b> — sBOLD was drained on 2026-11-18 at 12:32 UTC (Ethereum block 26441965: its BOLD holdings fell from about $3.4M to $15k and its share price to 0). Each venue\'s name in the tables is followed by a link to its page in its own app.</li>' +
       '<li><b>Date ranges</b> (BOLD venues page, since 2026-12-10): every venue is also measured day by day (UTC), with the same method as its epoch rows, so 7 days add up to the epoch. The range picked (1W, 1M, 3M, 6M, 1Y, All or two dates) scopes the chart and the table: volume, fees, interest, liquidations, PIL and incentives summed over the range; TVL and borrowed at its end; APR = revenue over the range\'s average TVL, annualized over 365 days; Vol/TVL = volume over that average TVL. PIL is paid out over the epoch after the vote, so each day carries 1/7 of it. Days after the last refresh come from the live reading of the chain (TVL now; volume and LP fees of the swap venues from their logs).</li>' +
-      '<li><b>Four tables</b>: three since 2026-10-22, because volume only means something for a DEX and only a lending market has borrowers, plus the <b>Stability Pools</b> since 2026-11-04 (TVL, interest revenues, liquidation revenues — two columns since 2026-11-05 —, APR). <b>DEX pools</b>: 9 metrics (TVL, volume, vol/TVL, LP fees, PIL, other incentives, total revenue, revenue/$1 PIL, APR). <b>Lending markets</b>: 11 (TVL, borrowed, lender revenues, PIL for lenders, incentives for lenders, PIL for borrowers, incentives for borrowers, total revenue — both sides —, revenue/$1 PIL, lender APR, borrow APR). <b>Vaults</b>: the 7 that apply with no borrower. All over the <b>date range picked</b> (see "Date ranges"), color-coded per metric — 1st place in <span class="rank-gold" style="font-weight:600">gold</span>, 2nd-5th in <span class="rank-green" style="font-weight:600">green</span>, each with its rank written small under it (1st to 5th), computed column by column within each table (the Borrow APR is shaded instead, see below); "n/a"/"—"/$0 excluded from the ranking (otherwise most $0-PIL pools would land in the "top 5" by accident). Clicking the row opens its epoch-by-epoch detail: a single chart, the same metrics checkable right next to it (one checked = axis in real units; several = each metric normalized to 0-100% of its own range, with the real value still readable on hover). Checking several rows brings up an equivalent comparison tool, but across pools on a single chosen metric.</li>' +
+      '<li><b>Four tables</b>: three since 2026-10-22, because volume only means something for a DEX and only a lending market has borrowers, plus the <b>Stability Pools</b> since 2026-11-04 (TVL, interest revenues, liquidation revenues — two columns since 2026-11-05 —, APR). <b>DEX pools</b>: 9 metrics (TVL, volume, vol/TVL, LP fees, PIL, other incentives, total revenue, revenue/$1 PIL, APR). <b>Lending markets</b>: 11 (TVL, borrowed, lender revenues, PIL for lenders, incentives for lenders, PIL for borrowers, incentives for borrowers, total revenue — both sides —, revenue/$1 PIL, lender APR, borrow APR). <b>Vaults</b>: the 7 that apply with no borrower. All over the <b>date range picked</b> (see "Date ranges"), with the highest value of each column in <span class="rank-gold" style="font-weight:600">gold</span>, marked "1st", computed column by column within each table (the Borrow APR is shaded instead, see below); "n/a"/"—"/$0 excluded from the ranking. Clicking the row opens its epoch-by-epoch detail: a single chart, the same metrics checkable right next to it (one checked = axis in real units; several = each metric normalized to 0-100% of its own range, with the real value still readable on hover). Checking several rows brings up an equivalent comparison tool, but across pools on a single chosen metric.</li>' +
       '<li>Every column header is a sort control: click once for descending (the name column: A to Z), again for the opposite direction, a third time to go back to the default order. Sortable by name or by any metric column (last settled epoch\'s value; rows without a value always sink to the bottom regardless of direction). Purely a display order — it doesn\'t touch the gold/green ranking, which always stays computed across all the rows of that table.</li>' +
       '<li><b>Borrow side</b> (Lending markets table, since 2026-10-22). <b>Borrow APR</b> = the gross rate borrowers pay minus the PIL and incentives paid to borrowers, per dollar borrowed, annualized over 52 epochs (the hover splits the two) — negative when the incentives more than pay the rate. Its text shades from the usual colour at 0 to <span style="color:var(--heat-pos);font-weight:600">red</span> as it rises and to <span style="color:var(--heat-neg);font-weight:600">blue</span> below zero (full colour at ±6&nbsp;%). Gross rates are read per epoch by <code>fetch-borrow-rates.js</code> (average of the readings at the epoch\'s start and end blocks), the way each app shows them: <b>Tangent</b> the market\'s rate checkpoint in its IRCalculator (<code>irCheckpoints</code>), as an APY; <b>Flexmeow</b> <code>total_weighted_debt() / total_debt()</code>, the debt-weighted average of the rates borrowers set themselves; <b>Asymmetry</b> the ActivePool\'s debt-weighted average rate plus batch-manager fees (<code>aggWeightedDebtSum</code> + <code>aggWeightedBatchManagementFeeSum</code>, ÷ <code>aggRecordedDebt</code>); <b>Inverse Finance</b> the DBR price (1 DBR = the right to borrow 1 DOLA for a year), DefiLlama 4-hourly prices averaged over the epoch. <b>Borrowed</b> = Tangent debt shares × debt index, the others as in their bullets above (Inverse: time-weighted over the epoch for the APR). No PIL goes to borrowers anywhere yet, so "PIL for borrowers" reads $0; of the ' + nLending + ' markets only Inverse Finance pays borrower incentives (Merkl, checked ' + SITE_RATES.html.merklChecked + ': no campaign on Tangent, Flexmeow or Asymmetry).</li>' +
       '<li><b>Uniswap v4 BOLD/ETH</b> (warning note in its detail header): PIL is paid out episodically on this pool (not guaranteed every epoch), no other incentive identified, shallow TVL — its APR is an epoch-by-epoch snapshot, not a stable yield to extrapolate.</li>' +
@@ -12310,7 +12335,7 @@ try { (function renderFooter() {
     (LI_DATA.initiatives && Object.keys(LI_DATA.initiatives).length ? (
       '<h3>Liquidity Initiatives — methodology</h3>' +
       '<ul>' +
-      '<li>Each row is one of the 12 initiatives ever registered in PIL governance (including retired ones, for the epochs where they were in contention), with 8 metrics (vote %, rewards, bribes, TVL/volume/APR of the funded pool, revenue/$1 PIL, rewards/bribes) and the same gold/green color code as the BOLD pools table — ranked separately, among the 11 initiatives that have ever received a vote. Stats for the funded pool/vault (BOLD pools section) aren\'t recomputed, just joined per epoch; initiatives with no tracked pool (Gyroscope, SMARDEX, Ekubo, DeFi Collective, Balancer Boosted) show "—" on these metrics and don\'t have these metrics in their detail\'s checkbox list either.</li>' +
+      '<li>Each row is one of the 12 initiatives ever registered in PIL governance (including retired ones, for the epochs where they were in contention), with 8 metrics (vote %, rewards, bribes, TVL/volume/APR of the funded pool, revenue/$1 PIL, rewards/bribes) and the first place of each column marked, as in the BOLD pools table — ranked separately, among the 11 initiatives that have ever received a vote. Stats for the funded pool/vault (BOLD pools section) aren\'t recomputed, just joined per epoch; initiatives with no tracked pool (Gyroscope, SMARDEX, Ekubo, DeFi Collective, Balancer Boosted) show "—" on these metrics and don\'t have these metrics in their detail\'s checkbox list either.</li>' +
       '<li>Retired initiatives (<code>UnregisterInitiative</code>, "· retired" under their name) are hidden from the list by default — the dropdown above lets you show them again. Their epoch-by-epoch history is unchanged and still viewable in their detail view; only their presence in the default list changes. <b>Dynamic E-CLP: BOLD/USDC</b> (Gyroscope) is included in this hidden-by-default set even though its onchain <code>status</code> still reads "active" (<code>UnregisterInitiative</code> was never called on it), but it is dead in practice (0.01&nbsp;% vote share, $0 rewards, no tracked pool), so it is hidden by hand.</li>' +
       '<li>Every column header is a sort control, same cycle as in the BOLD pools table (descending, ascending, default order; the name column starts A to Z). It sorts by name or by any of the 8 metrics (last settled epoch\'s value; "—"/"n/a" always sinks to the bottom). Purely a display order, independent of the gold/green ranking (always computed across all 11 initiatives with vote history) and of the active/retired filter above it.</li>' +
       '<li><b>Bribes</b>: Liquity provides a bribe market native to each initiative (<code>BribeInitiative</code> contract) — anyone can deposit a bribe (in BOLD and/or a second token of the depositor\'s choice) to incentivize LQTY stakers to vote for that specific initiative, claimable pro-rata to allocated votes. Read live onchain via the <code>DepositBribe</code> event on the 7 initiatives that implement this interface (each checked with <code>bribeByEpoch()</code>) — the other 5 don\'t have the "Bribes received" metric at all (e.g. Uniswap v4, a different Merkl campaign contract, not this interface). Secondary-token amounts are converted to $ via DefiLlama price history; bribes were found on IPOR Carry Vault, SMARDEX, Ekubo, and BOLD/kpkUSDC — zero on both Curve pools and on Bribes BOLD/USDC.</li>' +
@@ -12989,8 +13014,8 @@ try { (function renderForkRanges() {
     const host = el('div');
     $('forkTable').replaceChildren(el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })), host);
     table = createEntityTable({
-      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader, colMin: cat.colMin,
-      columns: [{ key: 'coin', label: 'Coin', title: 'Fork stablecoin', sortValue: (p) => COIN_ORDER.indexOf(p.coin), cell: (p) => '<span class="tag">' + esc(p.coin) + '</span>' }]
+      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader,
+      columns: [{ key: 'coin', label: 'Coin', title: 'Fork stablecoin', left: true, sortValue: (p) => COIN_ORDER.indexOf(p.coin), cell: (p) => '<span class="tag">' + esc(p.coin) + '</span>' }]
         .concat(cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) }))),
       allItems: () => venues, visibleItems: () => venues, emptyText: 'No ' + cat.title.toLowerCase() + ' for this stablecoin.',
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,

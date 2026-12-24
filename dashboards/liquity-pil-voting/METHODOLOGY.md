@@ -110,8 +110,8 @@ Config constants (2 % threshold, 7-day epoch, etc.) read from
 
 Each pool is a full-width row (like a table row, but as a rectangle) that
 shows its 10 metrics (TVL, volume, 30d volume, vol/TVL, LP fees, PIL, other incentives,
-total revenue, revenue/$1 PIL, APR) for the last complete epoch, with the same color code
-as before: 1st place in yellow, 2nd-5th in green, per metric, across the 16 pools ("n/a"/"—"/$0
+total revenue, revenue/$1 PIL, APR) for the last complete epoch, with the highest
+value of each metric in gold, marked "1st" (places 2 to 5 were green until 2026-12-24), across the 16 pools ("n/a"/"—"/$0
 excluded from the ranking). The 10 stay on a single line at every screen size — the
 metrics strip scrolls horizontally rather than wrapping when it doesn't fit
 (mostly mobile; on desktop the 10 fit without scrolling).

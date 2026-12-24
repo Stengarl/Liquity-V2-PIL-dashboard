@@ -375,3 +375,10 @@ range, also a chart metric. New `fetch-bold-balances.js`, run by `fetch-daily.js
 for Uniswap v3 and Aero, the Balancer v3 Vault for Beets, and for Uniswap v4 the positions replayed from ModifyLiquidity
 at the last swap's price (no uncollected fees; a pool with a hook shows —). Live for the Curve, v3 and Aero pools on
 Ethereum (`bold` in live-core.js / live.json).
+
+## 2026-12-24 — Tables easier to read (BOLD venues, fork venues, initiatives)
+
+- Only the highest value of each column is marked (gold, "1st"; equal values share it); places 2 to 5 are no longer green. Zeros are muted, and a value shown as 0 is never first.
+- Full names: they wrap instead of being cut, and column widths follow their content (`createEntityTable` estimates them), which leaves more room for the name.
+- Figures are right-aligned, sort icon on the left of the label.
+- The header sticks under the range bar (`--range-h`, set by range-bar.js) and the name column stays in view; on phones a sideways swipe settles on whole columns.

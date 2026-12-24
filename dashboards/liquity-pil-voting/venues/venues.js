@@ -515,7 +515,7 @@ try { (function renderVenues() {
     const host = el('div');
     $('poolsTable').replaceChildren(el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })), host);
     table = createEntityTable({
-      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader, colMin: cat.colMin,
+      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader,
       columns: cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) })),
       allItems: () => venues, visibleItems: () => venues,
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,

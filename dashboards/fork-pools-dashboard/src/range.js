@@ -374,8 +374,8 @@ try { (function renderForkRanges() {
     const host = el('div');
     $('forkTable').replaceChildren(el('div', { class: 'subhead-row pools-subhead' }, el('h3', { class: 'subhead', text: cat.title })), host);
     table = createEntityTable({
-      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader, colMin: cat.colMin,
-      columns: [{ key: 'coin', label: 'Coin', title: 'Fork stablecoin', sortValue: (p) => COIN_ORDER.indexOf(p.coin), cell: (p) => '<span class="tag">' + esc(p.coin) + '</span>' }]
+      host, selected: ticked, checkAll: true, checkLabel: (name) => 'Show ' + name + ' in the chart', nameHeader: cat.nameHeader,
+      columns: [{ key: 'coin', label: 'Coin', title: 'Fork stablecoin', left: true, sortValue: (p) => COIN_ORDER.indexOf(p.coin), cell: (p) => '<span class="tag">' + esc(p.coin) + '</span>' }]
         .concat(cfg.cols.map((m) => ({ key: m.key, label: m.short, title: m.label, rank: !m.heat, sortValue: (p) => m.v(aggs[p.id]), cell: (p) => cell(p, m, aggs[p.id]) }))),
       allItems: () => venues, visibleItems: () => venues, emptyText: 'No ' + cat.title.toLowerCase() + ' for this stablecoin.',
       idOf: (p) => p.id, nameOf: (p) => p.label, colorOf,
