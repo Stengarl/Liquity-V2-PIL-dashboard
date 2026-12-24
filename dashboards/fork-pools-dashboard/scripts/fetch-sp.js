@@ -21,6 +21,14 @@
 // `feesUsd` stays the interest revenue alone. The collateral sitting in the pool at the end of the epoch is still
 // reported as spCollBalance.
 //
+// Order and failures (2026-12-24: the Felix daily history used up drpc's free quota and blocked every pool after it):
+// - HyperEVM goes last, and on each chain the pools that already have rows go before the ones without any;
+// - a chain that fails does not stop the others: its pools keep their previous rows, and the script exits 1 at the end;
+// - daily pass, pool without rows: its history is filled oldest first, at most BACKFILL_DAYS days per run over all pools,
+//   saved after every batch in data/raw/sp-backfill-<id>.json. It joins pools-sp.json once complete ("no daily rows yet"
+//   on the page until then). Stopping there, by the cap or by a rate limit, is not a failure.
+//   FORK_SP_BACKFILL=<days> changes the cap for one run (0 = no backfill).
+//
 // Run: node scripts/fetch-sp.js    Output: data/pools-sp.json
 
 const fs = require("fs");
@@ -38,6 +46,8 @@ const YEAR = 365 * 86400;
 // JPYdf is a yen stablecoin with no DefiLlama price; GeckoTerminal quotes it at $0.006345 (2026-11-03), used for
 // every epoch (the yen moved by a few % over the period, immaterial on a ~$130k pool).
 const JPYDF_USD = 0.006345;
+
+const BACKFILL_DAYS = process.env.FORK_SP_BACKFILL != null ? Number(process.env.FORK_SP_BACKFILL) || 0 : 150; // ~600 archive calls
 
 const u = (h, i = 0) => L.uint(h, i);
 // an archive call on a block before the contract existed answers "0x" on some RPCs instead of reverting
@@ -70,9 +80,16 @@ async function deployBlock(chain, addr, lo, hi) {
   try { for (const p of L.readJson("pools-sp.json").pools) previous[p.id] = p; } catch {}
   const byChain = {};
   for (const p of sps) (byChain[p.chain] ??= []).push(p);
-  const out = [];
+  const out = [], failed = [];
+  let backfillLeft = BACKFILL_DAYS;
+  const isKnown = (id) => !!(previous[id] && (previous[id].epochRows || []).length);
+  // pools not read in this run keep the rows of the previous one; always in the order of pools-config.js
+  const save = () => L.writeJson("pools-sp.json", { generatedAt: new Date().toISOString(), pools: sps.map((p) => out.find((o) => o.id === p.id) || previous[p.id]).filter(Boolean) });
 
-  for (const [chain, pools] of Object.entries(byChain)) {
+  const chains = Object.entries(byChain).sort((a, b) => (a[0] === "hyperevm") - (b[0] === "hyperevm"));
+  for (const [chain, pools] of chains) {
+   try {
+    pools.sort((a, b) => isKnown(b.id) - isKnown(a.id));
     // FORK_SP_SKIP=hyperevm,... leaves those chains' pools as they were (their previous rows are kept): used when a
     // public RPC's quota is spent, e.g. the first daily backfill of the four Felix pools on drpc (2026-12-10).
     if ((process.env.FORK_SP_SKIP || "").split(",").includes(chain)) { console.log(`[${chain}] skipped (FORK_SP_SKIP)`); continue; }
@@ -102,7 +119,9 @@ async function deployBlock(chain, addr, lo, hi) {
       console.log(`  [${chain}] ${logs.length} new mints to the pools; cache: ${Object.values(cache.mints).reduce((s, x) => s + x.length, 0)}`);
     }
 
-    for (const p of pools) {
+    const readPool = async (p) => {
+      const backfill = L.DAILY && !isKnown(p.id);
+      const backfillFile = path.join(L.DATA_DIR, "raw", `sp-backfill-${p.id}.json`);
       const coin = COINS[p.coin];
       let px = null;
       if (p.coin !== "BD" && p.coin !== "JPYdf") {
@@ -118,26 +137,32 @@ async function deployBlock(chain, addr, lo, hi) {
       const dec = liqCache.collDecimals;
       const myMints = (mints[p.address.toLowerCase()] || []).map(([b, a]) => [b, BigInt(a)]);
       // Completed epochs never move: keep the rows of a previous run and recompute only the last two.
-      const prev = (previous[p.id] || {});
-      const keptRows = (prev.epochRows || []).filter((r) => r.epoch < EB.toEpoch - 1);
+      const prev = isKnown(p.id) ? previous[p.id] : backfill && fs.existsSync(backfillFile) ? JSON.parse(fs.readFileSync(backfillFile, "utf8")) : {};
+      // A row saved while its period was still running is redone too, with all that follow: with a weekly run, the day of
+      // the previous run is 7 days back and stayed half counted (2026-12-24).
+      const redoFrom = Math.min(EB.toEpoch - 1, ...(prev.epochRows || []).filter((r) => r.inProgress).map((r) => r.epoch));
+      const keptRows = (prev.epochRows || []).filter((r) => r.epoch < redoFrom);
       const rows = keptRows.slice();
       let createdAt = prev.createdAt || null;
       const startEpoch = keptRows.length ? keptRows[keptRows.length - 1].epoch + 1 : Math.max(fromEpoch, p.fromEpoch);
       // Deployment block once per pool, so no epoch is read before the contract existed (archive calls on those
       // blocks either revert — ~30 s of retries in lib.rpc — or answer "0x").
+      let firstEpoch = null;
       if (createdAt == null && !prev.epochRows) {
         const lo = EB.first[startEpoch];
         const dep = await deployBlock(chain, p.address, lo, EB.head);
         // Already live at the first block searched (Felix's pools predate epoch 1): leave the date unknown
         // rather than report the start of the search window as a deployment date.
         createdAt = dep <= lo ? null : new Date((await L.blockTs(chain, dep)) * 1000).toISOString();
-        var firstEpoch = Math.max(startEpoch, EB.epochOfBlock(dep));
+        firstEpoch = Math.max(startEpoch, EB.epochOfBlock(dep));
       }
       const from = firstEpoch ?? startEpoch;
       const epochList = [];
       for (let e = from; e <= EB.toEpoch; e++) epochList.push(e);
       // One epoch = 2 to 4 independent archive calls; 5 epochs at a time keeps a full history under a few minutes.
-      const CONC = 5;
+      const CONC = backfill ? 3 : 5;
+      const total = epochList.length;
+      if (backfill && total > backfillLeft) epochList.length = Math.max(0, backfillLeft);
       for (let i = 0; i < epochList.length; i += CONC) {
         const batch = await Promise.all(epochList.slice(i, i + CONC).map(async (e) => {
           const bEnd = EB.lastBlockOf(e), bStart = EB.first[e];
@@ -172,6 +197,15 @@ async function deployBlock(chain, addr, lo, hi) {
             spCollBalance: collRaw == null ? null : +(Number(collRaw) / 10 ** dec).toFixed(4), incentives: [] };
         }));
         for (const r of batch) if (r) rows.push(r);
+        if (backfill) {
+          backfillLeft -= batch.length;
+          fs.mkdirSync(path.dirname(backfillFile), { recursive: true });
+          fs.writeFileSync(backfillFile, JSON.stringify({ createdAt, epochRows: rows }));
+        }
+      }
+      if (epochList.length < total) {
+        console.log(`  ${p.label.padEnd(22)} history: ${rows.length} days saved, ${total - epochList.length} to go, continued at the next run`);
+        return;
       }
       // ---- liquidation revenues: update the pool's event cache, then (re)apply it to every row ----
       const liqFrom = Math.max(EB.first[Math.max(fromEpoch, p.fromEpoch)], rows.length ? EB.first[rows[0].epoch] : 0);
@@ -190,12 +224,24 @@ async function deployBlock(chain, addr, lo, hi) {
       out.push({ id: p.id, label: p.label, coin: p.coin, chain, dex: p.dex, kind: "sp", isDex: false,
         address: p.address, activePool: p.activePool, createdAt, tokens: [p.coin, p.collSym],
         method: p.method, troveManager: liqCache.troveManager, collDecimals: dec, spYieldSplit: split, depositGetter: p.depositGetter, epochRows: rows });
-      // Saved as we go: a full first run costs ~1 h of archive calls, and a later failure must not throw it away
-      // (the pools of a chain not reached yet keep the rows of the previous run).
-      const merged = out.concat(Object.values(previous).filter((q) => !out.some((o) => o.id === q.id)));
-      L.writeJson("pools-sp.json", { generatedAt: new Date().toISOString(), pools: merged });
+      // Saved as we go: a full first run costs ~1 h of archive calls, and a later failure must not throw it away.
+      save();
+      if (backfill) fs.rmSync(backfillFile, { force: true });
+    };
+
+    for (const p of pools) {
+      if (!L.DAILY || isKnown(p.id)) { await readPool(p); continue; }
+      if (backfillLeft <= 0) { console.log(`  ${p.label.padEnd(22)} history: left for a later run (${BACKFILL_DAYS} days per run)`); continue; }
+      try { await readPool(p); } catch (e) {
+        console.log(`  ${p.label.padEnd(22)} history: stopped, continued at the next run (${e.message.slice(0, 160)})`);
+        break; // the other pools without rows would hit the same limit
+      }
     }
+   } catch (e) {
+    console.error(`[${chain}] FAILED, its remaining pools keep their previous rows:`, e);
+    failed.push(chain);
+   }
   }
-  // a skipped chain keeps its previous pools
-  L.writeJson("pools-sp.json", { generatedAt: new Date().toISOString(), pools: out.concat(Object.values(previous).filter((q) => !out.some((o) => o.id === q.id) && (process.env.FORK_SP_SKIP || "").split(",").includes(q.chain))) });
+  save();
+  if (failed.length) throw new Error("chains not refreshed: " + failed.join(", "));
 })().catch((e) => { console.error("FATAL", e); process.exit(1); });
