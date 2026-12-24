@@ -93,6 +93,9 @@ function snapshot(dataDir) {
     } else console.log("forks refresh failed: the fork page keeps its previous data");
   }
 
+  // The Strategies tab embeds the forks' last epoch and the rFLR budget (data/strategy-base.json, written by the forks build)
+  await steps.run("splice-strategies.js", [], { name: "strategies splice" });
+
   // 7. Page check, GitHub copy
   await steps.run("check-page.js", [], { name: "edge check" });
   if (flag("github")) {

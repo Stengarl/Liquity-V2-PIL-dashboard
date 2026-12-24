@@ -1,10 +1,14 @@
 // ---------- BOLD Strategies tab (2026-12-16): yield loops priced with the rates of the moment ----------
-// Three strategies since 2026-12-16 (v2): Straight deposit, Inverse Fixed Rate (ysyBOLD on FiRM, DOLA) and Flexmeow
-// USDC (ysyBOLD on Flexmeow). Each is a chain of legs (borrow, swap, deposit). Every leg's rate comes from this page's
-// own readings: deposit legs use the BOLD venues' "APR now" (VenuesApi.aprNow, the 24 h to the latest live log
-// reading) or, for vaults, their "Depositor APR now" (last 7 days); borrow legs read "Borrow APR now" (borrowNow); the Flexmeow rate, FiRM's DOLA and Flexmeow's idle USDC come from the
-// live card's Multicall ('pil-live' event, every 30 s on GitHub Pages, the published live.json in the claude.ai
-// artifact). FiRM's rate (DBR price) is the last daily reading of the refresh.
+// The list picks itself (2026-12-24). Every entry of STRATS is a candidate, recomputed at each reading; verdict() decides
+// which are on the page. Straight deposit is the benchmark and always there; any other shows only while it works (the
+// lender can lend, nothing emptied, coin at its peg, rates recent) and pays MARGIN more than Straight deposit on REF
+// dollars, at its default settings. The friendly forks are candidates like the rest: they appear the day they pay enough.
+// To take a strategy out for good (an exploit, a deprecated market), give it `blocked: 'reason'` or delete it: Flexmeow
+// USDC was deleted on 2026-12-24 after the redemption of 2026-12-17 (flexmeow/flex-security, disclosures/2026-12-17.md).
+// Each strategy is a chain of legs (borrow, swap, deposit). Rates: the BOLD venues' "APR now" / "Depositor APR now" /
+// "Borrow APR now" (VenuesApi), the live card's Multicall ('pil-live' event), and LiveCore.readStrategies (four chains,
+// every 5 min on GitHub Pages; inside live.json for the claude.ai artifact), with STRAT_BASE, the forks' last full epoch,
+// underneath until a live reading arrives.
 // "Best now" picks are recomputed on every reading, so a strategy can switch venue on its own.
 // Net APR = sum over legs of (size per $1 of your capital) x (rate after your own deposit dilutes it).
 try { (function renderStrategies() {
@@ -24,11 +28,18 @@ try { (function renderStrategies() {
   // Each lending strategy's market: maxLtv = 1 / MCR or the collateral factor; swap = estimated one-way cost of turning
   // the borrowed coin into BOLD at a retail size (fee + slippage), paid twice (in and out).
   // Not a place to park BOLD for these strategies: the other side is ETH or a floating coin
-  const NOT_DEPOSIT = new Set(['uniswap-v4-bold-eth', 'curve-hai-bold', 'ipor-liquity-eth-carry']);
+  const NOT_DEPOSIT = new Set(['curve-hai-bold', 'ipor-liquity-eth-carry']);
+  // DEX pools: every coin of the pair must be a stablecoin, read off the label, so a pool that venue discovery adds by
+  // itself (BOLD/ETH 0.9 %...) never becomes the best "deposit"
+  const STABLE = /usd|^(BOLD|DOLA|CDP|BD|JPYdf|JPYC|DAI|USDS|GHO|EURC)$/i;
+  const allStable = (label) => { const w = label.split(' ').find((x) => x.includes('/')); return !!w && w.split('/').every((c) => STABLE.test(c)); };
   const YSY = 'yearn-ysybold';
 
   // ---------- live readings ----------
-  const live = { snap: null, branches: null };
+  const live = { snap: null, branches: null, strat: null };
+  const BASE = typeof STRAT_BASE !== 'undefined' ? STRAT_BASE : { at: 0, venues: [], cdp: null };
+  const DAY = 86400, REF = 10000, MARGIN = 0.01;
+  const STALE = { live: 3 * DAY, base: 10 * DAY, budget: 28 * DAY }; // older than this, a rate no longer supports a strategy
 
   const lastDaily = V.lastDaily;
   const spTotal = () => SPS.reduce((s, id) => s + (spTvl(id) || 0), 0);
@@ -53,7 +64,7 @@ try { (function renderStrategies() {
     opts = opts || {};
     return POOLS_DATA.pools.filter((p) => {
       const c = poolCategory(p);
-      if (c === 'lending' || NOT_DEPOSIT.has(p.id)) return false;
+      if (c === 'lending' || NOT_DEPOSIT.has(p.id) || (c === 'dex' && !allStable(p.label)) || V.emptied(p.id)) return false;
       if (!state.otherChains && String(p.chain).toLowerCase() !== 'ethereum') return false;
       if (opts.noYsy && p.id === YSY) return false;
       return true;
@@ -91,6 +102,7 @@ try { (function renderStrategies() {
     return {
       id: cfg.id, name: cfg.name, base: 'BOLD', risk: cfg.risk, tag: cfg.tag,
       param: { label: 'LTV', min: 10, max: Math.floor((m.maxLtv - 0.05) * 20 + 1e-9) * 5, step: 5, def: 60, fmt: (v) => v + '%' },
+      market: m.id,
       choices: (E, ltv) => cfg.choices.concat([{ key: 'venue', label: 'BOLD goes to', options: venueOptions(E * ltv) }]),
       compute(E, ltv, ch) {
         // "Best now" skips the loop when the lender cannot fund it, and takes the best venue that fits instead
@@ -113,6 +125,7 @@ try { (function renderStrategies() {
         const debtUsd = debt * E;
         let ok = ltv <= m.maxLtv - 0.05 + 1e-9, why = m.app + ' lends up to ' + pct(m.maxLtv, 0) + ' LTV; keep a 5-point margin.';
         if (ok && m.minDebt && debtUsd < m.minDebt) { ok = false; why = m.app + ' needs at least ' + money(m.minDebt) + ' of debt: at this LTV, start from ' + money(m.minDebt / debt) + '.'; }
+        if (ok && br.paused) { ok = false; why = m.app + ' has paused borrowing on this market.'; }
         let capBound = false;
         let whyShort = null;
         if (ok && o.avail != null && debtUsd > o.avail) { ok = false; capBound = true; whyShort = m.app + ' can lend only ' + money(o.avail); why = 'You would borrow ' + money(debtUsd) + ' of ' + m.asset + '; ' + cfg.cap(o) + ' At this LTV the most you can put in is ' + money(o.avail / debt) + '.'; }
@@ -139,6 +152,108 @@ try { (function renderStrategies() {
       },
     };
   }
+
+  // ---------- Ēnosys DEX CDP/USDT0 (2026-12-24) ----------
+  // LP fees, APS and rFLR are a daily budget shared by the liquidity in range, so what a position earns depends on how
+  // narrow it is: budget x your liquidity / (active liquidity + yours). Pool price, liquidity and APS rate are live; the
+  // rFLR budget and LP fees are the refresh's (Ēnosys's API does not answer browsers).
+  function cdpPool() {
+    const ID = 'enosys-cdp-usdt0', SP = 10, sq = (t) => Math.sqrt(Math.pow(1.0001, t) * 1e12);
+    return {
+      id: 'enosys-cdp-usdt0', name: 'Ēnosys CDP/USDT0', base: 'BOLD', risk: 2,
+      tag: 'Swap BOLD to USDT0, bridge it to Flare, turn part of it into CDP, the stablecoin of the Liquity V2 fork Ēnosys Loans, and provide both on Ēnosys DEX. No debt.',
+      param: { label: 'Range', min: 1, max: 21, step: 2, def: 1, fmt: (v) => nf1.format(v / 10) + '%' },
+      choices: () => [{ key: 'rflr', label: 'rFLR', options: [['full', 'Kept 12 months, full value'], ['early', 'Claimed at once, −50%']] }],
+      sources: () => [live.strat && live.strat.cdp ? live.strat.fetchedAt + STALE.live : BASE.at + STALE.base, ((BASE.cdp || {}).rflrAt || 0) + STALE.budget],
+      gone() { const b = baseOf(ID), c = live.strat && live.strat.cdp; return b && c && c.tvl < b.tvl * 0.4 ? { what: 'tvl', from: b.tvl, to: c.tvl } : null; },
+      peg: () => (live.strat && live.strat.cdp ? live.strat.cdp.price : null),
+      compute(E, x, ch) {
+        const n = Math.max(1, Math.round(x * 100)), c = live.strat && live.strat.cdp, px = (live.strat && live.strat.prices) || {}, b = baseOf(ID), B = BASE.cdp;
+        const cost = leg('BOLD→USDT0→CDP swaps and bridge, in and out (estimate), year 1', 'DEX, LayerZero', 1, -0.003, 'estimate', false);
+        const cut = ch.rflr === 'early' ? 0.5 : 1, src = 'refresh of ' + fmtDateShort(BASE.at);
+        let legs, share = null, lo = null, hi = null;
+        if (c && B && B.rflrPerDay && px.FLR && (px.APS || !c.apsPerDay)) {
+          const bottom = Math.floor(c.tick / SP) * SP - (n - 1) / 2 * SP, s = Math.sqrt(c.price), sa = sq(bottom), sb = sq(bottom + n * SP);
+          const perL = (1 / s - 1 / sb) * c.price + (s - sa); // dollars per unit of liquidity over this range
+          const L = E / perL; share = L / (c.liq + L); lo = sa * sa; hi = sb * sb;
+          const apr = (usdDay) => usdDay * 365 * share / E;
+          legs = [
+            leg('rFLR rewards' + (cut < 1 ? ', half given up' : ''), 'Ēnosys DEX', 1, apr(B.rflrPerDay * px.FLR) * cut, 'budget: ' + src, false),
+            leg('APS rewards', 'Ēnosys DEX', 1, apr(c.apsPerDay * (px.APS || 0)), 'live', true),
+            leg('LP fees', 'Ēnosys DEX', 1, apr(B.feesPerDay), src, false), cost];
+        } else if (b) { // no live reading: the pool's last full epoch, which is what a one-tick position earns
+          legs = [leg('LP fees, APS and rFLR, last full epoch', 'Ēnosys DEX', 1, b.apr * b.tvl / (b.tvl + E) / n * (cut < 1 ? 0.6 : 1), src, false), cost];
+        } else return { ok: false, why: 'No reading of the pool yet.', legs: [], nodes: [] };
+        const gross = legs.slice(0, -1).reduce((a, l) => a + l.rate, 0);
+        return {
+          ok: true, pick: 'Flare, ' + nf1.format(n / 10) + '% range', pickKey: ID, legs,
+          nodes: [{ t: 'BOLD', s: 'your capital', cls: 'start' }, { t: 'USDT0', s: 'swap, bridge to Flare' }, { t: 'CDP + USDT0', s: 'part swapped to CDP' },
+            { t: 'CDP/USDT0 LP', s: 'Ēnosys DEX', r: pct(gross), cls: 'gain', live: !!c }],
+          liq: 'No debt, no liquidation.',
+          notes: [
+            lo != null ? '<b>Range</b>: ' + lo.toFixed(4) + ' to ' + hi.toFixed(4) + ' USDT0 per CDP, price now ' + c.price.toFixed(4) + '. Outside it the position earns nothing until you move it. A wider range stays in longer and earns less.' : null,
+            share != null ? 'You would hold ' + pct(share, 1) + ' of the liquidity in range, in a pool of ' + money(c.tvl) + '.' : null,
+            '<b>rFLR</b> is most of the yield. It vests over 12 months; claiming early gives up half. Ēnosys sets the budget and can change it.',
+            '<b>Coins</b>: you leave BOLD for CDP and USDT0. If CDP falls, the position ends up all in CDP; if BOLD gains on the dollar, buying it back costs more.',
+          ].filter(Boolean),
+        };
+      },
+    };
+  }
+
+  // ---------- friendly forks (2026-12-24): BOLD into the fork's stablecoin, then its best Stability Pool or stable pool ----------
+  const baseOf = (id) => BASE.venues.find((x) => x.id === id);
+  // Live rate of a fork venue: Stability Pools from their branch's interest, DEX pools from the last full epoch
+  function forkRate(x, add) {
+    const lv = live.strat && live.strat.forks[x.id], px = live.strat && live.strat.prices[x.coin];
+    if (lv && lv.apr != null) {
+      const p = px || (x.coin === 'JPYdf' ? 0.0063 : 1), tvl = lv.dep * p;
+      return { apr: lv.apr, tvl, rate: lv.apr * tvl / (tvl + add), live: true, basis: 'live', until: live.strat.fetchedAt + STALE.live };
+    }
+    return { apr: x.apr, tvl: x.tvl, rate: x.apr * x.tvl / (x.tvl + add), live: false, basis: 'epoch ' + BASE.epoch, until: BASE.at + STALE.base };
+  }
+  function forkStrategy(cfg) {
+    const id = 'fork-' + cfg.coin.toLowerCase(), url = (x) => { try { return new URL(x.url).hostname.replace(/^(www|app)\./, ''); } catch (e) { return cfg.fork; } };
+    const list = (E) => BASE.venues.filter((x) => x.coin === cfg.coin && x.kind !== 'lending' && !(cfg.not || []).includes(x.id) && (x.kind === 'sp' || allStable(x.label)))
+      .map((x) => ({ x, r: forkRate(x, E) })).filter((v) => v.r.tvl >= 20000 && v.r.tvl >= v.x.tvl * 0.4).sort((a, b) => b.r.rate - a.r.rate);
+    return {
+      id, name: cfg.fork + ' ' + cfg.coin, base: 'BOLD', risk: cfg.risk || 2, param: null,
+      tag: 'Swap BOLD to ' + cfg.coin + ', the stablecoin of the Liquity V2 fork ' + cfg.fork + ' (' + cfg.chain + '), and deposit it where it pays the most. No debt.',
+      choices: (E) => [{ key: 'venue', label: 'Venue', options: [['best', 'Best now']].concat(list(E).map((v) => [v.x.id, v.x.label + ' · ' + pct(v.r.rate)])) }],
+      sources() { const v = list(REF)[0]; return v ? [v.r.until] : []; },
+      peg: cfg.coin === 'JPYdf' ? null : () => (live.strat ? live.strat.prices[cfg.coin] || null : null),
+      compute(E, ltv, ch) {
+        const all = list(E), v = (ch.venue && ch.venue !== 'best' && all.find((a) => a.x.id === ch.venue)) || all[0];
+        if (!v) return { ok: false, why: 'No ' + cfg.coin + ' venue holds $20k or more.', legs: [], nodes: [] };
+        return {
+          ok: true, pick: v.x.label, pickKey: v.x.id, auto: !ch.venue || ch.venue === 'best',
+          legs: [leg(v.x.label, url(v.x), 1, v.r.rate, v.r.basis, v.r.live),
+            leg('BOLD↔' + cfg.coin + ' swaps' + (cfg.chain === 'Ethereum' ? '' : ' and bridge') + ', in and out (estimate), year 1', 'DEX', 1, -2 * cfg.swap, 'estimate', false)],
+          nodes: [{ t: 'BOLD', s: 'your capital', cls: 'start' }, { t: cfg.coin, s: cfg.chain === 'Ethereum' ? 'swap' : 'swap, bridge to ' + cfg.chain },
+            { t: v.x.label.replace(cfg.fork.split(' ')[0] + ' ', ''), s: url(v.x), r: pct(v.r.rate), cls: 'gain', live: v.r.live }],
+          liq: 'No debt, no liquidation.' + (v.x.kind === 'sp' ? ' The Stability Pool can turn part of your ' + cfg.coin + ' into collateral when it absorbs a liquidation.' : ''),
+          notes: [cfg.note, 'You leave BOLD for ' + cfg.coin + ': its peg and the fork\'s contracts are extra risks.'].filter(Boolean),
+        };
+      },
+    };
+  }
+
+  // ---------- which candidates are on the page ----------
+  // Returns { show, why }: the first test a candidate fails. Straight deposit is the benchmark and is never tested.
+  function verdict(s, bench) {
+    if (s.id === 'deposit') return { show: true, why: 'benchmark' };
+    if (s.blocked) return { show: false, why: 'blocked: ' + s.blocked };
+    const now = nowS();
+    if (s.sources && s.sources().some((until) => until < now)) return { show: false, why: 'rates too old' };
+    const e = s.market ? V.emptied(s.market) || V.emptied(YSY) : s.gone ? s.gone() : null;
+    if (e) return { show: false, why: 'emptied: ' + e.what + ' ' + money(e.from) + ' → ' + money(e.to) };
+    if (s.peg) { const p = s.peg(); if (p != null && Math.abs(p - 1) > 0.02) return { show: false, why: 'off its peg: $' + p.toFixed(4) }; if (p == null && live.strat) return { show: false, why: 'no price for its coin' }; }
+    const r = s.compute(REF, (s.param ? s.param.def : 0) / 100, {});
+    if (!r.ok) return { show: false, why: r.whyShort || r.why };
+    const net = netOf(r);
+    return { show: net >= bench + MARGIN, net, why: pct(net) + (net >= bench + MARGIN ? ' beats ' : ' does not beat ') + pct(bench) + ' by 1 point' };
+  }
+  const netOf = (r) => r.legs.reduce((a, l) => a + l.w * l.rate, 0);
 
   const STRATS = [
     {
@@ -167,28 +282,20 @@ try { (function renderStrategies() {
       m: { id: 'inverse-firm-ysybold', app: 'Inverse FiRM', asset: 'DOLA', maxLtv: 0.85, swap: 0.0008, minDebt: 0 },
       cap: (o) => 'FiRM has ' + money(o.avail) + ' of DOLA to lend on this market right now.',
       choices: [],
-      rateOf: (br) => ({ r: br.eff, label: 'fixed, DBR price', where: 'Inverse FiRM', live: false, src: 'refresh, last day' }),
+      rateOf: (br) => ({ r: br.eff, label: 'fixed, DBR price', where: 'Inverse FiRM', live: br.live, src: br.live ? 'live' : 'refresh, last day' }),
       notes: (o) => [
-        'The rate is the price of DBR (DOLA Borrowing Rights) read at the refresh: you buy a year of DBR per DOLA borrowed and the rate stays fixed while you hold it. A large purchase moves the DBR price up, which is not counted here.',
+        'The rate is the price of DBR (DOLA Borrowing Rights) now (Curve\'s DBR oracle): you buy a year of DBR per DOLA borrowed and the rate stays fixed while you hold it. A large purchase moves the DBR price up, which is not counted here.',
         'FiRM caps new borrowing on a market at 500,000 DOLA a day. DOLA goes through a swap (often via USDC) both ways.',
         'Liquidation is set by FiRM\'s 85% collateral factor; if your DBR runs out, FiRM tops it up at a penalty.',
       ],
     }),
-    leverStrategy({
-      id: 'flexmeow', name: 'Flexmeow USDC', risk: 3,
-      tag: 'Open a Flexmeow Trove on ysyBOLD, borrow USDC at a rate you set yourself, swap it to BOLD and put it to work again.',
-      m: { id: 'flexmeow-ysybold-usdc', app: 'Flexmeow', asset: 'USDC', maxLtv: 1 / 1.10, swap: 0.0003, minDebt: 500 },
-      cap: (o) => 'Flexmeow\'s lender vault has ' + money(o.avail) + ' of idle USDC right now; borrowing more waits for new deposits.',
-      choices: [{ key: 'rate', label: 'Your rate', options: [['avg', 'Average now'], ['min', 'Minimum 0.1%']] }],
-      rateOf: (br, ch) => ch.rate === 'min'
-        ? { r: 0.001, label: 'the 0.1% minimum', where: 'Flexmeow', live: false, src: 'protocol minimum' }
-        : { r: br.eff, label: 'the debt-weighted average', where: 'Flexmeow', live: br.live, src: br.live ? 'live' : 'refresh, last day' },
-      notes: (o, ch) => [
-        'Each borrower picks a rate (minimum 0.1%); the average now is ' + pct(o.br.rate) + ' on ' + money(o.brDebt) + ' of debt. Troves are sorted by rate, as in Liquity: a rate far under the average is the cheapest and the first exposed.',
-        'Flexmeow needs 500 USDC of debt at least and lends only the USDC its lenders left idle.',
-        ch.rate === 'min' ? '<b>Minimum rate</b>: shown for comparison; it is the position most at risk of being closed out.' : null,
-      ].filter(Boolean),
-    }),
+    cdpPool(),
+    forkStrategy({ coin: 'feUSD', fork: 'Felix', chain: 'HyperEVM', swap: 0.002 }),
+    forkStrategy({ coin: 'CDP', fork: 'Ēnosys Loans', chain: 'Flare', swap: 0.002, not: ['enosys-cdp-usdt0'] }),
+    forkStrategy({ coin: 'BD', fork: 'Base Dollar', chain: 'Base', swap: 0.002 }),
+    forkStrategy({ coin: 'USDaf', fork: 'Asymmetry', chain: 'Ethereum', swap: 0.001 }),
+    forkStrategy({ coin: 'JPYdf', fork: 'JPY DeFi', chain: 'Ethereum', swap: 0.0015, risk: 4,
+      note: '<b>Yen risk</b>: JPYdf follows the yen, so your dollars move with USD/JPY.' }),
   ];
 
   // ---------- state and controls ----------
@@ -306,11 +413,21 @@ try { (function renderStrategies() {
   }
 
   // ---------- update ----------
-  const results = {};
+  const results = {}, shown = {};
+  function pickShown() {
+    let bench = 0;
+    try { bench = netOf(STRATS[0].compute(REF, 0, {})); } catch (err) { console.error('benchmark failed:', err); }
+    STRATS.forEach((s) => {
+      try { shown[s.id] = verdict(s, bench); } catch (err) { console.error('strategy ' + s.id + ' not judged:', err); shown[s.id] = { show: false, why: 'error' }; }
+      ui[s.id].card.hidden = !shown[s.id].show;
+    });
+    window.StrategiesApi = { shown, bench, live }; // every candidate's verdict, for the console and the page check
+  }
   function update() {
+    pickShown();
     const E = state.amount;
     presetBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(presets[i] === E)));
-    STRATS.forEach((s) => {
+    STRATS.filter((s) => shown[s.id].show).forEach((s) => {
       syncControls(s);
       const ltv = (state.ltv[s.id] || 0) / 100, u = ui[s.id];
       let r;
@@ -345,7 +462,7 @@ try { (function renderStrategies() {
   }
 
   function drawBoard() {
-    const order = STRATS.slice().sort((a, b) => {
+    const order = STRATS.filter((s) => shown[s.id].show).sort((a, b) => {
       const x = results[a.id], y = results[b.id];
       return (y.ok ? y.net : -1) - (x.ok ? x.net : -1);
     });
@@ -369,15 +486,48 @@ try { (function renderStrategies() {
     const age = nowS() - s.fetchedAt, fresh = age < 600;
     liveEl.dataset.mode = fresh ? 'live' : 'snapshot';
     const ago = age < 60 ? Math.round(age) + ' s ago' : age < 3600 ? Math.floor(age / 60) + ' min ago' : Math.floor(age / 3600) + ' h ago';
+    drawAuto();
     liveEl.replaceChildren(el('span', { class: 'live-dot' }), (fresh ? 'Live' : 'Snapshot') + ' · block ' + nf0.format(s.block) + ' · read ' + ago);
   }
   setInterval(drawLive, 5000);
+  function drawAuto() {
+    const a = $('stAuto'), n = STRATS.filter((s) => shown[s.id] && shown[s.id].show).length;
+    if (!a) return;
+    const at = live.strat ? new Date(live.strat.fetchedAt * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : null;
+    a.textContent = STRATS.length + ' strategies checked' + (at ? ', rates of ' + at : '') + ': ' + n + ' shown. One appears when it pays at least 1 point more than Straight deposit on $10k, and leaves when it stops working or stops paying.';
+  }
+
+  // Rates on the four chains: every 5 minutes, straight from public RPCs, once the live card has shown the chain is reachable
+  let polling = null;
+  function takeStrat(r) {
+    if (!r || nowS() - r.fetchedAt > STALE.live) return;
+    // a chain that failed this time keeps its previous reading, as long as that one is recent
+    const old = live.strat;
+    if (old && r.errors && r.errors.length && nowS() - old.fetchedAt < 3600) {
+      r = Object.assign({}, r, { cdp: r.cdp || old.cdp }); ['prices', 'forks', 'vault', 'borrow'].forEach((k) => { r[k] = Object.assign({}, old[k], r[k]); });
+    }
+    live.strat = r;
+    V.setStrat(r);
+  }
+  async function poll() {
+    let wait = 300000;
+    if (!document.hidden || !live.strat) {
+      try {
+        const r = await LiveCore.readStrategies(BASE);
+        if (r.errors.length) wait = 45000; // a source missing: ask again soon
+        takeStrat(r); update(); drawLive();
+      } catch (err) { wait = 45000; console.warn('strategy rates:', err.message); }
+    }
+    polling = setTimeout(poll, wait);
+  }
 
   window.addEventListener('pil-live', (ev) => {
     const s = ev.detail && ev.detail.snap;
     if (!s) return;
     live.snap = s;
     if (s.branches) live.branches = s.branches;
+    if (s.source === 'snapshot') takeStrat(s.strategies);
+    else if (!polling && typeof LiveCore !== 'undefined' && LiveCore.readStrategies) { polling = true; poll(); }
     drawLive();
     update(); // VenuesApi has already taken this reading (its listener runs first)
   });
@@ -385,6 +535,7 @@ try { (function renderStrategies() {
   const foot = $('stFoot');
   if (foot) foot.innerHTML = 'Rates are past yield measured a moment ago, not a promise: APR now moves with each day\'s fees and each epoch\'s PIL, and a borrow rate can change at any time. ' +
     'Swap costs are estimates for a retail size; liquidation gains of the Stability Pools are left out. Not financial advice. How each figure is read: Methodology, Part 3.';
-  drawLive();
   update();
+  drawLive();
+  drawAuto();
 })(); } catch (err) { console.error('renderStrategies failed:', err); }

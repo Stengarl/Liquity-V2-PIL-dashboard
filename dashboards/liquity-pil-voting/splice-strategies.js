@@ -27,13 +27,16 @@ function region(name, content, insert, js) {
   insert(block);
   return "inserted";
 }
+const baseFile = path.join(__dirname, "..", "fork-pools-dashboard", "data", "strategy-base.json");
+const base = JSON.stringify(fs.existsSync(baseFile) ? JSON.parse(fs.readFileSync(baseFile, "utf8")) : { at: 0, epoch: 0, venues: [], cdp: null }).replace(/<\/script/gi, "<\\/script");
 const res = {
   CSS: region("CSS", read("strategies.css"), (b) => { const k = once("<!-- FORK-VENUES:CSS:START -->"); html = html.slice(0, k) + b + "\n" + html.slice(k); }),
   PAGE: region("PAGE", read("section.html"), (b) => {
     const m = "<!-- FORK-VENUES:SECTION:END -->", k = once(m) + m.length;
     html = html.slice(0, k) + "\n\n" + b + html.slice(k);
   }),
-  JS: region("JS", read("strategies.js"), (b) => {
+  // STRAT_BASE (2026-12-24): the forks' last full epoch, written by ../fork-pools-dashboard/build.js
+  JS: region("JS", "const STRAT_BASE = " + base + ";\n" + read("strategies.js"), (b) => {
     const m = "// VENUES:JS:END", k = once(m) + m.length;
     html = html.slice(0, k) + "\n" + b + html.slice(k);
   }, true),

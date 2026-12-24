@@ -5,7 +5,7 @@
 // Usage: node live-snapshot.js [--out=<path>]     (default: live.json next to this script)
 const fs = require('fs');
 const path = require('path');
-const { readLive, scanTrades } = require('./live-core.js');
+const { readLive, scanTrades, readStrategies } = require('./live-core.js');
 
 const outArg = process.argv.find((a) => a.startsWith('--out='));
 const out = outArg ? path.resolve(outArg.slice(6)) : path.join(__dirname, 'live.json');
@@ -25,6 +25,11 @@ const roster = gov.initiatives.map((i) => i.address);
         s.trades = trades;
         if (trades.errors.length) console.warn('trades: ' + trades.errors.join(' | '));
       } catch (err) { console.warn('trades FAILED: ' + err.message); }
+      // Rates of every candidate strategy (forks included), for the BOLD Strategies tab's own selection
+      try {
+        s.strategies = await readStrategies(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fork-pools-dashboard', 'data', 'strategy-base.json'), 'utf8')));
+        if (s.strategies.errors.length) console.warn('strategies: ' + s.strategies.errors.join(' | '));
+      } catch (err) { console.warn('strategies FAILED: ' + err.message); }
       fs.writeFileSync(out, JSON.stringify(s));
       const q = s.initiatives.filter((i) => i.qualifies).length;
       console.log(`live.json: epoch ${s.epoch}, block ${s.block} (${new Date(s.blockTs * 1000).toISOString()}), ` +

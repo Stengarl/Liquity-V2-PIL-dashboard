@@ -286,7 +286,7 @@
         <p>For the swap venues the live card reads, fees are the 24 hours to the latest block. For the others, fees are the last full UTC day before the refresh. PIL and other incentives are paid at a flat rate per epoch, so this epoch's daily amount is used.</p>
         <p>Stability Pools count interest only, as in their APR. Aerodrome shows the better of staked and unstaked.</p>
         <p><b>Vaults</b> show a <b>Depositor APR now</b> over the last 7 days instead: their share price moves in steps, and one day annualized means little. It is depositor revenues, PIL and incentives of those 7 days over their average TVL.</p>
-        <p><b>Lending markets</b> also show a <b>Borrow APR now</b>: the rate borrowers pay now, read live where the live card reads it (Flexmeow's debt-weighted average), else the last daily reading (FiRM's DBR price). Borrower PIL and incentives of the last full day are taken off, so an incentive that just ended does not linger.</p>
+        <p><b>Lending markets</b> also show a <b>Borrow APR now</b>: the rate borrowers pay now, read live where possible (Flexmeow's debt-weighted average, FiRM's DBR price), else the last daily reading. Borrower PIL and incentives of the last full day are taken off, so an incentive that just ended does not linger.</p>
         <p>The BOLD Strategies tab (Part 3) reads these same three columns, so each leg's rate can be checked against this table.</p>
         <p>A large gap between the two columns means the venue changed recently, often a new epoch with more or less PIL.</p>
       </div>
@@ -350,11 +350,11 @@
       <div class="m-sec" id="m-use-strategies">
         <p class="m-kicker">Reading the tab</p>
         <h3>What the BOLD Strategies tab shows</h3>
-        <p>Three strategies, ranked at the top by their net APR for the amount you enter. The amount bar stays at the top of the screen as you scroll. Each card draws the path the money takes, then lists its legs with their rate and source.</p>
+        <p>The strategies worth using now, ranked at the top by their net APR for the amount you enter. The list updates itself (3.3). The amount bar stays at the top of the screen as you scroll. Each card draws the path the money takes, then lists its legs with their rate and source.</p>
         <ul class="m-how">
           <li><b>Straight deposit</b>: BOLD into the venue paying the most, no debt. Today that is usually ysyBOLD.</li>
           <li><b>Inverse Fixed Rate</b>: ysyBOLD as collateral on Inverse Finance's FiRM, borrow DOLA at a fixed rate, swap it to BOLD, deposit it or loop it back into ysyBOLD.</li>
-          <li><b>Flexmeow USDC</b>: ysyBOLD in a Flexmeow Trove, borrow USDC at the rate you set, swap it to BOLD, deposit it or loop it back.</li>
+          <li><b>Ēnosys CDP/USDT0</b>: swap BOLD to USDT0, bridge it to Flare, and provide CDP and USDT0 on Ēnosys DEX in the price range you choose.</li>
         </ul>
         <p>Every menu starts on <i>Best now</i>. Pick a venue to pin it. A green dot on a step or a source marks a rate read live. When the best pick switches, the card says what it was.</p>
       </div>
@@ -363,8 +363,10 @@
         <p class="m-kicker">3.1 · Rates</p>
         <h3>Each leg uses a rate this dashboard already reads</h3>
         <p><b>Deposits</b> use the venue's APR now (2.5): fees of the last 24 hours plus this epoch's PIL and incentives, over TVL now. Vaults, ysyBOLD included, use their Depositor APR now, over the last 7 days. Borrow legs use the market's Borrow APR now. These are the figures of the BOLD venues table.</p>
-        <p><b>Flexmeow</b>: the debt-weighted average of the rates borrowers set (<code>total_weighted_debt / total_debt</code> of its trove manager) is read live, in the live card's single call. You can also price the 0.1&nbsp;% minimum.</p>
-        <p><b>Inverse FiRM</b>: the rate is the DBR price, from the refresh's last daily row (2.3). Borrower incentives of the last full day are netted off; the Merkl rebate on this market ended on 12 December.</p>
+        <p><b>ysyBOLD</b>: the growth of its share price over the last 7 days, both ends read onchain, so it does not wait for a refresh.</p>
+        <p><b>Inverse FiRM</b>: the rate is the DBR price, read live from the oracle of Curve's DOLA/DBR/INV pool. Borrower incentives of the last full day are netted off; the Merkl rebate on this market ended on 12 December.</p>
+        <p><b>Ēnosys CDP/USDT0</b>: the pool pays LP fees, APS and rFLR to the liquidity in range only. Your rate is that budget times your share of the liquidity in range: budget × L ÷ (L in range + L), where L is the liquidity your money buys over your range. The pool's price, liquidity and APS rate are read live on Flare. The rFLR budget and the LP fees come from the last refresh, because Ēnosys's API does not answer browsers. The narrowest range (0.1&nbsp;%, one tick) earns the most and leaves the range soonest; the rate shown assumes you stay in it.</p>
+        <p><b>Friendly forks</b>: a Stability Pool earns 75&nbsp;% of its branch's yearly interest (<code>aggWeightedDebtSum</code>) over its deposits, read live on each chain. The forks' DEX pools use their last full epoch.</p>
         <p>With a loop, every turn posts the new ysyBOLD as collateral: exposure is 1 ÷ (1 − LTV) and debt is that minus one, per $1 of your capital.</p>
       </div>
 
@@ -372,14 +374,29 @@
         <p class="m-kicker">3.2 · Your size</p>
         <h3>Your own deposit dilutes what you earn, and lenders have limits</h3>
         <p>A venue's PIL, fees and interest are a flow shared by everyone in it. Adding $X to a venue holding TVL gives a rate of APR × TVL ÷ (TVL + X). ysyBOLD dilutes over all Stability Pool deposits, where its yield comes from.</p>
-        <p>What each lender can still lend is read live: the DOLA sitting in FiRM's ysyBOLD market, and the USDC left idle in Flexmeow's lender vault. A position that needs more is not feasible; <i>Best now</i> then deposits the BOLD in a venue instead of looping.</p>
-        <p>Flexmeow needs 500 USDC of debt at least. Sliders stop five points under each market's maximum LTV (85&nbsp;% on FiRM, 1 ÷ 110&nbsp;% on Flexmeow).</p>
+        <p>What each lender can still lend is read live: the DOLA sitting in FiRM's ysyBOLD market. A position that needs more is not feasible; <i>Best now</i> then deposits the BOLD in a venue instead of looping.</p>
+        <p>The LTV slider stops five points under the market's maximum (85&nbsp;% on FiRM).</p>
+      </div>
+
+      <div class="m-sec" id="m-strat-select">
+        <p class="m-kicker">3.3 · Which strategies show</p>
+        <h3>A strategy is shown only while it works and pays enough</h3>
+        <p>The page holds more strategies than it shows, among them one for each friendly fork (Felix, Ēnosys Loans, Base Dollar, Asymmetry, JPY DeFi). It checks them all every 5 minutes. <b>Straight deposit</b> is always there and is the benchmark. Any other strategy shows when it passes every test:</p>
+        <ul class="m-how">
+          <li><b>It pays more</b>: at least 1 point of net APR above Straight deposit, on $10,000 at its default settings.</li>
+          <li><b>It can be opened</b>: the lender has the funds and has not paused borrowing.</li>
+          <li><b>Nothing has emptied</b>: a lending market or a vault that lost more than half of its TVL or debt within 14 days takes its strategy down, as does a fork pool that lost 60&nbsp;% since the last refresh.</li>
+          <li><b>The coin holds its peg</b>: a dollar fork stablecoin within 2&nbsp;% of $1.</li>
+          <li><b>The rates are recent</b>: under 3 days for live rates, 10 days for refresh rates, 28 days for the rFLR budget.</li>
+        </ul>
+        <p>These tests read rates and balances. They do not audit contracts and cannot see a bug before it is used.</p>
+        <p>Flexmeow USDC was removed on 24 December 2026: on 17 December one transaction redeemed 99.6&nbsp;% of the debt of its ysyBOLD market, at a cost of 0.64&nbsp;% to borrowers, and the protocol is deprecating that market (<a href="https://github.com/flexmeow/flex-security/blob/main/disclosures/2026-12-17.md" target="_blank" rel="noopener">its disclosure</a>).</p>
       </div>
 
       <div class="m-sec" id="m-strat-left-out">
-        <p class="m-kicker">3.3 · Left out</p>
+        <p class="m-kicker">3.4 · Left out</p>
         <h3>What the net APR does not count</h3>
-        <p>Swap costs between the borrowed coin and BOLD are fixed estimates for a retail size (0.03&nbsp;% for USDC, 0.08&nbsp;% for DOLA, each way, paid in and out), not quotes. Gas, Stability Pool liquidation gains, impermanent loss in DEX pools and the rise of the DBR price with a large purchase are not counted.</p>
+        <p>Swap costs between the borrowed coin and BOLD are fixed estimates for a retail size (0.08&nbsp;% for DOLA, 0.10&nbsp;% to 0.20&nbsp;% for a fork's stablecoin, bridge included, each way), not quotes. Gas, Stability Pool liquidation gains, impermanent loss in DEX pools and the rise of the DBR price with a large purchase are not counted.</p>
         <p>Pools whose other side is ETH or a floating coin (Uniswap v4 BOLD/ETH, Curve HAI/BOLD) and the IPOR ETH vault are not deposit options. Venues on other chains are off unless you tick the box.</p>
         <p>A rate measured now is not a promise: APR now moves with each day's fees and each epoch's PIL, and borrow rates move with the market. Not financial advice.</p>
       </div>

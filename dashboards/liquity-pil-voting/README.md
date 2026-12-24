@@ -30,15 +30,19 @@ the data.
 
 Each venue is also measured **day by day** (UTC) with the same method as its epoch rows (`node fetch-daily.js`, 7 days = the epoch). The choice of type (DEX / lending / vaults / SP) and of range (1W, 1M, 3M, 6M, 1Y, All or two dates) drives the chart (metric of your choice) and the table. Beyond the last refresh, the live card sends TVL and volume/LP fees per day (logs) to the page. The first `fetch-daily.js` reads every day since May 2025 (long); after that the RPC cache answers except for new days.
 
-## BOLD Strategies tab (since 2026-12-16)
+## BOLD Strategies tab (since 2026-12-16, self-selecting since 2026-12-24)
 
-`#strategies`: three strategies (Straight deposit, Inverse Fixed Rate on FiRM, Flexmeow USDC), ranked by net APR for
-the amount entered (sticky amount bar), each with an SVG flow diagram and its legs. Deposit legs use the venues'
-"APR now" (`VenuesApi`, exposed by `venues/venues.js`; vaults: last 7 days). `live-core.js` reads the Flexmeow
-average rate, Flexmeow's idle USDC (its lender vault) and the DOLA in FiRM's ysyBOLD market (`snap.borrow`, the
-lenders' caps); FiRM's DBR rate is the last daily row. Leverage loops when the BOLD goes back into ysyBOLD. Market
-constants (max LTV, swap-cost estimates) sit in `strategies/strategies.js`. Methodology Part 3.
-After a change to `strategies/`: `node splice-strategies.js`.
+`#strategies`: the tab holds 8 candidate strategies (`STRATS` in `strategies/strategies.js`) and shows only those that
+work and pay: Straight deposit (the benchmark, always shown), Inverse Fixed Rate (FiRM), Ēnosys CDP/USDT0, and one per
+friendly fork (feUSD, CDP, BD, USDaf, JPYdf). `verdict()` decides at each reading: +1 point of net APR over Straight
+deposit on $10k, lender funded and not paused, nothing emptied (`VenuesApi.emptied`), coin within 2 % of its peg, rates
+recent. No list to maintain by hand; to force one out, add `blocked: 'reason'` to its entry.
+- **Live rates**: `LiveCore.readStrategies` (one Multicall3 per chain: Ethereum, Flare, Base, HyperEVM + DefiLlama prices)
+  every 5 min on GitHub Pages; written into `live.json` by `live-snapshot.js` for the claude.ai artifact.
+- **From the refresh only**: `../fork-pools-dashboard/data/strategy-base.json` (fork venues' last full epoch, rFLR budget and
+  LP fees of CDP/USDT0; Ēnosys's API has no CORS). Older than 28 days, the rFLR budget takes CDP/USDT0 off the page.
+- **See every verdict**: `StrategiesApi.shown` in the browser console.
+- After a change to `strategies/`: `node splice-strategies.js` (also run by `refresh.js`). Methodology Part 3.
 
 ## Venue list: automatic discovery and retirement (since 2026-12-12)
 

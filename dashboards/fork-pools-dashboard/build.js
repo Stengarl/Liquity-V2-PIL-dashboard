@@ -102,6 +102,25 @@ for (const p of pools) for (const r of p.epochRows) {
   if (!r.incentives.length) delete r.incentives;
 }
 
+// ---------- data/strategy-base.json (2026-12-24): what the BOLD Strategies tab needs to consider the forks ----------
+// Each fork venue's last full epoch (TVL, APR), the Stability Pools' contracts for the live reader (live-core.js,
+// readStrategies), and the two flows of Ēnosys CDP/USDT0 no browser can read: LP fees per day and the rFLR budget.
+// ../liquity-pil-voting/splice-strategies.js puts it in the page as STRAT_BASE.
+{
+  const venues = pools.map((p) => {
+    const r = p.epochRows.find((x) => x.epoch === LAST);
+    if (!r || !(r.tvlUsd > 0) || r.estApr == null) return null;
+    return { id: p.id, label: p.label, coin: p.coin, chain: p.chain, kind: p.kind === "sp" ? "sp" : p.isDex === false ? "lending" : "dex", url: p.url,
+      tvl: r.tvlUsd, apr: r.estApr, ...(p.kind === "sp" ? { address: p.address, activePool: p.activePool, getter: p.depositGetter } : {}) };
+  }).filter(Boolean);
+  const c = pools.find((p) => p.id === "enosys-cdp-usdt0"), last = c && c.epochRows.find((r) => r.epoch === LAST), s = rflrSnaps[rflrSnaps.length - 1];
+  const at = s && c && c.epochRows.find((r) => r.epoch === s.epoch); // the TVL Ēnosys's APR was quoted on
+  const rflr = at && at.tvlUsd && s.apr[c.address] != null ? { rflrPerDay: Math.round(s.apr[c.address] * at.tvlUsd / 365 / s.flrPrice), rflrAt: Math.floor(Date.parse(s.at) / 1000) } : {};
+  const out = { at: generatedAtTs, epoch: LAST, venues, cdp: last ? { feesPerDay: +(last.feesUsd / 7).toFixed(2), ...rflr } : null };
+  fs.writeFileSync(path.join(__dirname, "data", "strategy-base.json"), JSON.stringify(out, null, 1));
+  console.log(`strategy-base.json: ${venues.length} fork venues, epoch ${LAST}, rFLR ${rflr.rflrPerDay || "n/a"}/day`);
+}
+
 const firstEpoch = Math.min(...pools.flatMap((p) => p.epochRows.map((r) => r.epoch)));
 const epochs = [];
 for (let e = firstEpoch; e <= CURRENT; e++) epochs.push({ epoch: e, startsAt: L.epochStart(e), endsAt: L.epochEnd(e), inProgress: e === CURRENT });

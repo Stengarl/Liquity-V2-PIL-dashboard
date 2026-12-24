@@ -348,3 +348,13 @@ incentive has stopped is tagged "ended" (Inverse FiRM, $0 since 2026-12-12). Met
 Same day, PIL voting range (user): on the PIL voting tab the first range preset is **Epoch N-1** (N = the epoch of
 today from the clock: "Epoch 83" during epoch 84, its 7 days) in place of 1W; BOLD venues and fork venues keep 1W.
 range-bar.js lets a tab replace a preset (`presets: { '1W': () => ({ label, title, a, b }) }`), set in pilRange().
+
+## 2026-12-24 — BOLD Strategies picks its own list
+
+User: Flexmeow no longer works (disclosure of 2026-12-17: 99.6 % of its ysyBOLD market's debt redeemed in one transaction),
+and the tab did not update its strategies. Flexmeow USDC removed; Ēnosys CDP/USDT0 added (range 0.1–2.1 %, rFLR kept or
+claimed at −50 %); five friendly-fork strategies added as candidates, hidden until they beat Straight deposit by 1 point.
+`verdict()` in strategies.js decides what shows at each reading. New `LiveCore.readStrategies` (4 chains) reads the forks'
+Stability Pool rates, the CDP/USDT0 pool, ysyBOLD's 7-day growth, FiRM's debt, pause flag and DBR price (Curve
+DOLA/DBR/INV oracle); BOLD venues shows the same live ysyBOLD and FiRM figures. Fix: venue discovery's Uniswap v4 BOLD/ETH
+0.9 % could be picked as a deposit; DEX pools now need every coin to be a stablecoin. The Methodology gains 3.3.

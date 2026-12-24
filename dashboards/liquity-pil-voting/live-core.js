@@ -432,7 +432,102 @@
     return { state, trades: { epoch, epochStart, venues, errors } };
   }
 
-  const api = { readLive, scanTrades, RPCS, LIVE_VENUES, TRADE_VENUES };
+  // ---------- BOLD Strategies: every candidate strategy's rates, on four chains (2026-12-24) ----------
+  // One Multicall3 call per chain + one DefiLlama price call, all readable from a browser, so the tab can rank its
+  // strategies (friendly forks included) without a refresh. `base` = STRAT_BASE (fork-pools-dashboard/build.js writes it
+  // to data/strategy-base.json): the forks' Stability Pools and what only the refresh can read (rFLR budget, LP fees).
+  // A chain or source that fails is listed in `errors` and its rates are left out: the page then falls back on the base.
+  const STRAT_RPCS = {
+    ethereum: ['https://ethereum-rpc.publicnode.com', 'https://eth.drpc.org', 'https://gateway.tenderly.co/public/mainnet'],
+    flare: ['https://flare-api.flare.network/ext/C/rpc', 'https://rpc.ankr.com/flare', 'https://flare.drpc.org'],
+    base: ['https://base-rpc.publicnode.com', 'https://base.drpc.org', 'https://mainnet.base.org'],
+    hyperevm: ['https://rpc.hyperliquid.xyz/evm', 'https://hyperliquid.drpc.org', 'https://rpc.hyperlend.finance'],
+  };
+  const ARCHIVE_RPCS = ['https://eth.drpc.org', 'https://rpc.mevblocker.io', 'https://gateway.tenderly.co/public/mainnet'];
+  const SP_GETTER = { 'getTotalBoldDeposits()': '0xf71c6940', 'getTotalfeUSDDeposits()': '0x2d02cf6a', 'getTotalJpydfDeposits()': '0x72f19ff0' };
+  const SP_SPLIT = 0.75; // share of the borrowers' interest that goes to the Stability Pool, on Liquity V2 and all five forks
+  const CDP_POOL = '0x975f0369d31f1dd79abf057ad369ae7d5b9f6fb4', CDP = '0x6cd3a5ba46fa254d4d2e3c2b37350ae337e94a0f', USDT0 = '0xe7cd86e13ac4309349f30b3435a9d337750fc82d';
+  const DBRM = '0x582ce34022668223c4f450ff654ed8fa9584e7ab', APS = '0xff56eb5b1a7faa972291117e5e9565da29bc808d'; // Ēnosys DualBandRewardManager, APS
+  const PRICE_KEYS = {
+    FLR: 'flare:0x1d80c49bbbcd1c0911346656b529df9e5c2f783d', APS: 'flare:' + APS, CDP: 'flare:' + CDP,
+    BOLD: 'ethereum:' + BOLD,
+    feUSD: 'hyperliquid:0x02c6a2fa58cc01a18b8d9e00ea48d65e4df26c70', BD: 'base:0x252d36f435582ecb01686448d21e8c9ea0b2ca65',
+    USDaf: 'ethereum:0x9cf12ccd6020b6888e4d4c4e4c7aca33c1eb91f8', JPYdf: 'ethereum:0xb122f4a154f84708407213d6a715181180012f45',
+  };
+  const TRI_DBR = '0xc7de47b9ca2fc753d6a2f167d8b3e19c6d18b19a'; // Curve DOLA/DBR/INV: price_oracle(0) = DOLA per DBR
+  const BLOCKS_7D = 50400; // 7 days of 12 s slots; the exact elapsed time is read with the block
+
+  // Named reads in one eth_call -> get(key, wordIndex) as a BigInt (null when that read reverted)
+  async function multi(urls, calls, tag) {
+    const keys = calls.map((x) => x[0]), data = encodeAggregate3(calls.map((x) => [x[1], x[2]]));
+    const res = decodeAggregate3((await rpcAny(urls, 'eth_call', [{ to: MULTICALL3, data }, tag || 'latest'], 0, 4000)).result);
+    return (key, i) => { const r = res[keys.indexOf(key)]; return r ? word(r, i || 0) : null; };
+  }
+
+  async function readStrategies(base) {
+    const out = { v: 1, fetchedAt: Math.floor(Date.now() / 1000), prices: {}, forks: {}, vault: {}, borrow: {}, cdp: null, errors: [] };
+    const sps = (base && base.venues || []).filter((x) => x.kind === 'sp' && x.activePool && SP_GETTER[x.getter]);
+    const spCalls = (chain) => sps.filter((x) => x.chain === chain).flatMap((x) => [
+      [x.id + ':dep', x.address, SP_GETTER[x.getter]], [x.id + ':debt', x.activePool, SEL.aggRecordedDebt], [x.id + ':w', x.activePool, SEL.aggWeightedDebtSum]]);
+    const spRead = (chain, get) => sps.filter((x) => x.chain === chain).forEach((x) => {
+      const dep = get(x.id + ':dep'), debt = get(x.id + ':debt'), w = get(x.id + ':w');
+      if (dep == null || debt == null || w == null) return;
+      const d = toNum(dep, 18), yearly = toNum(w, 36); // debt x rate = interest of a year
+      out.forks[x.id] = { dep: Math.round(d * 100) / 100, debt: Math.round(toNum(debt, 18)), apr: d > 0 ? yearly * SP_SPLIT / d : null };
+    });
+    // a source that hangs is dropped after 9 s, so it never holds back the others
+    const job = (name, f) => Promise.race([f(), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 9000))]).catch((err) => { out.errors.push(name + ': ' + (err && err.message)); });
+    await Promise.all([
+      job('prices', async () => {
+        const ctl = new AbortController();
+        setTimeout(() => ctl.abort(), 8000);
+        const res = await fetch('https://coins.llama.fi/prices/current/' + Object.values(PRICE_KEYS).join(','), { signal: ctl.signal });
+        const coins = (await res.json()).coins || {}, low = {};
+        Object.keys(coins).forEach((k) => { low[k.toLowerCase()] = coins[k]; });
+        Object.keys(PRICE_KEYS).forEach((k) => {
+          const q = low[PRICE_KEYS[k].toLowerCase()];
+          if (q && q.price > 0 && out.fetchedAt - q.timestamp < 86400) out.prices[k] = q.price; // a day-old quote is no quote
+        });
+        if (!Object.keys(out.prices).length) throw new Error('no price returned');
+      }),
+      job('ethereum', async () => {
+        const get = await multi(STRAT_RPCS.ethereum, spCalls('ethereum').concat([
+          ['firmDebt', FIRM_YSYBOLD, '0xfc7b9c18'], ['firmPaused', FIRM_YSYBOLD, '0xbcb4bbea'], ['firmDola', DOLA, SEL.balanceOf + pad(FIRM_YSYBOLD)],
+          ['dbr', TRI_DBR, '0x68727653' + uint(0)]]));
+        spRead('ethereum', get);
+        const debt = get('firmDebt'), paused = get('firmPaused'), dola = get('firmDola'), dbr = get('dbr');
+        if (debt != null) out.borrow['inverse-firm-ysybold'] = { debt: Math.round(toNum(debt, 18)), paused: paused === 1n, available: dola != null ? Math.round(toNum(dola, 18)) : null };
+        if (debt != null && dbr) out.borrow['inverse-firm-ysybold'].rate = toNum(dbr, 18); // 1 DBR = 1 DOLA borrowed for a year
+      }),
+      job('ysyBOLD', async () => { // 7-day growth of the share price, both ends read onchain
+        const q = [['ts', MULTICALL3, SEL.blockTs], ['ysy', YSYBOLD, SEL.convertToAssets + uint(E18)], ['ybold', YBOLD, SEL.convertToAssets + uint(E18)]];
+        const head = Number(BigInt((await rpcAny(ARCHIVE_RPCS, 'eth_blockNumber', [], 0, 3000)).result)) - 2;
+        const both = await Promise.all([head, head - BLOCKS_7D].map((b) => multi(ARCHIVE_RPCS, q, hexN(b))));
+        const px = both.map((g) => toNum(g('ysy'), 18) * toNum(g('ybold'), 18)), days = Number(both[0]('ts') - both[1]('ts')) / 86400;
+        if (!(px[1] > 0) || !(days > 5)) throw new Error('unreadable share price');
+        out.vault['yearn-ysybold'] = { apr: (px[0] / px[1] - 1) * 365 / days, days };
+      }),
+      job('flare', async () => {
+        const get = await multi(STRAT_RPCS.flare, spCalls('flare').concat([
+          ['slot0', CDP_POOL, FSEL.slot0], ['liq', CDP_POOL, FSEL.liquidity],
+          ['cdp', CDP, SEL.balanceOf + pad(CDP_POOL)], ['usdt0', USDT0, SEL.balanceOf + pad(CDP_POOL)],
+          ['aps', DBRM, '0xccb586b3' + pad(CDP_POOL) + pad(APS)], ['info', DBRM, '0x06bfa938' + pad(CDP_POOL)]]));
+        spRead('flare', get);
+        const sq = get('slot0', 0), tick = get('slot0', 1), liq = get('liq'), a = get('cdp'), b = get('usdt0');
+        if (sq == null || liq == null || a == null || b == null) throw new Error('CDP/USDT0 pool unreadable');
+        const r = Number(sq) / 2 ** 96, price = r * r * 1e12; // USDT0 per CDP
+        const active = get('aps', 2) === 1n && get('info', 0) === 1n && get('info', 1) === 0n; // rate on, pool registered, not paused
+        out.cdp = { price, tick: Number(BigInt.asIntN(256, tick)), liq: Number(liq) / 1e12, tvl: Math.round(toNum(a, 18) * price + toNum(b, 6)),
+          apsPerDay: active ? toNum(get('aps', 0), 18) * 2 : 0 }; // the rate is per 12-hour Ēnosys epoch
+      }),
+      job('base', async () => { const x = spCalls('base'); if (x.length) spRead('base', await multi(STRAT_RPCS.base, x)); }),
+      job('hyperevm', async () => { const x = spCalls('hyperevm'); if (x.length) spRead('hyperevm', await multi(STRAT_RPCS.hyperevm, x)); }),
+    ]);
+    if (out.errors.length >= 6) throw new Error(out.errors.join(' | '));
+    return out;
+  }
+
+  const api = { readLive, scanTrades, readStrategies, RPCS, LIVE_VENUES, TRADE_VENUES };
   root.LiveCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -21,7 +21,8 @@ try { (function renderVenues() {
 
   // ---------- live overlay (filled by the live card) ----------
   // live.tvl[id] = TVL at live.ts; live.days[id][day] = [volume, lpFees] for the swap venues, read from the logs.
-  const live = { ts: null, tvl: {}, days: {}, toTs: {}, borrow: {} };
+  const live = { ts: null, tvl: {}, days: {}, toTs: {}, borrow: {}, strat: null };
+  let liveTimer = null;
   const series = (id, k) => (D && D.pools[id] ? D.pools[id][k] : null);
   function raw(id, k, d) {
     const s = D && D.pools[id];
@@ -127,8 +128,15 @@ try { (function renderVenues() {
     if (l == null) return null;
     const o = agg(p, l - 6, l);
     if (o.apr == null || !(o.avgTvl > 0)) return null;
+    // ysyBOLD (2026-12-24): the same 7 days read live from its share price, so the figure does not wait for a refresh
+    const lv = live.strat && live.strat.vault && live.strat.vault[p.id];
     const tvl = live.ts && live.tvl[p.id] != null ? live.tvl[p.id] : o.tvlEnd;
     const ann = o.days > 0 ? 365 / o.days / o.avgTvl : 0;
+    if (lv && lv.apr != null) {
+      const at = live.strat.fetchedAt, extra = (o.pil + o.oth) * ann;
+      return { vault: true, apr: lv.apr + extra, tvl, avgTvl: o.avgTvl, days: lv.days, a: dayOf(at) - 7, b: dayOf(at), live: true, basis: 'last 7 days, live',
+        fee: lv.apr, pil: o.pil * ann, oth: o.oth * ann };
+    }
     return { vault: true, apr: o.apr, tvl, avgTvl: o.avgTvl, days: o.days, a: l - 6, b: l, live: false, basis: 'last 7 days',
       fee: o.fees * ann, pil: o.pil * ann, oth: o.oth * ann };
   }
@@ -178,13 +186,34 @@ try { (function renderVenues() {
   }
   function borrowNow(p) {
     if (!p) return null;
-    const lv = live.borrow[p.id] || {}, hasLive = lv.rate != null;
+    const lv = Object.assign({}, live.borrow[p.id], live.strat && live.strat.borrow && live.strat.borrow[p.id]), hasLive = lv.rate != null;
     const rate = hasLive ? lv.rate : lastDaily(p.id, 'rate');
     if (rate == null) return null;
     const l = lastDay(p.id);
     const back = l != null ? (agg(p, l - 1, l - 1).backApr || 0) : 0;
     return { rate, eff: rate - back, back, backDay: l != null ? l - 1 : null, live: hasLive,
-      debt: lv.debt != null ? lv.debt : lastDaily(p.id, 'debt'), avail: lv.available != null ? lv.available : null };
+      debt: lv.debt != null ? lv.debt : lastDaily(p.id, 'debt'), avail: lv.available != null ? lv.available : null, paused: !!lv.paused };
+  }
+  // The rates readStrategies() reads (ysyBOLD's 7 days, FiRM's DBR price and debt): from the Strategies tab's own poll on
+  // GitHub Pages, from live.json in the claude.ai artifact. A reading older than 3 days is dropped, the refresh's rows count again.
+  function setStrat(r) {
+    live.strat = r && Date.now() / 1000 - r.fetchedAt < 3 * DAY ? r : null;
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => { if (detailHost.hidden) RangeBar.refresh('venues'); }, 300);
+  }
+  // Has this venue just emptied? Its TVL (or its borrowers' debt) now against the highest of its last 14 days: a fall of
+  // more than half on a lending market, a vault or a Stability Pool, 80 % on a DEX pool, whose liquidity comes and goes.
+  // Flexmeow's ysyBOLD market lost all its debt in one redemption on 2026-12-17: this is what catches the next one.
+  function emptied(id) {
+    const p = byId[id], keep = p && poolCategory(p) === 'dex' ? 0.2 : 0.5, l = lastRawDay(id);
+    const lv = { tvl: live.tvl[id], debt: ((live.strat && live.strat.borrow && live.strat.borrow[id]) || live.borrow[id] || {}).debt };
+    for (const k of ['tvl', 'debt']) {
+      const past = [];
+      for (let d = l - 14; l != null && d <= l; d++) { const v = raw(id, k, d); if (v != null) past.push(v); }
+      const cur = lv[k] != null ? lv[k] : past[past.length - 1], top = Math.max(0, ...past);
+      if (top > 0 && cur < top * keep) return { what: k, from: top, to: cur };
+    }
+    return null;
   }
 
   // ---------- metrics: table columns and chart choices, per venue type ----------
@@ -541,7 +570,6 @@ try { (function renderVenues() {
   }
 
   // ---------- live readings from the live card ----------
-  let liveTimer = null;
   window.addEventListener('pil-live', (ev) => {
     const s = ev.detail && ev.detail.snap, t = ev.detail && ev.detail.trades;
     if (!s) return;
@@ -562,7 +590,7 @@ try { (function renderVenues() {
   });
 
   // The BOLD Strategies tab (2026-12-16) reads venue rates through this; it listens to 'pil-live' too, after this page.
-  window.VenuesApi = { aprNow, borrowNow, lastDaily, agg, raw, byId, dayOf, lastDay, lastRawDay, isSp, snapTs: SNAP_TS, liveTs: () => live.ts, liveTvl: (id) => live.tvl[id] };
+  window.VenuesApi = { aprNow, borrowNow, setStrat, emptied, lastDaily, agg, raw, byId, dayOf, lastDay, lastRawDay, isSp, snapTs: SNAP_TS, liveTs: () => live.ts, liveTvl: (id) => live.tvl[id] };
 
   // the shared range bar (range-bar.js) drives the dates
   RangeBar.register('venues', {
