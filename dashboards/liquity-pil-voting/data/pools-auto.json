@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T13:07:57.000Z",
+ "generatedAt": "2026-12-24T10:11:51.000Z",
  "pools": [
   {
    "id": "auto-uniswap-v4-bold-usdc-0-001",
@@ -161,6 +161,22 @@
      "epoch": 85,
      "startsAt": 1797465600,
      "endsAt": 1798070400,
+     "tvlUsd": 231910,
+     "volumeUsd": 0,
+     "swapCount": null,
+     "volumeToTvlMonthly": 0,
+     "totalSwapFeesUsd": 0,
+     "feesUsd": 0,
+     "pilUsd": 0,
+     "otherIncentivesUsd": 0,
+     "totalRevenueUsd": 0,
+     "revenuePerDollarPil": null,
+     "estApr": 0
+    },
+    {
+     "epoch": 86,
+     "startsAt": 1798070400,
+     "endsAt": 1798675200,
      "tvlUsd": 231910,
      "volumeUsd": 0,
      "swapCount": null,
@@ -1215,17 +1231,33 @@
      "epoch": 85,
      "startsAt": 1797465600,
      "endsAt": 1798070400,
-     "tvlUsd": 31522,
-     "volumeUsd": 0,
+     "tvlUsd": 31507,
+     "volumeUsd": 442.68,
      "swapCount": null,
-     "volumeToTvlMonthly": 0,
-     "totalSwapFeesUsd": 0,
-     "feesUsd": 0,
+     "volumeToTvlMonthly": 0.06,
+     "totalSwapFeesUsd": 0.07,
+     "feesUsd": 0.07,
      "pilUsd": 0,
      "otherIncentivesUsd": 0,
-     "totalRevenueUsd": 0,
+     "totalRevenueUsd": 0.07,
      "revenuePerDollarPil": null,
-     "estApr": 0
+     "estApr": 0.0001
+    },
+    {
+     "epoch": 86,
+     "startsAt": 1798070400,
+     "endsAt": 1798675200,
+     "tvlUsd": 31524,
+     "volumeUsd": 9.89,
+     "swapCount": null,
+     "volumeToTvlMonthly": 0.001,
+     "totalSwapFeesUsd": 0.07,
+     "feesUsd": 0.07,
+     "pilUsd": 0,
+     "otherIncentivesUsd": 0,
+     "totalRevenueUsd": 0.07,
+     "revenuePerDollarPil": null,
+     "estApr": 0.0001
     }
    ]
   },
@@ -1519,17 +1551,79 @@
      "epoch": 85,
      "startsAt": 1797465600,
      "endsAt": 1798070400,
-     "tvlUsd": 44928,
+     "tvlUsd": 34491,
      "feesUsd": 0,
      "pilUsd": 0,
      "otherIncentivesUsd": 0,
      "totalRevenueUsd": 0,
      "revenuePerDollarPil": null,
      "estApr": 0,
-     "debtUsd": 33634,
+     "debtUsd": 18868,
      "borrowRate": 0.0175,
      "pilBorrowersUsd": 0,
      "incentivesBorrowersUsd": 0
+    },
+    {
+     "epoch": 86,
+     "startsAt": 1798070400,
+     "endsAt": 1798675200,
+     "tvlUsd": 34491,
+     "feesUsd": 0,
+     "pilUsd": 0,
+     "otherIncentivesUsd": 0,
+     "totalRevenueUsd": 0,
+     "revenuePerDollarPil": null,
+     "estApr": 0,
+     "debtUsd": 18868,
+     "borrowRate": 0.0175,
+     "pilBorrowersUsd": 0,
+     "incentivesBorrowersUsd": 0
+    }
+   ]
+  },
+  {
+   "id": "auto-uniswap-v4-bold-eth-0-9",
+   "label": "Uniswap v4 BOLD/ETH 0.9%",
+   "chain": "Ethereum",
+   "address": "0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
+   "auto": {
+    "addedAt": "2026-12-24",
+    "source": "GeckoTerminal"
+   },
+   "url": "https://www.geckoterminal.com/eth/pools/0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
+   "pilInitiative": null,
+   "epochRows": [
+    {
+     "epoch": 85,
+     "startsAt": 1797465600,
+     "endsAt": 1798070400,
+     "tvlUsd": null,
+     "volumeUsd": 3176.22,
+     "swapCount": null,
+     "volumeToTvlMonthly": null,
+     "totalSwapFeesUsd": null,
+     "feesUsd": null,
+     "pilUsd": 0,
+     "otherIncentivesUsd": 0,
+     "totalRevenueUsd": null,
+     "revenuePerDollarPil": null,
+     "estApr": null
+    },
+    {
+     "epoch": 86,
+     "startsAt": 1798070400,
+     "endsAt": 1798675200,
+     "tvlUsd": 26352,
+     "volumeUsd": 630.04,
+     "swapCount": null,
+     "volumeToTvlMonthly": 0.102,
+     "totalSwapFeesUsd": null,
+     "feesUsd": null,
+     "pilUsd": 0,
+     "otherIncentivesUsd": 0,
+     "totalRevenueUsd": null,
+     "revenuePerDollarPil": null,
+     "estApr": null
     }
    ]
   }

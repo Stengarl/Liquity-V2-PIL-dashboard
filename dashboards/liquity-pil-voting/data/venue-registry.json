@@ -1,6 +1,6 @@
 {
  "note": "Venues found by discover-venues.js (source auto). Edit `status` to \"blocked\" to keep a venue out for good.",
- "updatedAt": "2026-12-17T13:10:50.981Z",
+ "updatedAt": "2026-12-24T10:14:47.709Z",
  "venues": {
   "auto-uniswap-v4-bold-usdc-0-001": {
    "key": "gt:eth_0x025793319b41fb1fb7505ed01271d82b28b07f6c4291eca8139a9e766b34d2ac",
@@ -28,7 +28,7 @@
    },
    "foundTvl": 221469,
    "tvlNow": 198,
-   "lastSeen": "2026-12-17",
+   "lastSeen": "2026-12-24",
    "tvlSnapshots": [
     {
      "d": "2026-12-12",
@@ -40,6 +40,10 @@
     },
     {
      "d": "2026-12-17",
+     "tvl": 198
+    },
+    {
+     "d": "2026-12-24",
      "tvl": 198
     }
    ]
@@ -70,8 +74,8 @@
     "vol30d": 2106
    },
    "foundTvl": 30697,
-   "tvlNow": 30697,
-   "lastSeen": "2026-12-17",
+   "tvlNow": 31507,
+   "lastSeen": "2026-12-24",
    "tvlSnapshots": [
     {
      "d": "2026-12-12",
@@ -84,6 +88,10 @@
     {
      "d": "2026-12-17",
      "tvl": 30697
+    },
+    {
+     "d": "2026-12-24",
+     "tvl": 31507
     }
    ]
   },
@@ -104,8 +112,8 @@
    "llama": "71930e73-8840-52c4-8941-88a910b9e0d1",
    "url": "https://defillama.com/yields/pool/71930e73-8840-52c4-8941-88a910b9e0d1",
    "foundTvl": 44756,
-   "tvlNow": 44958,
-   "lastSeen": "2026-12-17",
+   "tvlNow": 34491,
+   "lastSeen": "2026-12-24",
    "tvlSnapshots": [
     {
      "d": "2026-12-12",
@@ -118,6 +126,44 @@
     {
      "d": "2026-12-17",
      "tvl": 44958
+    },
+    {
+     "d": "2026-12-24",
+     "tvl": 34491
+    }
+   ]
+  },
+  "auto-uniswap-v4-bold-eth-0-9": {
+   "key": "gt:eth_0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
+   "side": "bold",
+   "source": "auto",
+   "status": "active",
+   "kind": "dex",
+   "addedAt": "2026-12-24",
+   "label": "Uniswap v4 BOLD/ETH 0.9%",
+   "coin": "BOLD",
+   "chain": "ethereum",
+   "net": "eth",
+   "address": "0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
+   "dex": "Uniswap v4",
+   "tokens": [
+    "BOLD",
+    "ETH"
+   ],
+   "feeRate": null,
+   "created": "2026-12-22T11:05:23Z",
+   "llama": null,
+   "url": "https://www.geckoterminal.com/eth/pools/0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
+   "check": {
+    "vol30d": 3806
+   },
+   "foundTvl": 26352,
+   "tvlNow": 26352,
+   "lastSeen": "2026-12-24",
+   "tvlSnapshots": [
+    {
+     "d": "2026-12-24",
+     "tvl": 26352
     }
    ]
   }

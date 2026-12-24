@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T13:34:28.072Z",
+  "generatedAt": "2026-12-24T10:15:04.219Z",
   "pools": [
     {
       "id": "uniswap-v3-bold-usdc",
@@ -1423,18 +1423,35 @@
           "epoch": 85,
           "startsAt": 1797465600,
           "endsAt": 1798070400,
-          "tvlUsd": 1424792,
-          "volumeUsd": 76643.02,
-          "swapCount": 33,
-          "volumeToTvlMonthly": 0.2305,
-          "feesUsd": 28.74,
-          "totalSwapFeesUsd": 38.32,
-          "protocolFeesUsd": 9.58,
+          "tvlUsd": 1424656,
+          "volumeUsd": 687889.89,
+          "swapCount": 377,
+          "volumeToTvlMonthly": 2.0693,
+          "feesUsd": 257.96,
+          "totalSwapFeesUsd": 343.94,
+          "protocolFeesUsd": 85.99,
           "pilUsd": 0,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 28.74,
+          "totalRevenueUsd": 257.96,
           "revenuePerDollarPil": null,
-          "estApr": 0.001
+          "estApr": 0.0094
+        },
+        {
+          "epoch": 86,
+          "startsAt": 1798070400,
+          "endsAt": 1798675200,
+          "tvlUsd": 1424872,
+          "volumeUsd": 31720.99,
+          "swapCount": 17,
+          "volumeToTvlMonthly": 0.0954,
+          "feesUsd": 11.9,
+          "totalSwapFeesUsd": 15.86,
+          "protocolFeesUsd": 3.97,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 11.9,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0004
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:01:36.031Z",
+  "generatedAt": "2026-12-24T10:18:45.108Z",
   "pools": [
     {
       "id": "curve-bold-usdc",
@@ -8062,10 +8062,10 @@
           "totalSwapFeesUsd": 297.06,
           "veCrvFeesUsd": 148.53,
           "pilUsd": 773.79,
-          "otherIncentivesUsd": 64.24,
-          "totalRevenueUsd": 986.56,
-          "revenuePerDollarPil": 1.27,
-          "estApr": 0.0351
+          "otherIncentivesUsd": 65.58,
+          "totalRevenueUsd": 987.9,
+          "revenuePerDollarPil": 1.28,
+          "estApr": 0.0352
         },
         {
           "epoch": 485,
@@ -8079,9 +8079,9 @@
           "totalSwapFeesUsd": 79.49,
           "veCrvFeesUsd": 39.75,
           "pilUsd": 773.79,
-          "otherIncentivesUsd": 64.24,
-          "totalRevenueUsd": 877.78,
-          "revenuePerDollarPil": 1.13,
+          "otherIncentivesUsd": 65.58,
+          "totalRevenueUsd": 879.12,
+          "revenuePerDollarPil": 1.14,
           "estApr": 0.0313
         },
         {
@@ -8096,10 +8096,10 @@
           "totalSwapFeesUsd": 33.52,
           "veCrvFeesUsd": 16.76,
           "pilUsd": 773.79,
-          "otherIncentivesUsd": 64.24,
-          "totalRevenueUsd": 854.79,
-          "revenuePerDollarPil": 1.1,
-          "estApr": 0.0304
+          "otherIncentivesUsd": 65.58,
+          "totalRevenueUsd": 856.13,
+          "revenuePerDollarPil": 1.11,
+          "estApr": 0.0305
         },
         {
           "epoch": 487,
@@ -8113,10 +8113,10 @@
           "totalSwapFeesUsd": 90.24,
           "veCrvFeesUsd": 45.12,
           "pilUsd": 773.79,
-          "otherIncentivesUsd": 64.24,
-          "totalRevenueUsd": 883.15,
+          "otherIncentivesUsd": 65.58,
+          "totalRevenueUsd": 884.49,
           "revenuePerDollarPil": 1.14,
-          "estApr": 0.0313
+          "estApr": 0.0314
         },
         {
           "epoch": 488,
@@ -8130,8 +8130,8 @@
           "totalSwapFeesUsd": 128.47,
           "veCrvFeesUsd": 64.24,
           "pilUsd": 773.79,
-          "otherIncentivesUsd": 64.24,
-          "totalRevenueUsd": 902.27,
+          "otherIncentivesUsd": 65.58,
+          "totalRevenueUsd": 903.61,
           "revenuePerDollarPil": 1.17,
           "estApr": 0.032
         },
@@ -8147,9 +8147,9 @@
           "totalSwapFeesUsd": 157.08,
           "veCrvFeesUsd": 78.54,
           "pilUsd": 773.79,
-          "otherIncentivesUsd": 64.24,
-          "totalRevenueUsd": 916.57,
-          "revenuePerDollarPil": 1.18,
+          "otherIncentivesUsd": 65.58,
+          "totalRevenueUsd": 917.91,
+          "revenuePerDollarPil": 1.19,
           "estApr": 0.0325
         },
         {
@@ -8164,8 +8164,8 @@
           "totalSwapFeesUsd": 84.1,
           "veCrvFeesUsd": 42.05,
           "pilUsd": 773.79,
-          "otherIncentivesUsd": 64.24,
-          "totalRevenueUsd": 880.08,
+          "otherIncentivesUsd": 65.58,
+          "totalRevenueUsd": 881.42,
           "revenuePerDollarPil": 1.14,
           "estApr": 0.0313
         },
@@ -8181,8 +8181,8 @@
           "totalSwapFeesUsd": 75.91,
           "veCrvFeesUsd": 37.95,
           "pilUsd": 674.4,
-          "otherIncentivesUsd": 64.15,
-          "totalRevenueUsd": 776.5,
+          "otherIncentivesUsd": 65.48,
+          "totalRevenueUsd": 777.83,
           "revenuePerDollarPil": 1.15,
           "estApr": 0.0278
         },
@@ -8198,10 +8198,10 @@
           "totalSwapFeesUsd": 245.61,
           "veCrvFeesUsd": 122.8,
           "pilUsd": 674.4,
-          "otherIncentivesUsd": 64.15,
-          "totalRevenueUsd": 861.35,
+          "otherIncentivesUsd": 65.48,
+          "totalRevenueUsd": 862.68,
           "revenuePerDollarPil": 1.28,
-          "estApr": 0.0318
+          "estApr": 0.0319
         },
         {
           "epoch": 493,
@@ -8215,10 +8215,10 @@
           "totalSwapFeesUsd": 41.08,
           "veCrvFeesUsd": 20.54,
           "pilUsd": 674.4,
-          "otherIncentivesUsd": 64.15,
-          "totalRevenueUsd": 759.09,
+          "otherIncentivesUsd": 65.48,
+          "totalRevenueUsd": 760.42,
           "revenuePerDollarPil": 1.13,
-          "estApr": 0.028
+          "estApr": 0.0281
         },
         {
           "epoch": 494,
@@ -8232,10 +8232,10 @@
           "totalSwapFeesUsd": 52.82,
           "veCrvFeesUsd": 26.41,
           "pilUsd": 674.4,
-          "otherIncentivesUsd": 64.15,
-          "totalRevenueUsd": 764.96,
-          "revenuePerDollarPil": 1.13,
-          "estApr": 0.0282
+          "otherIncentivesUsd": 65.48,
+          "totalRevenueUsd": 766.29,
+          "revenuePerDollarPil": 1.14,
+          "estApr": 0.0283
         },
         {
           "epoch": 495,
@@ -8249,8 +8249,8 @@
           "totalSwapFeesUsd": 452.51,
           "veCrvFeesUsd": 226.25,
           "pilUsd": 674.4,
-          "otherIncentivesUsd": 64.15,
-          "totalRevenueUsd": 964.8,
+          "otherIncentivesUsd": 65.48,
+          "totalRevenueUsd": 966.13,
           "revenuePerDollarPil": 1.43,
           "estApr": 0.0361
         },
@@ -8266,8 +8266,8 @@
           "totalSwapFeesUsd": 504.1,
           "veCrvFeesUsd": 252.05,
           "pilUsd": 674.4,
-          "otherIncentivesUsd": 64.15,
-          "totalRevenueUsd": 990.6,
+          "otherIncentivesUsd": 65.48,
+          "totalRevenueUsd": 991.93,
           "revenuePerDollarPil": 1.47,
           "estApr": 0.0307
         },
@@ -8283,10 +8283,10 @@
           "totalSwapFeesUsd": 438.09,
           "veCrvFeesUsd": 219.05,
           "pilUsd": 674.4,
-          "otherIncentivesUsd": 64.15,
-          "totalRevenueUsd": 957.6,
+          "otherIncentivesUsd": 65.48,
+          "totalRevenueUsd": 958.93,
           "revenuePerDollarPil": 1.42,
-          "estApr": 0.0297
+          "estApr": 0.0298
         },
         {
           "epoch": 498,
@@ -8300,8 +8300,8 @@
           "totalSwapFeesUsd": 195.35,
           "veCrvFeesUsd": 97.67,
           "pilUsd": 731.44,
-          "otherIncentivesUsd": 39.25,
-          "totalRevenueUsd": 868.36,
+          "otherIncentivesUsd": 40.07,
+          "totalRevenueUsd": 869.18,
           "revenuePerDollarPil": 1.19,
           "estApr": 0.027
         },
@@ -8317,8 +8317,8 @@
           "totalSwapFeesUsd": 359.17,
           "veCrvFeesUsd": 179.59,
           "pilUsd": 731.44,
-          "otherIncentivesUsd": 39.25,
-          "totalRevenueUsd": 950.28,
+          "otherIncentivesUsd": 40.07,
+          "totalRevenueUsd": 951.1,
           "revenuePerDollarPil": 1.3,
           "estApr": 0.0294
         },
@@ -8334,8 +8334,8 @@
           "totalSwapFeesUsd": 145.35,
           "veCrvFeesUsd": 72.68,
           "pilUsd": 731.44,
-          "otherIncentivesUsd": 39.25,
-          "totalRevenueUsd": 843.37,
+          "otherIncentivesUsd": 40.07,
+          "totalRevenueUsd": 844.19,
           "revenuePerDollarPil": 1.15,
           "estApr": 0.0261
         },
@@ -8351,8 +8351,8 @@
           "totalSwapFeesUsd": 165.18,
           "veCrvFeesUsd": 82.59,
           "pilUsd": 731.44,
-          "otherIncentivesUsd": 39.25,
-          "totalRevenueUsd": 853.28,
+          "otherIncentivesUsd": 40.07,
+          "totalRevenueUsd": 854.1,
           "revenuePerDollarPil": 1.17,
           "estApr": 0.0264
         },
@@ -8368,8 +8368,8 @@
           "totalSwapFeesUsd": 722.15,
           "veCrvFeesUsd": 361.08,
           "pilUsd": 731.44,
-          "otherIncentivesUsd": 39.25,
-          "totalRevenueUsd": 1131.77,
+          "otherIncentivesUsd": 40.07,
+          "totalRevenueUsd": 1132.59,
           "revenuePerDollarPil": 1.55,
           "estApr": 0.036
         },
@@ -8385,8 +8385,8 @@
           "totalSwapFeesUsd": 211.23,
           "veCrvFeesUsd": 105.61,
           "pilUsd": 731.44,
-          "otherIncentivesUsd": 39.25,
-          "totalRevenueUsd": 876.3,
+          "otherIncentivesUsd": 40.07,
+          "totalRevenueUsd": 877.12,
           "revenuePerDollarPil": 1.2,
           "estApr": 0.028
         },
@@ -8402,10 +8402,10 @@
           "totalSwapFeesUsd": 234.66,
           "veCrvFeesUsd": 117.33,
           "pilUsd": 731.44,
-          "otherIncentivesUsd": 39.25,
-          "totalRevenueUsd": 888.02,
-          "revenuePerDollarPil": 1.21,
-          "estApr": 0.0294
+          "otherIncentivesUsd": 40.07,
+          "totalRevenueUsd": 888.84,
+          "revenuePerDollarPil": 1.22,
+          "estApr": 0.0295
         },
         {
           "epoch": 505,
@@ -8419,8 +8419,8 @@
           "totalSwapFeesUsd": 209.28,
           "veCrvFeesUsd": 104.64,
           "pilUsd": 750.76,
-          "otherIncentivesUsd": 39.14,
-          "totalRevenueUsd": 894.54,
+          "otherIncentivesUsd": 39.96,
+          "totalRevenueUsd": 895.36,
           "revenuePerDollarPil": 1.19,
           "estApr": 0.0303
         },
@@ -8436,9 +8436,9 @@
           "totalSwapFeesUsd": 228.95,
           "veCrvFeesUsd": 114.47,
           "pilUsd": 750.76,
-          "otherIncentivesUsd": 39.14,
-          "totalRevenueUsd": 904.37,
-          "revenuePerDollarPil": 1.2,
+          "otherIncentivesUsd": 39.96,
+          "totalRevenueUsd": 905.19,
+          "revenuePerDollarPil": 1.21,
           "estApr": 0.0306
         },
         {
@@ -8453,8 +8453,8 @@
           "totalSwapFeesUsd": 118.21,
           "veCrvFeesUsd": 59.1,
           "pilUsd": 750.76,
-          "otherIncentivesUsd": 39.14,
-          "totalRevenueUsd": 849,
+          "otherIncentivesUsd": 39.96,
+          "totalRevenueUsd": 849.82,
           "revenuePerDollarPil": 1.13,
           "estApr": 0.0288
         },
@@ -8470,8 +8470,8 @@
           "totalSwapFeesUsd": 141.75,
           "veCrvFeesUsd": 70.88,
           "pilUsd": 750.76,
-          "otherIncentivesUsd": 39.14,
-          "totalRevenueUsd": 860.78,
+          "otherIncentivesUsd": 39.96,
+          "totalRevenueUsd": 861.6,
           "revenuePerDollarPil": 1.15,
           "estApr": 0.0292
         },
@@ -8487,8 +8487,8 @@
           "totalSwapFeesUsd": 257.91,
           "veCrvFeesUsd": 128.96,
           "pilUsd": 750.76,
-          "otherIncentivesUsd": 39.14,
-          "totalRevenueUsd": 918.86,
+          "otherIncentivesUsd": 39.96,
+          "totalRevenueUsd": 919.68,
           "revenuePerDollarPil": 1.22,
           "estApr": 0.0313
         },
@@ -8504,8 +8504,8 @@
           "totalSwapFeesUsd": 201.9,
           "veCrvFeesUsd": 100.95,
           "pilUsd": 750.76,
-          "otherIncentivesUsd": 39.14,
-          "totalRevenueUsd": 890.85,
+          "otherIncentivesUsd": 39.96,
+          "totalRevenueUsd": 891.67,
           "revenuePerDollarPil": 1.19,
           "estApr": 0.0304
         },
@@ -8521,10 +8521,10 @@
           "totalSwapFeesUsd": 321.97,
           "veCrvFeesUsd": 160.99,
           "pilUsd": 750.76,
-          "otherIncentivesUsd": 39.14,
-          "totalRevenueUsd": 950.89,
+          "otherIncentivesUsd": 39.96,
+          "totalRevenueUsd": 951.71,
           "revenuePerDollarPil": 1.27,
-          "estApr": 0.0346
+          "estApr": 0.0347
         },
         {
           "epoch": 512,
@@ -8538,10 +8538,10 @@
           "totalSwapFeesUsd": 156.09,
           "veCrvFeesUsd": 78.04,
           "pilUsd": 1009.98,
-          "otherIncentivesUsd": 52.22,
-          "totalRevenueUsd": 1140.24,
+          "otherIncentivesUsd": 53.31,
+          "totalRevenueUsd": 1141.33,
           "revenuePerDollarPil": 1.13,
-          "estApr": 0.0415
+          "estApr": 0.0416
         },
         {
           "epoch": 513,
@@ -8555,8 +8555,8 @@
           "totalSwapFeesUsd": 375.11,
           "veCrvFeesUsd": 187.56,
           "pilUsd": 1009.98,
-          "otherIncentivesUsd": 52.22,
-          "totalRevenueUsd": 1249.76,
+          "otherIncentivesUsd": 53.31,
+          "totalRevenueUsd": 1250.85,
           "revenuePerDollarPil": 1.24,
           "estApr": 0.0456
         },
@@ -8572,8 +8572,8 @@
           "totalSwapFeesUsd": 52.57,
           "veCrvFeesUsd": 26.28,
           "pilUsd": 1009.98,
-          "otherIncentivesUsd": 52.22,
-          "totalRevenueUsd": 1088.48,
+          "otherIncentivesUsd": 53.31,
+          "totalRevenueUsd": 1089.57,
           "revenuePerDollarPil": 1.08,
           "estApr": 0.0397
         },
@@ -8589,10 +8589,10 @@
           "totalSwapFeesUsd": 160.04,
           "veCrvFeesUsd": 80.02,
           "pilUsd": 1009.98,
-          "otherIncentivesUsd": 52.22,
-          "totalRevenueUsd": 1142.22,
+          "otherIncentivesUsd": 53.31,
+          "totalRevenueUsd": 1143.31,
           "revenuePerDollarPil": 1.13,
-          "estApr": 0.0423
+          "estApr": 0.0424
         },
         {
           "epoch": 516,
@@ -8606,8 +8606,8 @@
           "totalSwapFeesUsd": 176.45,
           "veCrvFeesUsd": 88.23,
           "pilUsd": 1009.98,
-          "otherIncentivesUsd": 52.22,
-          "totalRevenueUsd": 1150.43,
+          "otherIncentivesUsd": 53.31,
+          "totalRevenueUsd": 1151.52,
           "revenuePerDollarPil": 1.14,
           "estApr": 0.0434
         },
@@ -8623,8 +8623,8 @@
           "totalSwapFeesUsd": 210.52,
           "veCrvFeesUsd": 105.26,
           "pilUsd": 1009.98,
-          "otherIncentivesUsd": 52.22,
-          "totalRevenueUsd": 1167.46,
+          "otherIncentivesUsd": 53.31,
+          "totalRevenueUsd": 1168.55,
           "revenuePerDollarPil": 1.16,
           "estApr": 0.0454
         },
@@ -8640,10 +8640,10 @@
           "totalSwapFeesUsd": 188.7,
           "veCrvFeesUsd": 94.35,
           "pilUsd": 1009.98,
-          "otherIncentivesUsd": 52.22,
-          "totalRevenueUsd": 1156.55,
+          "otherIncentivesUsd": 53.31,
+          "totalRevenueUsd": 1157.64,
           "revenuePerDollarPil": 1.15,
-          "estApr": 0.0449
+          "estApr": 0.045
         },
         {
           "epoch": 519,
@@ -8657,10 +8657,10 @@
           "totalSwapFeesUsd": 414.55,
           "veCrvFeesUsd": 207.27,
           "pilUsd": 730.66,
-          "otherIncentivesUsd": 52.11,
-          "totalRevenueUsd": 990.04,
-          "revenuePerDollarPil": 1.35,
-          "estApr": 0.0384
+          "otherIncentivesUsd": 53.2,
+          "totalRevenueUsd": 991.13,
+          "revenuePerDollarPil": 1.36,
+          "estApr": 0.0385
         },
         {
           "epoch": 520,
@@ -8674,9 +8674,9 @@
           "totalSwapFeesUsd": 195.08,
           "veCrvFeesUsd": 97.54,
           "pilUsd": 730.66,
-          "otherIncentivesUsd": 52.11,
-          "totalRevenueUsd": 880.31,
-          "revenuePerDollarPil": 1.2,
+          "otherIncentivesUsd": 53.2,
+          "totalRevenueUsd": 881.4,
+          "revenuePerDollarPil": 1.21,
           "estApr": 0.0363
         },
         {
@@ -8691,9 +8691,9 @@
           "totalSwapFeesUsd": 106.02,
           "veCrvFeesUsd": 53.01,
           "pilUsd": 730.66,
-          "otherIncentivesUsd": 52.11,
-          "totalRevenueUsd": 835.78,
-          "revenuePerDollarPil": 1.14,
+          "otherIncentivesUsd": 53.2,
+          "totalRevenueUsd": 836.87,
+          "revenuePerDollarPil": 1.15,
           "estApr": 0.0345
         },
         {
@@ -8708,10 +8708,10 @@
           "totalSwapFeesUsd": 185.52,
           "veCrvFeesUsd": 92.76,
           "pilUsd": 730.66,
-          "otherIncentivesUsd": 52.11,
-          "totalRevenueUsd": 875.53,
+          "otherIncentivesUsd": 53.2,
+          "totalRevenueUsd": 876.62,
           "revenuePerDollarPil": 1.2,
-          "estApr": 0.0361
+          "estApr": 0.0362
         },
         {
           "epoch": 523,
@@ -8725,10 +8725,10 @@
           "totalSwapFeesUsd": 199.74,
           "veCrvFeesUsd": 99.87,
           "pilUsd": 730.66,
-          "otherIncentivesUsd": 52.11,
-          "totalRevenueUsd": 882.64,
+          "otherIncentivesUsd": 53.2,
+          "totalRevenueUsd": 883.73,
           "revenuePerDollarPil": 1.21,
-          "estApr": 0.0366
+          "estApr": 0.0367
         },
         {
           "epoch": 524,
@@ -8742,8 +8742,8 @@
           "totalSwapFeesUsd": 337.01,
           "veCrvFeesUsd": 168.5,
           "pilUsd": 730.66,
-          "otherIncentivesUsd": 52.11,
-          "totalRevenueUsd": 951.27,
+          "otherIncentivesUsd": 53.2,
+          "totalRevenueUsd": 952.36,
           "revenuePerDollarPil": 1.3,
           "estApr": 0.0395
         },
@@ -8759,9 +8759,9 @@
           "totalSwapFeesUsd": 281.5,
           "veCrvFeesUsd": 140.75,
           "pilUsd": 730.66,
-          "otherIncentivesUsd": 52.11,
-          "totalRevenueUsd": 923.52,
-          "revenuePerDollarPil": 1.26,
+          "otherIncentivesUsd": 53.2,
+          "totalRevenueUsd": 924.61,
+          "revenuePerDollarPil": 1.27,
           "estApr": 0.0383
         },
         {
@@ -8776,10 +8776,10 @@
           "totalSwapFeesUsd": 426.54,
           "veCrvFeesUsd": 213.27,
           "pilUsd": 743.43,
-          "otherIncentivesUsd": 80.27,
-          "totalRevenueUsd": 1036.97,
-          "revenuePerDollarPil": 1.39,
-          "estApr": 0.0425
+          "otherIncentivesUsd": 81.94,
+          "totalRevenueUsd": 1038.64,
+          "revenuePerDollarPil": 1.4,
+          "estApr": 0.0426
         },
         {
           "epoch": 527,
@@ -8793,9 +8793,9 @@
           "totalSwapFeesUsd": 171.34,
           "veCrvFeesUsd": 85.67,
           "pilUsd": 743.43,
-          "otherIncentivesUsd": 80.27,
-          "totalRevenueUsd": 909.37,
-          "revenuePerDollarPil": 1.22,
+          "otherIncentivesUsd": 81.94,
+          "totalRevenueUsd": 911.04,
+          "revenuePerDollarPil": 1.23,
           "estApr": 0.0373
         },
         {
@@ -8810,10 +8810,10 @@
           "totalSwapFeesUsd": 100.9,
           "veCrvFeesUsd": 50.45,
           "pilUsd": 743.43,
-          "otherIncentivesUsd": 80.27,
-          "totalRevenueUsd": 874.15,
+          "otherIncentivesUsd": 81.94,
+          "totalRevenueUsd": 875.82,
           "revenuePerDollarPil": 1.18,
-          "estApr": 0.0358
+          "estApr": 0.0359
         },
         {
           "epoch": 529,
@@ -8827,8 +8827,8 @@
           "totalSwapFeesUsd": 225.37,
           "veCrvFeesUsd": 112.68,
           "pilUsd": 743.43,
-          "otherIncentivesUsd": 80.27,
-          "totalRevenueUsd": 936.38,
+          "otherIncentivesUsd": 81.94,
+          "totalRevenueUsd": 938.05,
           "revenuePerDollarPil": 1.26,
           "estApr": 0.0384
         },
@@ -8844,10 +8844,10 @@
           "totalSwapFeesUsd": 138.53,
           "veCrvFeesUsd": 69.26,
           "pilUsd": 743.43,
-          "otherIncentivesUsd": 80.27,
-          "totalRevenueUsd": 892.96,
+          "otherIncentivesUsd": 81.94,
+          "totalRevenueUsd": 894.63,
           "revenuePerDollarPil": 1.2,
-          "estApr": 0.0366
+          "estApr": 0.0367
         },
         {
           "epoch": 531,
@@ -8861,10 +8861,10 @@
           "totalSwapFeesUsd": 222.76,
           "veCrvFeesUsd": 111.38,
           "pilUsd": 743.43,
-          "otherIncentivesUsd": 80.27,
-          "totalRevenueUsd": 935.08,
+          "otherIncentivesUsd": 81.94,
+          "totalRevenueUsd": 936.75,
           "revenuePerDollarPil": 1.26,
-          "estApr": 0.0383
+          "estApr": 0.0384
         },
         {
           "epoch": 532,
@@ -8878,10 +8878,10 @@
           "totalSwapFeesUsd": 241.42,
           "veCrvFeesUsd": 120.71,
           "pilUsd": 743.43,
-          "otherIncentivesUsd": 80.27,
-          "totalRevenueUsd": 944.41,
+          "otherIncentivesUsd": 81.94,
+          "totalRevenueUsd": 946.08,
           "revenuePerDollarPil": 1.27,
-          "estApr": 0.0387
+          "estApr": 0.0388
         },
         {
           "epoch": 533,
@@ -8895,10 +8895,10 @@
           "totalSwapFeesUsd": 229.54,
           "veCrvFeesUsd": 114.77,
           "pilUsd": 751.89,
-          "otherIncentivesUsd": 80.17,
-          "totalRevenueUsd": 946.83,
+          "otherIncentivesUsd": 81.84,
+          "totalRevenueUsd": 948.5,
           "revenuePerDollarPil": 1.26,
-          "estApr": 0.0388
+          "estApr": 0.0389
         },
         {
           "epoch": 534,
@@ -8912,10 +8912,10 @@
           "totalSwapFeesUsd": 187.13,
           "veCrvFeesUsd": 93.57,
           "pilUsd": 751.89,
-          "otherIncentivesUsd": 80.17,
-          "totalRevenueUsd": 925.63,
+          "otherIncentivesUsd": 81.84,
+          "totalRevenueUsd": 927.3,
           "revenuePerDollarPil": 1.23,
-          "estApr": 0.0379
+          "estApr": 0.038
         },
         {
           "epoch": 535,
@@ -8929,10 +8929,10 @@
           "totalSwapFeesUsd": 167.2,
           "veCrvFeesUsd": 83.6,
           "pilUsd": 751.89,
-          "otherIncentivesUsd": 80.17,
-          "totalRevenueUsd": 915.66,
+          "otherIncentivesUsd": 81.84,
+          "totalRevenueUsd": 917.33,
           "revenuePerDollarPil": 1.22,
-          "estApr": 0.038
+          "estApr": 0.0381
         },
         {
           "epoch": 536,
@@ -8946,10 +8946,10 @@
           "totalSwapFeesUsd": 191.15,
           "veCrvFeesUsd": 95.57,
           "pilUsd": 751.89,
-          "otherIncentivesUsd": 80.17,
-          "totalRevenueUsd": 927.63,
-          "revenuePerDollarPil": 1.23,
-          "estApr": 0.0385
+          "otherIncentivesUsd": 81.84,
+          "totalRevenueUsd": 929.3,
+          "revenuePerDollarPil": 1.24,
+          "estApr": 0.0386
         },
         {
           "epoch": 537,
@@ -8963,8 +8963,8 @@
           "totalSwapFeesUsd": 300.44,
           "veCrvFeesUsd": 150.22,
           "pilUsd": 751.89,
-          "otherIncentivesUsd": 80.17,
-          "totalRevenueUsd": 982.28,
+          "otherIncentivesUsd": 81.84,
+          "totalRevenueUsd": 983.95,
           "revenuePerDollarPil": 1.31,
           "estApr": 0.0408
         },
@@ -8980,10 +8980,10 @@
           "totalSwapFeesUsd": 178.34,
           "veCrvFeesUsd": 89.17,
           "pilUsd": 751.89,
-          "otherIncentivesUsd": 80.17,
-          "totalRevenueUsd": 921.23,
+          "otherIncentivesUsd": 81.84,
+          "totalRevenueUsd": 922.9,
           "revenuePerDollarPil": 1.23,
-          "estApr": 0.0382
+          "estApr": 0.0383
         },
         {
           "epoch": 539,
@@ -8997,10 +8997,10 @@
           "totalSwapFeesUsd": 214.21,
           "veCrvFeesUsd": 107.1,
           "pilUsd": 751.89,
-          "otherIncentivesUsd": 80.17,
-          "totalRevenueUsd": 939.16,
+          "otherIncentivesUsd": 81.84,
+          "totalRevenueUsd": 940.83,
           "revenuePerDollarPil": 1.25,
-          "estApr": 0.039
+          "estApr": 0.0391
         },
         {
           "epoch": 540,
@@ -9014,8 +9014,8 @@
           "totalSwapFeesUsd": 2274.13,
           "veCrvFeesUsd": 1137.07,
           "pilUsd": 774.6,
-          "otherIncentivesUsd": 78.43,
-          "totalRevenueUsd": 1990.1,
+          "otherIncentivesUsd": 80.06,
+          "totalRevenueUsd": 1991.73,
           "revenuePerDollarPil": 2.57,
           "estApr": 0.0799
         },
@@ -9031,10 +9031,10 @@
           "totalSwapFeesUsd": 463.41,
           "veCrvFeesUsd": 231.71,
           "pilUsd": 774.6,
-          "otherIncentivesUsd": 78.43,
-          "totalRevenueUsd": 1084.74,
+          "otherIncentivesUsd": 80.06,
+          "totalRevenueUsd": 1086.37,
           "revenuePerDollarPil": 1.4,
-          "estApr": 0.0449
+          "estApr": 0.045
         },
         {
           "epoch": 542,
@@ -9048,10 +9048,10 @@
           "totalSwapFeesUsd": 106.61,
           "veCrvFeesUsd": 53.31,
           "pilUsd": 774.6,
-          "otherIncentivesUsd": 78.43,
-          "totalRevenueUsd": 906.34,
+          "otherIncentivesUsd": 80.06,
+          "totalRevenueUsd": 907.97,
           "revenuePerDollarPil": 1.17,
-          "estApr": 0.0375
+          "estApr": 0.0376
         },
         {
           "epoch": 543,
@@ -9065,10 +9065,10 @@
           "totalSwapFeesUsd": 20.37,
           "veCrvFeesUsd": 10.18,
           "pilUsd": 774.6,
-          "otherIncentivesUsd": 78.43,
-          "totalRevenueUsd": 863.21,
-          "revenuePerDollarPil": 1.11,
-          "estApr": 0.0357
+          "otherIncentivesUsd": 80.06,
+          "totalRevenueUsd": 864.84,
+          "revenuePerDollarPil": 1.12,
+          "estApr": 0.0358
         },
         {
           "epoch": 544,
@@ -9082,8 +9082,8 @@
           "totalSwapFeesUsd": 146.06,
           "veCrvFeesUsd": 73.03,
           "pilUsd": 774.6,
-          "otherIncentivesUsd": 78.43,
-          "totalRevenueUsd": 926.06,
+          "otherIncentivesUsd": 80.06,
+          "totalRevenueUsd": 927.69,
           "revenuePerDollarPil": 1.2,
           "estApr": 0.0384
         },
@@ -9099,8 +9099,8 @@
           "totalSwapFeesUsd": 165.24,
           "veCrvFeesUsd": 82.62,
           "pilUsd": 774.6,
-          "otherIncentivesUsd": 78.43,
-          "totalRevenueUsd": 935.65,
+          "otherIncentivesUsd": 80.06,
+          "totalRevenueUsd": 937.28,
           "revenuePerDollarPil": 1.21,
           "estApr": 0.0388
         },
@@ -9116,10 +9116,10 @@
           "totalSwapFeesUsd": 154.67,
           "veCrvFeesUsd": 77.33,
           "pilUsd": 774.6,
-          "otherIncentivesUsd": 78.43,
-          "totalRevenueUsd": 930.36,
+          "otherIncentivesUsd": 80.06,
+          "totalRevenueUsd": 931.99,
           "revenuePerDollarPil": 1.2,
-          "estApr": 0.0385
+          "estApr": 0.0386
         },
         {
           "epoch": 547,
@@ -9133,10 +9133,10 @@
           "totalSwapFeesUsd": 461.43,
           "veCrvFeesUsd": 230.72,
           "pilUsd": 909.66,
-          "otherIncentivesUsd": 78.32,
-          "totalRevenueUsd": 1218.7,
+          "otherIncentivesUsd": 79.95,
+          "totalRevenueUsd": 1220.33,
           "revenuePerDollarPil": 1.34,
-          "estApr": 0.0505
+          "estApr": 0.0506
         },
         {
           "epoch": 548,
@@ -9150,10 +9150,10 @@
           "totalSwapFeesUsd": 90.59,
           "veCrvFeesUsd": 45.3,
           "pilUsd": 909.66,
-          "otherIncentivesUsd": 78.32,
-          "totalRevenueUsd": 1033.28,
+          "otherIncentivesUsd": 79.95,
+          "totalRevenueUsd": 1034.91,
           "revenuePerDollarPil": 1.14,
-          "estApr": 0.0428
+          "estApr": 0.0429
         },
         {
           "epoch": 549,
@@ -9167,10 +9167,10 @@
           "totalSwapFeesUsd": 46.94,
           "veCrvFeesUsd": 23.47,
           "pilUsd": 909.66,
-          "otherIncentivesUsd": 78.32,
-          "totalRevenueUsd": 1011.45,
+          "otherIncentivesUsd": 79.95,
+          "totalRevenueUsd": 1013.08,
           "revenuePerDollarPil": 1.11,
-          "estApr": 0.0419
+          "estApr": 0.042
         },
         {
           "epoch": 550,
@@ -9184,10 +9184,10 @@
           "totalSwapFeesUsd": 201.66,
           "veCrvFeesUsd": 100.83,
           "pilUsd": 909.66,
-          "otherIncentivesUsd": 78.32,
-          "totalRevenueUsd": 1088.81,
+          "otherIncentivesUsd": 79.95,
+          "totalRevenueUsd": 1090.44,
           "revenuePerDollarPil": 1.2,
-          "estApr": 0.0451
+          "estApr": 0.0452
         },
         {
           "epoch": 551,
@@ -9201,8 +9201,8 @@
           "totalSwapFeesUsd": 295.78,
           "veCrvFeesUsd": 147.89,
           "pilUsd": 909.66,
-          "otherIncentivesUsd": 78.32,
-          "totalRevenueUsd": 1135.87,
+          "otherIncentivesUsd": 79.95,
+          "totalRevenueUsd": 1137.5,
           "revenuePerDollarPil": 1.25,
           "estApr": 0.0475
         },
@@ -9218,10 +9218,10 @@
           "totalSwapFeesUsd": 539.85,
           "veCrvFeesUsd": 269.92,
           "pilUsd": 909.66,
-          "otherIncentivesUsd": 78.32,
-          "totalRevenueUsd": 1257.9,
+          "otherIncentivesUsd": 79.95,
+          "totalRevenueUsd": 1259.53,
           "revenuePerDollarPil": 1.38,
-          "estApr": 0.0526
+          "estApr": 0.0527
         },
         {
           "epoch": 553,
@@ -9235,10 +9235,10 @@
           "totalSwapFeesUsd": 186.02,
           "veCrvFeesUsd": 93.01,
           "pilUsd": 909.66,
-          "otherIncentivesUsd": 78.32,
-          "totalRevenueUsd": 1080.99,
+          "otherIncentivesUsd": 79.95,
+          "totalRevenueUsd": 1082.62,
           "revenuePerDollarPil": 1.19,
-          "estApr": 0.0452
+          "estApr": 0.0453
         },
         {
           "epoch": 554,
@@ -9252,10 +9252,10 @@
           "totalSwapFeesUsd": 96.41,
           "veCrvFeesUsd": 48.2,
           "pilUsd": 734.57,
-          "otherIncentivesUsd": 91.59,
-          "totalRevenueUsd": 874.36,
+          "otherIncentivesUsd": 93.5,
+          "totalRevenueUsd": 876.27,
           "revenuePerDollarPil": 1.19,
-          "estApr": 0.0366
+          "estApr": 0.0367
         },
         {
           "epoch": 555,
@@ -9269,10 +9269,10 @@
           "totalSwapFeesUsd": 437.61,
           "veCrvFeesUsd": 218.81,
           "pilUsd": 734.57,
-          "otherIncentivesUsd": 91.59,
-          "totalRevenueUsd": 1044.97,
-          "revenuePerDollarPil": 1.42,
-          "estApr": 0.0477
+          "otherIncentivesUsd": 93.5,
+          "totalRevenueUsd": 1046.88,
+          "revenuePerDollarPil": 1.43,
+          "estApr": 0.0478
         },
         {
           "epoch": 556,
@@ -9286,10 +9286,10 @@
           "totalSwapFeesUsd": 428.84,
           "veCrvFeesUsd": 214.42,
           "pilUsd": 734.57,
-          "otherIncentivesUsd": 91.59,
-          "totalRevenueUsd": 1040.58,
+          "otherIncentivesUsd": 93.5,
+          "totalRevenueUsd": 1042.49,
           "revenuePerDollarPil": 1.42,
-          "estApr": 0.0475
+          "estApr": 0.0476
         },
         {
           "epoch": 557,
@@ -9303,10 +9303,10 @@
           "totalSwapFeesUsd": 235.66,
           "veCrvFeesUsd": 117.83,
           "pilUsd": 734.57,
-          "otherIncentivesUsd": 91.59,
-          "totalRevenueUsd": 943.99,
+          "otherIncentivesUsd": 93.5,
+          "totalRevenueUsd": 945.9,
           "revenuePerDollarPil": 1.29,
-          "estApr": 0.0469
+          "estApr": 0.047
         },
         {
           "epoch": 558,
@@ -9320,10 +9320,10 @@
           "totalSwapFeesUsd": 90.73,
           "veCrvFeesUsd": 45.36,
           "pilUsd": 734.57,
-          "otherIncentivesUsd": 91.59,
-          "totalRevenueUsd": 871.52,
+          "otherIncentivesUsd": 93.5,
+          "totalRevenueUsd": 873.43,
           "revenuePerDollarPil": 1.19,
-          "estApr": 0.0432
+          "estApr": 0.0433
         },
         {
           "epoch": 559,
@@ -9337,10 +9337,10 @@
           "totalSwapFeesUsd": 37.28,
           "veCrvFeesUsd": 18.64,
           "pilUsd": 734.57,
-          "otherIncentivesUsd": 91.59,
-          "totalRevenueUsd": 844.8,
+          "otherIncentivesUsd": 93.5,
+          "totalRevenueUsd": 846.71,
           "revenuePerDollarPil": 1.15,
-          "estApr": 0.0419
+          "estApr": 0.042
         },
         {
           "epoch": 560,
@@ -9354,10 +9354,10 @@
           "totalSwapFeesUsd": 225.81,
           "veCrvFeesUsd": 112.9,
           "pilUsd": 734.57,
-          "otherIncentivesUsd": 91.59,
-          "totalRevenueUsd": 939.06,
+          "otherIncentivesUsd": 93.5,
+          "totalRevenueUsd": 940.97,
           "revenuePerDollarPil": 1.28,
-          "estApr": 0.0421
+          "estApr": 0.0422
         },
         {
           "epoch": 561,
@@ -9371,10 +9371,10 @@
           "totalSwapFeesUsd": 837.74,
           "veCrvFeesUsd": 418.87,
           "pilUsd": 8921.66,
-          "otherIncentivesUsd": 91.48,
-          "totalRevenueUsd": 9432.01,
+          "otherIncentivesUsd": 93.38,
+          "totalRevenueUsd": 9433.91,
           "revenuePerDollarPil": 1.06,
-          "estApr": 0.3428
+          "estApr": 0.3429
         },
         {
           "epoch": 562,
@@ -9388,10 +9388,10 @@
           "totalSwapFeesUsd": 521.33,
           "veCrvFeesUsd": 260.67,
           "pilUsd": 8921.66,
-          "otherIncentivesUsd": 91.48,
-          "totalRevenueUsd": 9273.81,
+          "otherIncentivesUsd": 93.38,
+          "totalRevenueUsd": 9275.71,
           "revenuePerDollarPil": 1.04,
-          "estApr": 0.4011
+          "estApr": 0.4012
         },
         {
           "epoch": 563,
@@ -9405,10 +9405,10 @@
           "totalSwapFeesUsd": 498.53,
           "veCrvFeesUsd": 249.27,
           "pilUsd": 8921.66,
-          "otherIncentivesUsd": 91.48,
-          "totalRevenueUsd": 9262.41,
+          "otherIncentivesUsd": 93.38,
+          "totalRevenueUsd": 9264.31,
           "revenuePerDollarPil": 1.04,
-          "estApr": 0.3648
+          "estApr": 0.3649
         },
         {
           "epoch": 564,
@@ -9422,10 +9422,10 @@
           "totalSwapFeesUsd": 118.81,
           "veCrvFeesUsd": 59.4,
           "pilUsd": 8921.66,
-          "otherIncentivesUsd": 91.48,
-          "totalRevenueUsd": 9072.54,
+          "otherIncentivesUsd": 93.38,
+          "totalRevenueUsd": 9074.44,
           "revenuePerDollarPil": 1.02,
-          "estApr": 0.3401
+          "estApr": 0.3402
         },
         {
           "epoch": 565,
@@ -9439,10 +9439,10 @@
           "totalSwapFeesUsd": 143.6,
           "veCrvFeesUsd": 71.8,
           "pilUsd": 8921.66,
-          "otherIncentivesUsd": 91.48,
-          "totalRevenueUsd": 9084.94,
+          "otherIncentivesUsd": 93.38,
+          "totalRevenueUsd": 9086.84,
           "revenuePerDollarPil": 1.02,
-          "estApr": 0.304
+          "estApr": 0.3041
         },
         {
           "epoch": 566,
@@ -9456,8 +9456,8 @@
           "totalSwapFeesUsd": 172.94,
           "veCrvFeesUsd": 86.47,
           "pilUsd": 8921.66,
-          "otherIncentivesUsd": 91.48,
-          "totalRevenueUsd": 9099.61,
+          "otherIncentivesUsd": 93.38,
+          "totalRevenueUsd": 9101.51,
           "revenuePerDollarPil": 1.02,
           "estApr": 0.2936
         },
@@ -9473,10 +9473,10 @@
           "totalSwapFeesUsd": 183.89,
           "veCrvFeesUsd": 91.94,
           "pilUsd": 8921.66,
-          "otherIncentivesUsd": 91.48,
-          "totalRevenueUsd": 9105.08,
+          "otherIncentivesUsd": 93.38,
+          "totalRevenueUsd": 9106.98,
           "revenuePerDollarPil": 1.02,
-          "estApr": 0.2675
+          "estApr": 0.2676
         },
         {
           "epoch": 568,
@@ -9490,10 +9490,10 @@
           "totalSwapFeesUsd": 245.38,
           "veCrvFeesUsd": 122.69,
           "pilUsd": 7134.77,
-          "otherIncentivesUsd": 506.32,
-          "totalRevenueUsd": 7763.78,
+          "otherIncentivesUsd": 516.87,
+          "totalRevenueUsd": 7774.33,
           "revenuePerDollarPil": 1.09,
-          "estApr": 0.2214
+          "estApr": 0.2217
         },
         {
           "epoch": 569,
@@ -9507,10 +9507,10 @@
           "totalSwapFeesUsd": 164.82,
           "veCrvFeesUsd": 82.41,
           "pilUsd": 7134.77,
-          "otherIncentivesUsd": 506.32,
-          "totalRevenueUsd": 7723.5,
+          "otherIncentivesUsd": 516.87,
+          "totalRevenueUsd": 7734.05,
           "revenuePerDollarPil": 1.08,
-          "estApr": 0.2207
+          "estApr": 0.221
         },
         {
           "epoch": 570,
@@ -9524,10 +9524,10 @@
           "totalSwapFeesUsd": 14.44,
           "veCrvFeesUsd": 7.22,
           "pilUsd": 7134.77,
-          "otherIncentivesUsd": 506.32,
-          "totalRevenueUsd": 7648.31,
+          "otherIncentivesUsd": 516.87,
+          "totalRevenueUsd": 7658.86,
           "revenuePerDollarPil": 1.07,
-          "estApr": 0.2128
+          "estApr": 0.2131
         },
         {
           "epoch": 571,
@@ -9541,10 +9541,10 @@
           "totalSwapFeesUsd": 107.28,
           "veCrvFeesUsd": 53.64,
           "pilUsd": 7134.77,
-          "otherIncentivesUsd": 506.32,
-          "totalRevenueUsd": 7694.73,
+          "otherIncentivesUsd": 516.87,
+          "totalRevenueUsd": 7705.28,
           "revenuePerDollarPil": 1.08,
-          "estApr": 0.2043
+          "estApr": 0.2046
         },
         {
           "epoch": 572,
@@ -9558,10 +9558,10 @@
           "totalSwapFeesUsd": 41.4,
           "veCrvFeesUsd": 20.7,
           "pilUsd": 7134.77,
-          "otherIncentivesUsd": 506.32,
-          "totalRevenueUsd": 7661.79,
-          "revenuePerDollarPil": 1.07,
-          "estApr": 0.1968
+          "otherIncentivesUsd": 516.87,
+          "totalRevenueUsd": 7672.34,
+          "revenuePerDollarPil": 1.08,
+          "estApr": 0.1971
         },
         {
           "epoch": 573,
@@ -9575,10 +9575,10 @@
           "totalSwapFeesUsd": 39.1,
           "veCrvFeesUsd": 19.55,
           "pilUsd": 7134.77,
-          "otherIncentivesUsd": 506.32,
-          "totalRevenueUsd": 7660.64,
-          "revenuePerDollarPil": 1.07,
-          "estApr": 0.1939
+          "otherIncentivesUsd": 516.87,
+          "totalRevenueUsd": 7671.19,
+          "revenuePerDollarPil": 1.08,
+          "estApr": 0.1942
         },
         {
           "epoch": 574,
@@ -9592,10 +9592,10 @@
           "totalSwapFeesUsd": 80.08,
           "veCrvFeesUsd": 40.04,
           "pilUsd": 7134.77,
-          "otherIncentivesUsd": 506.32,
-          "totalRevenueUsd": 7681.13,
+          "otherIncentivesUsd": 516.87,
+          "totalRevenueUsd": 7691.68,
           "revenuePerDollarPil": 1.08,
-          "estApr": 0.1994
+          "estApr": 0.1996
         },
         {
           "epoch": 575,
@@ -9609,10 +9609,10 @@
           "totalSwapFeesUsd": 560.82,
           "veCrvFeesUsd": 280.41,
           "pilUsd": 859.68,
-          "otherIncentivesUsd": 506.19,
-          "totalRevenueUsd": 1646.28,
-          "revenuePerDollarPil": 1.91,
-          "estApr": 0.078
+          "otherIncentivesUsd": 516.73,
+          "totalRevenueUsd": 1656.82,
+          "revenuePerDollarPil": 1.93,
+          "estApr": 0.0785
         },
         {
           "epoch": 576,
@@ -9626,10 +9626,10 @@
           "totalSwapFeesUsd": 278.9,
           "veCrvFeesUsd": 139.45,
           "pilUsd": 859.68,
-          "otherIncentivesUsd": 506.19,
-          "totalRevenueUsd": 1505.32,
-          "revenuePerDollarPil": 1.75,
-          "estApr": 0.0727
+          "otherIncentivesUsd": 516.73,
+          "totalRevenueUsd": 1515.86,
+          "revenuePerDollarPil": 1.76,
+          "estApr": 0.0733
         },
         {
           "epoch": 577,
@@ -9643,10 +9643,10 @@
           "totalSwapFeesUsd": 1292.11,
           "veCrvFeesUsd": 646.06,
           "pilUsd": 859.68,
-          "otherIncentivesUsd": 506.19,
-          "totalRevenueUsd": 2011.93,
-          "revenuePerDollarPil": 2.34,
-          "estApr": 0.1174
+          "otherIncentivesUsd": 516.73,
+          "totalRevenueUsd": 2022.47,
+          "revenuePerDollarPil": 2.35,
+          "estApr": 0.118
         },
         {
           "epoch": 578,
@@ -9660,10 +9660,10 @@
           "totalSwapFeesUsd": 45.8,
           "veCrvFeesUsd": 22.9,
           "pilUsd": 859.68,
-          "otherIncentivesUsd": 506.19,
-          "totalRevenueUsd": 1388.77,
-          "revenuePerDollarPil": 1.62,
-          "estApr": 0.0816
+          "otherIncentivesUsd": 516.73,
+          "totalRevenueUsd": 1399.31,
+          "revenuePerDollarPil": 1.63,
+          "estApr": 0.0822
         },
         {
           "epoch": 579,
@@ -9677,10 +9677,10 @@
           "totalSwapFeesUsd": 56.59,
           "veCrvFeesUsd": 28.29,
           "pilUsd": 859.68,
-          "otherIncentivesUsd": 506.19,
-          "totalRevenueUsd": 1394.16,
-          "revenuePerDollarPil": 1.62,
-          "estApr": 0.0846
+          "otherIncentivesUsd": 516.73,
+          "totalRevenueUsd": 1404.7,
+          "revenuePerDollarPil": 1.63,
+          "estApr": 0.0852
         },
         {
           "epoch": 580,
@@ -9694,10 +9694,10 @@
           "totalSwapFeesUsd": 59.51,
           "veCrvFeesUsd": 29.76,
           "pilUsd": 859.68,
-          "otherIncentivesUsd": 506.19,
-          "totalRevenueUsd": 1395.63,
-          "revenuePerDollarPil": 1.62,
-          "estApr": 0.087
+          "otherIncentivesUsd": 516.73,
+          "totalRevenueUsd": 1406.17,
+          "revenuePerDollarPil": 1.64,
+          "estApr": 0.0877
         },
         {
           "epoch": 581,
@@ -9711,10 +9711,10 @@
           "totalSwapFeesUsd": 112.12,
           "veCrvFeesUsd": 56.06,
           "pilUsd": 859.68,
-          "otherIncentivesUsd": 506.19,
-          "totalRevenueUsd": 1421.93,
-          "revenuePerDollarPil": 1.65,
-          "estApr": 0.0896
+          "otherIncentivesUsd": 516.73,
+          "totalRevenueUsd": 1432.47,
+          "revenuePerDollarPil": 1.67,
+          "estApr": 0.0903
         },
         {
           "epoch": 582,
@@ -9728,10 +9728,10 @@
           "totalSwapFeesUsd": 44.84,
           "veCrvFeesUsd": 22.42,
           "pilUsd": 479.99,
-          "otherIncentivesUsd": 583.93,
-          "totalRevenueUsd": 1086.34,
-          "revenuePerDollarPil": 2.26,
-          "estApr": 0.0697
+          "otherIncentivesUsd": 596.09,
+          "totalRevenueUsd": 1098.5,
+          "revenuePerDollarPil": 2.29,
+          "estApr": 0.0705
         },
         {
           "epoch": 583,
@@ -9745,10 +9745,10 @@
           "totalSwapFeesUsd": 59.8,
           "veCrvFeesUsd": 29.9,
           "pilUsd": 479.99,
-          "otherIncentivesUsd": 583.93,
-          "totalRevenueUsd": 1093.82,
-          "revenuePerDollarPil": 2.28,
-          "estApr": 0.0788
+          "otherIncentivesUsd": 596.09,
+          "totalRevenueUsd": 1105.98,
+          "revenuePerDollarPil": 2.3,
+          "estApr": 0.0797
         },
         {
           "epoch": 584,
@@ -9762,10 +9762,10 @@
           "totalSwapFeesUsd": 18.43,
           "veCrvFeesUsd": 9.22,
           "pilUsd": 479.99,
-          "otherIncentivesUsd": 583.93,
-          "totalRevenueUsd": 1073.14,
-          "revenuePerDollarPil": 2.24,
-          "estApr": 0.077
+          "otherIncentivesUsd": 596.09,
+          "totalRevenueUsd": 1085.3,
+          "revenuePerDollarPil": 2.26,
+          "estApr": 0.0779
         },
         {
           "epoch": 585,
@@ -9779,10 +9779,10 @@
           "totalSwapFeesUsd": 30.7,
           "veCrvFeesUsd": 15.35,
           "pilUsd": 479.99,
-          "otherIncentivesUsd": 583.93,
-          "totalRevenueUsd": 1079.27,
-          "revenuePerDollarPil": 2.25,
-          "estApr": 0.0769
+          "otherIncentivesUsd": 596.09,
+          "totalRevenueUsd": 1091.43,
+          "revenuePerDollarPil": 2.27,
+          "estApr": 0.0778
         },
         {
           "epoch": 586,
@@ -9796,10 +9796,10 @@
           "totalSwapFeesUsd": 78.01,
           "veCrvFeesUsd": 39,
           "pilUsd": 479.99,
-          "otherIncentivesUsd": 583.93,
-          "totalRevenueUsd": 1102.92,
-          "revenuePerDollarPil": 2.3,
-          "estApr": 0.077
+          "otherIncentivesUsd": 596.09,
+          "totalRevenueUsd": 1115.08,
+          "revenuePerDollarPil": 2.32,
+          "estApr": 0.0779
         },
         {
           "epoch": 587,
@@ -9813,10 +9813,10 @@
           "totalSwapFeesUsd": 86.93,
           "veCrvFeesUsd": 43.47,
           "pilUsd": 479.99,
-          "otherIncentivesUsd": 583.93,
-          "totalRevenueUsd": 1107.39,
-          "revenuePerDollarPil": 2.31,
-          "estApr": 0.0809
+          "otherIncentivesUsd": 596.09,
+          "totalRevenueUsd": 1119.55,
+          "revenuePerDollarPil": 2.33,
+          "estApr": 0.0818
         },
         {
           "epoch": 588,
@@ -9830,27 +9830,146 @@
           "totalSwapFeesUsd": 62.17,
           "veCrvFeesUsd": 31.08,
           "pilUsd": 479.99,
-          "otherIncentivesUsd": 583.93,
-          "totalRevenueUsd": 1095,
-          "revenuePerDollarPil": 2.28,
-          "estApr": 0.0748
+          "otherIncentivesUsd": 596.09,
+          "totalRevenueUsd": 1107.16,
+          "revenuePerDollarPil": 2.31,
+          "estApr": 0.0756
         },
         {
           "epoch": 589,
           "startsAt": 1797465600,
           "endsAt": 1797552000,
-          "tvlUsd": 5339000,
-          "volumeUsd": 52509.03,
-          "swapCount": 16,
-          "volumeToTvlMonthly": 0.295,
-          "feesUsd": 10.5,
-          "totalSwapFeesUsd": 21,
-          "veCrvFeesUsd": 10.5,
-          "pilUsd": 221.64,
-          "otherIncentivesUsd": 319.55,
-          "totalRevenueUsd": 551.69,
-          "revenuePerDollarPil": 2.49,
-          "estApr": 0.0377
+          "tvlUsd": 5341892,
+          "volumeUsd": 66560.53,
+          "swapCount": 20,
+          "volumeToTvlMonthly": 0.3738,
+          "feesUsd": 13.31,
+          "totalSwapFeesUsd": 26.62,
+          "veCrvFeesUsd": 13.31,
+          "pilUsd": 405.05,
+          "otherIncentivesUsd": 596.15,
+          "totalRevenueUsd": 1014.51,
+          "revenuePerDollarPil": 2.5,
+          "estApr": 0.0693
+        },
+        {
+          "epoch": 590,
+          "startsAt": 1797552000,
+          "endsAt": 1797638400,
+          "tvlUsd": 5342605,
+          "volumeUsd": 139194.56,
+          "swapCount": 38,
+          "volumeToTvlMonthly": 0.7816,
+          "feesUsd": 27.84,
+          "totalSwapFeesUsd": 55.68,
+          "veCrvFeesUsd": 27.84,
+          "pilUsd": 405.05,
+          "otherIncentivesUsd": 596.15,
+          "totalRevenueUsd": 1029.04,
+          "revenuePerDollarPil": 2.54,
+          "estApr": 0.0703
+        },
+        {
+          "epoch": 591,
+          "startsAt": 1797638400,
+          "endsAt": 1797724800,
+          "tvlUsd": 5341903,
+          "volumeUsd": 250505.98,
+          "swapCount": 27,
+          "volumeToTvlMonthly": 1.4068,
+          "feesUsd": 50.1,
+          "totalSwapFeesUsd": 100.2,
+          "veCrvFeesUsd": 50.1,
+          "pilUsd": 405.05,
+          "otherIncentivesUsd": 596.15,
+          "totalRevenueUsd": 1051.3,
+          "revenuePerDollarPil": 2.6,
+          "estApr": 0.0718
+        },
+        {
+          "epoch": 592,
+          "startsAt": 1797724800,
+          "endsAt": 1797811200,
+          "tvlUsd": 5336260,
+          "volumeUsd": 69166.83,
+          "swapCount": 27,
+          "volumeToTvlMonthly": 0.3889,
+          "feesUsd": 13.83,
+          "totalSwapFeesUsd": 27.67,
+          "veCrvFeesUsd": 13.83,
+          "pilUsd": 405.05,
+          "otherIncentivesUsd": 596.15,
+          "totalRevenueUsd": 1015.03,
+          "revenuePerDollarPil": 2.51,
+          "estApr": 0.0694
+        },
+        {
+          "epoch": 593,
+          "startsAt": 1797811200,
+          "endsAt": 1797897600,
+          "tvlUsd": 5268276,
+          "volumeUsd": 49772.72,
+          "swapCount": 28,
+          "volumeToTvlMonthly": 0.2834,
+          "feesUsd": 9.95,
+          "totalSwapFeesUsd": 19.91,
+          "veCrvFeesUsd": 9.95,
+          "pilUsd": 405.05,
+          "otherIncentivesUsd": 596.15,
+          "totalRevenueUsd": 1011.15,
+          "revenuePerDollarPil": 2.5,
+          "estApr": 0.0701
+        },
+        {
+          "epoch": 594,
+          "startsAt": 1797897600,
+          "endsAt": 1797984000,
+          "tvlUsd": 5272153,
+          "volumeUsd": 57113.87,
+          "swapCount": 27,
+          "volumeToTvlMonthly": 0.325,
+          "feesUsd": 11.42,
+          "totalSwapFeesUsd": 22.85,
+          "veCrvFeesUsd": 11.42,
+          "pilUsd": 405.05,
+          "otherIncentivesUsd": 596.15,
+          "totalRevenueUsd": 1012.62,
+          "revenuePerDollarPil": 2.5,
+          "estApr": 0.0701
+        },
+        {
+          "epoch": 595,
+          "startsAt": 1797984000,
+          "endsAt": 1798070400,
+          "tvlUsd": 5274021,
+          "volumeUsd": 57531.14,
+          "swapCount": 15,
+          "volumeToTvlMonthly": 0.3273,
+          "feesUsd": 11.51,
+          "totalSwapFeesUsd": 23.01,
+          "veCrvFeesUsd": 11.51,
+          "pilUsd": 405.05,
+          "otherIncentivesUsd": 596.15,
+          "totalRevenueUsd": 1012.71,
+          "revenuePerDollarPil": 2.5,
+          "estApr": 0.0701
+        },
+        {
+          "epoch": 596,
+          "startsAt": 1798070400,
+          "endsAt": 1798156800,
+          "tvlUsd": 5243614,
+          "volumeUsd": 42984.34,
+          "swapCount": 14,
+          "volumeToTvlMonthly": 0.2459,
+          "feesUsd": 8.6,
+          "totalSwapFeesUsd": 17.19,
+          "veCrvFeesUsd": 8.6,
+          "pilUsd": 91.88,
+          "otherIncentivesUsd": 27.73,
+          "totalRevenueUsd": 128.21,
+          "revenuePerDollarPil": 1.4,
+          "estApr": 0.0089
         }
       ]
     },
@@ -19675,18 +19794,137 @@
           "epoch": 589,
           "startsAt": 1797465600,
           "endsAt": 1797552000,
-          "tvlUsd": 572884,
-          "volumeUsd": 5510.05,
-          "swapCount": 12,
-          "volumeToTvlMonthly": 0.2885,
-          "feesUsd": 1.1,
-          "totalSwapFeesUsd": 2.2,
-          "veCrvFeesUsd": 1.1,
-          "pilUsd": 29.54,
+          "tvlUsd": 575599,
+          "volumeUsd": 132537.95,
+          "swapCount": 21,
+          "volumeToTvlMonthly": 6.9078,
+          "feesUsd": 26.51,
+          "totalSwapFeesUsd": 53.02,
+          "veCrvFeesUsd": 26.51,
+          "pilUsd": 53.99,
           "otherIncentivesUsd": 0,
-          "totalRevenueUsd": 30.64,
-          "revenuePerDollarPil": 1.04,
-          "estApr": 0.0195
+          "totalRevenueUsd": 80.5,
+          "revenuePerDollarPil": 1.49,
+          "estApr": 0.051
+        },
+        {
+          "epoch": 590,
+          "startsAt": 1797552000,
+          "endsAt": 1797638400,
+          "tvlUsd": 576331,
+          "volumeUsd": 52047.74,
+          "swapCount": 18,
+          "volumeToTvlMonthly": 2.7093,
+          "feesUsd": 10.41,
+          "totalSwapFeesUsd": 20.82,
+          "veCrvFeesUsd": 10.41,
+          "pilUsd": 53.99,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 64.4,
+          "revenuePerDollarPil": 1.19,
+          "estApr": 0.0408
+        },
+        {
+          "epoch": 591,
+          "startsAt": 1797638400,
+          "endsAt": 1797724800,
+          "tvlUsd": 576205,
+          "volumeUsd": 85703.12,
+          "swapCount": 27,
+          "volumeToTvlMonthly": 4.4621,
+          "feesUsd": 17.14,
+          "totalSwapFeesUsd": 34.28,
+          "veCrvFeesUsd": 17.14,
+          "pilUsd": 53.99,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 71.13,
+          "revenuePerDollarPil": 1.32,
+          "estApr": 0.0451
+        },
+        {
+          "epoch": 592,
+          "startsAt": 1797724800,
+          "endsAt": 1797811200,
+          "tvlUsd": 576195,
+          "volumeUsd": 7203.89,
+          "swapCount": 8,
+          "volumeToTvlMonthly": 0.3751,
+          "feesUsd": 1.44,
+          "totalSwapFeesUsd": 2.88,
+          "veCrvFeesUsd": 1.44,
+          "pilUsd": 53.99,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 55.43,
+          "revenuePerDollarPil": 1.03,
+          "estApr": 0.0351
+        },
+        {
+          "epoch": 593,
+          "startsAt": 1797811200,
+          "endsAt": 1797897600,
+          "tvlUsd": 578155,
+          "volumeUsd": 64972.98,
+          "swapCount": 18,
+          "volumeToTvlMonthly": 3.3714,
+          "feesUsd": 12.99,
+          "totalSwapFeesUsd": 25.99,
+          "veCrvFeesUsd": 12.99,
+          "pilUsd": 53.99,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 66.98,
+          "revenuePerDollarPil": 1.24,
+          "estApr": 0.0423
+        },
+        {
+          "epoch": 594,
+          "startsAt": 1797897600,
+          "endsAt": 1797984000,
+          "tvlUsd": 578230,
+          "volumeUsd": 5821.53,
+          "swapCount": 23,
+          "volumeToTvlMonthly": 0.302,
+          "feesUsd": 1.16,
+          "totalSwapFeesUsd": 2.33,
+          "veCrvFeesUsd": 1.16,
+          "pilUsd": 53.99,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 55.15,
+          "revenuePerDollarPil": 1.02,
+          "estApr": 0.0348
+        },
+        {
+          "epoch": 595,
+          "startsAt": 1797984000,
+          "endsAt": 1798070400,
+          "tvlUsd": 578268,
+          "volumeUsd": 942.68,
+          "swapCount": 9,
+          "volumeToTvlMonthly": 0.0489,
+          "feesUsd": 0.19,
+          "totalSwapFeesUsd": 0.38,
+          "veCrvFeesUsd": 0.19,
+          "pilUsd": 53.99,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 54.18,
+          "revenuePerDollarPil": 1,
+          "estApr": 0.0342
+        },
+        {
+          "epoch": 596,
+          "startsAt": 1798070400,
+          "endsAt": 1798156800,
+          "tvlUsd": 578464,
+          "volumeUsd": 3444.88,
+          "swapCount": 7,
+          "volumeToTvlMonthly": 0.1787,
+          "feesUsd": 0.69,
+          "totalSwapFeesUsd": 1.38,
+          "veCrvFeesUsd": 0.69,
+          "pilUsd": 12.26,
+          "otherIncentivesUsd": 0,
+          "totalRevenueUsd": 12.95,
+          "revenuePerDollarPil": 1.06,
+          "estApr": 0.0082
         }
       ]
     },
@@ -21240,10 +21478,10 @@
           "totalSwapFeesUsd": 1.78,
           "veCrvFeesUsd": 0.89,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 43.74,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 44.63,
           "revenuePerDollarPil": null,
-          "estApr": 0.0448
+          "estApr": 0.0457
         },
         {
           "epoch": 485,
@@ -21257,10 +21495,10 @@
           "totalSwapFeesUsd": 6.17,
           "veCrvFeesUsd": 3.08,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 45.93,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 46.82,
           "revenuePerDollarPil": null,
-          "estApr": 0.0458
+          "estApr": 0.0467
         },
         {
           "epoch": 486,
@@ -21274,10 +21512,10 @@
           "totalSwapFeesUsd": 0.61,
           "veCrvFeesUsd": 0.31,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 43.16,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 44.05,
           "revenuePerDollarPil": null,
-          "estApr": 0.043
+          "estApr": 0.0439
         },
         {
           "epoch": 487,
@@ -21291,10 +21529,10 @@
           "totalSwapFeesUsd": 0.12,
           "veCrvFeesUsd": 0.06,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 42.91,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 43.8,
           "revenuePerDollarPil": null,
-          "estApr": 0.0428
+          "estApr": 0.0437
         },
         {
           "epoch": 488,
@@ -21308,10 +21546,10 @@
           "totalSwapFeesUsd": 1.38,
           "veCrvFeesUsd": 0.69,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 43.54,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 44.43,
           "revenuePerDollarPil": null,
-          "estApr": 0.0434
+          "estApr": 0.0443
         },
         {
           "epoch": 489,
@@ -21325,10 +21563,10 @@
           "totalSwapFeesUsd": 0.37,
           "veCrvFeesUsd": 0.18,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 43.03,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 43.92,
           "revenuePerDollarPil": null,
-          "estApr": 0.0429
+          "estApr": 0.0438
         },
         {
           "epoch": 490,
@@ -21342,10 +21580,10 @@
           "totalSwapFeesUsd": 2.27,
           "veCrvFeesUsd": 1.13,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 43.98,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 44.87,
           "revenuePerDollarPil": null,
-          "estApr": 0.0439
+          "estApr": 0.0448
         },
         {
           "epoch": 491,
@@ -21359,10 +21597,10 @@
           "totalSwapFeesUsd": 0.72,
           "veCrvFeesUsd": 0.36,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 43.21,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 44.1,
           "revenuePerDollarPil": null,
-          "estApr": 0.0374
+          "estApr": 0.0381
         },
         {
           "epoch": 492,
@@ -21376,10 +21614,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 42.85,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 43.74,
           "revenuePerDollarPil": null,
-          "estApr": 0.0371
+          "estApr": 0.0378
         },
         {
           "epoch": 493,
@@ -21393,10 +21631,10 @@
           "totalSwapFeesUsd": 0.1,
           "veCrvFeesUsd": 0.05,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 42.9,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 43.79,
           "revenuePerDollarPil": null,
-          "estApr": 0.0375
+          "estApr": 0.0383
         },
         {
           "epoch": 494,
@@ -21410,10 +21648,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 42.85,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 43.74,
           "revenuePerDollarPil": null,
-          "estApr": 0.0375
+          "estApr": 0.0382
         },
         {
           "epoch": 495,
@@ -21427,10 +21665,10 @@
           "totalSwapFeesUsd": 6,
           "veCrvFeesUsd": 3,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 45.85,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 46.74,
           "revenuePerDollarPil": null,
-          "estApr": 0.0401
+          "estApr": 0.0409
         },
         {
           "epoch": 496,
@@ -21444,10 +21682,10 @@
           "totalSwapFeesUsd": 7.71,
           "veCrvFeesUsd": 3.85,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 46.7,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 47.59,
           "revenuePerDollarPil": null,
-          "estApr": 0.0409
+          "estApr": 0.0417
         },
         {
           "epoch": 497,
@@ -21461,10 +21699,10 @@
           "totalSwapFeesUsd": 0.42,
           "veCrvFeesUsd": 0.21,
           "pilUsd": 0,
-          "otherIncentivesUsd": 42.85,
-          "totalRevenueUsd": 43.06,
+          "otherIncentivesUsd": 43.74,
+          "totalRevenueUsd": 43.95,
           "revenuePerDollarPil": null,
-          "estApr": 0.0377
+          "estApr": 0.0385
         },
         {
           "epoch": 498,
@@ -21478,10 +21716,10 @@
           "totalSwapFeesUsd": 0.8,
           "veCrvFeesUsd": 0.4,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.11,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 39.92,
           "revenuePerDollarPil": null,
-          "estApr": 0.0343
+          "estApr": 0.0351
         },
         {
           "epoch": 499,
@@ -21495,10 +21733,10 @@
           "totalSwapFeesUsd": 1.66,
           "veCrvFeesUsd": 0.83,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.54,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.35,
           "revenuePerDollarPil": null,
-          "estApr": 0.0347
+          "estApr": 0.0354
         },
         {
           "epoch": 500,
@@ -21512,10 +21750,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 38.71,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 39.52,
           "revenuePerDollarPil": null,
-          "estApr": 0.034
+          "estApr": 0.0347
         },
         {
           "epoch": 501,
@@ -21529,10 +21767,10 @@
           "totalSwapFeesUsd": 2.24,
           "veCrvFeesUsd": 1.12,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.83,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.64,
           "revenuePerDollarPil": null,
-          "estApr": 0.035
+          "estApr": 0.0357
         },
         {
           "epoch": 502,
@@ -21546,10 +21784,10 @@
           "totalSwapFeesUsd": 5.28,
           "veCrvFeesUsd": 2.64,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 41.35,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 42.16,
           "revenuePerDollarPil": null,
-          "estApr": 0.0421
+          "estApr": 0.0429
         },
         {
           "epoch": 503,
@@ -21563,10 +21801,10 @@
           "totalSwapFeesUsd": 2.49,
           "veCrvFeesUsd": 1.24,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.95,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.76,
           "revenuePerDollarPil": null,
-          "estApr": 0.0406
+          "estApr": 0.0415
         },
         {
           "epoch": 504,
@@ -21580,10 +21818,10 @@
           "totalSwapFeesUsd": 1.55,
           "veCrvFeesUsd": 0.78,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.49,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.3,
           "revenuePerDollarPil": null,
-          "estApr": 0.0402
+          "estApr": 0.041
         },
         {
           "epoch": 505,
@@ -21597,10 +21835,10 @@
           "totalSwapFeesUsd": 1.33,
           "veCrvFeesUsd": 0.66,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.37,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.18,
           "revenuePerDollarPil": null,
-          "estApr": 0.0444
+          "estApr": 0.0454
         },
         {
           "epoch": 506,
@@ -21614,10 +21852,10 @@
           "totalSwapFeesUsd": 1.5,
           "veCrvFeesUsd": 0.75,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.46,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.27,
           "revenuePerDollarPil": null,
-          "estApr": 0.0445
+          "estApr": 0.0454
         },
         {
           "epoch": 507,
@@ -21631,10 +21869,10 @@
           "totalSwapFeesUsd": 2.88,
           "veCrvFeesUsd": 1.44,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 40.15,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.96,
           "revenuePerDollarPil": null,
-          "estApr": 0.0453
+          "estApr": 0.0462
         },
         {
           "epoch": 508,
@@ -21648,10 +21886,10 @@
           "totalSwapFeesUsd": 1.98,
           "veCrvFeesUsd": 0.99,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.7,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.51,
           "revenuePerDollarPil": null,
-          "estApr": 0.0441
+          "estApr": 0.045
         },
         {
           "epoch": 509,
@@ -21665,10 +21903,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 38.71,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 39.52,
           "revenuePerDollarPil": null,
-          "estApr": 0.043
+          "estApr": 0.0439
         },
         {
           "epoch": 510,
@@ -21682,10 +21920,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 38.71,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 39.52,
           "revenuePerDollarPil": null,
-          "estApr": 0.043
+          "estApr": 0.0439
         },
         {
           "epoch": 511,
@@ -21699,10 +21937,10 @@
           "totalSwapFeesUsd": 1.96,
           "veCrvFeesUsd": 0.98,
           "pilUsd": 0,
-          "otherIncentivesUsd": 38.71,
-          "totalRevenueUsd": 39.69,
+          "otherIncentivesUsd": 39.52,
+          "totalRevenueUsd": 40.5,
           "revenuePerDollarPil": null,
-          "estApr": 0.0441
+          "estApr": 0.045
         },
         {
           "epoch": 512,
@@ -21716,10 +21954,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 25.94,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.48,
           "revenuePerDollarPil": null,
-          "estApr": 0.0288
+          "estApr": 0.0294
         },
         {
           "epoch": 513,
@@ -21733,10 +21971,10 @@
           "totalSwapFeesUsd": 0.89,
           "veCrvFeesUsd": 0.44,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 26.38,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.92,
           "revenuePerDollarPil": null,
-          "estApr": 0.0293
+          "estApr": 0.0299
         },
         {
           "epoch": 514,
@@ -21750,10 +21988,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 25.94,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.48,
           "revenuePerDollarPil": null,
-          "estApr": 0.0288
+          "estApr": 0.0294
         },
         {
           "epoch": 515,
@@ -21767,10 +22005,10 @@
           "totalSwapFeesUsd": 0.9,
           "veCrvFeesUsd": 0.45,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 26.39,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.93,
           "revenuePerDollarPil": null,
-          "estApr": 0.0293
+          "estApr": 0.0299
         },
         {
           "epoch": 516,
@@ -21784,10 +22022,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 25.94,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.48,
           "revenuePerDollarPil": null,
-          "estApr": 0.0288
+          "estApr": 0.0294
         },
         {
           "epoch": 517,
@@ -21801,10 +22039,10 @@
           "totalSwapFeesUsd": 1.47,
           "veCrvFeesUsd": 0.73,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 26.67,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 27.21,
           "revenuePerDollarPil": null,
-          "estApr": 0.0297
+          "estApr": 0.0303
         },
         {
           "epoch": 518,
@@ -21818,10 +22056,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 25.94,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.48,
           "revenuePerDollarPil": null,
-          "estApr": 0.0289
+          "estApr": 0.0295
         },
         {
           "epoch": 519,
@@ -21835,10 +22073,10 @@
           "totalSwapFeesUsd": 3.4,
           "veCrvFeesUsd": 1.7,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 27.64,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 28.18,
           "revenuePerDollarPil": null,
-          "estApr": 0.0398
+          "estApr": 0.0406
         },
         {
           "epoch": 520,
@@ -21852,10 +22090,10 @@
           "totalSwapFeesUsd": 0.63,
           "veCrvFeesUsd": 0.31,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 26.25,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.79,
           "revenuePerDollarPil": null,
-          "estApr": 0.0378
+          "estApr": 0.0386
         },
         {
           "epoch": 521,
@@ -21869,10 +22107,10 @@
           "totalSwapFeesUsd": 4.3,
           "veCrvFeesUsd": 2.15,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 28.09,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 28.63,
           "revenuePerDollarPil": null,
-          "estApr": 0.0405
+          "estApr": 0.0413
         },
         {
           "epoch": 522,
@@ -21886,10 +22124,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 25.94,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.48,
           "revenuePerDollarPil": null,
-          "estApr": 0.0374
+          "estApr": 0.0382
         },
         {
           "epoch": 523,
@@ -21903,10 +22141,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 25.94,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 26.48,
           "revenuePerDollarPil": null,
-          "estApr": 0.0374
+          "estApr": 0.0382
         },
         {
           "epoch": 524,
@@ -21920,10 +22158,10 @@
           "totalSwapFeesUsd": 1.51,
           "veCrvFeesUsd": 0.76,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 26.7,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 27.24,
           "revenuePerDollarPil": null,
-          "estApr": 0.0385
+          "estApr": 0.0393
         },
         {
           "epoch": 525,
@@ -21937,10 +22175,10 @@
           "totalSwapFeesUsd": 1.29,
           "veCrvFeesUsd": 0.65,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.94,
-          "totalRevenueUsd": 26.59,
+          "otherIncentivesUsd": 26.48,
+          "totalRevenueUsd": 27.13,
           "revenuePerDollarPil": null,
-          "estApr": 0.0383
+          "estApr": 0.0391
         },
         {
           "epoch": 526,
@@ -21954,8 +22192,8 @@
           "totalSwapFeesUsd": 8.54,
           "veCrvFeesUsd": 4.27,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.39,
-          "totalRevenueUsd": 4.66,
+          "otherIncentivesUsd": 0.4,
+          "totalRevenueUsd": 4.67,
           "revenuePerDollarPil": null,
           "estApr": 0.0109
         },
@@ -21971,8 +22209,8 @@
           "totalSwapFeesUsd": 0.3,
           "veCrvFeesUsd": 0.15,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.39,
-          "totalRevenueUsd": 0.54,
+          "otherIncentivesUsd": 0.4,
+          "totalRevenueUsd": 0.55,
           "revenuePerDollarPil": null,
           "estApr": 0.0013
         },
@@ -21988,8 +22226,8 @@
           "totalSwapFeesUsd": 0.47,
           "veCrvFeesUsd": 0.24,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.39,
-          "totalRevenueUsd": 0.63,
+          "otherIncentivesUsd": 0.4,
+          "totalRevenueUsd": 0.64,
           "revenuePerDollarPil": null,
           "estApr": 0.0015
         },
@@ -22005,8 +22243,8 @@
           "totalSwapFeesUsd": 2.99,
           "veCrvFeesUsd": 1.5,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.39,
-          "totalRevenueUsd": 1.89,
+          "otherIncentivesUsd": 0.4,
+          "totalRevenueUsd": 1.9,
           "revenuePerDollarPil": null,
           "estApr": 0.0057
         },
@@ -22022,8 +22260,8 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.39,
-          "totalRevenueUsd": 0.39,
+          "otherIncentivesUsd": 0.4,
+          "totalRevenueUsd": 0.4,
           "revenuePerDollarPil": null,
           "estApr": 0.0012
         },
@@ -22039,8 +22277,8 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.39,
-          "totalRevenueUsd": 0.39,
+          "otherIncentivesUsd": 0.4,
+          "totalRevenueUsd": 0.4,
           "revenuePerDollarPil": null,
           "estApr": 0.0012
         },
@@ -22056,8 +22294,8 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.39,
-          "totalRevenueUsd": 0.39,
+          "otherIncentivesUsd": 0.4,
+          "totalRevenueUsd": 0.4,
           "revenuePerDollarPil": null,
           "estApr": 0.0012
         },
@@ -22073,8 +22311,8 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.37,
-          "totalRevenueUsd": 0.37,
+          "otherIncentivesUsd": 0.38,
+          "totalRevenueUsd": 0.38,
           "revenuePerDollarPil": null,
           "estApr": 0.0011
         },
@@ -22090,10 +22328,10 @@
           "totalSwapFeesUsd": 0.02,
           "veCrvFeesUsd": 0.01,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.37,
-          "totalRevenueUsd": 0.38,
+          "otherIncentivesUsd": 0.38,
+          "totalRevenueUsd": 0.39,
           "revenuePerDollarPil": null,
-          "estApr": 0.0011
+          "estApr": 0.0012
         },
         {
           "epoch": 535,
@@ -22107,10 +22345,10 @@
           "totalSwapFeesUsd": 2.19,
           "veCrvFeesUsd": 1.1,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.37,
-          "totalRevenueUsd": 1.47,
+          "otherIncentivesUsd": 0.38,
+          "totalRevenueUsd": 1.48,
           "revenuePerDollarPil": null,
-          "estApr": 0.0044
+          "estApr": 0.0045
         },
         {
           "epoch": 536,
@@ -22124,8 +22362,8 @@
           "totalSwapFeesUsd": 0.2,
           "veCrvFeesUsd": 0.1,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.37,
-          "totalRevenueUsd": 0.47,
+          "otherIncentivesUsd": 0.38,
+          "totalRevenueUsd": 0.48,
           "revenuePerDollarPil": null,
           "estApr": 0.0014
         },
@@ -22141,8 +22379,8 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.37,
-          "totalRevenueUsd": 0.37,
+          "otherIncentivesUsd": 0.38,
+          "totalRevenueUsd": 0.38,
           "revenuePerDollarPil": null,
           "estApr": 0.0011
         },
@@ -22158,8 +22396,8 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.37,
-          "totalRevenueUsd": 0.37,
+          "otherIncentivesUsd": 0.38,
+          "totalRevenueUsd": 0.38,
           "revenuePerDollarPil": null,
           "estApr": 0.0011
         },
@@ -22175,8 +22413,8 @@
           "totalSwapFeesUsd": 0.12,
           "veCrvFeesUsd": 0.06,
           "pilUsd": 0,
-          "otherIncentivesUsd": 0.37,
-          "totalRevenueUsd": 0.43,
+          "otherIncentivesUsd": 0.38,
+          "totalRevenueUsd": 0.44,
           "revenuePerDollarPil": null,
           "estApr": 0.0013
         },
@@ -22192,10 +22430,10 @@
           "totalSwapFeesUsd": 12.93,
           "veCrvFeesUsd": 6.47,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 40.2,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 40.9,
           "revenuePerDollarPil": null,
-          "estApr": 0.1211
+          "estApr": 0.1232
         },
         {
           "epoch": 541,
@@ -22209,10 +22447,10 @@
           "totalSwapFeesUsd": 4.39,
           "veCrvFeesUsd": 2.19,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 35.92,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 36.62,
           "revenuePerDollarPil": null,
-          "estApr": 0.1081
+          "estApr": 0.1102
         },
         {
           "epoch": 542,
@@ -22226,10 +22464,10 @@
           "totalSwapFeesUsd": 1.11,
           "veCrvFeesUsd": 0.56,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 34.29,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 34.99,
           "revenuePerDollarPil": null,
-          "estApr": 0.1032
+          "estApr": 0.1053
         },
         {
           "epoch": 543,
@@ -22243,10 +22481,10 @@
           "totalSwapFeesUsd": 5.55,
           "veCrvFeesUsd": 2.78,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 36.51,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 37.21,
           "revenuePerDollarPil": null,
-          "estApr": 0.1099
+          "estApr": 0.112
         },
         {
           "epoch": 544,
@@ -22260,10 +22498,10 @@
           "totalSwapFeesUsd": 0.02,
           "veCrvFeesUsd": 0.01,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 33.74,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 34.44,
           "revenuePerDollarPil": null,
-          "estApr": 0.1016
+          "estApr": 0.1037
         },
         {
           "epoch": 545,
@@ -22277,10 +22515,10 @@
           "totalSwapFeesUsd": 0.49,
           "veCrvFeesUsd": 0.25,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 33.98,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 34.68,
           "revenuePerDollarPil": null,
-          "estApr": 0.1023
+          "estApr": 0.1044
         },
         {
           "epoch": 546,
@@ -22294,10 +22532,10 @@
           "totalSwapFeesUsd": 0.57,
           "veCrvFeesUsd": 0.28,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 34.01,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 34.71,
           "revenuePerDollarPil": null,
-          "estApr": 0.1004
+          "estApr": 0.1025
         },
         {
           "epoch": 547,
@@ -22311,10 +22549,10 @@
           "totalSwapFeesUsd": 1.24,
           "veCrvFeesUsd": 0.62,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 34.35,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 35.05,
           "revenuePerDollarPil": null,
-          "estApr": 0.1015
+          "estApr": 0.1036
         },
         {
           "epoch": 548,
@@ -22328,10 +22566,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 33.73,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 34.43,
           "revenuePerDollarPil": null,
-          "estApr": 0.0997
+          "estApr": 0.1018
         },
         {
           "epoch": 549,
@@ -22345,10 +22583,10 @@
           "totalSwapFeesUsd": 0.14,
           "veCrvFeesUsd": 0.07,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 33.8,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 34.5,
           "revenuePerDollarPil": null,
-          "estApr": 0.0979
+          "estApr": 0.0999
         },
         {
           "epoch": 550,
@@ -22362,10 +22600,10 @@
           "totalSwapFeesUsd": 0.57,
           "veCrvFeesUsd": 0.28,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 34.01,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 34.71,
           "revenuePerDollarPil": null,
-          "estApr": 0.0986
+          "estApr": 0.1006
         },
         {
           "epoch": 551,
@@ -22379,10 +22617,10 @@
           "totalSwapFeesUsd": 2.76,
           "veCrvFeesUsd": 1.38,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 35.11,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 35.81,
           "revenuePerDollarPil": null,
-          "estApr": 0.0942
+          "estApr": 0.0961
         },
         {
           "epoch": 552,
@@ -22396,10 +22634,10 @@
           "totalSwapFeesUsd": 0.44,
           "veCrvFeesUsd": 0.22,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 33.95,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 34.65,
           "revenuePerDollarPil": null,
-          "estApr": 0.0863
+          "estApr": 0.0881
         },
         {
           "epoch": 553,
@@ -22413,10 +22651,10 @@
           "totalSwapFeesUsd": 1.37,
           "veCrvFeesUsd": 0.69,
           "pilUsd": 0,
-          "otherIncentivesUsd": 33.73,
-          "totalRevenueUsd": 34.42,
+          "otherIncentivesUsd": 34.43,
+          "totalRevenueUsd": 35.12,
           "revenuePerDollarPil": null,
-          "estApr": 0.0875
+          "estApr": 0.0893
         },
         {
           "epoch": 554,
@@ -22430,10 +22668,10 @@
           "totalSwapFeesUsd": 0.47,
           "veCrvFeesUsd": 0.24,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.97,
-          "totalRevenueUsd": 25.21,
+          "otherIncentivesUsd": 25.49,
+          "totalRevenueUsd": 25.73,
           "revenuePerDollarPil": null,
-          "estApr": 0.0642
+          "estApr": 0.0655
         },
         {
           "epoch": 555,
@@ -22447,10 +22685,10 @@
           "totalSwapFeesUsd": 2.3,
           "veCrvFeesUsd": 1.15,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.97,
-          "totalRevenueUsd": 26.12,
+          "otherIncentivesUsd": 25.49,
+          "totalRevenueUsd": 26.64,
           "revenuePerDollarPil": null,
-          "estApr": 0.0664
+          "estApr": 0.0677
         },
         {
           "epoch": 556,
@@ -22464,10 +22702,10 @@
           "totalSwapFeesUsd": 1.62,
           "veCrvFeesUsd": 0.81,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.97,
-          "totalRevenueUsd": 25.78,
+          "otherIncentivesUsd": 25.49,
+          "totalRevenueUsd": 26.3,
           "revenuePerDollarPil": null,
-          "estApr": 0.0655
+          "estApr": 0.0669
         },
         {
           "epoch": 557,
@@ -22481,10 +22719,10 @@
           "totalSwapFeesUsd": 2.01,
           "veCrvFeesUsd": 1,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.97,
-          "totalRevenueUsd": 25.97,
+          "otherIncentivesUsd": 25.49,
+          "totalRevenueUsd": 26.49,
           "revenuePerDollarPil": null,
-          "estApr": 0.0662
+          "estApr": 0.0675
         },
         {
           "epoch": 558,
@@ -22498,10 +22736,10 @@
           "totalSwapFeesUsd": 7.02,
           "veCrvFeesUsd": 3.51,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.97,
-          "totalRevenueUsd": 28.48,
+          "otherIncentivesUsd": 25.49,
+          "totalRevenueUsd": 29,
           "revenuePerDollarPil": null,
-          "estApr": 0.0726
+          "estApr": 0.0739
         },
         {
           "epoch": 559,
@@ -22515,10 +22753,10 @@
           "totalSwapFeesUsd": 1.49,
           "veCrvFeesUsd": 0.75,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.97,
-          "totalRevenueUsd": 25.72,
+          "otherIncentivesUsd": 25.49,
+          "totalRevenueUsd": 26.24,
           "revenuePerDollarPil": null,
-          "estApr": 0.0655
+          "estApr": 0.0669
         },
         {
           "epoch": 560,
@@ -22532,10 +22770,10 @@
           "totalSwapFeesUsd": 3.54,
           "veCrvFeesUsd": 1.77,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.97,
-          "totalRevenueUsd": 26.74,
+          "otherIncentivesUsd": 25.49,
+          "totalRevenueUsd": 27.26,
           "revenuePerDollarPil": null,
-          "estApr": 0.0693
+          "estApr": 0.0707
         },
         {
           "epoch": 561,
@@ -22549,10 +22787,10 @@
           "totalSwapFeesUsd": 5.12,
           "veCrvFeesUsd": 2.56,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.99,
-          "totalRevenueUsd": 27.55,
+          "otherIncentivesUsd": 25.51,
+          "totalRevenueUsd": 28.07,
           "revenuePerDollarPil": null,
-          "estApr": 0.0769
+          "estApr": 0.0784
         },
         {
           "epoch": 562,
@@ -22566,10 +22804,10 @@
           "totalSwapFeesUsd": 3.4,
           "veCrvFeesUsd": 1.7,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.99,
-          "totalRevenueUsd": 26.69,
+          "otherIncentivesUsd": 25.51,
+          "totalRevenueUsd": 27.21,
           "revenuePerDollarPil": null,
-          "estApr": 0.0745
+          "estApr": 0.076
         },
         {
           "epoch": 563,
@@ -22583,10 +22821,10 @@
           "totalSwapFeesUsd": 6.01,
           "veCrvFeesUsd": 3,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.99,
-          "totalRevenueUsd": 27.99,
+          "otherIncentivesUsd": 25.51,
+          "totalRevenueUsd": 28.51,
           "revenuePerDollarPil": null,
-          "estApr": 0.0781
+          "estApr": 0.0796
         },
         {
           "epoch": 564,
@@ -22600,10 +22838,10 @@
           "totalSwapFeesUsd": 0.42,
           "veCrvFeesUsd": 0.21,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.99,
-          "totalRevenueUsd": 25.2,
+          "otherIncentivesUsd": 25.51,
+          "totalRevenueUsd": 25.72,
           "revenuePerDollarPil": null,
-          "estApr": 0.0703
+          "estApr": 0.0718
         },
         {
           "epoch": 565,
@@ -22617,10 +22855,10 @@
           "totalSwapFeesUsd": 0.51,
           "veCrvFeesUsd": 0.26,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.99,
-          "totalRevenueUsd": 25.25,
+          "otherIncentivesUsd": 25.51,
+          "totalRevenueUsd": 25.77,
           "revenuePerDollarPil": null,
-          "estApr": 0.0718
+          "estApr": 0.0733
         },
         {
           "epoch": 566,
@@ -22634,10 +22872,10 @@
           "totalSwapFeesUsd": 0.02,
           "veCrvFeesUsd": 0.01,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.99,
-          "totalRevenueUsd": 25,
+          "otherIncentivesUsd": 25.51,
+          "totalRevenueUsd": 25.52,
           "revenuePerDollarPil": null,
-          "estApr": 0.0711
+          "estApr": 0.0726
         },
         {
           "epoch": 567,
@@ -22651,10 +22889,10 @@
           "totalSwapFeesUsd": 0.07,
           "veCrvFeesUsd": 0.04,
           "pilUsd": 0,
-          "otherIncentivesUsd": 24.99,
-          "totalRevenueUsd": 25.03,
+          "otherIncentivesUsd": 25.51,
+          "totalRevenueUsd": 25.55,
           "revenuePerDollarPil": null,
-          "estApr": 0.0712
+          "estApr": 0.0726
         },
         {
           "epoch": 568,
@@ -22668,10 +22906,10 @@
           "totalSwapFeesUsd": 2.82,
           "veCrvFeesUsd": 1.41,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 26.47,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 27,
           "revenuePerDollarPil": null,
-          "estApr": 0.0753
+          "estApr": 0.0768
         },
         {
           "epoch": 569,
@@ -22685,10 +22923,10 @@
           "totalSwapFeesUsd": 0.51,
           "veCrvFeesUsd": 0.25,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.31,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 25.84,
           "revenuePerDollarPil": null,
-          "estApr": 0.0719
+          "estApr": 0.0734
         },
         {
           "epoch": 570,
@@ -22702,10 +22940,10 @@
           "totalSwapFeesUsd": 1.07,
           "veCrvFeesUsd": 0.53,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.59,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 26.12,
           "revenuePerDollarPil": null,
-          "estApr": 0.0727
+          "estApr": 0.0743
         },
         {
           "epoch": 571,
@@ -22719,10 +22957,10 @@
           "totalSwapFeesUsd": 0.54,
           "veCrvFeesUsd": 0.27,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.33,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 25.86,
           "revenuePerDollarPil": null,
-          "estApr": 0.072
+          "estApr": 0.0735
         },
         {
           "epoch": 572,
@@ -22736,10 +22974,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.06,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 25.59,
           "revenuePerDollarPil": null,
-          "estApr": 0.0713
+          "estApr": 0.0728
         },
         {
           "epoch": 573,
@@ -22753,10 +22991,10 @@
           "totalSwapFeesUsd": 0,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.06,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 25.59,
           "revenuePerDollarPil": null,
-          "estApr": 0.0712
+          "estApr": 0.0727
         },
         {
           "epoch": 574,
@@ -22770,10 +23008,10 @@
           "totalSwapFeesUsd": 0.01,
           "veCrvFeesUsd": 0,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.06,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 25.59,
           "revenuePerDollarPil": null,
-          "estApr": 0.0712
+          "estApr": 0.0727
         },
         {
           "epoch": 575,
@@ -22787,10 +23025,10 @@
           "totalSwapFeesUsd": 1.34,
           "veCrvFeesUsd": 0.67,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.73,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 26.26,
           "revenuePerDollarPil": null,
-          "estApr": 0.0732
+          "estApr": 0.0747
         },
         {
           "epoch": 576,
@@ -22804,10 +23042,10 @@
           "totalSwapFeesUsd": 3.99,
           "veCrvFeesUsd": 1.99,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 27.05,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 27.58,
           "revenuePerDollarPil": null,
-          "estApr": 0.0769
+          "estApr": 0.0784
         },
         {
           "epoch": 577,
@@ -22821,10 +23059,10 @@
           "totalSwapFeesUsd": 12.56,
           "veCrvFeesUsd": 6.28,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 31.34,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 31.87,
           "revenuePerDollarPil": null,
-          "estApr": 0.0889
+          "estApr": 0.0904
         },
         {
           "epoch": 578,
@@ -22838,10 +23076,10 @@
           "totalSwapFeesUsd": 0.38,
           "veCrvFeesUsd": 0.19,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.25,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 25.78,
           "revenuePerDollarPil": null,
-          "estApr": 0.0716
+          "estApr": 0.0731
         },
         {
           "epoch": 579,
@@ -22855,10 +23093,10 @@
           "totalSwapFeesUsd": 0.37,
           "veCrvFeesUsd": 0.19,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.25,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 25.78,
           "revenuePerDollarPil": null,
-          "estApr": 0.0717
+          "estApr": 0.0732
         },
         {
           "epoch": 580,
@@ -22872,10 +23110,10 @@
           "totalSwapFeesUsd": 0.15,
           "veCrvFeesUsd": 0.07,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.13,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 25.66,
           "revenuePerDollarPil": null,
-          "estApr": 0.0713
+          "estApr": 0.0728
         },
         {
           "epoch": 581,
@@ -22889,10 +23127,10 @@
           "totalSwapFeesUsd": 0.89,
           "veCrvFeesUsd": 0.44,
           "pilUsd": 0,
-          "otherIncentivesUsd": 25.06,
-          "totalRevenueUsd": 25.5,
+          "otherIncentivesUsd": 25.59,
+          "totalRevenueUsd": 26.03,
           "revenuePerDollarPil": null,
-          "estApr": 0.0723
+          "estApr": 0.0738
         },
         {
           "epoch": 582,
@@ -22906,10 +23144,10 @@
           "totalSwapFeesUsd": 0.02,
           "veCrvFeesUsd": 0.01,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2.25,
-          "totalRevenueUsd": 2.26,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.3,
           "revenuePerDollarPil": null,
-          "estApr": 0.0064
+          "estApr": 0.0065
         },
         {
           "epoch": 583,
@@ -22923,10 +23161,10 @@
           "totalSwapFeesUsd": 0.99,
           "veCrvFeesUsd": 0.49,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2.25,
-          "totalRevenueUsd": 2.74,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.78,
           "revenuePerDollarPil": null,
-          "estApr": 0.0084
+          "estApr": 0.0085
         },
         {
           "epoch": 584,
@@ -22940,10 +23178,10 @@
           "totalSwapFeesUsd": 0.03,
           "veCrvFeesUsd": 0.01,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2.25,
-          "totalRevenueUsd": 2.26,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.3,
           "revenuePerDollarPil": null,
-          "estApr": 0.0069
+          "estApr": 0.0071
         },
         {
           "epoch": 585,
@@ -22957,10 +23195,10 @@
           "totalSwapFeesUsd": 0.17,
           "veCrvFeesUsd": 0.08,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2.25,
-          "totalRevenueUsd": 2.33,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.37,
           "revenuePerDollarPil": null,
-          "estApr": 0.0072
+          "estApr": 0.0073
         },
         {
           "epoch": 586,
@@ -22974,10 +23212,10 @@
           "totalSwapFeesUsd": 0.34,
           "veCrvFeesUsd": 0.17,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2.25,
-          "totalRevenueUsd": 2.42,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.46,
           "revenuePerDollarPil": null,
-          "estApr": 0.0074
+          "estApr": 0.0076
         },
         {
           "epoch": 587,
@@ -22991,10 +23229,10 @@
           "totalSwapFeesUsd": 0.22,
           "veCrvFeesUsd": 0.11,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2.25,
-          "totalRevenueUsd": 2.36,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.4,
           "revenuePerDollarPil": null,
-          "estApr": 0.0072
+          "estApr": 0.0074
         },
         {
           "epoch": 588,
@@ -23008,16 +23246,16 @@
           "totalSwapFeesUsd": 0.26,
           "veCrvFeesUsd": 0.13,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2.25,
-          "totalRevenueUsd": 2.38,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.42,
           "revenuePerDollarPil": null,
-          "estApr": 0.0073
+          "estApr": 0.0074
         },
         {
           "epoch": 589,
           "startsAt": 1797465600,
           "endsAt": 1797552000,
-          "tvlUsd": 118853,
+          "tvlUsd": 118851,
           "volumeUsd": 263.69,
           "swapCount": 1,
           "volumeToTvlMonthly": 0.0666,
@@ -23025,10 +23263,129 @@
           "totalSwapFeesUsd": 0.08,
           "veCrvFeesUsd": 0.04,
           "pilUsd": 0,
-          "otherIncentivesUsd": 1.23,
-          "totalRevenueUsd": 1.27,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.33,
           "revenuePerDollarPil": null,
-          "estApr": 0.0039
+          "estApr": 0.0072
+        },
+        {
+          "epoch": 590,
+          "startsAt": 1797552000,
+          "endsAt": 1797638400,
+          "tvlUsd": 118851,
+          "volumeUsd": 0,
+          "swapCount": 0,
+          "volumeToTvlMonthly": 0,
+          "feesUsd": 0,
+          "totalSwapFeesUsd": 0,
+          "veCrvFeesUsd": 0,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.29,
+          "revenuePerDollarPil": null,
+          "estApr": 0.007
+        },
+        {
+          "epoch": 591,
+          "startsAt": 1797638400,
+          "endsAt": 1797724800,
+          "tvlUsd": 118838,
+          "volumeUsd": 1827.36,
+          "swapCount": 5,
+          "volumeToTvlMonthly": 0.4613,
+          "feesUsd": 0.27,
+          "totalSwapFeesUsd": 0.55,
+          "veCrvFeesUsd": 0.27,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.56,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0079
+        },
+        {
+          "epoch": 592,
+          "startsAt": 1797724800,
+          "endsAt": 1797811200,
+          "tvlUsd": 118826,
+          "volumeUsd": 623.57,
+          "swapCount": 3,
+          "volumeToTvlMonthly": 0.1574,
+          "feesUsd": 0.09,
+          "totalSwapFeesUsd": 0.19,
+          "veCrvFeesUsd": 0.09,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.38,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0073
+        },
+        {
+          "epoch": 593,
+          "startsAt": 1797811200,
+          "endsAt": 1797897600,
+          "tvlUsd": 118824,
+          "volumeUsd": 0,
+          "swapCount": 0,
+          "volumeToTvlMonthly": 0,
+          "feesUsd": 0,
+          "totalSwapFeesUsd": 0,
+          "veCrvFeesUsd": 0,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.29,
+          "revenuePerDollarPil": null,
+          "estApr": 0.007
+        },
+        {
+          "epoch": 594,
+          "startsAt": 1797897600,
+          "endsAt": 1797984000,
+          "tvlUsd": 118875,
+          "volumeUsd": 386.19,
+          "swapCount": 2,
+          "volumeToTvlMonthly": 0.0975,
+          "feesUsd": 0.06,
+          "totalSwapFeesUsd": 0.12,
+          "veCrvFeesUsd": 0.06,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.35,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0072
+        },
+        {
+          "epoch": 595,
+          "startsAt": 1797984000,
+          "endsAt": 1798070400,
+          "tvlUsd": 118851,
+          "volumeUsd": 0,
+          "swapCount": 0,
+          "volumeToTvlMonthly": 0,
+          "feesUsd": 0,
+          "totalSwapFeesUsd": 0,
+          "veCrvFeesUsd": 0,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 2.29,
+          "totalRevenueUsd": 2.29,
+          "revenuePerDollarPil": null,
+          "estApr": 0.007
+        },
+        {
+          "epoch": 596,
+          "startsAt": 1798070400,
+          "endsAt": 1798156800,
+          "tvlUsd": 118867,
+          "volumeUsd": 257.35,
+          "swapCount": 1,
+          "volumeToTvlMonthly": 0.065,
+          "feesUsd": 0.04,
+          "totalSwapFeesUsd": 0.08,
+          "veCrvFeesUsd": 0.04,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 9.46,
+          "totalRevenueUsd": 9.5,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0292
         }
       ]
     },
@@ -31136,18 +31493,137 @@
           "epoch": 589,
           "startsAt": 1797465600,
           "endsAt": 1797552000,
-          "tvlUsd": 25263,
-          "volumeUsd": 3763.74,
-          "swapCount": 14,
-          "volumeToTvlMonthly": 4.4695,
-          "feesUsd": 0.19,
-          "totalSwapFeesUsd": 0.38,
-          "veCrvFeesUsd": 0.19,
+          "tvlUsd": 25264,
+          "volumeUsd": 4242.68,
+          "swapCount": 20,
+          "volumeToTvlMonthly": 5.038,
+          "feesUsd": 0.21,
+          "totalSwapFeesUsd": 0.42,
+          "veCrvFeesUsd": 0.21,
           "pilUsd": 0,
-          "otherIncentivesUsd": 2.97,
+          "otherIncentivesUsd": 3.03,
+          "totalRevenueUsd": 3.24,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0468
+        },
+        {
+          "epoch": 590,
+          "startsAt": 1797552000,
+          "endsAt": 1797638400,
+          "tvlUsd": 25270,
+          "volumeUsd": 2336.29,
+          "swapCount": 20,
+          "volumeToTvlMonthly": 2.7736,
+          "feesUsd": 0.12,
+          "totalSwapFeesUsd": 0.23,
+          "veCrvFeesUsd": 0.12,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 3.04,
           "totalRevenueUsd": 3.16,
           "revenuePerDollarPil": null,
-          "estApr": 0.0457
+          "estApr": 0.0456
+        },
+        {
+          "epoch": 591,
+          "startsAt": 1797638400,
+          "endsAt": 1797724800,
+          "tvlUsd": 25267,
+          "volumeUsd": 996.62,
+          "swapCount": 24,
+          "volumeToTvlMonthly": 1.1833,
+          "feesUsd": 0.05,
+          "totalSwapFeesUsd": 0.1,
+          "veCrvFeesUsd": 0.05,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 3.13,
+          "totalRevenueUsd": 3.18,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0459
+        },
+        {
+          "epoch": 592,
+          "startsAt": 1797724800,
+          "endsAt": 1797811200,
+          "tvlUsd": 25267,
+          "volumeUsd": 1118.5,
+          "swapCount": 29,
+          "volumeToTvlMonthly": 1.328,
+          "feesUsd": 0.06,
+          "totalSwapFeesUsd": 0.11,
+          "veCrvFeesUsd": 0.06,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 3.01,
+          "totalRevenueUsd": 3.07,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0443
+        },
+        {
+          "epoch": 593,
+          "startsAt": 1797811200,
+          "endsAt": 1797897600,
+          "tvlUsd": 25265,
+          "volumeUsd": 1857.47,
+          "swapCount": 29,
+          "volumeToTvlMonthly": 2.2056,
+          "feesUsd": 0.09,
+          "totalSwapFeesUsd": 0.19,
+          "veCrvFeesUsd": 0.09,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 2.97,
+          "totalRevenueUsd": 3.06,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0442
+        },
+        {
+          "epoch": 594,
+          "startsAt": 1797897600,
+          "endsAt": 1797984000,
+          "tvlUsd": 25271,
+          "volumeUsd": 1429.73,
+          "swapCount": 20,
+          "volumeToTvlMonthly": 1.6973,
+          "feesUsd": 0.07,
+          "totalSwapFeesUsd": 0.14,
+          "veCrvFeesUsd": 0.07,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 3.16,
+          "totalRevenueUsd": 3.23,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0467
+        },
+        {
+          "epoch": 595,
+          "startsAt": 1797984000,
+          "endsAt": 1798070400,
+          "tvlUsd": 25270,
+          "volumeUsd": 689.32,
+          "swapCount": 12,
+          "volumeToTvlMonthly": 0.8183,
+          "feesUsd": 0.03,
+          "totalSwapFeesUsd": 0.07,
+          "veCrvFeesUsd": 0.03,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 3.03,
+          "totalRevenueUsd": 3.06,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0442
+        },
+        {
+          "epoch": 596,
+          "startsAt": 1798070400,
+          "endsAt": 1798156800,
+          "tvlUsd": 25271,
+          "volumeUsd": 374.05,
+          "swapCount": 10,
+          "volumeToTvlMonthly": 0.444,
+          "feesUsd": 0.02,
+          "totalSwapFeesUsd": 0.04,
+          "veCrvFeesUsd": 0.02,
+          "pilUsd": 0,
+          "otherIncentivesUsd": 3.03,
+          "totalRevenueUsd": 3.05,
+          "revenuePerDollarPil": null,
+          "estApr": 0.0441
         }
       ]
     }
