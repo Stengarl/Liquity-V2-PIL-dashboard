@@ -49,7 +49,7 @@
     { id: 'curve-bold-usdc', address: '0xefc6516323fbd28e80b85a497b65a86243a54b3e', dec: [18, 6] },
     { id: 'curve-bold-lusd', address: '0x7ed17e037b7d88a8270c89b3afa9c38e5218f12b', dec: [18, 18] },
     { id: 'curve-bold-avusd', address: '0xc3b723b0dae2df9668f876236a1922f72bcb438d', dec: [18, 18] },
-    { id: 'curve-fxusd-usdc-usdaf-bold', address: '0x8b878afe454e31cf0a79c6d7cf2f077dd286c12f', dec: [18, 6, 18, 18] },
+    { id: 'curve-fxusd-usdc-usdaf-bold', address: '0x8b878afe454e31cf0a79c6d7cf2f077dd286c12f', dec: [18, 6, 18, 18], bold: 3 },
   ];
   const PAIR_BOLD_USDC = [
     { id: 'uniswap-v3-bold-usdc', address: '0x1e4dbb639ebbf725fd243a6190df5440ee38740e' },
@@ -208,6 +208,10 @@
     if (w('flexmeow') != null && ysyPrice) tvl['flexmeow-ysybold-usdc'] = toNum(w('flexmeow'), 18) * ysyPrice;
     if (w('asymA') != null && ysyPrice) tvl['asymmetry-ysybold-usdaf'] = (toNum(w('asymA'), 18) + toNum(w('asymD') || 0n, 18)) * ysyPrice;
     if (w('ysySupply') != null && ysyPrice) tvl['yearn-ysybold'] = toNum(w('ysySupply'), 18) * ysyPrice;
+    // BOLD held by the DEX pools read above (BOLD is coin 0 of the Curve pairs, coin 3 of the fxUSD pool)
+    const bold = {};
+    CURVE.forEach((c) => { const b = w(c.id + ':' + (c.bold || 0)); if (b != null) bold[c.id] = Math.round(toNum(b, 18)); });
+    PAIR_BOLD_USDC.forEach((p) => { const b = w(p.id + ':bold'); if (b != null) bold[p.id] = Math.round(toNum(b, 18)); });
     Object.keys(tvl).forEach((k) => { tvl[k] = Math.round(tvl[k]); });
 
     // borrow side: rate = (weighted debt + weighted batch fees) / debt, a fraction (0.042 = 4.2 %)
@@ -231,7 +235,7 @@
       epoch, epochStart, epochEnd, votingEnds: epochStart + VOTING_CUTOFF, threshold: THRESHOLD,
       pil: { accrued: Math.round(accrued * 100) / 100, govBold: toNum(govBold, 18), outstandingLastEpoch: toNum(outstanding, 18) },
       totalVotingLqty: toNum(w('global', 0) || 0n, 18),
-      initiatives, tvl, ethUsd, ysyBoldPrice: ysyPrice, branches, borrow,
+      initiatives, tvl, bold, ethUsd, ysyBoldPrice: ysyPrice, branches, borrow,
     };
   }
 

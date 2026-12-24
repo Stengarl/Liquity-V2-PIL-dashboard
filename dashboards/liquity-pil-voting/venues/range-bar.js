@@ -87,5 +87,10 @@ const RangeBar = (function () {
     refresh(key) { if (!pages[key]) return; applyPage(key); if (key === active) sync(); },
     setPage(key) { active = key; sync(); },
     get: (key) => (pages[key] ? pages[key].range : null),
+    // { epoch: value } cut to the epochs that days a..b touch (the venue detail charts, 2026-12-24)
+    clip(byEpoch, a, b) {
+      const e0 = epochOfDay(a), e1 = epochOfDay(b);
+      return Object.fromEntries(Object.entries(byEpoch).filter(([e]) => +e >= e0 && +e <= e1));
+    },
   };
 })();

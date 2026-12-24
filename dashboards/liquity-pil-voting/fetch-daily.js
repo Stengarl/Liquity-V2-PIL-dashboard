@@ -26,14 +26,16 @@ const FIELDS = {
   tvl: "tvlUsd", debt: "debtUsd", vol: "volumeUsd", fees: "feesUsd", liq: "liqRevenueUsd", pil: "pilUsd",
   oth: "otherIncentivesUsd", pilB: "pilBorrowersUsd", incB: "incentivesBorrowersUsd", rate: "borrowRate",
   // Aero-style gauge pools only (stakedSharePct present): all swap fees and the staked share, for the staked/unstaked APR
+  bold: "boldAmount", // DEX pools only: BOLD tokens in the pool at the end of the day (fetch-bold-balances.js)
   swap: "totalSwapFeesUsd", stk: "stakedSharePct",
 };
-const round = (k, v) => (v == null ? null : k === "tvl" || k === "debt" ? Math.round(v) : k === "rate" ? Math.round(v * 1e6) / 1e6 : k === "stk" ? Math.round(v * 100) / 100 : Math.round(v * 100) / 100);
+const round = (k, v) => (v == null ? null : k === "tvl" || k === "debt" || k === "bold" ? Math.round(v) : k === "rate" ? Math.round(v * 1e6) / 1e6 : k === "stk" ? Math.round(v * 100) / 100 : Math.round(v * 100) / 100);
 
 function build() {
   const dir = path.join("data", "daily");
   const gov = JSON.parse(fs.readFileSync("data/pil-voting-data.json", "utf8"));
   const br = fs.existsSync(path.join(dir, "borrow-rates.json")) ? JSON.parse(fs.readFileSync(path.join(dir, "borrow-rates.json"), "utf8")).pools : {};
+  const bf = path.join(dir, "bold-balances.json"), bold = fs.existsSync(bf) ? JSON.parse(fs.readFileSync(bf, "utf8")).pools : {};
   const pools = {};
   for (const f of fs.readdirSync(dir).filter((x) => /^pools-.*\.json$/.test(x))) {
     for (const p of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).pools) {
@@ -48,6 +50,7 @@ function build() {
         if (r.pilBorrowersUsd == null) r.pilBorrowersUsd = 0;
         if (r.incentivesBorrowersUsd == null) r.incentivesBorrowersUsd = 0;
       }
+      if (bold[p.id]) for (const r of rows) r.boldAmount = bold[p.id][r.epoch] ?? null;
       const d0 = rows[0].epoch, d1 = rows[rows.length - 1].epoch;
       const out = { d0 };
       for (const [k, field] of Object.entries(FIELDS)) {
@@ -71,6 +74,7 @@ function build() {
     const steps = new Steps(path.join(__dirname, "logs", "daily-" + stamp()));
     await steps.pool(BATCHES.map((f) => () => steps.run(f, ["--daily"], { tries: 2 })), 3);
     for (const s of ["fetch-borrow-rates.js", "apply-vault-site-rates.js"]) await steps.run(s, ["--daily"], { tries: s.startsWith("fetch") ? 2 : 1 });
+    await steps.run("fetch-bold-balances.js", [], { tries: 2 }); // follows the pool list of data/daily/pools-*.json
     console.log(steps.report());
     if (steps.failed().length) { process.exitCode = 1; return; }
   }

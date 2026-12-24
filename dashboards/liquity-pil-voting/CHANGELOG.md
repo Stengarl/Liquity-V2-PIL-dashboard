@@ -358,3 +358,20 @@ claimed at −50 %); five friendly-fork strategies added as candidates, hidden u
 Stability Pool rates, the CDP/USDT0 pool, ysyBOLD's 7-day growth, FiRM's debt, pause flag and DBR price (Curve
 DOLA/DBR/INV oracle); BOLD venues shows the same live ysyBOLD and FiRM figures. Fix: venue discovery's Uniswap v4 BOLD/ETH
 0.9 % could be picked as a deposit; DEX pools now need every coin to be a stablecoin. The Methodology gains 3.3.
+
+## 2026-12-24 — Eight interface fixes (whole-site review)
+
+- Incentive flows: no scroll box from 600 px up; a stray scrollbar covered the last initiative.
+- Venue details (BOLD and forks) follow the chart range (`RangeBar.clip`); before, they always showed the full history.
+- A chart whose range changed while it showed as a table is redrawn when the chart comes back (`responsive`).
+- BOLD Strategies: the ranking cards carry the risk label; the detailed cards follow the ranking (never while a control in them is in use).
+- Fork data over 7 days old: a dated warning in the range bar, kept on phones.
+- Date fields follow the theme button (calendar icons vanished when it differed from the system theme).
+- Phones: the open tab is scrolled into view in the tab strip.
+- Live card: vote bars run on 0–100 % of the counted votes, not on the leader; space above the votes heading.
+
+Same day, DEX pools get a **BOLD amount** column between TVL and Volume (user): BOLD tokens in the pool at the end of the
+range, also a chart metric. New `fetch-bold-balances.js`, run by `fetch-daily.js`: Curve balances(i), BOLD.balanceOf(pool)
+for Uniswap v3 and Aero, the Balancer v3 Vault for Beets, and for Uniswap v4 the positions replayed from ModifyLiquidity
+at the last swap's price (no uncollected fees; a pool with a hook shows —). Live for the Curve, v3 and Aero pools on
+Ethereum (`bold` in live-core.js / live.json).

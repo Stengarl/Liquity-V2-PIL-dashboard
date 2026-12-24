@@ -130,7 +130,7 @@ function responsive(host) {
   function run() {
     if (!draw) return;
     const w = Math.floor(host.clientWidth);
-    if (!w) return; // hidden (table view / other view): redrawn when it gets a size again
+    if (!w) { lastW = -1; return; } // hidden (table view / other view): redrawn when it gets a size again, even the same one
     lastW = w;
     try { draw(w); } catch (err) {
       console.error('chart draw failed:', err);

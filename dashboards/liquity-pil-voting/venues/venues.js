@@ -20,8 +20,8 @@ try { (function renderVenues() {
   if ($('poolsCount')) $('poolsCount').textContent = POOLS_DATA.pools.length;
 
   // ---------- live overlay (filled by the live card) ----------
-  // live.tvl[id] = TVL at live.ts; live.days[id][day] = [volume, lpFees] for the swap venues, read from the logs.
-  const live = { ts: null, tvl: {}, days: {}, toTs: {}, borrow: {}, strat: null };
+  // live.tvl[id] = TVL at live.ts, live.bold[id] = BOLD in the pool at live.ts; live.days[id][day] = [volume, lpFees] for the swap venues, read from the logs.
+  const live = { ts: null, tvl: {}, bold: {}, days: {}, toTs: {}, borrow: {}, strat: null };
   let liveTimer = null;
   const series = (id, k) => (D && D.pools[id] ? D.pools[id][k] : null);
   function raw(id, k, d) {
@@ -49,6 +49,7 @@ try { (function renderVenues() {
       if (live.ts && d === dayOf(live.ts) && live.tvl[id] != null) return live.tvl[id];
       return d <= snapDay ? raw(id, k, d) : null;
     }
+    if (k === 'bold' && live.ts && d === dayOf(live.ts) && live.bold[id] != null) return live.bold[id];
     if (ld && d >= snapDay) {
       if (k === 'vol') return ld[0];
       if (k === 'fees') return ld[1];
@@ -70,12 +71,14 @@ try { (function renderVenues() {
   const isSp = (p) => poolCategory(p) === 'sp';
   function agg(p, a, b) {
     const id = p.id, f0 = firstDay(id), l0 = lastDay(id);
-    const o = { days: 0, tvlSum: 0, tvlW: 0, stkSum: 0, debtSum: 0, debtW: 0, rateSum: 0, rateW: 0, tvlEnd: null, debtEnd: null,
+    const o = { days: 0, tvlSum: 0, tvlW: 0, stkSum: 0, debtSum: 0, debtW: 0, rateSum: 0, rateW: 0, tvlEnd: null, debtEnd: null, boldEnd: null,
       vol: 0, fees: 0, liq: 0, pil: 0, oth: 0, pilB: 0, incB: 0, swap: 0, any: false, feesKnown: false };
     if (f0 == null) return o;
     for (let d = Math.max(a, f0); d <= Math.min(b, l0); d++) {
       const tvl = get(id, 'tvl', d);
       if (tvl != null) o.tvlEnd = tvl;
+      const bold = get(id, 'bold', d);
+      if (bold != null) o.boldEnd = bold;
       const debt = get(id, 'debt', d);
       if (debt != null) o.debtEnd = debt;
       const f = frac(id, d);
@@ -220,6 +223,7 @@ try { (function renderVenues() {
   // kind: 'stock' (value at the end of each bar), 'flow' (sum over each bar), 'rate' (whole type, one line).
   const M = {
     tvl: { label: 'TVL', short: 'TVL', kind: 'stock', fmt: money, v: (o) => o.tvlEnd, k: 'tvl' },
+    bold: { label: 'BOLD amount', short: 'BOLD amount', kind: 'stock', fmt: fmtInt, v: (o) => o.boldEnd, k: 'bold' },
     debt: { label: 'Borrowed', short: 'Borrowed', kind: 'stock', fmt: money, v: (o) => o.debtEnd, k: 'debt' },
     vol: { label: 'Volume', short: 'Volume', kind: 'flow', fmt: money, v: (o) => (o.any ? o.vol : null) },
     volTvl: { label: 'Vol/TVL (volume over the average TVL)', short: 'Vol/TVL', kind: 'none', fmt: (v) => nf2.format(v) + '×', v: (o) => o.volTvl },
@@ -238,7 +242,7 @@ try { (function renderVenues() {
   };
   const metric = (key, over) => Object.assign({ key }, M[key], over || {});
   const CATS = {
-    dex: { cols: ['tvl', 'vol', 'volTvl', 'fees', 'pil', 'oth', 'total', 'revPerPil', 'apr', 'now'].map((k) => metric(k)), chartDefault: 'vol' },
+    dex: { cols: ['tvl', 'bold', 'vol', 'volTvl', 'fees', 'pil', 'oth', 'total', 'revPerPil', 'apr', 'now'].map((k) => metric(k)), chartDefault: 'vol' },
     // no PIL columns (2026-12-16, user): no lending market gets PIL; total revenue still counts it if one ever does
     lending: { cols: [metric('tvl'), metric('debt'), metric('fees', { label: 'Lender revenues', short: 'Lender rev.' }),
       metric('oth', { label: 'Incentives for lenders', short: 'Inc. lenders' }), metric('incB'), metric('total'), metric('revPerPil'),
@@ -281,7 +285,7 @@ try { (function renderVenues() {
 
   // ---------- chart ----------
   const card = chartCard({ level: 'h3', title: '', subtitle: '',
-    info: 'Each bar is one UTC day (or one Liquity epoch, Thursday to Thursday, for ranges over 3 months). TVL and Borrowed: value at the end of the bar. Volume, fees, PIL, incentives and revenues: summed over the bar. APR: the whole type\'s revenue over its average TVL, annualized. Days after the last refresh are read live from the chain where the live card can (TVL, swap volume and LP fees).' });
+    info: 'Each bar is one UTC day (or one Liquity epoch, Thursday to Thursday, for ranges over 3 months). TVL, BOLD amount and Borrowed: value at the end of the bar. Volume, fees, PIL, incentives and revenues: summed over the bar. APR: the whole type\'s revenue over its average TVL, annualized. Days after the last refresh are read live from the chain where the live card can (TVL, swap volume and LP fees).' });
   $('venueChart').replaceChildren(card.root);
   const metricSel = el('select', { 'aria-label': 'Metric to chart' });
   metricSel.addEventListener('change', () => { state.metric[state.cat] = metricSel.value; drawChart(); });
@@ -356,7 +360,7 @@ try { (function renderVenues() {
         lo = Math.min(0, ...bks.map((_, i) => vis().reduce((s, x) => s + Math.min(0, x.vals[i] || 0), 0)));
       }
       const nt = niceTicks(lo, hi || 1, 4), ticks = nt.ticks;
-      const fmtTick = isRate ? (v) => fmtPctD(v, Math.abs(nt.hi - nt.lo) < 0.05 ? 1 : 0) : axisFormatFor(m.fmt);
+      const fmtTick = isRate ? (v) => fmtPctD(v, Math.abs(nt.hi - nt.lo) < 0.05 ? 1 : 0) : m.key === 'bold' ? (v) => compactNum(v) : axisFormatFor(m.fmt);
       const mL = Math.max(40, Math.max(...ticks.map((t) => fmtTick(t).length)) * 6.8 + 14), mR = 18, mT = 8, mB = 40;
       const plotW = W - mL - mR, plotH = H - mT - mB;
       const y = (v) => mT + plotH * (1 - (v - nt.lo) / (nt.hi - nt.lo));
@@ -456,6 +460,7 @@ try { (function renderVenues() {
   let table = null;
   function cell(p, m, o) {
     const v = m.v(o);
+    if (v == null && m.key === 'bold') return '<span class="na" title="Not readable from the pool: its funds may sit in a hook contract outside it.">—</span>';
     if (v == null) return '<span class="na">—</span>';
     const span = fmtDay(state.a) + ' → ' + fmtDay(state.b) + ': ';
     if (m.key === 'borrowApr') {
@@ -499,6 +504,7 @@ try { (function renderVenues() {
       }
     }
     if (m.key === 'fees' && v < 0) return '<span title="' + esc(span + 'the vault\'s share price fell over the range, net of the PIL it received: depositors lost ' + money(-v) + '.') + '">' + m.fmt(v) + '</span>';
+    if (m.key === 'bold') return '<span title="' + esc('BOLD tokens in the pool at the end of the range, read onchain.' + (o.tvlEnd > 0 ? ' About ' + fmtPctD(v / o.tvlEnd, 0) + ' of its TVL, BOLD at $1.' : '')) + '">' + m.fmt(v) + '</span>';
     if (m.key === 'tvl' && o.avgTvl != null) return '<span title="' + esc('At the end of the range. Average over the range: ' + money(o.avgTvl)) + '">' + m.fmt(v) + '</span>';
     return m.fmt(v);
   }
@@ -548,6 +554,7 @@ try { (function renderVenues() {
   // ---------- detail (epoch by epoch), as before ----------
   const detail = createDetailPanel(detailHost, 'Back to venues', () => back());
   function back() { detailHost.hidden = true; listView.hidden = false; }
+  let redrawDetail = null; // the open detail chart follows the chart range
   function openDetail(id) {
     const p = byId[id];
     if (!p) return;
@@ -564,7 +571,8 @@ try { (function renderVenues() {
       poolOpeningNote(p) ? el('span', { class: 'warn-note', style: 'margin-left:10px' }, el('span', { html: ICON.warn, style: 'display:contents' }), poolOpeningNote(p).long) : null]);
     const metrics = metricsFor(poolCategory(p), false);
     const checked = new Set(['tvlUsd']);
-    const redraw = (focusKey) => renderDetailChart(detail, metrics, checked, slotColor, (key) => poolByEpochFor(p, key), redraw, focusKey);
+    const redraw = (focusKey) => renderDetailChart(detail, metrics, checked, slotColor, (key) => RangeBar.clip(poolByEpochFor(p, key), state.a, state.b), redraw, focusKey);
+    redrawDetail = () => redraw();
     showView(detailHost, [listView]);
     redraw();
   }
@@ -576,6 +584,8 @@ try { (function renderVenues() {
     live.ts = s.blockTs || s.fetchedAt;
     live.tvl = {};
     Object.keys(s.tvl || {}).forEach((id) => { if (s.tvl[id] != null && D.pools[id]) live.tvl[id] = s.tvl[id]; });
+    live.bold = {};
+    Object.keys(s.bold || {}).forEach((id) => { if (D.pools[id]) live.bold[id] = s.bold[id]; });
     live.borrow = s.borrow || {};
     live.days = {}; live.toTs = {};
     if (t && t.venues) Object.keys(t.venues).forEach((id) => {
@@ -595,7 +605,7 @@ try { (function renderVenues() {
   // the shared range bar (range-bar.js) drives the dates
   RangeBar.register('venues', {
     bounds: () => [allFirst(), allLast()],
-    apply(a, b) { state.a = a; state.b = b; update(); },
+    apply(a, b) { state.a = a; state.b = b; update(); if (redrawDetail && !detailHost.hidden) redrawDetail(); },
     note: () => (live.ts ? el('span', null, 'Live to ', el('b', { text: new Date(live.ts * 1000).toISOString().slice(11, 16) + ' UTC' }), ' · refresh of ' + fmtDateShort(SNAP_TS))
       : 'Data to the refresh of ' + fmtDate(SNAP_TS)),
   });

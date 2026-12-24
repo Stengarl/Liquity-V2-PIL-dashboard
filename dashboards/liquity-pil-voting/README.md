@@ -106,6 +106,7 @@ site rates, Aero projection, Edge check. What remains is publishing `dashboard.h
 | `splice-venues.js` + `venues/` | BOLD venues page (`#venues` tab, since 2026-12-10): `VENUES` regions of `dashboard.html`, rerun after a change to `venues/` |
 | `discover-venues.js` + `lib-venue-status.js` + `fetch-pools-auto.js` | venue list: discovery (GeckoTerminal + DefiLlama → `data/venue-registry.json`), generic measurement of auto venues, retirement rule (see above) |
 | `fetch-daily.js` + `lib-period.js` | **daily** venue rows (`--daily` on each batch → `data/daily/`, then `data/daily-venues.json` = DAILY_DATA) for the date ranges of the BOLD venues page; run by `refresh.js`; `--build-only` = only repackages |
+| `fetch-bold-balances.js` | BOLD held by each DEX pool at the end of each day, read onchain (v4: positions replayed from events) → `data/daily/bold-balances.json`, the "BOLD amount" column; run by `fetch-daily.js`, finished days are kept |
 | `splice-methodology.js` + `methodology/` | Methodology page (`#methodology` tab): `METHOD` regions of `dashboard.html`, rerun after a change to `methodology/` |
 | `live-core.js`, `live-snapshot.js`, `inline-live-core.js` | Live card: shared onchain reader (page + Node), `live.json` for the artifact, injection into `dashboard.html` |
 | `make-preview.js` | `_preview.html` = page wrapped like the Artifact (this is the GitHub repo's `index.html`) |

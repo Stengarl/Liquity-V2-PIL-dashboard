@@ -409,6 +409,7 @@ try { (function renderForkRanges() {
   // ---------- detail (epoch by epoch), as before ----------
   const detail = createDetailPanel(detailHost, 'Back to venues', () => back());
   function back() { detailHost.hidden = true; listView.hidden = false; }
+  let redrawDetail = null; // the open detail chart follows the chart range
   function openDetail(id) {
     const p = byId[id];
     if (!p) return;
@@ -423,7 +424,8 @@ try { (function renderForkRanges() {
       p.caveat ? el('span', { class: 'warn-note', style: 'margin-left:10px', title: p.caveat }, el('span', { html: ICON.warn, style: 'display:contents' }), p.caveatShort || 'Read the note') : null]);
     const metrics = metricsFor(kindOf(p), false);
     const checked = new Set(['tvlUsd']);
-    const redraw = (focusKey) => renderDetailChart(detail, metrics, checked, color, (key) => poolByEpochFor(p, key), redraw, focusKey);
+    const redraw = (focusKey) => renderDetailChart(detail, metrics, checked, color, (key) => RangeBar.clip(poolByEpochFor(p, key), state.a, state.b), redraw, focusKey);
+    redrawDetail = () => redraw();
     showView(detailHost, [listView]);
     redraw();
   }
@@ -431,7 +433,11 @@ try { (function renderForkRanges() {
   // the shared range bar (../liquity-pil-voting/venues/range-bar.js) drives the dates
   RangeBar.register('forks', {
     bounds: () => [allFirst(), allLast()],
-    apply(a, b) { state.a = a; state.b = b; update(); },
-    note: () => 'Data to the fork refresh of ' + fmtDate(SNAP_TS),
+    apply(a, b) { state.a = a; state.b = b; update(); if (redrawDetail && !detailHost.hidden) redrawDetail(); },
+    note: () => { // over a week old: a visible warning, kept on phones
+      const age = Math.floor((Date.now() / 1000 - SNAP_TS) / 86400);
+      return age > 7 ? el('span', { class: 'warn-note' }, el('span', { html: ICON.warn, style: 'display:contents' }), 'Fork data is ' + age + ' days old: last refresh ' + fmtDate(SNAP_TS))
+        : 'Data to the fork refresh of ' + fmtDate(SNAP_TS);
+    },
   });
 })(); } catch (err) { console.error('renderForkRanges failed:', err); }

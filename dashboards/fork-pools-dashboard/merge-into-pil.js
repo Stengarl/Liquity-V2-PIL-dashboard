@@ -83,6 +83,9 @@ try { (function pageTabs() {
   function show(key, fromClick) {
     tabs.forEach((t) => { const on = t.dataset.page === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     Object.keys(pages).forEach((k) => { if (pages[k]) pages[k].hidden = k !== key; });
+    // phones: bring the open tab into the scrolling strip (scrollLeft, so the page itself does not move)
+    const on = tabs.find((t) => t.dataset.page === key), strip = on && on.parentElement;
+    if (strip) { const a = on.getBoundingClientRect(), b = strip.getBoundingClientRect(); strip.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }
     if (typeof RangeBar !== 'undefined') RangeBar.setPage(key); // the shared chart range shows on the tabs that use it
     if (fromClick) {
       const hash = hashOf[key];

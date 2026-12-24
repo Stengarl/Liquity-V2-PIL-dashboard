@@ -313,6 +313,8 @@ try { (function renderStrategies() {
   $('stOtherChains').addEventListener('change', (ev) => { state.otherChains = ev.target.checked; update(); });
 
   // one card per strategy; controls persist, the outputs are redrawn
+  const RISK = ['', 'low risk', 'medium risk', 'leveraged', 'high risk'];
+  const riskPill = (s) => el('span', { class: 'st-pill r' + s.risk, text: RISK[s.risk] });
   const ui = {};
   STRATS.forEach((s) => {
     const result = el('div', { class: 'st-result' });
@@ -324,7 +326,7 @@ try { (function renderStrategies() {
     const card = el('article', { class: 'card st-card', id: 'st-' + s.id },
       el('div', { class: 'st-head' },
         el('div', null,
-          el('h3', { class: 'st-name' }, s.name, el('span', { class: 'st-pill', text: 'from ' + s.base }), el('span', { class: 'st-pill r' + s.risk, text: ['', 'low risk', 'medium risk', 'leveraged', 'high risk'][s.risk] })),
+          el('h3', { class: 'st-name' }, s.name, el('span', { class: 'st-pill', text: 'from ' + s.base }), riskPill(s)),
           el('p', { class: 'st-tag', text: s.tag })),
         result),
       ctrls, flow, why, legs, notes);
@@ -469,12 +471,15 @@ try { (function renderStrategies() {
     board.replaceChildren(...order.map((s, i) => {
       const r = results[s.id];
       const b = el('button', { type: 'button', class: 'st-rank' + (r.ok ? '' : ' off') },
-        el('span', { class: 'hd' }, el('span', { class: 'n', text: '#' + (i + 1) }), el('span', { class: 'nm', text: s.name })),
+        el('span', { class: 'hd' }, el('span', { class: 'n', text: '#' + (i + 1) }), el('span', { class: 'nm', text: s.name }), riskPill(s)),
         el('span', { class: 'apr', text: r.ok ? pct(r.net) : 'Not feasible' }),
         el('span', { class: 'via', text: r.ok ? 'from ' + s.base + (r.pick ? ' · ' + r.pick : '') : (r.whyShort || (r.why || '').split(/[;:.]/)[0]) }));
       b.addEventListener('click', () => ui[s.id].card.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       return b;
     }));
+    // the cards follow the ranking, but never move while the reader is using a control inside one
+    const want = order.map((s) => ui[s.id].card), now = [...cards.children].filter((c) => want.includes(c));
+    if (want.some((c, i) => c !== now[i]) && !cards.contains(document.activeElement) && !cards.querySelector(':active')) cards.append(...want);
   }
 
   // ---------- live status ----------

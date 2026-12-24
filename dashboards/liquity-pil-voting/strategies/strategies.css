@@ -14,6 +14,7 @@
   .st-rank { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
   .st-rank:hover { border-color: var(--accent); }
   .st-rank .hd { display: flex; align-items: baseline; gap: 8px; width: 100%; min-width: 0; }
+  .st-rank .st-pill { margin-left: auto; flex: none; }
   .st-rank .n { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
   .st-rank .nm { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .st-rank .apr { font-weight: 600; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
