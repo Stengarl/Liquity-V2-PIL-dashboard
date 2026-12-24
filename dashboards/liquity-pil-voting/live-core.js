@@ -454,7 +454,7 @@
   const DBRM = '0x582ce34022668223c4f450ff654ed8fa9584e7ab', APS = '0xff56eb5b1a7faa972291117e5e9565da29bc808d'; // Ēnosys DualBandRewardManager, APS
   const PRICE_KEYS = {
     FLR: 'flare:0x1d80c49bbbcd1c0911346656b529df9e5c2f783d', APS: 'flare:' + APS, CDP: 'flare:' + CDP,
-    BOLD: 'ethereum:' + BOLD, ETH: 'coingecko:ethereum', HYPE: 'coingecko:hyperliquid', // ETH, HYPE, FLR also price the gas
+    BOLD: 'ethereum:' + BOLD, DOLA: 'ethereum:' + DOLA, ETH: 'coingecko:ethereum', HYPE: 'coingecko:hyperliquid', // ETH, HYPE, FLR also price the gas
     feUSD: 'hyperliquid:0x02c6a2fa58cc01a18b8d9e00ea48d65e4df26c70', BD: 'base:0x252d36f435582ecb01686448d21e8c9ea0b2ca65',
     USDaf: 'ethereum:0x9cf12ccd6020b6888e4d4c4e4c7aca33c1eb91f8', JPYdf: 'ethereum:0xb122f4a154f84708407213d6a715181180012f45',
   };

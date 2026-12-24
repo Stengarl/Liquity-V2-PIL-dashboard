@@ -26,8 +26,8 @@ try { (function renderStrategies() {
   // Stability Pools, over which ysyBOLD's yield dilutes
   const SPS = ['liquity-sp-weth', 'liquity-sp-wsteth', 'liquity-sp-reth'];
   const SP_COLL = { 'liquity-sp-weth': 'WETH', 'liquity-sp-wsteth': 'wstETH', 'liquity-sp-reth': 'rETH' };
-  // Each lending strategy's market: maxLtv = 1 / MCR or the collateral factor; swap = estimated one-way cost of turning
-  // the borrowed coin into BOLD at a retail size (fee + slippage), paid twice (in and out).
+  // Each lending strategy's market: maxLtv = 1 / MCR or the collateral factor; swap(usd) = one-way cost of turning the
+  // borrowed coin into BOLD (fee + slippage) for that many dollars, paid twice (in and out); px0 = its price before any reading.
   // Not a place to park BOLD for these strategies: the other side is ETH or a floating coin
   const NOT_DEPOSIT = new Set(['curve-hai-bold', 'ipor-liquity-eth-carry']);
   // DEX pools: every coin of the pair must be a stablecoin, read off the label, so a pool that venue discovery adds by
@@ -134,9 +134,19 @@ try { (function renderStrategies() {
   function shortName(p) { return p.label.replace(/^Liquity V2 /, '').replace(/ \(.*\)$/, ''); }
   const venueOptions = (add, opts) => [['best', 'Best now']].concat(candidates(add, opts).map((x) => [x.p.id, shortName(x.p) + ' · ' + appOf(x.p) + ' · ' + pct(x.r.rate)]));
 
+  // What the borrowed coin buys (2026-12-24). BOLD trades above $1 and lenders count it at $1, so each swap into BOLD
+  // books a loss at once: Inverse's app calls it "price impact" (1.46 % on 17,500 DOLA that day = 1.40 % of premium +
+  // 0.07 % of swap). It comes back only if BOLD is still that dear on the way out, so it is counted in full, once.
+  const BOLD0 = 1.0142; // BOLD on 2026-12-24
+  function entry(m, usd) {
+    const px = (live.strat && live.strat.prices) || {}, isLive = !!(px.BOLD && px[m.asset]);
+    const bold = isLive ? px.BOLD : BOLD0, coin = isLive ? px[m.asset] : m.px0, swap = m.swap(usd);
+    return { bold, swap, live: isLive, got: coin / bold * (1 - swap), premium: Math.max(0, coin * (1 - 1 / bold)) };
+  }
+
   // ysyBOLD as collateral on one lending market: borrow, swap to BOLD, deposit it. When the BOLD goes back into
-  // ysyBOLD the position loops: exposure L = 1 / (1 - LTV), debt L - 1 per $1 of capital; otherwise debt = LTV and the
-  // BOLD earns the chosen venue's rate. cfg: { id, name, risk, tag, m (market), cap(o), choices, rateOf(br, ch), notes(o, ch) }
+  // ysyBOLD the position loops: with `got` BOLD per coin borrowed, debt = LTV / (1 - LTV x got) per $1 of capital and
+  // exposure L = 1 + debt x got; otherwise debt = LTV and the BOLD earns the chosen venue's rate. cfg: { id, name, risk, tag, m (market), cap(o), choices, rateOf(br, ch), notes(o, ch) }
   function leverStrategy(cfg) {
     const m = cfg.m;
     // the ysyBOLD deposit, then the leverage in one transaction each way, or borrow, swap, deposit and all of it back
@@ -162,7 +172,8 @@ try { (function renderStrategies() {
         const v = pickVenue(vopts.noYsy ? 'best' : ch.venue, E * ltv, vopts);
         if (!v.p) return { ok: false, why: 'No venue rate available yet.', legs: [], nodes: [] };
         const rt = cfg.rateOf(br, ch);
-        const loop = v.p.id === YSY, L = loop ? 1 / (1 - ltv) : 1, debt = loop ? L - 1 : ltv;
+        const loop = v.p.id === YSY, en = entry(m, E * (loop ? ltv / (1 - ltv) : ltv));
+        const debt = loop ? ltv / (1 - ltv * en.got) : ltv, L = loop ? 1 + debt * en.got : 1;
         const ysR = loop ? depositRate(V.byId[YSY], L * E).rate : ys.rate;
         const o = { br, brDebt: br.debt, avail: br.avail, loop, L, debt };
         const debtUsd = debt * E;
@@ -177,9 +188,10 @@ try { (function renderStrategies() {
           ok, why, whyShort, capBound, pick: m.app + ' → ' + (loop ? 'loop' : shortName(v.p)), pickKey: v.p.id, auto: v.auto,
           legs: [
             leg('ysyBOLD (Liquity SPs via Yearn)' + (loop ? ', looped' : ''), 'Yearn', loop ? L : 1, ysR, ys.basis, false),
-            loop ? null : leg('BOLD deposit: ' + v.p.label, appOf(v.p), ltv, v.r.rate, v.r.basis, v.r.live),
+            loop ? null : leg('BOLD deposit: ' + v.p.label, appOf(v.p), ltv * en.got, v.r.rate, v.r.basis, v.r.live),
             leg(m.asset + ' borrowing, ' + rt.label + (br.back ? ', net of borrower incentives' : ''), rt.where, debt, -rt.r, rt.src, rt.live),
-            leg(m.asset + '↔BOLD swaps in and out (estimate), year 1', 'DEX', debt, -2 * m.swap, 'estimate', false),
+            leg(m.asset + '↔BOLD swaps in and out (estimate for ' + money(debtUsd) + '), year 1', 'DEX', debt, -2 * en.swap, 'estimate', false),
+            en.premium > 0 ? leg('BOLD bought at $' + en.bold.toFixed(3) + ', counted at $1, year 1', 'DEX', debt, -en.premium, en.live ? 'live' : 'price of Dec 24', en.live) : null,
             gasLeg(gasOf(v.p), E),
           ].filter(Boolean),
           nodes: [
@@ -190,7 +202,8 @@ try { (function renderStrategies() {
           ],
           loop: loop ? { from: 3, to: 1, label: 'back into ysyBOLD, ×' + nf1.format(L) + ' leverage' } : null,
           liq: 'At ' + Math.round(ltv * 100) + '% LTV: liquidated if ysyBOLD loses ' + nf1.format(drop * 100) + '% against ' + m.asset + '.',
-          notes: [o.avail != null ? cfg.cap(o) + ' You would borrow ' + money(debtUsd) + '.' : null].concat(cfg.notes(o, ch),
+          notes: [o.avail != null ? cfg.cap(o) + ' You would borrow ' + money(debtUsd) + '.' : null,
+            en.premium > 0 ? '<b>Price impact</b>: BOLD costs $' + en.bold.toFixed(3) + ' and ' + m.app + ' counts it at $1, so the swap shows a loss of about ' + pct(1 - (1 - en.swap) / en.bold) + ' (' + money(debtUsd * (en.premium + en.swap)) + ') as soon as you enter. You get the premium back only if BOLD is still that dear when you leave; the net APR assumes it is not.' : null].concat(cfg.notes(o, ch),
             loop ? ['Looping: the ' + m.asset + ' is swapped into BOLD, deposited in Yearn and posted again as ysyBOLD, for ×' + nf1.format(L) + ' exposure to the Stability Pools. Gas assumes ' + m.app + '\'s own leverage tool, which does it all in one transaction.'] : []).filter(Boolean),
         };
       },
@@ -329,7 +342,9 @@ try { (function renderStrategies() {
     leverStrategy({
       id: 'inverse', name: 'Inverse Fixed Rate', risk: 3,
       tag: 'Post ysyBOLD on Inverse Finance\'s FiRM, borrow DOLA at a rate fixed for as long as you hold the DBR you bought, turn it into BOLD and put it to work again.',
-      m: { id: 'inverse-firm-ysybold', app: 'Inverse FiRM', asset: 'DOLA', maxLtv: 0.85, swap: 0.0008, minDebt: 0 },
+      m: { id: 'inverse-firm-ysybold', app: 'Inverse FiRM', asset: 'DOLA', maxLtv: 0.85, minDebt: 0, px0: 0.989,
+        // half the DOLA -> BOLD -> DOLA round trip quoted on KyberSwap on 2026-12-24: 0.05 % at $10k, 0.11 % at $50k, 0.25 % at $150k, 0.42 % at $250k
+        swap: (usd) => 0.0004 + 1.5e-8 * usd },
       cap: (o) => 'FiRM has ' + money(o.avail) + ' of DOLA to lend on this market right now.',
       choices: [],
       rateOf: (br) => ({ r: br.eff, label: 'fixed, DBR price', where: 'Inverse FiRM', live: br.live, src: br.live ? 'live' : 'refresh, last day' }),
@@ -388,7 +403,7 @@ try { (function renderStrategies() {
       slider.addEventListener('input', () => { state.ltv[s.id] = Number(slider.value); out.textContent = s.param.fmt(slider.value); update(); });
     }
     const u = ui[s.id] = { card, result, ctrls, flow, legs, why, notes, slider, out, selects: {} };
-    new ResizeObserver(() => { if (flow.clientWidth !== u.flowW) paintFlow(u); }).observe(flow);
+    new ResizeObserver(() => { if (flow.clientWidth !== u.flowW) requestAnimationFrame(() => paintFlow(u)); }).observe(flow);
     // controls are built once (the slider must not move in the DOM while it is dragged); update() only refreshes options
     s.choices(state.amount, (s.param ? s.param.def : 0) / 100).forEach((c) => {
       const sel = el('select', { 'aria-label': c.label });
@@ -608,7 +623,7 @@ try { (function renderStrategies() {
 
   const foot = $('stFoot');
   if (foot) foot.innerHTML = 'Rates are past yield measured a moment ago, not a promise: APR now moves with each day\'s fees and each epoch\'s PIL, and a borrow rate can change at any time. ' +
-    'Swap costs are estimates for a retail size; gas is one way in and one way out at the current gas price; liquidation gains of the Stability Pools are left out. Not financial advice. How each figure is read: Methodology, Part 3.';
+    'Swap costs are estimates; gas is one way in and one way out at the current gas price; liquidation gains of the Stability Pools are left out. Not financial advice. How each figure is read: Methodology, Part 3.';
   update();
   drawLive();
   drawAuto();

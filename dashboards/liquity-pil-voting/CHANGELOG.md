@@ -393,3 +393,12 @@ Ethereum (`bold` in live-core.js / live.json).
 ## 2026-12-24 — BOLD Strategies: larger flow diagrams
 
 - The route of each strategy is drawn at the full width of its card, with larger boxes and text (`drawFlow`), and redrawn when the width changes. Phones keep the compact drawing.
+
+## 2026-12-24 — BOLD Strategies: price impact on the Inverse loop
+
+- Inverse's app showed a price impact of 1.46 % on 17,500 DOLA; the tab only had a flat 0.08 % swap each way. Quotes show
+  that 1.40 % of it is BOLD's premium ($1.014, counted at $1 by Inverse) and 0.07 % the swap.
+- New leg "BOLD bought at $…, counted at $1": DOLA price × (1 − 1 ÷ BOLD price), live from DefiLlama (`PRICE_KEYS.DOLA`
+  in `live-core.js`), charged in full in year 1. The swap leg now grows with the debt (0.04 % + 0.015 % per $10k, each way).
+- Debt and exposure follow the BOLD actually received per DOLA (×2.41 instead of ×2.50 at 60 % LTV).
+- Flow diagrams are redrawn on the next frame: the ResizeObserver warning made the Edge check fail.
