@@ -382,3 +382,10 @@ Ethereum (`bold` in live-core.js / live.json).
 - Full names: they wrap instead of being cut, and column widths follow their content (`createEntityTable` estimates them), which leaves more room for the name.
 - Figures are right-aligned, sort icon on the left of the label.
 - The header sticks under the range bar (`--range-h`, set by range-bar.js) and the name column stays in view; on phones a sideways swipe settles on whole columns.
+
+## 2026-12-24 — BOLD Strategies: gas leg, lowest risk first
+
+- Every strategy ends with a gas leg: one way in and one way out over a year, at the live gas price of each chain
+  (`readStrategies` → `gas`, in gwei). "Best now" picks the venue that pays the most after gas.
+- Cards and summary tiles go from the lowest risk to the highest, then by net APR; the "#1" rank numbers are gone.
+- Phones: tighter rows and a one-line subtitle, since the wrapped names had made the tables up to 53 % taller.

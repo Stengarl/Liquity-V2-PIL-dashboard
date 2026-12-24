@@ -41,6 +41,8 @@ recent. No list to maintain by hand; to force one out, add `blocked: 'reason'` t
   every 5 min on GitHub Pages; written into `live.json` by `live-snapshot.js` for the claude.ai artifact.
 - **From the refresh only**: `../fork-pools-dashboard/data/strategy-base.json` (fork venues' last full epoch, rFLR budget and
   LP fees of CDP/USDT0; Ēnosys's API has no CORS). Older than 28 days, the rFLR budget takes CDP/USDT0 off the page.
+- **Order and gas** (2026-12-24): lowest `risk` first, then net APR. Last leg of each strategy = gas, `GAS` units (measured from
+  receipts, see the comments) × live `eth_gasPrice` × DefiLlama price of ETH / FLR / HYPE, one way in and out over a year.
 - **See every verdict**: `StrategiesApi.shown` in the browser console.
 - After a change to `strategies/`: `node splice-strategies.js` (also run by `refresh.js`). Methodology Part 3.
 

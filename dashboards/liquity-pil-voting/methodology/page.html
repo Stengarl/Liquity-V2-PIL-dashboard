@@ -345,14 +345,14 @@
       <dl class="m-terms">
         <div><dt>Strategy</dt><dd>A chain of steps from your BOLD to where the money ends up: deposit, borrow, swap, deposit again.</dd></div>
         <div><dt>Leg</dt><dd>One step that earns or costs a rate, sized per $1 of your capital. A 60&nbsp;% LTV borrow is a ×0.60 leg.</dd></div>
-        <div><dt>Net APR</dt><dd>The sum of every leg's size times its rate. Before gas, and with no compounding.</dd></div>
+        <div><dt>Net APR</dt><dd>The sum of every leg's size times its rate, swaps and gas included, with no compounding.</dd></div>
         <div><dt>Best now</dt><dd>The venue, branch or market that gives the highest net APR at the latest reading. It can change on its own.</dd></div>
       </dl>
 
       <div class="m-sec" id="m-use-strategies">
         <p class="m-kicker">Reading the tab</p>
         <h3>What the BOLD Strategies tab shows</h3>
-        <p>The strategies worth using now, ranked at the top by their net APR for the amount you enter. The list updates itself (3.3). The amount bar stays at the top of the screen as you scroll. Each card draws the path the money takes, then lists its legs with their rate and source.</p>
+        <p>The strategies worth using now, from the lowest risk to the highest: low risk (a deposit), medium risk (another coin, no debt), leveraged (debt that can be liquidated), high risk (a coin that does not follow the dollar). At equal risk, the highest net APR for the amount you enter comes first. The list updates itself (3.3). The amount bar stays at the top of the screen as you scroll. Each card draws the path the money takes, then lists its legs with their rate and source.</p>
         <ul class="m-how">
           <li><b>Straight deposit</b>: BOLD into the venue paying the most, no debt. Today that is usually ysyBOLD.</li>
           <li><b>Inverse Fixed Rate</b>: ysyBOLD as collateral on Inverse Finance's FiRM, borrow DOLA at a fixed rate, swap it to BOLD, deposit it or loop it back into ysyBOLD.</li>
@@ -369,7 +369,8 @@
         <p><b>Inverse FiRM</b>: the rate is the DBR price, read live from the oracle of Curve's DOLA/DBR/INV pool. Borrower incentives of the last full day are netted off; the Merkl rebate on this market ended on 12 December.</p>
         <p><b>Ēnosys CDP/USDT0</b>: the pool pays LP fees, APS and rFLR to the liquidity in range only. Your rate is that budget times your share of the liquidity in range: budget × L ÷ (L in range + L), where L is the liquidity your money buys over your range. The pool's price, liquidity and APS rate are read live on Flare. The rFLR budget and the LP fees come from the last refresh, because Ēnosys's API does not answer browsers. The narrowest range (0.1&nbsp;%, one tick) earns the most and leaves the range soonest; the rate shown assumes you stay in it.</p>
         <p><b>Friendly forks</b>: a Stability Pool earns 75&nbsp;% of its branch's yearly interest (<code>aggWeightedDebtSum</code>) over its deposits, read live on each chain. The forks' DEX pools use their last full epoch.</p>
-        <p>With a loop, every turn posts the new ysyBOLD as collateral: exposure is 1 ÷ (1 − LTV) and debt is that minus one, per $1 of your capital.</p>
+        <p><b>Gas</b>: the last leg of every strategy. It counts one way in and one way out over a year, with approvals and one reward claim: gas units × gas price × price of the chain's coin, ÷ your amount. The gas price of Ethereum, Flare, Base and HyperEVM is read live. The units come from recent transactions where they could be measured (Yearn, Stability Pools, FiRM, the USDT0 bridge) and are typical values for the rest. Gas is a fixed cost in dollars, so it weighs more on a small amount or a short stay. Moving a position or claiming more often costs extra.</p>
+        <p>With a loop, the new ysyBOLD is posted as collateral again, in one transaction with FiRM's leverage tool: exposure is 1 ÷ (1 − LTV) and debt is that minus one, per $1 of your capital.</p>
       </div>
 
       <div class="m-sec" id="m-strat-size">
@@ -398,7 +399,7 @@
       <div class="m-sec" id="m-strat-left-out">
         <p class="m-kicker">3.4 · Left out</p>
         <h3>What the net APR does not count</h3>
-        <p>Swap costs between the borrowed coin and BOLD are fixed estimates for a retail size (0.08&nbsp;% for DOLA, 0.10&nbsp;% to 0.20&nbsp;% for a fork's stablecoin, bridge included, each way), not quotes. Gas, Stability Pool liquidation gains, impermanent loss in DEX pools and the rise of the DBR price with a large purchase are not counted.</p>
+        <p>Swap costs between the borrowed coin and BOLD are fixed estimates for a retail size (0.08&nbsp;% for DOLA, 0.10&nbsp;% to 0.20&nbsp;% for a fork's stablecoin, bridge included, each way), not quotes. The gas of chains other than the four read (3.1), Stability Pool liquidation gains, impermanent loss in DEX pools and the rise of the DBR price with a large purchase are not counted.</p>
         <p>Pools whose other side is ETH or a floating coin (Uniswap v4 BOLD/ETH, Curve HAI/BOLD) and the IPOR ETH vault are not deposit options. Venues on other chains are off unless you tick the box.</p>
         <p>A rate measured now is not a promise: APR now moves with each day's fees and each epoch's PIL, and borrow rates move with the market. Not financial advice.</p>
       </div>

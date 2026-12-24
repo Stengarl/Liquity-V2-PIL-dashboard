@@ -324,6 +324,13 @@
   .venue-link { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; }
   .venue-link svg { width: 13px; height: 13px; }
   .et-sub { font-size: 12px; line-height: 1.35; color: var(--ink-muted); }
+  /* phones: wrapped names made the tables up to half as tall again; the second line stays on one line, rows are tighter */
+  @media (max-width: 560px) {
+    .et-row { min-height: 46px; }
+    .et-name { gap: 8px; padding-block: 5px; }
+    .et-title { font-size: 13.5px; line-height: 1.22; }
+    .et-sub { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
   .et-cell { font-size: 13px; color: var(--ink); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
   .et-cell.rank-gold { color: var(--rank-gold); font-weight: 600; }
   .et-cell.et-left { text-align: left; }
@@ -699,12 +706,11 @@
   .st-live .live-dot { display: inline-block; }
   .st-live[data-mode="live"] .live-dot { background: var(--good-text); animation: livePulse 2s ease-out infinite; }
   .st-board { margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
-  /* ranking cards: one stacked layout (rank + name, net APR, route), so every card lines up the same way */
+  /* ranking cards: one stacked layout (name + risk, net APR, route), so every card lines up the same way */
   .st-rank { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
   .st-rank:hover { border-color: var(--accent); }
   .st-rank .hd { display: flex; align-items: baseline; gap: 8px; width: 100%; min-width: 0; }
   .st-rank .st-pill { margin-left: auto; flex: none; }
-  .st-rank .n { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
   .st-rank .nm { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .st-rank .apr { font-weight: 600; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .st-rank .via { width: 100%; font-size: 12px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1258,14 +1264,14 @@
       <dl class="m-terms">
         <div><dt>Strategy</dt><dd>A chain of steps from your BOLD to where the money ends up: deposit, borrow, swap, deposit again.</dd></div>
         <div><dt>Leg</dt><dd>One step that earns or costs a rate, sized per $1 of your capital. A 60&nbsp;% LTV borrow is a ×0.60 leg.</dd></div>
-        <div><dt>Net APR</dt><dd>The sum of every leg's size times its rate. Before gas, and with no compounding.</dd></div>
+        <div><dt>Net APR</dt><dd>The sum of every leg's size times its rate, swaps and gas included, with no compounding.</dd></div>
         <div><dt>Best now</dt><dd>The venue, branch or market that gives the highest net APR at the latest reading. It can change on its own.</dd></div>
       </dl>
 
       <div class="m-sec" id="m-use-strategies">
         <p class="m-kicker">Reading the tab</p>
         <h3>What the BOLD Strategies tab shows</h3>
-        <p>The strategies worth using now, ranked at the top by their net APR for the amount you enter. The list updates itself (3.3). The amount bar stays at the top of the screen as you scroll. Each card draws the path the money takes, then lists its legs with their rate and source.</p>
+        <p>The strategies worth using now, from the lowest risk to the highest: low risk (a deposit), medium risk (another coin, no debt), leveraged (debt that can be liquidated), high risk (a coin that does not follow the dollar). At equal risk, the highest net APR for the amount you enter comes first. The list updates itself (3.3). The amount bar stays at the top of the screen as you scroll. Each card draws the path the money takes, then lists its legs with their rate and source.</p>
         <ul class="m-how">
           <li><b>Straight deposit</b>: BOLD into the venue paying the most, no debt. Today that is usually ysyBOLD.</li>
           <li><b>Inverse Fixed Rate</b>: ysyBOLD as collateral on Inverse Finance's FiRM, borrow DOLA at a fixed rate, swap it to BOLD, deposit it or loop it back into ysyBOLD.</li>
@@ -1282,7 +1288,8 @@
         <p><b>Inverse FiRM</b>: the rate is the DBR price, read live from the oracle of Curve's DOLA/DBR/INV pool. Borrower incentives of the last full day are netted off; the Merkl rebate on this market ended on 12 December.</p>
         <p><b>Ēnosys CDP/USDT0</b>: the pool pays LP fees, APS and rFLR to the liquidity in range only. Your rate is that budget times your share of the liquidity in range: budget × L ÷ (L in range + L), where L is the liquidity your money buys over your range. The pool's price, liquidity and APS rate are read live on Flare. The rFLR budget and the LP fees come from the last refresh, because Ēnosys's API does not answer browsers. The narrowest range (0.1&nbsp;%, one tick) earns the most and leaves the range soonest; the rate shown assumes you stay in it.</p>
         <p><b>Friendly forks</b>: a Stability Pool earns 75&nbsp;% of its branch's yearly interest (<code>aggWeightedDebtSum</code>) over its deposits, read live on each chain. The forks' DEX pools use their last full epoch.</p>
-        <p>With a loop, every turn posts the new ysyBOLD as collateral: exposure is 1 ÷ (1 − LTV) and debt is that minus one, per $1 of your capital.</p>
+        <p><b>Gas</b>: the last leg of every strategy. It counts one way in and one way out over a year, with approvals and one reward claim: gas units × gas price × price of the chain's coin, ÷ your amount. The gas price of Ethereum, Flare, Base and HyperEVM is read live. The units come from recent transactions where they could be measured (Yearn, Stability Pools, FiRM, the USDT0 bridge) and are typical values for the rest. Gas is a fixed cost in dollars, so it weighs more on a small amount or a short stay. Moving a position or claiming more often costs extra.</p>
+        <p>With a loop, the new ysyBOLD is posted as collateral again, in one transaction with FiRM's leverage tool: exposure is 1 ÷ (1 − LTV) and debt is that minus one, per $1 of your capital.</p>
       </div>
 
       <div class="m-sec" id="m-strat-size">
@@ -1311,7 +1318,7 @@
       <div class="m-sec" id="m-strat-left-out">
         <p class="m-kicker">3.4 · Left out</p>
         <h3>What the net APR does not count</h3>
-        <p>Swap costs between the borrowed coin and BOLD are fixed estimates for a retail size (0.08&nbsp;% for DOLA, 0.10&nbsp;% to 0.20&nbsp;% for a fork's stablecoin, bridge included, each way), not quotes. Gas, Stability Pool liquidation gains, impermanent loss in DEX pools and the rise of the DBR price with a large purchase are not counted.</p>
+        <p>Swap costs between the borrowed coin and BOLD are fixed estimates for a retail size (0.08&nbsp;% for DOLA, 0.10&nbsp;% to 0.20&nbsp;% for a fork's stablecoin, bridge included, each way), not quotes. The gas of chains other than the four read (3.1), Stability Pool liquidation gains, impermanent loss in DEX pools and the rise of the DBR price with a large purchase are not counted.</p>
         <p>Pools whose other side is ETH or a floating coin (Uniswap v4 BOLD/ETH, Curve HAI/BOLD) and the IPOR ETH vault are not deposit options. Venues on other chains are off unless you tick the box.</p>
         <p>A rate measured now is not a promise: APR now moves with each day's fees and each epoch's PIL, and borrow rates move with the market. Not financial advice.</p>
       </div>
@@ -1788,7 +1795,7 @@
   const DBRM = '0x582ce34022668223c4f450ff654ed8fa9584e7ab', APS = '0xff56eb5b1a7faa972291117e5e9565da29bc808d'; // Ēnosys DualBandRewardManager, APS
   const PRICE_KEYS = {
     FLR: 'flare:0x1d80c49bbbcd1c0911346656b529df9e5c2f783d', APS: 'flare:' + APS, CDP: 'flare:' + CDP,
-    BOLD: 'ethereum:' + BOLD,
+    BOLD: 'ethereum:' + BOLD, ETH: 'coingecko:ethereum', HYPE: 'coingecko:hyperliquid', // ETH, HYPE, FLR also price the gas
     feUSD: 'hyperliquid:0x02c6a2fa58cc01a18b8d9e00ea48d65e4df26c70', BD: 'base:0x252d36f435582ecb01686448d21e8c9ea0b2ca65',
     USDaf: 'ethereum:0x9cf12ccd6020b6888e4d4c4e4c7aca33c1eb91f8', JPYdf: 'ethereum:0xb122f4a154f84708407213d6a715181180012f45',
   };
@@ -1803,7 +1810,7 @@
   }
 
   async function readStrategies(base) {
-    const out = { v: 1, fetchedAt: Math.floor(Date.now() / 1000), prices: {}, forks: {}, vault: {}, borrow: {}, cdp: null, errors: [] };
+    const out = { v: 1, fetchedAt: Math.floor(Date.now() / 1000), prices: {}, gas: {}, forks: {}, vault: {}, borrow: {}, cdp: null, errors: [] };
     const sps = (base && base.venues || []).filter((x) => x.kind === 'sp' && x.activePool && SP_GETTER[x.getter]);
     const spCalls = (chain) => sps.filter((x) => x.chain === chain).flatMap((x) => [
       [x.id + ':dep', x.address, SP_GETTER[x.getter]], [x.id + ':debt', x.activePool, SEL.aggRecordedDebt], [x.id + ':w', x.activePool, SEL.aggWeightedDebtSum]]);
@@ -1827,6 +1834,12 @@
           if (q && q.price > 0 && out.fetchedAt - q.timestamp < 86400) out.prices[k] = q.price; // a day-old quote is no quote
         });
         if (!Object.keys(out.prices).length) throw new Error('no price returned');
+      }),
+      job('gas', async () => { // gwei per chain; a chain that fails keeps its previous or default price on the page
+        await Promise.all(Object.keys(STRAT_RPCS).map(async (c) => {
+          try { const g = Number(BigInt((await rpcAny(STRAT_RPCS[c], 'eth_gasPrice', [], 0, 4000)).result)) / 1e9; if (g > 0) out.gas[c] = g; } catch (err) { /* checked below */ }
+        }));
+        if (!out.gas.ethereum) throw new Error('no gas price');
       }),
       job('ethereum', async () => {
         const get = await multi(STRAT_RPCS.ethereum, spCalls('ethereum').concat([
@@ -1861,7 +1874,7 @@
       job('base', async () => { const x = spCalls('base'); if (x.length) spRead('base', await multi(STRAT_RPCS.base, x)); }),
       job('hyperevm', async () => { const x = spCalls('hyperevm'); if (x.length) spRead('hyperevm', await multi(STRAT_RPCS.hyperevm, x)); }),
     ]);
-    if (out.errors.length >= 6) throw new Error(out.errors.join(' | '));
+    if (out.errors.length >= 7) throw new Error(out.errors.join(' | '));
     return out;
   }
 
@@ -10716,7 +10729,7 @@ function createEntityTable(cfg) {
     }).join('');
     return '<div class="et-row" role="row" data-id="' + esc(id) + '">' +
       '<label class="et-check"><input type="checkbox" data-id="' + esc(id) + '"' + (cfg.selected.has(id) ? ' checked' : '') + ' aria-label="' + esc(cfg.checkLabel ? cfg.checkLabel(cfg.nameOf(it)) : 'Select ' + cfg.nameOf(it) + ' to compare') + '"></label>' +
-      '<div class="et-name" role="cell"><span class="dot" style="--c:' + cfg.colorOf(it) + '"></span><button class="et-open" type="button"><div class="et-title">' + esc(cfg.nameOf(it)).replace(/\//g, '/<wbr>') + '</div><div class="et-sub">' + esc(cfg.subOf(it)) + '</div></button>' + extLinkHtml(it) + '</div>' +
+      '<div class="et-name" role="cell"><span class="dot" style="--c:' + cfg.colorOf(it) + '"></span><button class="et-open" type="button"><div class="et-title">' + esc(cfg.nameOf(it)).replace(/\//g, '/<wbr>') + '</div><div class="et-sub" title="' + esc(cfg.subOf(it)) + '">' + esc(cfg.subOf(it)) + '</div></button>' + extLinkHtml(it) + '</div>' +
       cells + '</div>';
   }
   function render() {
@@ -11436,7 +11449,8 @@ const STRAT_BASE = {"at":1798107287,"epoch":85,"venues":[{"id":"univ4-jpydf-usdc
 // every 5 min on GitHub Pages; inside live.json for the claude.ai artifact), with STRAT_BASE, the forks' last full epoch,
 // underneath until a live reading arrives.
 // "Best now" picks are recomputed on every reading, so a strategy can switch venue on its own.
-// Net APR = sum over legs of (size per $1 of your capital) x (rate after your own deposit dilutes it).
+// Net APR = sum over legs of (size per $1 of your capital) x (rate after your own deposit dilutes it). The last leg is gas
+// (2026-12-24): a fixed amount of dollars, so it weighs on small amounts. Cards are ordered by risk, lowest first.
 try { (function renderStrategies() {
   const V = window.VenuesApi;
   const board = $('stBoard'), cards = $('stCards');
@@ -11460,6 +11474,44 @@ try { (function renderStrategies() {
   const STABLE = /usd|^(BOLD|DOLA|CDP|BD|JPYdf|JPYC|DAI|USDS|GHO|EURC)$/i;
   const allStable = (label) => { const w = label.split(' ').find((x) => x.includes('/')); return !!w && w.split('/').every((c) => STABLE.test(c)); };
   const YSY = 'yearn-ysybold';
+
+  // ---------- gas (2026-12-24) ----------
+  // Gas units of one way in and one way out, approvals and one reward claim included, spread over a year like the swaps.
+  // Read from receipts of recent transactions on 2026-12-24 (median of plain user calls) where marked *, else typical values.
+  const GAS = {
+    approve: 46e3,      // *
+    swap: 250e3,        // retail route through an aggregator
+    ysy: 424e3,         // * BOLD <-> ysyBOLD through Yearn's zap (378k) + approval, each way
+    sp: 210e3,          // * Stability Pool deposit or withdrawal, no approval needed
+    dex: 1700e3,        // swap half, approvals, add, stake, claim, unstake, remove, swap back
+    vault: 850e3,       // any other vault, both ways
+    bridge: 378e3,      // * USDT0 sent from Ethereum (332k) + approval
+    far: 3000e3,        // everything done on the other chain: swaps, deposit, withdrawal, bridge back
+    loopOpen: 3460e3, loopClose: 2840e3, // * FiRM's one-transaction leverage (ALE)
+    firmIn: 170e3 + 46e3 + 273e3 + 250e3, // * deposit, approval, borrow + buying DBR
+    firmOut: 95e3 + 46e3 + 170e3,         // * repay, approval, withdraw
+  };
+  // before any reading: gas and coin prices of 2026-12-24
+  const GWEI0 = { ethereum: 0.11, flare: 526, base: 0.006, hyperevm: 0.1 }, COIN0 = { ETH: 1566, FLR: 0.004, HYPE: 69 };
+  const NATIVE = { ethereum: 'ETH', base: 'ETH', flare: 'FLR', hyperevm: 'HYPE' };
+  const gwei = (c) => (live.strat && live.strat.gas && live.strat.gas[c]) || null;
+  // units = { chain: gas } -> dollars; a chain whose gas price is not read (Sonic, other L2s: cents) counts for nothing
+  const gasUsd = (units) => Object.keys(units).reduce((s, c) => {
+    const coin = NATIVE[c];
+    return coin ? s + units[c] * (gwei(c) || GWEI0[c]) * 1e-9 * ((live.strat && live.strat.prices[coin]) || COIN0[coin]) : s;
+  }, 0);
+  function gasLeg(units, E) {
+    const usd = gasUsd(units), chains = Object.keys(units).filter((c) => NATIVE[c]);
+    const names = { ethereum: 'Ethereum', flare: 'Flare', base: 'Base', hyperevm: 'HyperEVM' }, isLive = chains.every(gwei);
+    return Object.assign(leg('Gas, in and out, year 1: ' + (usd < 0.01 ? 'under $0.01' : '$' + nf2.format(usd)), chains.map((c) => names[c]).join(', '), 1, -usd / E,
+      isLive ? 'live, ' + (gwei('ethereum') < 1 ? nf2.format(gwei('ethereum')) : nf1.format(gwei('ethereum'))) + ' gwei' : 'gas price of Dec 24', isLive), { gas: true });
+  }
+  function venueGas(p) { // BOLD into this venue and back
+    const c = String(p.chain).toLowerCase();
+    if (c !== 'ethereum') return { ethereum: GAS.bridge, [c]: GAS.far };
+    return { ethereum: p.id === YSY ? 2 * GAS.ysy : SPS.includes(p.id) ? 2 * GAS.sp : poolCategory(p) === 'dex' ? GAS.dex : GAS.vault };
+  }
+  const plusGas = (units, more) => Object.assign({}, units, { ethereum: (units.ethereum || 0) + more });
 
   // ---------- live readings ----------
   const live = { snap: null, branches: null, strat: null };
@@ -11496,7 +11548,8 @@ try { (function renderStrategies() {
       return true;
     }).map((p) => ({ p, r: depositRate(p, add) }))
       .filter((x) => x.r && x.r.tvl >= 20000)
-      .sort((a, b) => b.r.rate - a.r.rate);
+      .map((x) => Object.assign(x, { net: x.r.rate - gasUsd((opts.gasOf || venueGas)(x.p)) / Math.max(1, add) })) // best after gas
+      .sort((a, b) => b.net - a.net);
   }
   function pickVenue(choice, add, opts) {
     const list = candidates(add, opts);
@@ -11525,16 +11578,19 @@ try { (function renderStrategies() {
   // BOLD earns the chosen venue's rate. cfg: { id, name, risk, tag, m (market), cap(o), choices, rateOf(br, ch), notes(o, ch) }
   function leverStrategy(cfg) {
     const m = cfg.m;
+    // the ysyBOLD deposit, then the leverage in one transaction each way, or borrow, swap, deposit and all of it back
+    const gasOf = (p) => (p.id === YSY ? { ethereum: 2 * GAS.ysy + GAS.loopOpen + GAS.loopClose }
+      : plusGas(venueGas(p), 2 * GAS.ysy + GAS.firmIn + GAS.firmOut + 2 * (GAS.swap + GAS.approve)));
     return {
       id: cfg.id, name: cfg.name, base: 'BOLD', risk: cfg.risk, tag: cfg.tag,
       param: { label: 'LTV', min: 10, max: Math.floor((m.maxLtv - 0.05) * 20 + 1e-9) * 5, step: 5, def: 60, fmt: (v) => v + '%' },
       market: m.id,
-      choices: (E, ltv) => cfg.choices.concat([{ key: 'venue', label: 'BOLD goes to', options: venueOptions(E * ltv) }]),
+      choices: (E, ltv) => cfg.choices.concat([{ key: 'venue', label: 'BOLD goes to', options: venueOptions(E * ltv, { gasOf }) }]),
       compute(E, ltv, ch) {
         // "Best now" skips the loop when the lender cannot fund it, and takes the best venue that fits instead
-        const r = this.computeWith(E, ltv, ch, {});
+        const r = this.computeWith(E, ltv, ch, { gasOf });
         if (!r.ok && r.capBound && (!ch.venue || ch.venue === 'best')) {
-          const r2 = this.computeWith(E, ltv, ch, { noYsy: true });
+          const r2 = this.computeWith(E, ltv, ch, { noYsy: true, gasOf });
           if (r2.ok) { r2.notes.unshift('The loop would need more ' + m.asset + ' than ' + m.app + ' can lend now, so Best now deposits the BOLD instead.'); return r2; }
         }
         return r;
@@ -11563,6 +11619,7 @@ try { (function renderStrategies() {
             loop ? null : leg('BOLD deposit: ' + v.p.label, appOf(v.p), ltv, v.r.rate, v.r.basis, v.r.live),
             leg(m.asset + ' borrowing, ' + rt.label + (br.back ? ', net of borrower incentives' : ''), rt.where, debt, -rt.r, rt.src, rt.live),
             leg(m.asset + '↔BOLD swaps in and out (estimate), year 1', 'DEX', debt, -2 * m.swap, 'estimate', false),
+            gasLeg(gasOf(v.p), E),
           ].filter(Boolean),
           nodes: [
             { t: 'BOLD', s: 'your capital', cls: 'start' },
@@ -11573,7 +11630,7 @@ try { (function renderStrategies() {
           loop: loop ? { from: 3, to: 1, label: 'back into ysyBOLD, ×' + nf1.format(L) + ' leverage' } : null,
           liq: 'At ' + Math.round(ltv * 100) + '% LTV: liquidated if ysyBOLD loses ' + nf1.format(drop * 100) + '% against ' + m.asset + '.',
           notes: [o.avail != null ? cfg.cap(o) + ' You would borrow ' + money(debtUsd) + '.' : null].concat(cfg.notes(o, ch),
-            loop ? ['Looping: every turn swaps the ' + m.asset + ' into BOLD, deposits it in Yearn and posts the ysyBOLD again, for ×' + nf1.format(L) + ' exposure to the Stability Pools.'] : []).filter(Boolean),
+            loop ? ['Looping: the ' + m.asset + ' is swapped into BOLD, deposited in Yearn and posted again as ysyBOLD, for ×' + nf1.format(L) + ' exposure to the Stability Pools. Gas assumes ' + m.app + '\'s own leverage tool, which does it all in one transaction.'] : []).filter(Boolean),
         };
       },
     };
@@ -11611,6 +11668,7 @@ try { (function renderStrategies() {
           legs = [leg('LP fees, APS and rFLR, last full epoch', 'Ēnosys DEX', 1, b.apr * b.tvl / (b.tvl + E) / n * (cut < 1 ? 0.6 : 1), src, false), cost];
         } else return { ok: false, why: 'No reading of the pool yet.', legs: [], nodes: [] };
         const gross = legs.slice(0, -1).reduce((a, l) => a + l.rate, 0);
+        legs.push(gasLeg({ ethereum: 2 * (GAS.swap + GAS.approve) + GAS.bridge, flare: GAS.far + GAS.dex }, E));
         return {
           ok: true, pick: 'Flare, ' + nf1.format(n / 10) + '% range', pickKey: ID, legs,
           nodes: [{ t: 'BOLD', s: 'your capital', cls: 'start' }, { t: 'USDT0', s: 'swap, bridge to Flare' }, { t: 'CDP + USDT0', s: 'part swapped to CDP' },
@@ -11640,8 +11698,13 @@ try { (function renderStrategies() {
   }
   function forkStrategy(cfg) {
     const id = 'fork-' + cfg.coin.toLowerCase(), url = (x) => { try { return new URL(x.url).hostname.replace(/^(www|app)\./, ''); } catch (e) { return cfg.fork; } };
+    const gasOf = (x) => { // two swaps on Ethereum, then the venue there, or the bridge and everything on the other chain
+      const swaps = 2 * (GAS.swap + GAS.approve);
+      return x.chain === 'ethereum' ? { ethereum: swaps + (x.kind === 'sp' ? 2 * GAS.sp : GAS.dex) } : { ethereum: swaps + GAS.bridge, [x.chain]: GAS.far };
+    };
+    const after = (v, E) => v.r.rate - gasUsd(gasOf(v.x)) / E;
     const list = (E) => BASE.venues.filter((x) => x.coin === cfg.coin && x.kind !== 'lending' && !(cfg.not || []).includes(x.id) && (x.kind === 'sp' || allStable(x.label)))
-      .map((x) => ({ x, r: forkRate(x, E) })).filter((v) => v.r.tvl >= 20000 && v.r.tvl >= v.x.tvl * 0.4).sort((a, b) => b.r.rate - a.r.rate);
+      .map((x) => ({ x, r: forkRate(x, E) })).filter((v) => v.r.tvl >= 20000 && v.r.tvl >= v.x.tvl * 0.4).sort((a, b) => after(b, E) - after(a, E));
     return {
       id, name: cfg.fork + ' ' + cfg.coin, base: 'BOLD', risk: cfg.risk || 2, param: null,
       tag: 'Swap BOLD to ' + cfg.coin + ', the stablecoin of the Liquity V2 fork ' + cfg.fork + ' (' + cfg.chain + '), and deposit it where it pays the most. No debt.',
@@ -11654,7 +11717,7 @@ try { (function renderStrategies() {
         return {
           ok: true, pick: v.x.label, pickKey: v.x.id, auto: !ch.venue || ch.venue === 'best',
           legs: [leg(v.x.label, url(v.x), 1, v.r.rate, v.r.basis, v.r.live),
-            leg('BOLD↔' + cfg.coin + ' swaps' + (cfg.chain === 'Ethereum' ? '' : ' and bridge') + ', in and out (estimate), year 1', 'DEX', 1, -2 * cfg.swap, 'estimate', false)],
+            leg('BOLD↔' + cfg.coin + ' swaps' + (cfg.chain === 'Ethereum' ? '' : ' and bridge') + ', in and out (estimate), year 1', 'DEX', 1, -2 * cfg.swap, 'estimate', false), gasLeg(gasOf(v.x), E)],
           nodes: [{ t: 'BOLD', s: 'your capital', cls: 'start' }, { t: cfg.coin, s: cfg.chain === 'Ethereum' ? 'swap' : 'swap, bridge to ' + cfg.chain },
             { t: v.x.label.replace(cfg.fork.split(' ')[0] + ' ', ''), s: url(v.x), r: pct(v.r.rate), cls: 'gain', live: v.r.live }],
           liq: 'No debt, no liquidation.' + (v.x.kind === 'sp' ? ' The Stability Pool can turn part of your ' + cfg.coin + ' into collateral when it absorbs a liquidation.' : ''),
@@ -11692,7 +11755,7 @@ try { (function renderStrategies() {
         if (!v.p) return { ok: false, why: 'No venue rate available yet.', legs: [], nodes: [] };
         return {
           ok: true, pick: shortName(v.p) + ' (' + appOf(v.p) + ')', pickKey: v.p.id, auto: v.auto,
-          legs: [leg(v.p.label, appOf(v.p), 1, v.r.rate, v.r.basis, v.r.live)],
+          legs: [leg(v.p.label, appOf(v.p), 1, v.r.rate, v.r.basis, v.r.live), gasLeg(venueGas(v.p), E)],
           nodes: [{ t: 'BOLD', s: 'your capital', cls: 'start' }, nodeOfVenue(v)],
           notes: [
             'Runner-up: ' + (v.list[1] ? '<b>' + esc(shortName(v.list[1].p)) + '</b> at ' + pct(v.list[1].r.rate) : 'none') + '. APR now moves with each day\'s fees and each epoch\'s PIL.',
@@ -11825,13 +11888,15 @@ try { (function renderStrategies() {
     return svg;
   }
 
+  // gas is often under 0.005%: more digits rather than a zero
+  const small = (x, f, unit) => { const a = Math.abs(x) * 100; return a >= 0.005 ? f(x) : a < 0.0001 ? 'under 0.0001' + unit : '−' + a.toFixed(4) + unit; };
   function legsTable(r) {
     const net = r.legs.reduce((s, l) => s + l.w * l.rate, 0);
     const tr = (l) => el('tr', null,
       el('td', null, l.label), el('td', { class: 'wh wh-col', text: l.where }),
       el('td', { class: 'num', text: '×' + nf2.format(l.w) }),
-      el('td', { class: 'num ' + (l.rate >= 0 ? 'gain' : 'cost'), text: pct(l.rate) }),
-      el('td', { class: 'num ' + (l.w * l.rate >= 0 ? 'gain' : 'cost'), text: pts(l.w * l.rate) }),
+      el('td', { class: 'num ' + (l.rate >= 0 && !l.gas ? 'gain' : 'cost'), text: l.gas ? small(l.rate, pct, '%') : pct(l.rate) }),
+      el('td', { class: 'num ' + (l.w * l.rate >= 0 && !l.gas ? 'gain' : 'cost'), text: l.gas ? small(l.rate, pts, ' pt') : pts(l.w * l.rate) }),
       el('td', { class: 'src-col' }, el('span', { class: 'src' + (l.live ? ' live' : ''), text: l.src })));
     return el('table', { class: 'st-legs' },
       el('thead', null, el('tr', null, el('th', { text: 'Leg' }), el('th', { class: 'wh-col', text: 'Where' }), el('th', { class: 'num', text: 'Size' }),
@@ -11890,20 +11955,22 @@ try { (function renderStrategies() {
   }
 
   function drawBoard() {
+    // lowest risk first; at equal risk, the highest net APR first
     const order = STRATS.filter((s) => shown[s.id].show).sort((a, b) => {
+      if (a.risk !== b.risk) return a.risk - b.risk;
       const x = results[a.id], y = results[b.id];
       return (y.ok ? y.net : -1) - (x.ok ? x.net : -1);
     });
-    board.replaceChildren(...order.map((s, i) => {
+    board.replaceChildren(...order.map((s) => {
       const r = results[s.id];
       const b = el('button', { type: 'button', class: 'st-rank' + (r.ok ? '' : ' off') },
-        el('span', { class: 'hd' }, el('span', { class: 'n', text: '#' + (i + 1) }), el('span', { class: 'nm', text: s.name }), riskPill(s)),
+        el('span', { class: 'hd' }, el('span', { class: 'nm', text: s.name }), riskPill(s)),
         el('span', { class: 'apr', text: r.ok ? pct(r.net) : 'Not feasible' }),
         el('span', { class: 'via', text: r.ok ? 'from ' + s.base + (r.pick ? ' · ' + r.pick : '') : (r.whyShort || (r.why || '').split(/[;:.]/)[0]) }));
       b.addEventListener('click', () => ui[s.id].card.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       return b;
     }));
-    // the cards follow the ranking, but never move while the reader is using a control inside one
+    // the cards follow the same order, but never move while the reader is using a control inside one
     const want = order.map((s) => ui[s.id].card), now = [...cards.children].filter((c) => want.includes(c));
     if (want.some((c, i) => c !== now[i]) && !cards.contains(document.activeElement) && !cards.querySelector(':active')) cards.append(...want);
   }
@@ -11925,7 +11992,7 @@ try { (function renderStrategies() {
     const a = $('stAuto'), n = STRATS.filter((s) => shown[s.id] && shown[s.id].show).length;
     if (!a) return;
     const at = live.strat ? new Date(live.strat.fetchedAt * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : null;
-    a.textContent = STRATS.length + ' strategies checked' + (at ? ', rates of ' + at : '') + ': ' + n + ' shown. One appears when it pays at least 1 point more than Straight deposit on $10k, and leaves when it stops working or stops paying.';
+    a.textContent = STRATS.length + ' strategies checked' + (at ? ', rates of ' + at : '') + ': ' + n + ' shown, lowest risk first, then by net APR. One appears when it pays at least 1 point more than Straight deposit on $10k, and leaves when it stops working or stops paying.';
   }
 
   // Rates on the four chains: every 5 minutes, straight from public RPCs, once the live card has shown the chain is reachable
@@ -11935,7 +12002,7 @@ try { (function renderStrategies() {
     // a chain that failed this time keeps its previous reading, as long as that one is recent
     const old = live.strat;
     if (old && r.errors && r.errors.length && nowS() - old.fetchedAt < 3600) {
-      r = Object.assign({}, r, { cdp: r.cdp || old.cdp }); ['prices', 'forks', 'vault', 'borrow'].forEach((k) => { r[k] = Object.assign({}, old[k], r[k]); });
+      r = Object.assign({}, r, { cdp: r.cdp || old.cdp }); ['prices', 'gas', 'forks', 'vault', 'borrow'].forEach((k) => { r[k] = Object.assign({}, old[k], r[k]); });
     }
     live.strat = r;
     V.setStrat(r);
@@ -11965,7 +12032,7 @@ try { (function renderStrategies() {
 
   const foot = $('stFoot');
   if (foot) foot.innerHTML = 'Rates are past yield measured a moment ago, not a promise: APR now moves with each day\'s fees and each epoch\'s PIL, and a borrow rate can change at any time. ' +
-    'Swap costs are estimates for a retail size; liquidation gains of the Stability Pools are left out. Not financial advice. How each figure is read: Methodology, Part 3.';
+    'Swap costs are estimates for a retail size; gas is one way in and one way out at the current gas price; liquidation gains of the Stability Pools are left out. Not financial advice. How each figure is read: Methodology, Part 3.';
   update();
   drawLive();
   drawAuto();

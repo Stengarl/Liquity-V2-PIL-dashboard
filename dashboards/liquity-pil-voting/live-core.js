@@ -454,7 +454,7 @@
   const DBRM = '0x582ce34022668223c4f450ff654ed8fa9584e7ab', APS = '0xff56eb5b1a7faa972291117e5e9565da29bc808d'; // Ēnosys DualBandRewardManager, APS
   const PRICE_KEYS = {
     FLR: 'flare:0x1d80c49bbbcd1c0911346656b529df9e5c2f783d', APS: 'flare:' + APS, CDP: 'flare:' + CDP,
-    BOLD: 'ethereum:' + BOLD,
+    BOLD: 'ethereum:' + BOLD, ETH: 'coingecko:ethereum', HYPE: 'coingecko:hyperliquid', // ETH, HYPE, FLR also price the gas
     feUSD: 'hyperliquid:0x02c6a2fa58cc01a18b8d9e00ea48d65e4df26c70', BD: 'base:0x252d36f435582ecb01686448d21e8c9ea0b2ca65',
     USDaf: 'ethereum:0x9cf12ccd6020b6888e4d4c4e4c7aca33c1eb91f8', JPYdf: 'ethereum:0xb122f4a154f84708407213d6a715181180012f45',
   };
@@ -469,7 +469,7 @@
   }
 
   async function readStrategies(base) {
-    const out = { v: 1, fetchedAt: Math.floor(Date.now() / 1000), prices: {}, forks: {}, vault: {}, borrow: {}, cdp: null, errors: [] };
+    const out = { v: 1, fetchedAt: Math.floor(Date.now() / 1000), prices: {}, gas: {}, forks: {}, vault: {}, borrow: {}, cdp: null, errors: [] };
     const sps = (base && base.venues || []).filter((x) => x.kind === 'sp' && x.activePool && SP_GETTER[x.getter]);
     const spCalls = (chain) => sps.filter((x) => x.chain === chain).flatMap((x) => [
       [x.id + ':dep', x.address, SP_GETTER[x.getter]], [x.id + ':debt', x.activePool, SEL.aggRecordedDebt], [x.id + ':w', x.activePool, SEL.aggWeightedDebtSum]]);
@@ -493,6 +493,12 @@
           if (q && q.price > 0 && out.fetchedAt - q.timestamp < 86400) out.prices[k] = q.price; // a day-old quote is no quote
         });
         if (!Object.keys(out.prices).length) throw new Error('no price returned');
+      }),
+      job('gas', async () => { // gwei per chain; a chain that fails keeps its previous or default price on the page
+        await Promise.all(Object.keys(STRAT_RPCS).map(async (c) => {
+          try { const g = Number(BigInt((await rpcAny(STRAT_RPCS[c], 'eth_gasPrice', [], 0, 4000)).result)) / 1e9; if (g > 0) out.gas[c] = g; } catch (err) { /* checked below */ }
+        }));
+        if (!out.gas.ethereum) throw new Error('no gas price');
       }),
       job('ethereum', async () => {
         const get = await multi(STRAT_RPCS.ethereum, spCalls('ethereum').concat([
@@ -527,7 +533,7 @@
       job('base', async () => { const x = spCalls('base'); if (x.length) spRead('base', await multi(STRAT_RPCS.base, x)); }),
       job('hyperevm', async () => { const x = spCalls('hyperevm'); if (x.length) spRead('hyperevm', await multi(STRAT_RPCS.hyperevm, x)); }),
     ]);
-    if (out.errors.length >= 6) throw new Error(out.errors.join(' | '));
+    if (out.errors.length >= 7) throw new Error(out.errors.join(' | '));
     return out;
   }
 
