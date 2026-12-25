@@ -132,6 +132,19 @@
   .icon-btn svg.sun-ico { display: none; }
   :root[data-theme="dark"] .icon-btn svg.sun-ico { display: block; }
   :root[data-theme="dark"] .icon-btn svg.moon-ico { display: none; }
+  /* X profile, top right corner. Up to 860px it shares the first row with the theme button and the tabs go below. */
+  .x-card {
+    flex: none; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 6px;
+    background: var(--ink); border: 1px solid var(--ink); color: var(--page); font-size: 13.5px; font-weight: 600;
+    text-decoration: none; white-space: nowrap; transition: background .12s ease, border-color .12s ease;
+  }
+  .x-card:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .x-card svg { width: 14px; height: 14px; display: block; }
+  .topbar #themeToggle { margin-left: auto; }
+  @media (max-width: 860px) {
+    .wrap > .topbar { flex-wrap: wrap; }
+    .topbar .page-tabs { order: 1; }
+  }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .icon-btn svg.sun-ico { display: block; }
     :root:not([data-theme="light"]) .icon-btn svg.moon-ico { display: none; }
@@ -808,6 +821,7 @@
       <svg class="moon-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
+    <a class="x-card" href="https://x.com/stengarl" target="_blank" rel="noopener" aria-label="@stengarl on X (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@stengarl</span></a>
   </div>
 
   <!-- VENUES:BAR:START -->
