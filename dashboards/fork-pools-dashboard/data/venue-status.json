@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T12:33:02.360Z",
+ "at": "2026-12-31T01:26:31.605Z",
  "min": 10000,
  "days": 14,
  "retired": [
@@ -10,7 +10,7 @@
    "chain": "ethereum",
    "kind": "dex",
    "since": "2026-11-08",
-   "maxTvl": 9884,
+   "maxTvl": 9455,
    "auto": false
   },
   {
@@ -30,7 +30,7 @@
    "chain": "hyperevm",
    "kind": "dex",
    "since": "2026-08-11",
-   "maxTvl": 3862,
+   "maxTvl": 3875,
    "auto": false
   },
   {
@@ -40,7 +40,7 @@
    "chain": "hyperevm",
    "kind": "dex",
    "since": "2026-08-29",
-   "maxTvl": 8406,
+   "maxTvl": 8422,
    "auto": false
   },
   {
@@ -50,7 +50,7 @@
    "chain": "hyperevm",
    "kind": "dex",
    "since": "2026-05-30",
-   "maxTvl": 8607,
+   "maxTvl": 8623,
    "auto": false
   },
   {
@@ -60,7 +60,7 @@
    "chain": "hyperevm",
    "kind": "dex",
    "since": "2026-09-16",
-   "maxTvl": 5194,
+   "maxTvl": 5200,
    "auto": false
   },
   {
@@ -70,7 +70,7 @@
    "chain": "hyperevm",
    "kind": "lending",
    "since": "2026-06-18",
-   "maxTvl": 7602,
+   "maxTvl": 7632,
    "auto": false
   },
   {
@@ -80,7 +80,7 @@
    "chain": "base",
    "kind": "sp",
    "since": "2026-10-31",
-   "maxTvl": 1485,
+   "maxTvl": 622,
    "auto": false
   },
   {
@@ -90,7 +90,7 @@
    "chain": "base",
    "kind": "sp",
    "since": "2026-10-27",
-   "maxTvl": 1318,
+   "maxTvl": 40,
    "auto": false
   },
   {
@@ -100,7 +100,7 @@
    "chain": "base",
    "kind": "sp",
    "since": "2026-08-01",
-   "maxTvl": 1856,
+   "maxTvl": 1000,
    "auto": false
   },
   {
@@ -110,7 +110,7 @@
    "chain": "base",
    "kind": "sp",
    "since": "2026-08-01",
-   "maxTvl": 6031,
+   "maxTvl": 12,
    "auto": false
   },
   {
@@ -120,7 +120,7 @@
    "chain": "ethereum",
    "kind": "sp",
    "since": "2026-10-17",
-   "maxTvl": 3305,
+   "maxTvl": 3307,
    "auto": false
   }
  ]

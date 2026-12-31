@@ -1,6 +1,6 @@
 {
- "at": 1798107287,
- "epoch": 85,
+ "at": 1798677462,
+ "epoch": 86,
  "venues": [
   {
    "id": "univ4-jpydf-usdc",
@@ -9,7 +9,7 @@
    "chain": "ethereum",
    "kind": "dex",
    "url": "https://app.uniswap.org/explore/pools/ethereum/0x09a7a021c3bee7bb98ce64e17f060968ed0c95c4dde5a7136511bebf1c6a8370",
-   "tvl": 312327,
+   "tvl": 270328,
    "apr": 0.0055
   },
   {
@@ -19,8 +19,8 @@
    "chain": "ethereum",
    "kind": "dex",
    "url": "https://app.uniswap.org/explore/pools/ethereum/0x494f4e8eec256d10c5cb00f0a706230bb997fb0794ada53b4a60397969582e27",
-   "tvl": 46538,
-   "apr": 0.0359
+   "tvl": 46342,
+   "apr": 0.0187
   },
   {
    "id": "univ4-usdaf-usdt",
@@ -29,8 +29,8 @@
    "chain": "ethereum",
    "kind": "dex",
    "url": "https://app.uniswap.org/explore/pools/ethereum/0xcd799508ddaa319e608547d3291a1a512da9a9acdd40599d89019ec82e3cf1e8",
-   "tvl": 88498,
-   "apr": 0.0006
+   "tvl": 88525,
+   "apr": 0.0001
   },
   {
    "id": "curve-usdaf-scrvusd",
@@ -39,8 +39,8 @@
    "chain": "ethereum",
    "kind": "dex",
    "url": "https://www.curve.finance/dex/ethereum/pools/0x3be454c4391690ab4ddae3fb987c8147b8ecc08a/deposit",
-   "tvl": 9436,
-   "apr": 0.0004
+   "tvl": 9455,
+   "apr": 0.0002
   },
   {
    "id": "curve-usdaf-frxusd",
@@ -49,8 +49,8 @@
    "chain": "ethereum",
    "kind": "dex",
    "url": "https://www.curve.finance/dex/ethereum/pools/0x20d4c49a873eaeff76efbd0cf19002f6e19ef52c/deposit",
-   "tvl": 41110,
-   "apr": 0.0004
+   "tvl": 41140,
+   "apr": 0.0002
   },
   {
    "id": "curve-fxusd-usdc-usdaf-bold",
@@ -59,8 +59,8 @@
    "chain": "ethereum",
    "kind": "dex",
    "url": "https://www.curve.finance/dex/ethereum/pools/0x8b878afe454e31cf0a79c6d7cf2f077dd286c12f/deposit",
-   "tvl": 25257,
-   "apr": 0.0013
+   "tvl": 25271,
+   "apr": 0.0005
   },
   {
    "id": "enosys-cdp-usdt0",
@@ -69,8 +69,8 @@
    "chain": "flare",
    "kind": "dex",
    "url": "https://dex.enosys.global/liquidity/0x975f0369d31f1dD79ABF057Ad369AE7d5B9F6FB4",
-   "tvl": 600688,
-   "apr": 0.3648
+   "tvl": 597999,
+   "apr": 0.3157
   },
   {
    "id": "enosys-cdp-fxrp",
@@ -79,8 +79,8 @@
    "chain": "flare",
    "kind": "dex",
    "url": "https://dex.enosys.global/liquidity/0xf42a78Ae4D16Fde28Ef6Be2899561954bF6d958c",
-   "tvl": 37218,
-   "apr": 1.416
+   "tvl": 35865,
+   "apr": 1.074
   },
   {
    "id": "enosys-cdp-wflr",
@@ -89,8 +89,8 @@
    "chain": "flare",
    "kind": "dex",
    "url": "https://dex.enosys.global/liquidity/0x3596702a8bAc8A8Cff36f5c10a86db0E99F02984",
-   "tvl": 24200,
-   "apr": 1.5101
+   "tvl": 22448,
+   "apr": 1.2192
   },
   {
    "id": "aero-bd-usdc",
@@ -99,8 +99,8 @@
    "chain": "base",
    "kind": "dex",
    "url": "https://app.aero.xyz/deposit/8453-0x11cc6f32930c20e3cfb01fc35bd37ed20d3ed82f?rewards=aero",
-   "tvl": 13700,
-   "apr": 0.0027
+   "tvl": 13717,
+   "apr": 0.0021
   },
   {
    "id": "curve-feusd-usde",
@@ -109,8 +109,8 @@
    "chain": "hyperevm",
    "kind": "dex",
    "url": "https://www.curve.finance/dex/hyperliquid/pools/0xaa00bf46394774938922e282f6c4b07f5059651f/deposit",
-   "tvl": 17220,
-   "apr": 0.0016
+   "tvl": 16797,
+   "apr": 0.0095
   },
   {
    "id": "hyperswap-feusd-whype",
@@ -119,8 +119,8 @@
    "chain": "hyperevm",
    "kind": "dex",
    "url": "https://app.hyperswap.exchange/explore/pools/0xc53f8ea77fad9a896440675d4e21abe50f40321f",
-   "tvl": 19305,
-   "apr": 0.0198
+   "tvl": 18986,
+   "apr": 0.0109
   },
   {
    "id": "hyperswap-feusd-usdxl",
@@ -129,8 +129,8 @@
    "chain": "hyperevm",
    "kind": "dex",
    "url": "https://app.hyperswap.exchange/explore/pools/0x97a4f83a383b560b92f7c6a80056abdca4495ef2",
-   "tvl": 3856,
-   "apr": 0.0045
+   "tvl": 3830,
+   "apr": 0.0057
   },
   {
    "id": "hyperswap-feusd-usdt0",
@@ -139,8 +139,8 @@
    "chain": "hyperevm",
    "kind": "dex",
    "url": "https://app.hyperswap.exchange/explore/pools/0x7d31b4a859d73532741cf19153cafe2c21ef03c4",
-   "tvl": 8403,
-   "apr": 0.004
+   "tvl": 8323,
+   "apr": 0.073
   },
   {
    "id": "hyperswap-feusd-usdhl",
@@ -149,8 +149,8 @@
    "chain": "hyperevm",
    "kind": "dex",
    "url": "https://app.hyperswap.exchange/explore/pools/0x2effc5cb7ca6a299cc68b79c5e21dd3d4f29c585",
-   "tvl": 8605,
-   "apr": 0.0023
+   "tvl": 8555,
+   "apr": 0.0099
   },
   {
    "id": "projectx-feusd-usdt0",
@@ -160,7 +160,7 @@
    "kind": "dex",
    "url": "https://www.prjx.com/deposit?tokenA=0x02c6a2fa58cc01a18b8d9e00ea48d65e4df26c70&tokenB=0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb&fee=100",
    "tvl": 5185,
-   "apr": 0.0202
+   "apr": 0.3296
   },
   {
    "id": "hypurrfi-feusd",
@@ -169,7 +169,7 @@
    "chain": "hyperevm",
    "kind": "lending",
    "url": "https://app.hypurrfi.com/dashboard/pooled",
-   "tvl": 7598,
+   "tvl": 7525,
    "apr": 0
   },
   {
@@ -179,8 +179,8 @@
    "chain": "hyperevm",
    "kind": "sp",
    "url": "https://www.usefelix.xyz/cdp/lend",
-   "tvl": 3174035,
-   "apr": 0.0507,
+   "tvl": 2348042,
+   "apr": 0.0677,
    "address": "0x576c9c501473e01ae23748de28415a74425efd6b",
    "activePool": "0x39ebba742b6917d49d4a9ac7cf5c70f84d34cc9e",
    "getter": "getTotalfeUSDDeposits()"
@@ -192,8 +192,8 @@
    "chain": "hyperevm",
    "kind": "sp",
    "url": "https://www.usefelix.xyz/cdp/lend",
-   "tvl": 1217994,
-   "apr": 0.0038,
+   "tvl": 121848,
+   "apr": 0.0343,
    "address": "0xabf0369530205ae56dd4c49629474c65d1168924",
    "activePool": "0x8d99575ebbbda038a626ca769561c16fdd7a5939",
    "getter": "getTotalfeUSDDeposits()"
@@ -205,8 +205,8 @@
    "chain": "hyperevm",
    "kind": "sp",
    "url": "https://www.usefelix.xyz/cdp/lend",
-   "tvl": 370816,
-   "apr": 0.0962,
+   "tvl": 367755,
+   "apr": 0.0956,
    "address": "0x56a346e0730cb209a93964c41cd36098030779ab",
    "activePool": "0xbfd0b103a49faf426f36864d19f5d871bf411a5a",
    "getter": "getTotalfeUSDDeposits()"
@@ -218,8 +218,8 @@
    "chain": "hyperevm",
    "kind": "sp",
    "url": "https://www.usefelix.xyz/cdp/lend",
-   "tvl": 28850,
-   "apr": 0.0061,
+   "tvl": 28565,
+   "apr": 0.0052,
    "address": "0xadfba621a75beced7dd1727b2067047b7eeedc8b",
    "activePool": "0x7abca40474d6b5f000f801d7fe7e0df4c89425ff",
    "getter": "getTotalfeUSDDeposits()"
@@ -231,8 +231,8 @@
    "chain": "flare",
    "kind": "sp",
    "url": "https://loans.enosys.global/earn/fxrp",
-   "tvl": 718580,
-   "apr": 0.0941,
+   "tvl": 719763,
+   "apr": 0.0921,
    "address": "0x2c817f7159c08d94f09764086330c96bb3265a2f",
    "activePool": "0x65c378bf4a68491436c84d8da020b14fefe03d17",
    "getter": "getTotalBoldDeposits()"
@@ -244,8 +244,8 @@
    "chain": "flare",
    "kind": "sp",
    "url": "https://loans.enosys.global/earn/wflr",
-   "tvl": 139401,
-   "apr": 0.0704,
+   "tvl": 139606,
+   "apr": 0.0661,
    "address": "0x0dd6daab4cb9a0ba6707cf59dbfbc28cc33ca24a",
    "activePool": "0xe4fc0543990128612d8112c90cdecc252165d255",
    "getter": "getTotalBoldDeposits()"
@@ -257,8 +257,8 @@
    "chain": "flare",
    "kind": "sp",
    "url": "https://loans.enosys.global/earn/stxrp",
-   "tvl": 79173,
-   "apr": 0.0376,
+   "tvl": 80390,
+   "apr": 0.0375,
    "address": "0x3faec256dcfdb9eba882b5f71e020fa128081f56",
    "activePool": "0x6988515b4e69ab8afa56e6079a1787f5a0a71be7",
    "getter": "getTotalBoldDeposits()"
@@ -270,8 +270,8 @@
    "chain": "flare",
    "kind": "sp",
    "url": "https://loans.enosys.global/earn/sflr",
-   "tvl": 44658,
-   "apr": 0.0274,
+   "tvl": 45391,
+   "apr": 0.0644,
    "address": "0xe6b23b97a9058b88e6d068d57d8a69fb07ab2a61",
    "activePool": "0x8fc9996d9b7c88f84e21fccf46397ce534a2b17b",
    "getter": "getTotalBoldDeposits()"
@@ -283,7 +283,7 @@
    "chain": "base",
    "kind": "sp",
    "url": "https://app.basedollar.org/earn/eth",
-   "tvl": 620,
+   "tvl": 622,
    "apr": 0.0193,
    "address": "0x7d837bf114785642d225d1101145ddb8af4ba438",
    "activePool": "0x254a8267d4e12a8c0f283274632a18a33e49f7c0",
@@ -309,8 +309,8 @@
    "chain": "base",
    "kind": "sp",
    "url": "https://app.basedollar.org/earn/cbbtc",
-   "tvl": 996,
-   "apr": 0.1796,
+   "tvl": 300,
+   "apr": 0.5701,
    "address": "0x6bd55dd953507641c84a03956760f83d29d65726",
    "activePool": "0xcaa72df531554087318eaf24646958500668b230",
    "getter": "getTotalBoldDeposits()"
@@ -323,7 +323,7 @@
    "kind": "sp",
    "url": "https://app.basedollar.org/earn/cbeth",
    "tvl": 12,
-   "apr": 1.0429,
+   "apr": 0.869,
    "address": "0x25afbb09d9804482ed8e24295be4a12704fe93ea",
    "activePool": "0xddac84ab417677f553cced8ababf497226112218",
    "getter": "getTotalBoldDeposits()"
@@ -335,8 +335,8 @@
    "chain": "ethereum",
    "kind": "sp",
    "url": "https://usdaf.asymmetry.finance/earn/ysybold",
-   "tvl": 14443,
-   "apr": 0.0317,
+   "tvl": 17804,
+   "apr": 0.0238,
    "address": "0x83e5bde77d7477ecd972e338541b90af57675536",
    "activePool": "0xb87e1e1c4cc2decada13025a8dc8a94bdb77fb63",
    "getter": "getTotalBoldDeposits()"
@@ -348,7 +348,7 @@
    "chain": "ethereum",
    "kind": "sp",
    "url": "https://usdaf.asymmetry.finance/earn/tbtc",
-   "tvl": 3302,
+   "tvl": 2,
    "apr": 0,
    "address": "0x545a7ddfd863bd7ea0bfc689125169598085f75e",
    "activePool": "0xb00d1d5dfd72a440b8c04a5f7b5bc3c8159a7f44",
@@ -382,8 +382,8 @@
   }
  ],
  "cdp": {
-  "feesPerDay": 22.08,
-  "rflrPerDay": 89337,
-  "rflrAt": 1798107296
+  "feesPerDay": 11.32,
+  "rflrPerDay": 88987,
+  "rflrAt": 1798677473
  }
 }

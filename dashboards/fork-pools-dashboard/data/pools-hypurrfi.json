@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-24T10:15:34.000Z",
- "headBlock": 54747552,
+ "generatedAt": "2026-12-31T00:38:24.000Z",
+ "headBlock": 55327225,
  "pools": [
   {
    "id": "hypurrfi-feusd",
@@ -1120,8 +1120,21 @@
      "epoch": 86,
      "startsAt": 1798070400,
      "endsAt": 1798675200,
+     "inProgress": false,
+     "tvlUsd": 7525,
+     "supplied": 7600.19,
+     "liquidityIndex": 1.080094883,
+     "supplyApr": 0,
+     "borrowApr": 0.02681,
+     "feesUsd": 0,
+     "incentives": []
+    },
+    {
+     "epoch": 87,
+     "startsAt": 1798675200,
+     "endsAt": 1799280000,
      "inProgress": true,
-     "tvlUsd": 7598,
+     "tvlUsd": 7525,
      "supplied": 7600.19,
      "liquidityIndex": 1.080094883,
      "supplyApr": 0,

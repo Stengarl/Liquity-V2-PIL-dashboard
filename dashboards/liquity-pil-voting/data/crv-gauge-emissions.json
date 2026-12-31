@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T10:18:28.696Z",
-  "crvPriceUsd": 0.133759405,
+  "generatedAt": "2026-12-31T00:46:49.198Z",
+  "crvPriceUsd": 0.13624,
   "priceSource": "coins.llama.fi/prices/current/coingecko:curve-dao-token (spot at generation time, applied flat)",
   "method": "CRV.rate() x GaugeController.gauge_relative_weight(gauge) x 604800s, at each epoch's own block",
   "pools": {
@@ -23,7 +23,8 @@
         "83": 27042,
         "84": 31195,
         "85": 31198,
-        "86": 3416
+        "86": 3416,
+        "87": 3410
       }
     },
     "curve-bold-avusd": {
@@ -45,7 +46,8 @@
         "83": 1339,
         "84": 120,
         "85": 120,
-        "86": 1165
+        "86": 1165,
+        "87": 1165
       }
     },
     "curve-bold-lusd": {
@@ -67,7 +69,8 @@
         "83": 0,
         "84": 0,
         "85": 0,
-        "86": 0
+        "86": 0,
+        "87": 0
       }
     }
   }

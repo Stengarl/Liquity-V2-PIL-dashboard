@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T10:18:34.121Z",
-  "snapshotAt": "2026-12-24T10:11:51.000Z",
+  "generatedAt": "2026-12-31T00:46:54.622Z",
+  "snapshotAt": "2026-12-31T00:34:26.000Z",
   "pools": {
     "tangent-curve-bold-usdc": {
       "byEpoch": {
@@ -129,8 +129,12 @@
           "debtUsd": 600452
         },
         "86": {
-          "borrowRate": 0.064417,
-          "debtUsd": 600452
+          "borrowRate": 0.054788,
+          "debtUsd": 500096
+        },
+        "87": {
+          "borrowRate": 0.045159,
+          "debtUsd": 500096
         }
       }
     },
@@ -213,6 +217,10 @@
           "debtUsd": 0
         },
         "86": {
+          "borrowRate": 0,
+          "debtUsd": 0
+        },
+        "87": {
           "borrowRate": 0,
           "debtUsd": 0
         }
@@ -521,8 +529,12 @@
           "debtUsd": 88997
         },
         "86": {
-          "borrowRate": 0.007281,
-          "debtUsd": 88755
+          "borrowRate": 0.006542,
+          "debtUsd": 87162
+        },
+        "87": {
+          "borrowRate": 0.005806,
+          "debtUsd": 87162
         }
       }
     },
@@ -573,7 +585,11 @@
           "dbrPricePoints": 41
         },
         "86": {
-          "borrowRate": 0.037116,
+          "borrowRate": 0.037174,
+          "dbrPricePoints": 9
+        },
+        "87": {
+          "borrowRate": 0.037168,
           "dbrPricePoints": 1
         }
       }

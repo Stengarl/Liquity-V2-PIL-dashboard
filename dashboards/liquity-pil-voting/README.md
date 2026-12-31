@@ -14,7 +14,7 @@ TVL, volume, revenue, APR, borrow side) and **Liquidity Initiatives** (votes, re
 
 The "Epoch N in progress" card at the top of the page reads the chain itself (`live-core.js`, a single Multicall3 call):
 votes of the current epoch, PIL accrued, TVL of the BOLD venues; and since 12-07 (v73) volume, LP fees and fee
-APR of the current epoch for the 9 swap venues (`scanTrades`: Swap logs since the epoch's first block, incremental).
+APR of the current epoch for the 9 swap venues (`scanTrades`: Swap logs since the refresh's day, across epochs, incremental; `readPastDays` adds TVL and BOLD at the end of each day in between).
 Since 12-10 (v75), the card only shows the votes: TVL and volume/LP fees **per day** go to the BOLD venues page (`pil-live` event), which extends its date ranges up to the latest block.
 - **GitHub Pages copy**: reads a public RPC directly every 30 s, no backend.
 - **claude.ai artifact**: its CSP blocks every outgoing request, so the card reads `live.json`, published next to

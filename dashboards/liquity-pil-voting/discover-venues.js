@@ -68,6 +68,7 @@ const KNOWN_LLAMA = [
   { project: "ipor-fusion", id: "ipor-liquity-eth-carry" },
   { project: "tangent", id: "tangent-curve-bold-usdc" },
   { project: "flexmeow", id: "flexmeow-ysybold-usdc" },
+  { project: "flex", symbol: "YSYBOLD", id: "flexmeow-ysybold-usdc" }, // DefiLlama renamed it (seen 2026-12-31)
   { project: "hypurrfi", id: "hypurrfi-feusd" },
 ];
 const VOL_MIN = 0.05; // 30-day volume over TVL, for the pools whose own token balance cannot be read

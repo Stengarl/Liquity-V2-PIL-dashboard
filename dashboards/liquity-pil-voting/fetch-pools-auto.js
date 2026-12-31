@@ -5,7 +5,9 @@
 //
 // No hand-written reader exists for these venues, so the method is generic, from two free sources:
 //   - DefiLlama yields (`/chart/<pool>`, daily): TVL, base APY (the fee or lending yield) and reward APY; for lending
-//     markets also `/chartLendBorrow/<pool>`: amount borrowed and borrow APY.
+//     markets also `/lendBorrow`: amount borrowed and borrow APY now. Their history (`/chartLendBorrow`) needs a paid key
+//     since late December 2026, so each run adds today's reading to data/auto-borrow-history.json.
+//     A pool DefiLlama stopped updating (it drops those under $10k) is not carried forward for more than STALE_DAYS.
 //   - GeckoTerminal (`/ohlcv/day`, about the last 6 months): daily swap volume of DEX pools.
 // Per day: LP fees = volume × the pool's fee tier when both are known, else TVL × base APY / 365 (DefiLlama derives
 // that APY from the same volume); other incentives = TVL × reward APY / 365; lender revenue = TVL × base APY / 365.
@@ -22,6 +24,8 @@ const SIDE = (process.argv.find((a) => a.startsWith("--side=")) || "--side=bold"
 const DAILY = process.argv.includes("--daily") || (SIDE === "fork" && process.env.FORK_PERIOD === "day");
 const START = 1746662400; // epoch 1 / day 1: 2025-05-08 00:00 UTC
 const DAY = 86400;
+const STALE_DAYS = 3;
+const BORROW_FILE = "data/auto-borrow-history.json"; // { venue id: { day index: [debt $, borrow APY %, reward APY % or null] } }
 const LEN = DAILY ? DAY : 7 * DAY;
 const PER_YEAR = DAILY ? 365 : 52;
 const FORK_DATA = path.join(__dirname, "..", "fork-pools-dashboard", "data");
@@ -53,8 +57,22 @@ async function gt(p) {
   return getJson("https://api.geckoterminal.com/api/v2" + p, { accept: "application/json" });
 }
 
+// Debt and borrow rate per day: what earlier runs stored, plus today's reading
+let lendNow = null;
+async function borrowHistory(id, v) {
+  const all = fs.existsSync(BORROW_FILE) ? JSON.parse(fs.readFileSync(BORROW_FILE, "utf8")) : {};
+  const h = (all[id] = all[id] || {});
+  lendNow = lendNow || (await getJson("https://yields.llama.fi/lendBorrow"));
+  const x = (lendNow || []).find((y) => y.pool === v.llama);
+  if (x) {
+    h[dayOf(Date.now() / 1000)] = [x.totalBorrowUsd, x.apyBaseBorrow, x.apyRewardBorrow];
+    fs.writeFileSync(BORROW_FILE, JSON.stringify(all));
+  } else console.warn(`${id}: not in DefiLlama's lendBorrow list, debt and borrow rate stay at the last reading`);
+  return h;
+}
+
 // One entry per UTC day: { tvl, vol, apyBase, apyReward, debt, rateB, rewB }
-async function dailySeries(v) {
+async function dailySeries(id, v) {
   const days = new Map();
   const at = (d) => { if (!days.has(d)) days.set(d, {}); return days.get(d); };
   if (v.llama) {
@@ -64,11 +82,7 @@ async function dailySeries(v) {
       o.tvl = x.tvlUsd; o.apyBase = x.apyBase; o.apyReward = x.apyReward;
     }
     if (v.kind === "lending") {
-      const lb = await getJson("https://yields.llama.fi/chartLendBorrow/" + v.llama);
-      for (const x of (lb && lb.data) || []) {
-        const o = at(dayOf(Date.parse(x.timestamp) / 1000));
-        o.debt = x.totalBorrowUsd; o.rateB = x.apyBaseBorrow; o.rewB = x.apyRewardBorrow;
-      }
+      for (const [d, x] of Object.entries(await borrowHistory(id, v))) Object.assign(at(+d), { debt: x[0], rateB: x[1], rewB: x[2] });
     }
   }
   if (v.kind === "dex" && v.net && v.address) {
@@ -78,7 +92,15 @@ async function dailySeries(v) {
     const ds = [...days.keys()].filter((d) => days.get(d).vol != null);
     if (ds.length) for (let d = Math.min(...ds); d <= dayOf(Date.now() / 1000); d++) if (at(d).vol == null) at(d).vol = 0;
   }
-  if (!v.llama) for (const s of v.tvlSnapshots || []) at(dayOf(Date.parse(s.d + "T00:00:00Z") / 1000)).tvl = s.tvl;
+  // GeckoTerminal's TVL at each discovery run: the only source for a pool DefiLlama does not list, and the one that takes
+  // over when DefiLlama stops updating a DEX pool (Uniswap v4 BOLD/USDC 0.001 %: $231,910 shown for weeks after it emptied)
+  const lastLlama = v.llama ? Math.max(0, ...[...days.keys()].filter((d) => days.get(d).tvl != null)) : 0;
+  const over = v.llama && lastLlama + STALE_DAYS < dayOf(Date.now() / 1000);
+  if (!v.llama || (over && v.kind === "dex")) for (const s of v.tvlSnapshots || []) {
+    const d = dayOf(Date.parse(s.d + "T00:00:00Z") / 1000);
+    if (d > lastLlama) at(d).tvl = s.tvl;
+  }
+  days.snapshots = !!over && v.kind === "dex"; // readings a week apart: carried until the next one
   return days;
 }
 
@@ -87,12 +109,17 @@ function rowsFor(v, days, cutTs) {
   if (!dayList.length) return [];
   const firstDay = dayList[0], lastDay = dayOf(cutTs - 1);
   // carry TVL / debt / rates forward over days without a reading (snapshots: until the next one; DefiLlama: gaps)
+  // but not past STALE_DAYS after DefiLlama's last reading: a pool it dropped would show its last TVL for ever
+  const lastRead = v.llama && !days.snapshots ? Math.max(...dayList.filter((d) => days.get(d).tvl != null)) : Infinity;
+  if (lastRead + STALE_DAYS < lastDay) console.warn(`${v.label}: no DefiLlama reading for ${lastDay - lastRead} days`);
   let prev = {};
   const filled = new Map();
   for (let d = firstDay; d <= lastDay; d++) {
     const o = { ...(days.get(d) || {}) };
     for (const k of ["tvl", "apyBase", "apyReward", "debt", "rateB", "rewB"]) if (o[k] == null && prev[k] != null) o[k] = prev[k];
-    filled.set(d, o); prev = o;
+    if (d > lastRead + STALE_DAYS) { prev = {}; for (const k of ["tvl", "apyBase", "apyReward", "debt", "rateB", "rewB"]) o[k] = null; }
+    else prev = o;
+    filled.set(d, o);
   }
   const flows = (o) => {
     const tvl = o.tvl || 0;
@@ -141,7 +168,7 @@ function rowsFor(v, days, cutTs) {
   const pools = [];
   for (const [id, v] of venues) {
     try {
-      const rows = rowsFor(v, await dailySeries(v), cutTs);
+      const rows = rowsFor(v, await dailySeries(id, v), cutTs);
       const base = { id, label: v.label, chain: SIDE === "fork" ? v.chain : CHAIN_NAME[v.chain] || v.chain, address: v.address, auto: { addedAt: v.addedAt, source: v.llama ? (v.kind === "dex" ? "DefiLlama + GeckoTerminal" : "DefiLlama") : "GeckoTerminal" }, url: v.url };
       if (SIDE === "fork") pools.push({ ...base, coin: v.coin, dex: v.dex, tokens: v.tokens || [], isDex: v.kind === "dex", epochRows: rows });
       else pools.push({ ...base, pilInitiative: null, ...(v.kind === "dex" ? {} : { isDex: false }), ...(v.kind === "lending" ? { borrowSide: true } : {}), epochRows: rows });

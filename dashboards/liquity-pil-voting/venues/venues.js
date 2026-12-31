@@ -20,8 +20,9 @@ try { (function renderVenues() {
   if ($('poolsCount')) $('poolsCount').textContent = POOLS_DATA.pools.length;
 
   // ---------- live overlay (filled by the live card) ----------
-  // live.tvl[id] = TVL at live.ts, live.bold[id] = BOLD in the pool at live.ts; live.days[id][day] = [volume, lpFees] for the swap venues, read from the logs.
-  const live = { ts: null, tvl: {}, bold: {}, days: {}, toTs: {}, borrow: {}, strat: null };
+  // live.tvl[id] = TVL at live.ts, live.bold[id] = BOLD in the pool at live.ts; live.days[id][day] = [volume, lpFees, all swap fees] for the swap venues, read from the logs
+  // since live.since; live.past[day] = { tvl, bold } at the end of each full day since the refresh (2026-12-31).
+  const live = { ts: null, tvl: {}, bold: {}, days: {}, past: {}, since: null, toTs: {}, borrow: {}, strat: null };
   let liveTimer = null;
   const series = (id, k) => (D && D.pools[id] ? D.pools[id][k] : null);
   function raw(id, k, d) {
@@ -37,23 +38,34 @@ try { (function renderVenues() {
     const e = flowEnd(id), a = dayStart(d);
     return Math.max(0, Math.min(1, (e - a) / DAY));
   }
-  // The refresh's per-day amount of a flat-rate flow (PIL, other incentives) for a live day: a full day of the same epoch.
+  // The refresh's per-day amount of a flat-rate flow (PIL, other incentives) for a live day: a full day of the same epoch,
+  // else the refresh's own day scaled to 24 h (a refresh taken on the first day of an epoch). Null in a later epoch.
   function flatDay(id, k, d) {
     const snapDay = dayOf(SNAP_TS), ep = epochOfDay(d);
     for (let x = snapDay - 1; x >= 1 && epochOfDay(x) === ep; x--) { const v = raw(id, k, x); if (v != null) return v; }
+    if (epochOfDay(snapDay) === ep) { const v = raw(id, k, snapDay), f = (SNAP_TS - dayStart(snapDay)) / DAY; if (v != null && f > 0.01) return v / f; }
     return null;
   }
+  // The live log reading of one day; a day read without any swap is a zero, not a hole.
+  function liveDay(id, d) {
+    const days = live.days[id];
+    if (!days) return null;
+    return days[d] || (live.since && dayStart(d) >= live.since && dayStart(d) < live.toTs[id] ? [0, 0, 0] : null);
+  }
   function get(id, k, d) {
-    const snapDay = dayOf(SNAP_TS), ld = live.days[id] && live.days[id][d];
+    const snapDay = dayOf(SNAP_TS), ld = liveDay(id, d), past = d >= snapDay ? live.past[d] : null;
     if (k === 'tvl') {
       if (live.ts && d === dayOf(live.ts) && live.tvl[id] != null) return live.tvl[id];
+      if (past && past.tvl && past.tvl[id] != null) return past.tvl[id];
       return d <= snapDay ? raw(id, k, d) : null;
     }
     if (k === 'bold' && live.ts && d === dayOf(live.ts) && live.bold[id] != null) return live.bold[id];
+    if (k === 'bold' && past && past.bold && past.bold[id] != null) return past.bold[id];
     if (ld && d >= snapDay) {
       if (k === 'vol') return ld[0];
       if (k === 'fees') return ld[1];
       if (k === 'pil' || k === 'oth') { const f = flatDay(id, k, d); return f == null ? (d === snapDay ? raw(id, k, d) : null) : f * frac(id, d); }
+      if (k === 'swap' && series(id, 'swap') && ld[2] != null) return ld[2];
       if (k === 'stk') return raw(id, k, snapDay);
     }
     return d <= snapDay ? raw(id, k, d) : null;
@@ -71,7 +83,8 @@ try { (function renderVenues() {
   const isSp = (p) => poolCategory(p) === 'sp';
   function agg(p, a, b) {
     const id = p.id, f0 = firstDay(id), l0 = lastDay(id);
-    const o = { days: 0, tvlSum: 0, tvlW: 0, stkSum: 0, debtSum: 0, debtW: 0, rateSum: 0, rateW: 0, tvlEnd: null, debtEnd: null, boldEnd: null,
+    const snapDay = dayOf(SNAP_TS);
+    const o = { days: 0, incDays: 0, tvlSum: 0, tvlW: 0, stkSum: 0, debtSum: 0, debtW: 0, rateSum: 0, rateW: 0, tvlEnd: null, debtEnd: null, boldEnd: null,
       vol: 0, fees: 0, liq: 0, pil: 0, oth: 0, pilB: 0, incB: 0, swap: 0, any: false, feesKnown: false };
     if (f0 == null) return o;
     for (let d = Math.max(a, f0); d <= Math.min(b, l0); d++) {
@@ -87,6 +100,8 @@ try { (function renderVenues() {
       ['vol', 'fees', 'liq', 'pil', 'oth', 'pilB', 'incB', 'swap'].forEach((k) => { vals[k] = get(id, k, d); });
       if (tvl == null && vals.fees == null && vals.vol == null) continue;
       o.any = true; o.days += f;
+      // a live day in an epoch the refresh did not reach: its PIL and incentives are unknown, not zero
+      if (d <= snapDay || vals.pil != null || vals.oth != null) o.incDays += f;
       Object.keys(vals).forEach((k) => { if (vals[k] != null) o[k] += vals[k]; });
       if (vals.fees != null) o.feesKnown = true;
       if (tvl != null) {
@@ -103,12 +118,13 @@ try { (function renderVenues() {
     o.avgRate = o.rateW > 0 ? o.rateSum / o.rateW : null;
     o.lender = o.fees + o.pil + o.oth;
     o.total = isSp(p) ? o.fees + o.liq : o.lender + o.pilB + o.incB;
-    const ann = o.days > 0 ? 365 / o.days : null;
-    o.apr = ann && o.avgTvl > 0 && o.feesKnown ? (isSp(p) ? o.fees : o.lender) * ann / o.avgTvl : null;
+    const ann = o.days > 0 ? 365 / o.days : null, incScale = o.incDays > 0 ? o.days / o.incDays : 1;
+    o.lenderRun = o.fees + (o.pil + o.oth) * incScale; // lender revenue at the pace of the days whose incentives are known
+    o.apr = ann && o.avgTvl > 0 && o.feesKnown ? (isSp(p) ? o.fees : o.lenderRun) * ann / o.avgTvl : null;
     if (series(id, 'stk') && ann && o.avgTvl > 0) { // Aero: an LP stakes (xAERO) or not (swap fees), never both
       const stakedAvg = o.tvlW > 0 ? o.stkSum / o.tvlW : 0;
       o.aprUnstaked = o.swap * ann / o.avgTvl;
-      o.aprStaked = stakedAvg > 0 ? o.oth * ann / stakedAvg : null;
+      o.aprStaked = stakedAvg > 0 ? o.oth * incScale * ann / stakedAvg : null;
       o.aprPoolWide = o.apr;
       const best = [o.aprStaked, o.aprUnstaked].filter((x) => x != null);
       if (best.length) { o.apr = Math.max(...best); o.aprMode = o.apr === o.aprUnstaked ? 'unstaked' : 'staked'; }
@@ -125,9 +141,12 @@ try { (function renderVenues() {
   // latest live log reading for the swap venues, else the last full UTC day before the refresh (the refresh day itself
   // is cut part-way). PIL and other incentives are paid at a flat rate per epoch: the current epoch's amount per day.
   // Vaults (2026-12-16): their share price moves in steps, so one day annualized means nothing; their depositor APR now
-  // is the last 7 days (agg over lastDay-6 .. lastDay), over TVL now. The BOLD Strategies tab reads these same figures.
+  // is the last 7 days (agg over lastFlowDay-6 .. lastFlowDay), over TVL now. The BOLD Strategies tab reads these same figures.
+  // Last day whose flows are known, at least in part: the refresh's, or the live log scan's. Live TVL alone goes further,
+  // and windows counted back from it emptied themselves a week after a refresh (2026-12-31).
+  const lastFlowDay = (id) => { const l = lastDay(id); return l == null ? null : Math.min(l, dayOf(flowEnd(id) - 1)); };
   function vaultNow(p) {
-    const l = lastDay(p.id);
+    const l = lastFlowDay(p.id);
     if (l == null) return null;
     const o = agg(p, l - 6, l);
     if (o.apr == null || !(o.avgTvl > 0)) return null;
@@ -192,7 +211,7 @@ try { (function renderVenues() {
     const lv = Object.assign({}, live.borrow[p.id], live.strat && live.strat.borrow && live.strat.borrow[p.id]), hasLive = lv.rate != null;
     const rate = hasLive ? lv.rate : lastDaily(p.id, 'rate');
     if (rate == null) return null;
-    const l = lastDay(p.id);
+    const l = lastFlowDay(p.id);
     const back = l != null ? (agg(p, l - 1, l - 1).backApr || 0) : 0;
     return { rate, eff: rate - back, back, backDay: l != null ? l - 1 : null, live: hasLive,
       debt: lv.debt != null ? lv.debt : lastDaily(p.id, 'debt'), avail: lv.available != null ? lv.available : null, paused: !!lv.paused };
@@ -322,7 +341,7 @@ try { (function renderVenues() {
           const o = per[i][p.id];
           if (!o.days) return;
           if (m.key === 'borrowApr') { if (o.avgRate != null && o.avgDebt > 0) { num += (o.avgRate * o.avgDebt * o.days / 365) - (o.pilB + o.incB); den += o.avgDebt * o.days / 365; } }
-          else if (o.avgTvl > 0 && o.feesKnown) { num += isSp(p) ? o.fees : o.lender; den += o.avgTvl * o.days / 365; }
+          else if (o.avgTvl > 0 && o.feesKnown) { num += isSp(p) ? o.fees : o.lenderRun; den += o.avgTvl * o.days / 365; }
         });
         return den > 0 ? num / den : null;
       };
@@ -579,7 +598,7 @@ try { (function renderVenues() {
 
   // ---------- live readings from the live card ----------
   window.addEventListener('pil-live', (ev) => {
-    const s = ev.detail && ev.detail.snap, t = ev.detail && ev.detail.trades;
+    const s = ev.detail && ev.detail.snap, t = ev.detail && ev.detail.trades, h = ev.detail && ev.detail.past;
     if (!s) return;
     live.ts = s.blockTs || s.fetchedAt;
     live.tvl = {};
@@ -588,6 +607,8 @@ try { (function renderVenues() {
     Object.keys(s.bold || {}).forEach((id) => { if (D.pools[id]) live.bold[id] = s.bold[id]; });
     live.borrow = s.borrow || {};
     live.days = {}; live.toTs = {};
+    live.since = t && t.since || null;
+    live.past = h && h.days || {};
     if (t && t.venues) Object.keys(t.venues).forEach((id) => {
       const v = t.venues[id];
       if (!v.days || !D.pools[id]) return;

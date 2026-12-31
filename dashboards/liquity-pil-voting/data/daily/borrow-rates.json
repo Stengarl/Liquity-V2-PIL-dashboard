@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T10:21:38.511Z",
-  "snapshotAt": "2026-12-24T10:11:51.000Z",
+  "generatedAt": "2026-12-31T00:58:07.066Z",
+  "snapshotAt": "2026-12-31T00:34:26.000Z",
   "pools": {
     "tangent-curve-bold-usdc": {
       "byEpoch": {
@@ -873,8 +873,36 @@
           "debtUsd": 600452
         },
         "596": {
-          "borrowRate": 0.064417,
-          "debtUsd": 600452
+          "borrowRate": 0.062037,
+          "debtUsd": 600742
+        },
+        "597": {
+          "borrowRate": 0.059658,
+          "debtUsd": 600742
+        },
+        "598": {
+          "borrowRate": 0.05644,
+          "debtUsd": 587739
+        },
+        "599": {
+          "borrowRate": 0.053222,
+          "debtUsd": 587739
+        },
+        "600": {
+          "borrowRate": 0.047306,
+          "debtUsd": 499999
+        },
+        "601": {
+          "borrowRate": 0.041389,
+          "debtUsd": 499999
+        },
+        "602": {
+          "borrowRate": 0.043274,
+          "debtUsd": 500096
+        },
+        "603": {
+          "borrowRate": 0.045159,
+          "debtUsd": 500096
         }
       }
     },
@@ -1409,6 +1437,34 @@
           "debtUsd": 0
         },
         "596": {
+          "borrowRate": 0,
+          "debtUsd": 0
+        },
+        "597": {
+          "borrowRate": 0,
+          "debtUsd": 0
+        },
+        "598": {
+          "borrowRate": 0,
+          "debtUsd": 0
+        },
+        "599": {
+          "borrowRate": 0,
+          "debtUsd": 0
+        },
+        "600": {
+          "borrowRate": 0,
+          "debtUsd": 0
+        },
+        "601": {
+          "borrowRate": 0,
+          "debtUsd": 0
+        },
+        "602": {
+          "borrowRate": 0,
+          "debtUsd": 0
+        },
+        "603": {
           "borrowRate": 0,
           "debtUsd": 0
         }
@@ -3497,8 +3553,36 @@
           "debtUsd": 88997
         },
         "596": {
-          "borrowRate": 0.007281,
-          "debtUsd": 88755
+          "borrowRate": 0.007285,
+          "debtUsd": 88471
+        },
+        "597": {
+          "borrowRate": 0.007296,
+          "debtUsd": 88120
+        },
+        "598": {
+          "borrowRate": 0.007304,
+          "debtUsd": 87866
+        },
+        "599": {
+          "borrowRate": 0.007313,
+          "debtUsd": 87439
+        },
+        "600": {
+          "borrowRate": 0.007319,
+          "debtUsd": 87424
+        },
+        "601": {
+          "borrowRate": 0.006562,
+          "debtUsd": 87203
+        },
+        "602": {
+          "borrowRate": 0.005806,
+          "debtUsd": 87162
+        },
+        "603": {
+          "borrowRate": 0.005806,
+          "debtUsd": 87162
         }
       }
     },
@@ -3794,6 +3878,34 @@
         },
         "596": {
           "borrowRate": 0.037116,
+          "dbrPricePoints": 1
+        },
+        "597": {
+          "borrowRate": 0.037116,
+          "dbrPricePoints": 1
+        },
+        "598": {
+          "borrowRate": 0.037116,
+          "dbrPricePoints": 1
+        },
+        "599": {
+          "borrowRate": 0.037116,
+          "dbrPricePoints": 1
+        },
+        "600": {
+          "borrowRate": 0.037116,
+          "dbrPricePoints": 1
+        },
+        "601": {
+          "borrowRate": 0.037107,
+          "dbrPricePoints": 3
+        },
+        "602": {
+          "borrowRate": 0.037207,
+          "dbrPricePoints": 6
+        },
+        "603": {
+          "borrowRate": 0.037168,
           "dbrPricePoints": 1
         }
       }

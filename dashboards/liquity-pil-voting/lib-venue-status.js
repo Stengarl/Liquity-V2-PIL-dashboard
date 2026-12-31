@@ -21,6 +21,11 @@ function retirement(tvl, pil, min, d0) {
   const n = tvl.length;
   if (n < RETIRE_DAYS) return null; // too young to judge
   const last = tvl.slice(n - RETIRE_DAYS);
+  if (last.every((v) => v == null)) { // no source has listed it for 14 days (2026-12-31)
+    let s = n - RETIRE_DAYS;
+    while (s > 0 && tvl[s - 1] == null) s--;
+    return s > 0 && !(pil && pil.slice(n - RETIRE_DAYS).some((v) => v > 0)) ? { since: d0 + s, maxTvl: null } : null;
+  }
   if (last.some((v) => v == null || v >= min)) return null;
   if (pil && pil.slice(n - RETIRE_DAYS).some((v) => v > 0)) return null;
   let start = n - RETIRE_DAYS;

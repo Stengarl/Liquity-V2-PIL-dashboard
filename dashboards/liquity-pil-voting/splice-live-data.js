@@ -99,7 +99,7 @@ if (daily) for (const p of poolsMerged.slice()) {
   const r = d && VS.retirement(d.tvl, d.pil, VS.MIN_TVL.bold, d.d0);
   if (!r) continue;
   retired.push({ id: p.id, label: p.label, chain: p.chain, kind: p.kind === "sp" ? "sp" : p.isDex === false ? (p.borrowSide ? "lending" : "vault") : "dex",
-    since: VS.dayIso(daily.start, r.since), maxTvl: Math.round(r.maxTvl), auto: !!p.auto });
+    since: VS.dayIso(daily.start, r.since), maxTvl: r.maxTvl == null ? null : Math.round(r.maxTvl), auto: !!p.auto });
   poolsMerged.splice(poolsMerged.indexOf(p), 1);
   delete daily.pools[p.id];
 }

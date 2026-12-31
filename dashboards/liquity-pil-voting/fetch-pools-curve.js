@@ -309,7 +309,9 @@ async function main() {
       const apyReward = tvlPoint ? tvlPoint.apyReward : null;
       const pilUsd = pilMap[row.epoch] || 0;
       // approximate weekly reward $ implied by DefiLlama's reward APY, residual after known PIL
-      const impliedWeeklyRewardUsd = (tvlUsd && apyReward) ? (tvlUsd * (apyReward / 100) / PERIOD.PER_YEAR) : 0;
+      // the period in progress counts only its elapsed part, like PIL and fees (2026-12-31)
+      const elapsed = Math.max(0, Math.min(1, (Date.parse(govData.generatedAt) / 1000 - row.startsAt) / PERIOD.LEN));
+      const impliedWeeklyRewardUsd = (tvlUsd && apyReward) ? (tvlUsd * (apyReward / 100) / PERIOD.PER_YEAR) * elapsed : 0;
       const otherIncentivesUsd = pool.pilOnlyIncentives ? 0 : Math.max(0, Math.round((impliedWeeklyRewardUsd - pilUsd) * 100) / 100);
       const totalRevenueUsd = Math.round((row.feesUsd + pilUsd + otherIncentivesUsd) * 100) / 100;
       return {

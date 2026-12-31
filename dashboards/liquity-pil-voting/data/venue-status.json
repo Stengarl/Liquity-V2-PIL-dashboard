@@ -1,7 +1,17 @@
 {
- "at": "2026-12-24T12:18:41.230Z",
+ "at": "2026-12-31T01:28:09.888Z",
  "min": 20000,
  "forkMin": 10000,
  "days": 14,
- "retired": []
+ "retired": [
+  {
+   "id": "auto-uniswap-v4-bold-usdc-0-001",
+   "label": "Uniswap v4 BOLD/USDC 0.001%",
+   "chain": "Ethereum",
+   "kind": "dex",
+   "since": "2026-12-15",
+   "maxTvl": 198,
+   "auto": true
+  }
+ ]
 }

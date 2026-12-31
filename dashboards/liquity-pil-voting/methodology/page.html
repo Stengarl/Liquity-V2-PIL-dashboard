@@ -270,8 +270,8 @@
         <p class="m-kicker">2.4 · After the last refresh</p>
         <h3>Days past the refresh come from live readings</h3>
         <p>A refresh measures every venue up to its snapshot. Ranges that run past it are completed with the live epoch card's readings, up to the latest block.</p>
-        <p>Those readings are <b>TVL now</b> for the venues it reads, the <b>BOLD amount now</b> of the Curve, Uniswap v3 and Aero pools on Ethereum, and <b>volume and LP fees</b> per day for the swap venues, added up from their swap logs since the epoch's first block.</p>
-        <p>PIL and other incentives of those days keep the refresh's own daily pace for the same epoch. Venues the live card cannot read stop at the snapshot.</p>
+        <p>Those readings are <b>TVL now</b> for the venues it reads, the <b>BOLD amount now</b> of the Curve, Uniswap v3 and Aero pools on Ethereum, and <b>volume and LP fees</b> per day for the swap venues, added up from their swap logs since the day of the refresh. For the full days in between, TVL and the BOLD amount are read at the last block of each day.</p>
+        <p>PIL and other incentives of those days keep the refresh's own daily pace for the same epoch. In a later epoch they are unknown until the next refresh: they are left out, and the APR takes their pace from the days where they are known. Venues the live card cannot read stop at the snapshot.</p>
         <div class="m-fig">
           <div class="m-live" id="mLiveFig">
             <div class="m-live-a"><b>Refresh rows</b><span>Every venue, every metric, one row per day</span></div>

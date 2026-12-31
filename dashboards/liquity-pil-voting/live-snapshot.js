@@ -5,12 +5,14 @@
 // Usage: node live-snapshot.js [--out=<path>]     (default: live.json next to this script)
 const fs = require('fs');
 const path = require('path');
-const { readLive, scanTrades, readStrategies } = require('./live-core.js');
+const { readLive, scanTrades, readPastDays, readStrategies } = require('./live-core.js');
 
 const outArg = process.argv.find((a) => a.startsWith('--out='));
 const out = outArg ? path.resolve(outArg.slice(6)) : path.join(__dirname, 'live.json');
 const gov = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'pil-voting-data.json'), 'utf8'));
 const roster = gov.initiatives.map((i) => i.address);
+// live readings start with the refresh's own UTC day, as on the page (renderLive in dashboard.html)
+const since = Math.floor(Date.parse(gov.generatedAt) / 86400000) * 86400;
 
 (async () => {
   let lastErr = null;
@@ -18,13 +20,18 @@ const roster = gov.initiatives.map((i) => i.address);
     try {
       const s = await readLive(roster, { startAt: attempt, timeoutMs: 20000 });
       s.source = 'snapshot';
-      // Volume and fees of the epoch so far (swap logs since the epoch's first block, ~30 s); a failure here keeps
+      // Volume and fees per day since the refresh (swap logs, a few seconds); a failure here keeps
       // the rest of the snapshot, the card then shows the refresh figures only.
       try {
-        const { trades } = await scanTrades(null, { epoch: s.epoch, epochStart: s.epochStart });
+        const { trades } = await scanTrades(null, { epoch: s.epoch, epochStart: s.epochStart, since });
         s.trades = trades;
         if (trades.errors.length) console.warn('trades: ' + trades.errors.join(' | '));
       } catch (err) { console.warn('trades FAILED: ' + err.message); }
+      // TVL and BOLD at the end of each day since the refresh
+      try {
+        s.past = await readPastDays(null, { since });
+        if (s.past.errors.length) console.warn('past days: ' + s.past.errors.join(' | '));
+      } catch (err) { console.warn('past days FAILED: ' + err.message); }
       // Rates of every candidate strategy (forks included), for the BOLD Strategies tab's own selection
       try {
         s.strategies = await readStrategies(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fork-pools-dashboard', 'data', 'strategy-base.json'), 'utf8')));

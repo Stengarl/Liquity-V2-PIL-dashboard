@@ -1,6 +1,6 @@
 {
  "note": "Venues found by discover-venues.js (source auto). Edit `status` to \"blocked\" to keep a venue out for good.",
- "updatedAt": "2026-12-24T10:14:47.709Z",
+ "updatedAt": "2026-12-31T00:37:43.543Z",
  "venues": {
   "auto-uniswap-v4-bold-usdc-0-001": {
    "key": "gt:eth_0x025793319b41fb1fb7505ed01271d82b28b07f6c4291eca8139a9e766b34d2ac",
@@ -28,7 +28,7 @@
    },
    "foundTvl": 221469,
    "tvlNow": 198,
-   "lastSeen": "2026-12-24",
+   "lastSeen": "2026-12-31",
    "tvlSnapshots": [
     {
      "d": "2026-12-12",
@@ -44,6 +44,10 @@
     },
     {
      "d": "2026-12-24",
+     "tvl": 198
+    },
+    {
+     "d": "2026-12-31",
      "tvl": 198
     }
    ]
@@ -74,8 +78,8 @@
     "vol30d": 2106
    },
    "foundTvl": 30697,
-   "tvlNow": 31507,
-   "lastSeen": "2026-12-24",
+   "tvlNow": 28502,
+   "lastSeen": "2026-12-31",
    "tvlSnapshots": [
     {
      "d": "2026-12-12",
@@ -92,6 +96,10 @@
     {
      "d": "2026-12-24",
      "tvl": 31507
+    },
+    {
+     "d": "2026-12-31",
+     "tvl": 28502
     }
    ]
   },
@@ -99,7 +107,7 @@
    "key": "llama:71930e73-8840-52c4-8941-88a910b9e0d1",
    "side": "bold",
    "source": "auto",
-   "status": "active",
+   "status": "dropped",
    "kind": "lending",
    "addedAt": "2026-12-12",
    "label": "Frankencoin YSYBOLD (PositionV2)",
@@ -131,7 +139,9 @@
      "d": "2026-12-24",
      "tvl": 34491
     }
-   ]
+   ],
+   "droppedAt": "2026-12-31",
+   "note": "Main position closed about 2026-12-20: 9,434 ysyBOLD left (about 10.7k USD), nothing borrowed (api.frankencoin.com). Set status to active to track it again."
   },
   "auto-uniswap-v4-bold-eth-0-9": {
    "key": "gt:eth_0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
@@ -158,12 +168,16 @@
     "vol30d": 3806
    },
    "foundTvl": 26352,
-   "tvlNow": 26352,
-   "lastSeen": "2026-12-24",
+   "tvlNow": 27030,
+   "lastSeen": "2026-12-31",
    "tvlSnapshots": [
     {
      "d": "2026-12-24",
      "tvl": 26352
+    },
+    {
+     "d": "2026-12-31",
+     "tvl": 27030
     }
    ]
   }

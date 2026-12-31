@@ -248,7 +248,7 @@ if (daily) for (const p of pools.slice()) {
   const d = daily.pools[p.id];
   const r = d && VS.retirement(d.tvl, null, VS.MIN_TVL.fork, d.d0);
   if (!r) continue;
-  retired.push({ id: p.id, label: p.label, coin: p.coin, chain: p.chain, kind: p.kind === "sp" ? "sp" : p.isDex === false ? "lending" : "dex", since: VS.dayIso(daily.start, r.since), maxTvl: Math.round(r.maxTvl), auto: !!p.auto });
+  retired.push({ id: p.id, label: p.label, coin: p.coin, chain: p.chain, kind: p.kind === "sp" ? "sp" : p.isDex === false ? "lending" : "dex", since: VS.dayIso(daily.start, r.since), maxTvl: r.maxTvl == null ? null : Math.round(r.maxTvl), auto: !!p.auto });
   pools.splice(pools.indexOf(p), 1);
   delete daily.pools[p.id];
 }

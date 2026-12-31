@@ -12,7 +12,7 @@
     'https://ethereum-rpc.publicnode.com',
     'https://eth.drpc.org',
     'https://gateway.tenderly.co/public/mainnet',
-    'https://eth.llamarpc.com',
+    'https://1rpc.io/eth', // eth.llamarpc.com answered HTTP 525 on 2026-12-31
   ];
   const MULTICALL3 = '0xca11bde05977b3631167028862be2a173976ca11';
   const GOV = '0x807def5e7d057df05c796f4bc75c3fe82bd6eee1';
@@ -109,7 +109,7 @@
   }
 
   // roster = initiative addresses to read (the page passes DATA.initiatives, Node the same from the JSON).
-  // startAt = index of the RPC to try first (the page rotates after a failure).
+  // startAt = index of the RPC to try first (the page rotates after a failure). tag = a past block (hex) instead of the latest.
   async function readLive(roster, opts) {
     opts = opts || {};
     const urls = opts.rpcs || RPCS;
@@ -153,7 +153,7 @@
     const first = (opts.startAt || 0) % urls.length;
     for (let k = 0; k < urls.length && raw == null; k++) {
       const url = urls[(first + k) % urls.length];
-      try { raw = await rpc(url, 'eth_call', [{ to: MULTICALL3, data }, 'latest'], opts.timeoutMs); used = url; }
+      try { raw = await rpc(url, 'eth_call', [{ to: MULTICALL3, data }, opts.tag || 'latest'], opts.timeoutMs); used = url; }
       catch (err) { lastErr = err; }
     }
     if (raw == null) throw new Error('every RPC failed: ' + (lastErr && lastErr.message));
@@ -239,26 +239,27 @@
     };
   }
 
-  // ---------- Trading in the epoch in progress: volume and fees from the venues' swap logs ----------
+  // ---------- Trading since the last refresh: volume and fees from the venues' swap logs ----------
   // Same method as the refresh (fetch-pools-curve / -curve-optimism / -uniswap-v3 / -uniswap-v4 / -aero.js), on the
-  // epoch in progress only: every swap event from the epoch's first block to the latest block, USD = the stable leg
+  // days the refresh does not cover: every swap event from opts.since (the start of the refresh's day) to the latest
+  // block, whatever epochs that spans (until 2026-12-31 it was the epoch in progress only, so every day between the
+  // refresh and the new epoch vanished from the page each Thursday), USD = the stable leg
   // (USDC, or BOLD where the pool has no USDC) else the average of both legs, fees at the pool's current fee settings.
   // scanTrades() is incremental: give it back the state it returned and it only reads the blocks since then (the page
   // keeps that state in localStorage, so a reload does not rescan the week). The last few blocks are left out
   // (LAG) so a lagging RPC or a reorg cannot skew the totals.
-  // Optimism (2 s blocks, ~300k a week): Tenderly serves 40k-block windows (same logs as 10k windows elsewhere),
-  // mainnet.optimism.io stops at 10k (a failed window is retried at a quarter: 40k -> 10k), publicnode only serves
-  // recent blocks, drpc 100 blocks (not listed).
   const OP_RPCS = ['https://gateway.tenderly.co/public/optimism', 'https://mainnet.optimism.io', 'https://optimism-rpc.publicnode.com'];
-  // eth_getLogs over 10,000-block windows of the past week (tested 2026-12-07, same logs on each): MEV Blocker and
-  // Tenderly serve them; publicnode only serves recent blocks ("archive requests require a personal token"), fine for
-  // the incremental reads; drpc's free plan stops at 100 blocks, Cloudflare at 800, 1rpc at 50. Tenderly returns an
-  // empty list instead of an error on ranges far larger than these (see fetch-pools-curve.js), not on 10k windows.
-  const LOG_RPCS = ['https://rpc.mevblocker.io', 'https://gateway.tenderly.co/public/mainnet', 'https://ethereum-rpc.publicnode.com'];
+  const ETH_RPCS = ['https://gateway.tenderly.co/public/mainnet', 'https://eth.drpc.org', 'https://rpc.mevblocker.io', 'https://ethereum-rpc.publicnode.com'];
+  // eth_getLogs: each public RPC has its own widest window, in blocks (measured 2026-12-31, same logs on each). Each is
+  // asked for windows it accepts, in this order. MEV Blocker sometimes hangs, publicnode only serves recent blocks;
+  // drpc's free plan stops at 100 blocks and 1rpc at 50 (not listed).
   const CHAINS = {
-    eth: { rpcs: LOG_RPCS, chunk: 10000, lag: 3 },
-    op: { rpcs: OP_RPCS, chunk: 40000, lag: 15 },
+    eth: { rpcs: ETH_RPCS, lag: 3, logs: [['https://gateway.tenderly.co/public/mainnet', 1500], ['https://rpc.flashbots.net', 1500],
+      ['https://rpc.mevblocker.io', 10000], ['https://ethereum-rpc.publicnode.com', 1500]] },
+    op: { rpcs: OP_RPCS, lag: 15, logs: [['https://gateway.tenderly.co/public/optimism', 9000], ['https://mainnet.optimism.io', 9000],
+      ['https://optimism-rpc.publicnode.com', 9000]] },
   };
+  const MAX_BACK = 35 * 86400; // a page left without a refresh for longer reads the last 35 days only
   const T = {
     curve: '0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140', // TokenExchange
     v3: '0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67', // Swap (Uniswap v3, Aero CL)
@@ -309,7 +310,7 @@
         b -= Math.max(1, Math.floor((t - ts) / bt));
       } else b += Math.max(1, Math.floor((ts - t) / bt));
     }
-    throw new Error('epoch start block not found');
+    throw new Error('block at ' + ts + ' not found');
   }
 
   // Current fee settings, read only when a chain has new swaps.
@@ -363,28 +364,42 @@
     return { usd, fee, lp: fee - base * fp.pf[inIdx] / 1e6 };
   }
 
-  async function getLogsChunked(ch, filter, from, to, at) {
-    const out = [];
-    let size = ch.chunk;
-    for (let s = from; s <= to;) {
-      const e = Math.min(to, s + size - 1);
-      try {
-        const r = await rpcAny(ch.rpcs, 'eth_getLogs', [Object.assign({ fromBlock: hexN(s), toBlock: hexN(e) }, filter)], at, 20000);
-        out.push(...r.result); s = e + 1;
-      } catch (err) {
-        if (size <= 500) throw err;
-        size = Math.floor(size / 4); // range or result-size limit: smaller windows
+  // Logs of [from, to], 4 windows at a time. One window that no RPC serves fails the read: a partial list would pass for quiet days.
+  async function getLogsChunked(ch, filter, from, to) {
+    const get = async (s, e, k) => { // [s, e] from provider k on, cut to what that provider accepts
+      let lastErr = null;
+      for (; k < ch.logs.length; k++) {
+        const [url, max] = ch.logs[k];
+        try {
+          const out = [];
+          for (let a = s; a <= e; a += max) {
+            const r = await rpc(url, 'eth_getLogs', [Object.assign({ fromBlock: hexN(a), toBlock: hexN(Math.min(e, a + max - 1)) }, filter)], 10000);
+            if (!Array.isArray(r)) throw new Error('no log list');
+            out.push(...r);
+          }
+          return out;
+        } catch (err) { lastErr = err; }
       }
-    }
-    return out;
+      throw new Error('eth_getLogs: every RPC failed (' + (lastErr && lastErr.message) + ')');
+    };
+    const step = ch.logs[0][1], starts = [], parts = [];
+    for (let s = from; s <= to; s += step) starts.push(s);
+    let next = 0;
+    await Promise.all([0, 1, 2, 3].map(async () => {
+      while (next < starts.length) { const i = next++; parts[i] = await get(starts[i], Math.min(to, starts[i] + step - 1), 0); }
+    }));
+    return [].concat(...parts);
   }
 
-  // state: what the last call returned (or null). opts: { epoch, epochStart } from readLive, { chains } to limit.
+  // state: what the last call returned (or null). opts: { since } = first timestamp wanted (the page: start of the
+  // refresh's UTC day; default: the epoch's start), { epoch, epochStart } from readLive, { chains } to limit.
   async function scanTrades(state, opts) {
     const epoch = opts.epoch, epochStart = opts.epochStart;
-    // v2 (2026-12-10): also per UTC day (acc.days[day index] = [volume, lpFees]) for the BOLD venues date ranges
-    if (!state || state.v !== 2 || state.epoch !== epoch) {
-      state = { v: 2, epoch, epochStart, chains: {}, acc: {} };
+    const since = Math.max(opts.since || epochStart, Math.floor((Date.now() / 1000 - MAX_BACK) / 86400) * 86400);
+    // per UTC day: acc.days[day index] = [volume, lpFees, all swap fees]. v3 (2026-12-31): kept across epochs, restarted
+    // only when the start moves (a new refresh)
+    if (!state || state.v !== 3 || state.since !== since) {
+      state = { v: 3, since, chains: {}, acc: {} };
       DEX.forEach((p) => { state.acc[p.id] = { volume: 0, swaps: 0, fees: 0, lpFees: 0, days: {} }; });
     }
     const errors = [];
@@ -394,15 +409,15 @@
         const hb = await rpcAny(ch.rpcs, 'eth_getBlockByNumber', ['latest', false], opts.startAt || 0);
         const at = hb.idx, head = Number(BigInt(hb.result.number)), headTs = Number(BigInt(hb.result.timestamp));
         let cs = state.chains[chain];
-        if (!cs) cs = { from: await blockAtOrAfter(ch, epochStart, head, headTs, at), to: null, toTs: null };
+        if (!cs) cs = { from: await blockAtOrAfter(ch, since, head, headTs, at), to: null, toTs: null };
         const from = cs.to == null ? cs.from : cs.to + 1;
         // opts.until (a timestamp, for checks against a closed epoch of the refresh): stop before that block
         const to = opts.until ? Math.min(head - ch.lag, (await blockAtOrAfter(ch, opts.until, head, headTs, at)) - 1) : head - ch.lag;
         if (to >= from) {
           const plain = pools.filter((p) => p.kind !== 'v4'), v4 = pools.filter((p) => p.kind === 'v4');
           const parts = await Promise.all([
-            plain.length ? getLogsChunked(ch, { address: plain.map((p) => p.address), topics: [[T.curve, T.v3]] }, from, to, at) : [],
-            v4.length ? getLogsChunked(ch, { address: POOL_MANAGER, topics: [T.v4, v4.map((p) => p.poolId)] }, from, to, at + 1) : [],
+            plain.length ? getLogsChunked(ch, { address: plain.map((p) => p.address), topics: [[T.curve, T.v3]] }, from, to) : [],
+            v4.length ? getLogsChunked(ch, { address: POOL_MANAGER, topics: [T.v4, v4.map((p) => p.poolId)] }, from, to) : [],
           ]);
           const logs = parts[0].concat(parts[1]);
           if (logs.length) {
@@ -415,8 +430,8 @@
               const a = state.acc[p.id];
               a.volume += t.usd; a.swaps++; a.fees += t.fee; a.lpFees += t.lp;
               const ts = l.blockTimestamp ? Number(BigInt(l.blockTimestamp)) : headTs - (head - Number(BigInt(l.blockNumber))) * (chain === 'op' ? 2 : 12);
-              const day = Math.floor((ts - EPOCH0) / 86400) + 1, dd = (a.days[day] = a.days[day] || [0, 0]);
-              dd[0] += t.usd; dd[1] += t.lp;
+              const day = Math.floor((ts - EPOCH0) / 86400) + 1, dd = (a.days[day] = a.days[day] || [0, 0, 0]);
+              dd[0] += t.usd; dd[1] += t.lp; dd[2] += t.fee;
             });
           }
           cs.to = to;
@@ -431,9 +446,42 @@
       if (!cs || cs.to == null) return;
       venues[p.id] = { volume: Math.round(a.volume * 100) / 100, swaps: a.swaps, fees: Math.round(a.fees * 100) / 100,
         lpFees: Math.round(a.lpFees * 100) / 100, toBlock: cs.to, toTs: cs.toTs, chain: p.chain,
-        days: Object.fromEntries(Object.entries(a.days).map(([d, v]) => [d, [Math.round(v[0] * 100) / 100, Math.round(v[1] * 100) / 100]])) };
+        days: Object.fromEntries(Object.entries(a.days).map(([d, v]) => [d, v.map((x) => Math.round(x * 100) / 100)])) };
     });
-    return { state, trades: { epoch, epochStart, venues, errors } };
+    return { state, trades: { epoch, epochStart, since, venues, errors } };
+  }
+
+  // ---------- Past days since the refresh (2026-12-31): TVL and BOLD at the end of each UTC day ----------
+  // readLive at a block of the last two minutes of every full day from `since` to yesterday, on RPCs that keep old states. cache = what
+  // the last call returned (or null): days already read are kept. A day that cannot be read is left out, tried again next time.
+  async function readPastDays(cache, opts) {
+    const now = Math.floor(Date.now() / 1000), dayIdx = (ts) => Math.floor((ts - EPOCH0) / 86400) + 1;
+    const since = Math.max(opts.since, Math.floor((now - MAX_BACK) / 86400) * 86400);
+    const out = { v: 1, days: {}, errors: [] }, had = cache && cache.v === 1 ? cache.days : {}, todo = [];
+    for (let d = dayIdx(since); EPOCH0 + d * 86400 <= now - 120; d++) { if (had[d]) out.days[d] = had[d]; else todo.push(d); }
+    if (!todo.length) return out;
+    const ch = CHAINS.eth, hb = (await rpcAny(ch.rpcs, 'eth_getBlockByNumber', ['latest', false], 0)).result;
+    const head = Number(BigInt(hb.number)), headTs = Number(BigInt(hb.timestamp));
+    const lastBlockOf = async (end) => { // two or three block reads: 12 s slots, a few of them empty
+      let b = head - Math.ceil((headTs - end) / 12) - 5;
+      for (let k = 0; k < 8; k++) {
+        const t = Number(BigInt((await rpcAny(ch.rpcs, 'eth_getBlockByNumber', [hexN(b), false], 0)).result.timestamp));
+        if (t < end && t >= end - 120) return b;
+        b -= Math.round((t - (end - 48)) / 12);
+      }
+      throw new Error('last block not found');
+    };
+    await Promise.all([0, 1].map(async () => {
+      while (todo.length) {
+        const d = todo.pop();
+        for (let k = 0; k < 2 && !out.days[d]; k++) try {
+          const b = await lastBlockOf(EPOCH0 + d * 86400);
+          const s = await readLive([], { rpcs: ch.rpcs.slice(0, 3), tag: hexN(b) }); // publicnode keeps no old state
+          out.days[d] = { block: b, tvl: s.tvl, bold: s.bold };
+        } catch (err) { if (k) out.errors.push('day ' + d + ': ' + err.message); }
+      }
+    }));
+    return out;
   }
 
   // ---------- BOLD Strategies: every candidate strategy's rates, on four chains (2026-12-24) ----------
@@ -447,7 +495,7 @@
     base: ['https://base-rpc.publicnode.com', 'https://base.drpc.org', 'https://mainnet.base.org'],
     hyperevm: ['https://rpc.hyperliquid.xyz/evm', 'https://hyperliquid.drpc.org', 'https://rpc.hyperlend.finance'],
   };
-  const ARCHIVE_RPCS = ['https://eth.drpc.org', 'https://rpc.mevblocker.io', 'https://gateway.tenderly.co/public/mainnet'];
+  const ARCHIVE_RPCS = ['https://eth.drpc.org', 'https://gateway.tenderly.co/public/mainnet', 'https://rpc.mevblocker.io'];
   const SP_GETTER = { 'getTotalBoldDeposits()': '0xf71c6940', 'getTotalfeUSDDeposits()': '0x2d02cf6a', 'getTotalJpydfDeposits()': '0x72f19ff0' };
   const SP_SPLIT = 0.75; // share of the borrowers' interest that goes to the Stability Pool, on Liquity V2 and all five forks
   const CDP_POOL = '0x975f0369d31f1dd79abf057ad369ae7d5b9f6fb4', CDP = '0x6cd3a5ba46fa254d4d2e3c2b37350ae337e94a0f', USDT0 = '0xe7cd86e13ac4309349f30b3435a9d337750fc82d';
@@ -537,7 +585,7 @@
     return out;
   }
 
-  const api = { readLive, scanTrades, readStrategies, RPCS, LIVE_VENUES, TRADE_VENUES };
+  const api = { readLive, scanTrades, readPastDays, readStrategies, RPCS, LIVE_VENUES, TRADE_VENUES };
   root.LiveCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -402,3 +402,24 @@ Ethereum (`bold` in live-core.js / live.json).
   in `live-core.js`), charged in full in year 1. The swap leg now grows with the debt (0.04 % + 0.015 % per $10k, each way).
 - Debt and exposure follow the BOLD actually received per DOLA (×2.41 instead of ×2.50 at 60 % LTV).
 - Flow diagrams are redrawn on the next frame: the ResizeObserver warning made the Edge check fail.
+
+## 2026-12-31: days between the refresh and a new epoch no longer vanish (BOLD venues)
+
+Reported: no data from Dec 25 to Dec 30. The last refresh was Dec 24 and the page completed it with the swap logs of the
+epoch in progress only, so when epoch 87 began (Dec 31, 00:00 UTC) the days of epoch 86 dropped out. TVL was read live for
+today only. The public RPCs had also cut their `eth_getLogs` windows (Tenderly 1,500 blocks on Ethereum, 9,000 on Optimism).
+
+- `scanTrades` starts at the UTC day of the refresh, across epochs (35 days at most); its state restarts only after a new refresh.
+- `readPastDays` (new): TVL and BOLD amount at the end of each full day since the refresh, for the venues of the live card.
+- Log windows are sized per RPC, 4 at a time; `eth.llamarpc.com` (HTTP 525) replaced by `1rpc.io/eth`.
+- A live day without a swap counts as zero. In an epoch the refresh did not reach, PIL and incentives are unknown, not zero:
+  the APR takes their pace from the days where they are known.
+- A refresh made on the first day of an epoch scales its own partial day to get the daily PIL.
+- Vault "APR now" and "Borrow APR now" count back from the last day with known flows; they emptied a week after a refresh.
+- Still only filled by a refresh: TVL of Uniswap v4, FiRM and HAI/BOLD, auto-added venues, and the revenues of lending
+  markets, vaults and Stability Pools.
+- Auto-added venues: DefiLlama's borrow history now needs a paid key, so each run stores today's free reading in
+  `data/auto-borrow-history.json`. A pool DefiLlama stops listing no longer keeps its last TVL for ever: GeckoTerminal's
+  readings take over for DEX pools, else no value after 3 days and retirement after 14. This retired Uniswap v4
+  BOLD/USDC 0.001 % ($198 left since mid-December, shown at $231,910) and Frankencoin ysyBOLD (main position closed).
+  "Flex ysyBOLD", found today, is Flexmeow under DefiLlama's new name: excluded as a duplicate.

@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-24T10:15:23.000Z",
- "headBlock": 26699576,
+ "generatedAt": "2026-12-31T00:38:23.000Z",
+ "headBlock": 26746740,
  "pools": [
   {
    "id": "curve-usdaf-scrvusd",
@@ -1883,11 +1883,36 @@
      "epoch": 86,
      "startsAt": 1798070400,
      "endsAt": 1798675200,
-     "inProgress": true,
-     "tvlUsd": 9441,
+     "inProgress": false,
+     "tvlUsd": 9455,
      "balances": [
-      5237.42,
-      3588.25
+      5229.12,
+      3597.53
+     ],
+     "feeRate": 0.00021,
+     "volumeUsd": 9.28,
+     "swapCount": 1,
+     "totalSwapFeesUsd": 0,
+     "protocolFeesUsd": 0,
+     "feesUsd": 0,
+     "incentives": [
+      {
+       "token": "CRV",
+       "amount": 0.26,
+       "usd": 0.03,
+       "note": "0.000 % of CRV emissions"
+      }
+     ]
+    },
+    {
+     "epoch": 87,
+     "startsAt": 1798675200,
+     "endsAt": 1799280000,
+     "inProgress": true,
+     "tvlUsd": 9455,
+     "balances": [
+      5229.12,
+      3597.53
      ],
      "feeRate": 0.00021,
      "volumeUsd": 0,
@@ -1895,7 +1920,14 @@
      "totalSwapFeesUsd": 0,
      "protocolFeesUsd": 0,
      "feesUsd": 0,
-     "incentives": []
+     "incentives": [
+      {
+       "token": "CRV",
+       "amount": 0,
+       "usd": 0,
+       "note": "0.000 % of CRV emissions"
+      }
+     ]
     }
    ]
   },
@@ -3498,26 +3530,44 @@
      "epoch": 86,
      "startsAt": 1798070400,
      "endsAt": 1798675200,
-     "inProgress": true,
-     "tvlUsd": 41135,
+     "inProgress": false,
+     "tvlUsd": 41140,
      "balances": [
-      20788.46,
-      20343.58
+      19526.31,
+      21606.13
      ],
      "feeRate": 0.0002,
-     "volumeUsd": 171.96,
-     "swapCount": 1,
-     "totalSwapFeesUsd": 0.03,
-     "protocolFeesUsd": 0.02,
-     "feesUsd": 0.02,
+     "volumeUsd": 1614.39,
+     "swapCount": 12,
+     "totalSwapFeesUsd": 0.32,
+     "protocolFeesUsd": 0.16,
+     "feesUsd": 0.16,
      "incentives": [
       {
        "token": "CRV",
-       "amount": 0.02,
-       "usd": 0,
+       "amount": 0.26,
+       "usd": 0.03,
        "note": "0.000 % of CRV emissions"
       }
      ]
+    },
+    {
+     "epoch": 87,
+     "startsAt": 1798675200,
+     "endsAt": 1799280000,
+     "inProgress": true,
+     "tvlUsd": 41137,
+     "balances": [
+      19526.31,
+      21606.13
+     ],
+     "feeRate": 0.0002,
+     "volumeUsd": 0,
+     "swapCount": 0,
+     "totalSwapFeesUsd": 0,
+     "protocolFeesUsd": 0,
+     "feesUsd": 0,
+     "incentives": []
     }
    ]
   },
@@ -5279,7 +5329,7 @@
       3490.39
      ],
      "feeRate": 0.0001,
-     "volumeUsd": 27723.38,
+     "volumeUsd": 27723.48,
      "swapCount": 215,
      "totalSwapFeesUsd": 2.77,
      "protocolFeesUsd": 1.39,
@@ -5350,20 +5400,40 @@
      "epoch": 86,
      "startsAt": 1798070400,
      "endsAt": 1798675200,
-     "inProgress": true,
-     "tvlUsd": 25266,
+     "inProgress": false,
+     "tvlUsd": 25271,
      "balances": [
-      7541.06,
-      7848.81,
-      7528.65,
-      2318.41
+      7875.72,
+      7874.06,
+      7036.48,
+      2449.31
      ],
      "feeRate": 0.0001,
-     "volumeUsd": 373.85,
-     "swapCount": 10,
-     "totalSwapFeesUsd": 0.04,
-     "protocolFeesUsd": 0.02,
-     "feesUsd": 0.02,
+     "volumeUsd": 4564.6,
+     "swapCount": 86,
+     "totalSwapFeesUsd": 0.46,
+     "protocolFeesUsd": 0.23,
+     "feesUsd": 0.23,
+     "incentives": []
+    },
+    {
+     "epoch": 87,
+     "startsAt": 1798675200,
+     "endsAt": 1799280000,
+     "inProgress": true,
+     "tvlUsd": 25270,
+     "balances": [
+      7875.72,
+      7874.06,
+      7036.48,
+      2449.31
+     ],
+     "feeRate": 0.0001,
+     "volumeUsd": 0,
+     "swapCount": 0,
+     "totalSwapFeesUsd": 0,
+     "protocolFeesUsd": 0,
+     "feesUsd": 0,
      "incentives": []
     }
    ]
