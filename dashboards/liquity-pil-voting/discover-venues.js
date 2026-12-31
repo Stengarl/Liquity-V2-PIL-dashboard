@@ -232,7 +232,8 @@ function dailyTvl(id, side) {
     add(id, { key, side: g.side, source: "auto", status: "active", kind: "dex", addedAt: now,
       label: `${g.dex} ${name.replace(/ \/ /g, "/")}${fee ? " " + fee : ""}${NETS[net].label ? " (" + NETS[net].label + ")" : ""}`,
       coin: g.coin, chain: NETS[net].chain, net, address, dex: g.dex, tokens: g.attrs.name.replace(/\s+[\d.]+%$/, "").split(" / "),
-      feeRate: g.attrs.pool_fee_percentage != null ? +g.attrs.pool_fee_percentage / 100 : null,
+      feeRate: g.attrs.pool_fee_percentage != null ? +g.attrs.pool_fee_percentage / 100
+        : fee ? parseFloat(fee) / 100 : null, // GeckoTerminal's token lists only carry the fee in the pool's name (2026-12-31)
       created: g.attrs.pool_created_at || null, llama: twin ? twin.pool : null,
       url: `https://www.geckoterminal.com/${net}/pools/${address}`, check, foundTvl: Math.round(tvl) });
     rememberTvl(id, tvl);

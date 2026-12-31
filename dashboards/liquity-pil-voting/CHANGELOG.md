@@ -423,3 +423,13 @@ today only. The public RPCs had also cut their `eth_getLogs` windows (Tenderly 1
   readings take over for DEX pools, else no value after 3 days and retirement after 14. This retired Uniswap v4
   BOLD/USDC 0.001 % ($198 left since mid-December, shown at $231,910) and Frankencoin ysyBOLD (main position closed).
   "Flex ysyBOLD", found today, is Flexmeow under DefiLlama's new name: excluded as a duplicate.
+
+## 2026-12-31: Uniswap v4 BOLD/ETH 0.9 % measured onchain
+
+Discovery had added this pool on Dec 24, but GeckoTerminal's token lists give its fee only in the pool's name: the fee
+rate was stored as null, so the page showed no LP fees and no APR for it.
+
+- The pool (`0x7f69ad1e…7798`, no hook, opened 2026-12-22) moves to `fetch-pools-uniswap-v4.js` as
+  `uniswap-v4-bold-eth-09`: fee read on each swap, protocol fee removed. DefiLlama does not list it, so its TVL is
+  rebuilt every day from its positions. It also joins the live swap scan.
+- `discover-venues.js` now takes the fee from the pool's name when GeckoTerminal's field is missing.

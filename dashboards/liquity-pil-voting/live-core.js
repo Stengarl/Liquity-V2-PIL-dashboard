@@ -279,6 +279,8 @@
       slot: '9d89cb8f602c6132683531ed9b21099b0f2dff14843916c750bc0f1daa3ac69d', coins: [c(18), c(6, 1)] },
     { id: 'uniswap-v4-bold-eth', chain: 'eth', kind: 'v4', poolId: '0x695a5fbc047543cd09e00cbfe239becc9bfbffd41f6ac4b6f1a36caf4829d75e',
       slot: '1b926a4d9a62ecdccb8fe49489780748f42b59e8a1377b3c6f09624e732bd377', coins: [c(18), c(18, 1)] }, // ETH / BOLD at $1
+    { id: 'uniswap-v4-bold-eth-09', chain: 'eth', kind: 'v4', poolId: '0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798',
+      slot: 'f27334c5ab4c185864304fda219028f504c1797a90273bf287b707c7c77fc047', coins: [c(18), c(18, 1)] }, // 0.9 %, since 2026-12-22
     { id: 'curve-hai-bold', chain: 'op', kind: 'curve', dynamicFee: true, address: '0xc4ea2ed83bc9207398fa5db31ee4e7477dc34fd5', coins: [c(18), c(18, 1)] }, // HAI floats: BOLD leg
   ];
   const TRADE_VENUES = DEX.map((p) => p.id);

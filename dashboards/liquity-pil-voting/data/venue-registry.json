@@ -142,44 +142,6 @@
    ],
    "droppedAt": "2026-12-31",
    "note": "Main position closed about 2026-12-20: 9,434 ysyBOLD left (about 10.7k USD), nothing borrowed (api.frankencoin.com). Set status to active to track it again."
-  },
-  "auto-uniswap-v4-bold-eth-0-9": {
-   "key": "gt:eth_0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
-   "side": "bold",
-   "source": "auto",
-   "status": "active",
-   "kind": "dex",
-   "addedAt": "2026-12-24",
-   "label": "Uniswap v4 BOLD/ETH 0.9%",
-   "coin": "BOLD",
-   "chain": "ethereum",
-   "net": "eth",
-   "address": "0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
-   "dex": "Uniswap v4",
-   "tokens": [
-    "BOLD",
-    "ETH"
-   ],
-   "feeRate": null,
-   "created": "2026-12-22T11:05:23Z",
-   "llama": null,
-   "url": "https://www.geckoterminal.com/eth/pools/0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
-   "check": {
-    "vol30d": 3806
-   },
-   "foundTvl": 26352,
-   "tvlNow": 27030,
-   "lastSeen": "2026-12-31",
-   "tvlSnapshots": [
-    {
-     "d": "2026-12-24",
-     "tvl": 26352
-    },
-    {
-     "d": "2026-12-31",
-     "tvl": 27030
-    }
-   ]
   }
  }
 }

@@ -18,9 +18,14 @@
 // that swap; the protocol's absolute cut = grossAmountIn * protocolFee / 1e6, taken out of that
 // same swapFee (not stacked on top) - LP keeps the remainder.
 //
+// TVL comes from DefiLlama, except for a pool it does not list (no `defillamaPool`: BOLD/ETH 0.9 %, added
+// 2026-12-31): there it is rebuilt from the pool's ModifyLiquidity positions at the price of its last swap, with BOLD
+// at $1 as for the volume. Uncollected fees are not in it.
+//
 // Run: node fetch-pools-uniswap-v4.js
 // Output: data/pools-uniswap-v4.json
 
+const { keccak256 } = require("../../shared/keccak");
 const RPC_URLS = require("../../shared/chains").RPC.ethereum.slice(0, 1);
 const POOL_MANAGER = "0x000000000004444c5dc75cb358380d2e3de08a90";
 
@@ -31,6 +36,8 @@ const EPOCH_DURATION = PERIOD.LEN;
 const TOPICS = {
   SWAP: "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f",
   PROTOCOL_FEE_UPDATED: "0xe9c42593e71f84403b84352cd168d693e2c9fcd1fdbcc3feb21d92b43e6696f9",
+  INITIALIZE: "0x" + keccak256("Initialize(bytes32,address,address,uint24,int24,address,uint160,int24)"),
+  MODIFY: "0x" + keccak256("ModifyLiquidity(bytes32,address,int24,int24,int256,bytes32)"),
 };
 
 const POOLS = [
@@ -55,6 +62,18 @@ const POOLS = [
     ],
     defillamaPool: "5bf5569b-2e3c-4ee2-b587-64f52ca0efaf",
     pilInitiative: null, // no initiative's UNIV4_POOL_ID matches this pool - checked, not assumed
+  },
+  {
+    id: "uniswap-v4-bold-eth-09",
+    label: "Uniswap v4 BOLD/ETH 0.9%",
+    poolId: "0x7f69ad1e4d0a56abc4869504a9ee43496118bb7e330723c28ead215523c17798",
+    coins: [
+      { symbol: "ETH", decimals: 18, stableRef: false },
+      { symbol: "BOLD", decimals: 18, stableRef: true },
+    ],
+    fromBlock: 26685000, // Initialize at block 26685525 (2026-12-22), no hook
+    defillamaPool: null, // not listed by DefiLlama on 2026-12-31: TVL from positions
+    pilInitiative: null,
   },
 ];
 
@@ -155,10 +174,44 @@ function decodeSwap(log, coins) {
   return { blockTimestamp, usd, totalFeeUsd, zeroForOne, grossInUsd, swapFeePips };
 }
 
+// TVL in USD at a given time, from the pool's positions (coins[1] = BOLD at $1, coins[0] priced by the pool itself)
+function positionsTvl(logs, coins) {
+  const Q96 = 2 ** 96, sqrtAt = (t) => Math.pow(1.0001, t / 2);
+  const pos = (l) => parseInt(l.blockNumber, 16) * 1e5 + parseInt(l.logIndex, 16);
+  const sorted = [...logs].sort((a, b) => pos(a) - pos(b));
+  const init = sorted.find((l) => l.topics[0].toLowerCase() === TOPICS.INITIALIZE);
+  if (!init) throw new Error("Initialize event not found");
+  if (uintFromWord(word(init.data, 2)) !== 0n) throw new Error("the pool has a hook: positions may not be its whole TVL");
+  if (!coins[1].stableRef) throw new Error("positionsTvl expects the $1 coin as currency1");
+  return (ts) => {
+    const ranges = new Map();
+    let sp = null;
+    for (const l of sorted) {
+      if (parseInt(l.blockTimestamp, 16) >= ts) break;
+      const t = l.topics[0].toLowerCase();
+      if (t === TOPICS.INITIALIZE) sp = Number(uintFromWord(word(l.data, 3))) / Q96;
+      else if (t === TOPICS.SWAP) sp = Number(uintFromWord(word(l.data, 2))) / Q96;
+      else if (t === TOPICS.MODIFY) {
+        const key = int128FromWord(word(l.data, 0)) + ":" + int128FromWord(word(l.data, 1));
+        ranges.set(key, (ranges.get(key) || 0n) + int128FromWord(word(l.data, 2)));
+      }
+    }
+    if (sp == null) return null;
+    let a0 = 0, a1 = 0;
+    for (const [key, liq] of ranges) {
+      if (liq < 0n) throw new Error("negative liquidity: a ModifyLiquidity event is missing");
+      const [lo, up] = key.split(":").map((t) => sqrtAt(Number(t))), p = Math.min(Math.max(sp, lo), up);
+      a0 += Number(liq) * (1 / p - 1 / up);
+      a1 += Number(liq) * (p - lo);
+    }
+    return (a0 * sp * sp + a1) / 10 ** coins[1].decimals;
+  };
+}
+
 async function processPool(pool, headBlock) {
   console.log(`\n=== ${pool.label} (${pool.poolId}) ===`);
-  const rawLogs = await getLogsChunked(POOL_MANAGER, 22483043, headBlock, [
-    [TOPICS.SWAP, TOPICS.PROTOCOL_FEE_UPDATED], pool.poolId,
+  const rawLogs = await getLogsChunked(POOL_MANAGER, pool.fromBlock || 22483043, headBlock, [
+    [TOPICS.SWAP, TOPICS.PROTOCOL_FEE_UPDATED, ...(pool.defillamaPool ? [] : [TOPICS.INITIALIZE, TOPICS.MODIFY])], pool.poolId,
   ]);
   const swapLogs = rawLogs.filter((l) => l.topics[0].toLowerCase() === TOPICS.SWAP);
   const feeLogs = rawLogs.filter((l) => l.topics[0].toLowerCase() === TOPICS.PROTOCOL_FEE_UPDATED)
@@ -196,7 +249,7 @@ async function processPool(pool, headBlock) {
       feesUsd: Math.round((totalSwapFeesUsd - protocolFeesUsd) * 100) / 100,
     });
   }
-  return { pool, epochRows };
+  return { pool, epochRows, tvlAt: pool.defillamaPool ? null : positionsTvl(rawLogs, pool.coins) };
 }
 
 async function main() {
@@ -210,7 +263,7 @@ async function main() {
   console.log(`head block: ${latestBlock}`);
 
   const tvlByPool = {};
-  for (const pool of POOLS) {
+  for (const pool of POOLS.filter((p) => p.defillamaPool)) {
     const chart = await fetchJson(`https://yields.llama.fi/chart/${pool.defillamaPool}`);
     tvlByPool[pool.id] = (chart.data || []).map((d) => ({ ts: Math.floor(new Date(d.timestamp).getTime() / 1000), tvlUsd: d.tvlUsd }));
     console.log(`${pool.label}: ${tvlByPool[pool.id].length} daily TVL points from DefiLlama`);
@@ -221,11 +274,11 @@ async function main() {
 
   const output = { generatedAt: new Date().toISOString(), pools: [] };
   for (const r of results) {
-    const { pool, epochRows } = r;
+    const { pool, epochRows, tvlAt } = r;
     const tvlSeries = tvlByPool[pool.id];
     const pilMap = pool.pilInitiative ? (pilByInitiative[pool.pilInitiative] || {}) : {};
     const rows = epochRows.map((row) => {
-      const tvlPoint = tvlSeries.filter((p) => p.ts <= row.endsAt).slice(-1)[0];
+      const tvlPoint = tvlAt ? { tvlUsd: tvlAt(row.endsAt) } : tvlSeries.filter((p) => p.ts <= row.endsAt).slice(-1)[0];
       const tvlUsd = tvlPoint ? tvlPoint.tvlUsd : null;
       const pilUsd = pilMap[row.epoch] || 0;
       const otherIncentivesUsd = 0; // no independently-verified non-PIL incentive source found for either pool
